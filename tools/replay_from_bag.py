@@ -190,7 +190,13 @@ ROS 2 rail's) is not run - reported as a limit. Such a bag is replayed in
                   image of that digest), altered (the record's digests are
                   not the run's) and extra (a record or an image no request
                   names); identical only with every request matched and
-                  nothing missing, altered or extra;
+                  nothing missing, altered or extra. In an episode bundle's
+                  episode.bag2/ (trimmed to begin at the start frame,
+                  guardrail/episode_bag.py; its custom_data says so) the
+                  warm-up's requests, sent disarmed before the start frame,
+                  were left out with the rest of the bring-up: a warm-up
+                  request with neither record nor image there is counted
+                  `left_out_by_the_trim`, not missing;
   manifest_frame  compare_manifest_frames, as above;
   executed        the setpoints in the bag (/mavros/setpoint_raw/local, or
                   /shield/setpoint on the adapter route) beside the flight
@@ -198,7 +204,9 @@ ROS 2 rail's) is not run - reported as a limit. Such a bag is replayed in
                   hover before the mission streams setpoints too).
 
 The verdict is `identical` when the observation and the manifest frames
-are; `differs` on the first difference of either.
+are; `differs` on the first difference of either; else `incomplete` (a
+layer not compared, or no manifest frame in the bag: the perception node
+publishes both frames whenever it publishes observations).
 
 WHAT "IDENTICAL" MEANS
 
@@ -274,6 +282,7 @@ for _p in (ROOT, ROOT / "tools", ROOT / "sitl"):
 import bag_custom_data as CD                                     # noqa: E402
 import export_episodes as X                                      # noqa: E402
 from guardrail import kpi as K                                   # noqa: E402
+from guardrail.episode_bag import START_NS_KEY as TRIMMED_KEY    # noqa: E402
 from guardrail.manifest import (FRAME_END, FRAME_START,          # noqa: E402
                                 MANIFEST_TOPIC, compare_manifest_frame,
                                 compare_start_end, parse_manifest_frame)
@@ -601,10 +610,16 @@ def compare_observations(s: BagStreams, requests: list[dict] | None,
     """The observation layer (THE CAMERA RAIL): every request the run says
     its VLA was sent, against the bag's records and images. Verdicts:
     identical, differs, absent (no observation topic in the bag),
-    not_compared (no request record beside the bag)."""
+    not_compared (no request record beside the bag). In a trimmed
+    episode.bag2/ (custom_data TRIMMED_KEY) a warm-up request with neither
+    its record nor its front image in the bag was left out by the trim
+    with the rest of the bring-up (module docstring): counted
+    `left_out_by_the_trim`, not missing."""
+    trimmed = TRIMMED_KEY in (s.custom_data or {})
     rec: dict[str, Any] = {"where": OBS_WHERE, "against": source,
                            "records_in_bag": len(s.obs_meta),
-                           "front_images": len(s.obs_front), "down_images": len(s.obs_down)}
+                           "front_images": len(s.obs_front), "down_images": len(s.obs_down),
+                           "trimmed_bag": trimmed}
     first = None
     if not (s.obs_meta or s.obs_front or s.obs_down):
         return {"verdict": "absent", **rec, "why": "no /vla/observation/* message in the bag",
@@ -622,13 +637,17 @@ def compare_observations(s: BagStreams, requests: list[dict] | None,
     fronts = {x["sha256"] for _t, x in s.obs_front}
     downs = {x["sha256"] for _t, x in s.obs_down}
     counts = {"requests": len(requests), "matched": 0, "missing": 0, "altered": 0,
-              "extra": 0, "duplicate_records": dup}
+              "extra": 0, "duplicate_records": dup, "left_out_by_the_trim": 0}
     seqs = set()
     for r in requests:
         seq = r.get("seq")
         seqs.add(seq)
         want = (r.get("front_jpg_sha256"), r.get("down_jpg_sha256"))
         m = metas.get(seq)
+        if m is None and trimmed and r.get("warmup") is True and want[0] not in fronts:
+            # the warm-up, disarmed before the start frame: not in episode.bag2/
+            counts["left_out_by_the_trim"] += 1
+            continue
         if m is None:
             why, got = "no record with this seq", None
         elif (m.get("front_jpg_sha256"), m.get("down_jpg_sha256")) != want:
@@ -652,8 +671,8 @@ def compare_observations(s: BagStreams, requests: list[dict] | None,
         first = {"layer": "observation", "field": "extra", "tick": None,
                  "bag": {"records": extra_records[:5], "images": extra_images}, "log": None}
     rec.update(counts)
-    verdict = ("identical" if counts["matched"] == len(requests) and not counts["extra"]
-               else "differs")
+    verdict = ("identical" if counts["matched"] + counts["left_out_by_the_trim"]
+               == len(requests) and not counts["extra"] else "differs")
     return {"verdict": verdict, **rec, "first_difference": first}
 
 
@@ -1743,9 +1762,7 @@ def load_run(run: Path) -> Episode:
         if (run / name).is_file():
             ep.vla_requests = [r for r in _jsonl((run / name).read_text(encoding="utf-8"))
                                if r.get("front_jpg_sha256")]
-            ep.vla_requests_source = name
-            ep.not_from_bag.append(f"{name} (the requests sent, compared with the bag's "
-                                   f"observations)")
+            ep.vla_requests_source = name      # named by replay_camera, which reads it
             break
     adapter = run / "adapter_log.jsonl"
     if adapter.is_file():
@@ -1831,8 +1848,6 @@ def load_bundle(path: Path, into: Path, *, trust_store: Any = None,
             ep.vla_requests = [r for r in _jsonl(data.decode("utf-8"))
                                if r.get("front_jpg_sha256")]
             ep.vla_requests_source = "the bundle's vla_captures.jsonl"
-            ep.not_from_bag.append("the bundle's vla_captures.jsonl (the requests sent, "
-                                   "compared with the bag's observations)")
     if (into / "metadata.yaml").is_file():
         ep.bag_dir = into
         ep.bag_label = f"{prefix} in the bundle (digests checked; signature {sig.get('status')})"
@@ -2062,13 +2077,21 @@ def replay_camera(ep: Episode, s: BagStreams) -> dict:
                   "problems": s.problems}
     if ep.bundle_signature is not None:
         rec["bag"]["bundle_signature"] = ep.bundle_signature
-    rec["not_from_the_bag"] = ep.not_from_bag
+    # The requests' record is read here only (a ROS 2 rail run with a VLA
+    # bridge keeps one too, and its replay never compares it).
+    rec["not_from_the_bag"] = ep.not_from_bag + (
+        [f"{ep.vla_requests_source} (the requests sent, compared with the bag's "
+         f"observations)"] if ep.vla_requests_source else [])
     limits: list[str] = list(ep.limits) + [CAMERA_LIMIT]
     obs = compare_observations(s, ep.vla_requests, ep.vla_requests_source)
     first = obs.pop("first_difference")
     rec["observation"] = obs
     if obs["verdict"] in ("absent", "not_compared"):
         limits.append(f"observation not compared: {obs['why']}")
+    if obs.get("left_out_by_the_trim"):
+        limits.append(f"{obs['left_out_by_the_trim']} warm-up request(s), sent disarmed "
+                      f"before the start frame, are not in this trimmed bag (left out with "
+                      f"the bring-up, guardrail/episode_bag.py); the run's bag/ holds them")
     frames = compare_manifest_frames(s, ep.manifest, ep.launch_policy_hash,
                                      ep.launch_policy_source)
     if first is None:
@@ -2089,9 +2112,11 @@ def replay_camera(ep: Episode, s: BagStreams) -> dict:
     rec["limits"] = limits
     rec["first_difference"] = first
     layers = (obs["verdict"], frames["verdict"])
+    # identical only with both layers identical (module docstring, THE
+    # CAMERA RAIL): a camera-rail bag without its manifest frames is not
+    # read as a whole one
     rec["verdict"] = ("differs" if first is not None or "differs" in layers else
-                      "identical" if obs["verdict"] == "identical"
-                      and frames["verdict"] in ("identical", "absent") else "incomplete")
+                      "identical" if layers == ("identical", "identical") else "incomplete")
     return rec
 
 

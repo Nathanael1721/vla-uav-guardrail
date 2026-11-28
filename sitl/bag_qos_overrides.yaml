@@ -7,16 +7,17 @@
 # (guardrail/manifest.py, "THE MANIFEST AS A FRAME OF THE BAG"). The start
 # frame goes out right before the first arm request (since 2026-11-28; in
 # release 0.7.3 once the arm was accepted, before it when the node started;
-# sitl/ros2_shield_node.py waits up to 10 s for a subscriber and for its
-# acknowledgement where the launch records a bag), and the recorder -
+# where the launch records a bag sitl/ros2_shield_node.py waits up to 10 s
+# for a subscriber and up to 2 s for its acknowledgement), and the recorder -
 # started earlier, with a topic list - subscribes only once it discovers the
 # topic, which can be after that frame was published. The camera rail's
 # perception node publishes the same frames on the same topic
 # (demo/pas_ardupilot/perception_node.py --bag-observations on; recorded by
 # deploy/docker/entrypoint.sh's record role). A volatile subscription (the
-# recorder's own choice when nothing overrides it) never receives a sample published
-# before it existed; a transient_local one is handed the publisher's latched
-# sample when it matches. So the recorder subscribes transient_local here.
+# recorder's own choice when nothing overrides it) never receives a sample
+# published before it existed; a transient_local one is handed the
+# publisher's latched sample when it matches. So the recorder subscribes
+# transient_local here.
 #
 # Only /guardrail/manifest is overridden: every other topic is recorded with
 # the QoS rosbag2 picks, as before. A transient_local subscription does not

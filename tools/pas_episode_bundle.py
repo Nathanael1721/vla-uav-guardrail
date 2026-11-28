@@ -49,7 +49,7 @@ made up. An existing <out>/episode-<tag>/ is left as it is unless --force,
 which replaces it.
 
 Exit code: 0 every run written, 2 a run was not (not a run folder, no
-manifest.json, or its bundle exists), 3 an argument is wrong.
+manifest.json, or its bundle exists) or an argument is wrong (argparse).
 """
 from __future__ import annotations
 

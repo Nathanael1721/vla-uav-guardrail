@@ -860,7 +860,8 @@ def load_replay(path: Path, trust_store=None, embed_images: bool = False) -> Epi
     extra: dict[str, bytes] = {}
     with tarfile.open(path, "r:gz") as tar:
         for name in declared:
-            if name in (EPISODE + "adapter_log.jsonl", EPISODE + "vla_captures.jsonl")                     or name.startswith(EPISODE + BAG_DIR + "/"):
+            if (name in (EPISODE + "adapter_log.jsonl", EPISODE + "vla_captures.jsonl")
+                    or name.startswith(EPISODE + BAG_DIR + "/")):
                 data = tar.extractfile(name).read()
                 if hashlib.sha256(data).hexdigest() != declared[name]:
                     raise ExportError(f"{path}: {name} does not match its digest")
@@ -1531,15 +1532,6 @@ def write_jsonl(path: Path, records: list[dict]) -> None:
 # reads its file back and compares before it reports success: a Parquet file
 # that does not say what the JSONL says is deleted and the export fails (exit
 # 2), never published.
-#
-# THE EMBEDDED IMAGES (--embed-images, 2026-11-28; ARCH-22). The one place a
-# step carries bytes: steps.parquet gains the binary columns
-# `observation_front_jpeg` and `observation_down_jpeg` (EMBED_COLUMNS), each
-# row the JPEG its observation.image / image_down names (null where it names
-# none), named in the metadata `vlaguard.binary_columns`. The JSONL never
-# carries them, so `read_parquet` leaves them out by default and the
-# read-back compares the rest with the JSONL as before; each binary value is
-# then read back on its own and its sha256 compared with its reference's.
 #
 # THE EMBEDDED IMAGES (--embed-images, 2026-11-28; ARCH-22). The one place a
 # step carries bytes: steps.parquet gains the binary columns

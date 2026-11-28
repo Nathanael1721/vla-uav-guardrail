@@ -214,8 +214,10 @@ EPISODE_FILES = {
     # Since 2026-11-28 (ARCH-22): the camera rail's record of every request
     # its VLA was sent (demo/vla_mission.VLAFrames: seq and both JPEG
     # digests, the warm-up's included), which tools/replay_from_bag.py
-    # compares with the bag's /vla/observation/* (THE CAMERA RAIL). Only a
-    # VLA run of the perception rail writes it.
+    # compares with the bag's /vla/observation/* (THE CAMERA RAIL). A VLA
+    # run of the perception rail writes it, and so do demo/vla_fly.py and
+    # the ROS 2 rail's sitl/ros2_vla_bridge_node.py, whose bundles now carry
+    # it too (read by no replay of theirs); the stub-flown KPI rail has none.
     "vla_captures.jsonl": False,
 }
 
@@ -2109,7 +2111,9 @@ def verify_from_bag(bundle: str | Path,
                      + ("" if "requests" not in obs else
                         f": {obs['matched']} of {obs['requests']} requests' records and "
                         f"images in the bag, {obs['missing']} missing, {obs['altered']} "
-                        f"altered, {obs['extra']} extra")
+                        f"altered, {obs['extra']} extra"
+                        + (f", {obs['left_out_by_the_trim']} warm-up left out by the trim"
+                           if obs.get("left_out_by_the_trim") else ""))
                      + (f" ({obs['why']})" if obs.get("why") else ""))
     else:
         kp = rec["kpi"]

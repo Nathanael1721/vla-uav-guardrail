@@ -2914,7 +2914,8 @@ def test_the_family_switch_leaves_aiotvla_as_it_flew_and_gives_each_family_its_o
     # hil.env's VLAGUARD_BAG=1 since 2026-11-28 (ARCH-22): the recorder's
     # topics are published (--bag-observations on); BAG=0 is the command the
     # script passed at afd040c, word for word
-    assert argv[20:] == _PAS_AIOT_OPTIONS + ["--bag-observations", "on"],         f"the default option set changed: {argv[20:]}"
+    assert argv[20:] == _PAS_AIOT_OPTIONS + ["--bag-observations", "on"], \
+        f"the default option set changed: {argv[20:]}"
     unbagged = printed(_pas_perception([], TAG="pin_tag", BAG="0"))
     assert unbagged[20:] == _PAS_AIOT_OPTIONS and unbagged[:9] == argv[:9] and \
         unbagged[10:20] == argv[10:20], unbagged

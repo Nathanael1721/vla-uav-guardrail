@@ -1766,13 +1766,14 @@ def test_manifest_frames_round_trip_through_a_real_rosbag2():
 # --------------------------------------------------------------------------- #
 
 def _camera_run(root: Path, name: str, *, alter: int | None = None,
-                drop_meta: int | None = None, n: int = 5) -> Path:
+                drop_meta: int | None = None, n: int = 5, frames: bool = True) -> Path:
     """A camera-rail run folder: its bag/ as deploy/docker/entrypoint.sh's
     record role records it (a real rosbag2 written with `rosbags`): the
     manifest's start frame before the arm, `n` requests' observations
     (two warm-up ones before the frame), the end frame; vla_captures.jsonl,
     manifest.json and a flight log beside. `alter`: the k-th front image's
-    bytes are not the ones recorded; `drop_meta`: the k-th record is missing."""
+    bytes are not the ones recorded; `drop_meta`: the k-th record is missing;
+    `frames` False: no manifest frame in the bag."""
     import hashlib
     import numpy as np
     from guardrail.manifest import manifest_frame
@@ -1804,6 +1805,8 @@ def _camera_run(root: Path, name: str, *, alter: int | None = None,
              (R.MANIFEST_FRAME_TOPIC, T0 + 20 * TICK, json.dumps(manifest_frame("end", man, T0))),
              (R.PAS_SAFE_TOPIC, T0 + TICK, [1.0, 0.0, 0.0, 0.0]),
              (R.STATE_TOPIC, T0 + 3, "GUIDED")]
+    if not frames:
+        msgs = [m for m in msgs if m[0] != R.MANIFEST_FRAME_TOPIC]
     with Writer(run / "bag", version=9) as w:
         conns = {}
 
@@ -1907,6 +1910,63 @@ def test_a_missing_or_altered_observation_is_a_difference():
                                             encoding="utf-8")
     rec, _ = R.replay_path(run)
     assert rec["observation"]["altered"] == 1 and rec["verdict"] == "differs", rec["observation"]
+
+
+def test_a_camera_rail_bag_without_its_manifest_frames_is_not_identical():
+    """The perception node publishes both manifest frames whenever it
+    publishes observations (--bag-observations on): a camera-rail bag whose
+    observations all match but which holds no manifest frame is
+    `incomplete`, never identical (THE CAMERA RAIL's verdict). Fails on
+    9dae6dd: it read identical."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    rec, _ = R.replay_path(_camera_run(_tmp("rfb_cam_noframes_"), "no_frames", frames=False))
+    assert rec["observation"]["verdict"] == "identical", rec["observation"]
+    assert rec["manifest_in_bag"]["verdict"] == "absent", rec["manifest_in_bag"]
+    assert rec["verdict"] == "incomplete", rec["verdict"]
+
+
+def test_an_episode_bag2_without_the_warm_up_observations_is_identical():
+    """The episode bundle's episode.bag2/ begins at the start frame
+    (guardrail/episode_bag.py), which goes out after the warm-up: the
+    warm-up's observations, sent disarmed before it, are left out with the
+    bring-up. Replayed against the vla_captures.jsonl the bundle carries
+    (tools/pas_episode_bundle.py), they are counted left_out_by_the_trim and
+    said, not missing; a mission request missing there is still a
+    difference. Fails on 9dae6dd: the two warm-up requests read missing."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    from guardrail.episode_bag import trim_episode_bag
+    root = _tmp("rfb_cam_trim_")
+    for name, drop in (("whole", None), ("lost", 3)):
+        run = _camera_run(root, name, drop_meta=drop)
+        ep = root / f"episode-{name}"
+        ep.mkdir()
+        trim = trim_episode_bag(run / "bag", ep / "episode.bag2")
+        assert trim["trimmed"] is True and trim["dropped_before_start"] == 6, trim
+        for f in ("vla_captures.jsonl", "manifest.json"):
+            (ep / f).write_bytes((run / f).read_bytes())
+        rec, _ = R.replay_path(ep)
+        obs = rec["observation"]
+        assert obs["trimmed_bag"] is True and obs["left_out_by_the_trim"] == 2, obs
+        if drop is None:
+            assert obs["verdict"] == "identical" and obs["matched"] == 3 and \
+                obs["missing"] == 0, obs
+            assert rec["verdict"] == "identical", rec["verdict"]
+            assert any("2 warm-up request(s)" in x for x in rec["limits"]), rec["limits"]
+            assert "vla_captures.jsonl (the requests sent, compared with the bag's " \
+                "observations)" in rec["not_from_the_bag"], rec["not_from_the_bag"]
+        else:
+            assert obs["verdict"] == "differs" and obs["missing"] == 1, obs
+            assert rec["first_difference"]["field"] == "seq 4", rec["first_difference"]
+    # the run's own bag/ is not trimmed: a warm-up observation missing there
+    # is missing
+    rec, _ = R.replay_path(_camera_run(root, "untrimmed", drop_meta=0))
+    obs = rec["observation"]
+    assert obs["trimmed_bag"] is False and obs["left_out_by_the_trim"] == 0 and \
+        obs["missing"] == 1, obs
 
 
 if __name__ == "__main__":
