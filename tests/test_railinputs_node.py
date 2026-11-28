@@ -1306,8 +1306,9 @@ def test_bring_up_publishes_the_start_frame_before_its_first_arm_request():
     body = src[src.index("        def bring_up(self)"):src.index("        def check_home(self)")]
     call = "self.start_frame_at_arm_request()"
     assert body.count(call) == 1, "not called once in bring_up"
+    # The arm request goes through _vehicle_arm() (MAVROS or AP_DDS, ARCH-08).
     assert body.index('log.info("GUIDED requested")') < body.index(call) \
-        < body.index("self.cli_arm"), "not between GUIDED and the first arm request"
+        < body.index("self._vehicle_arm()"), "not between GUIDED and the first arm request"
     assert src.count(call) == 1
     assert "start_frame_at_arm()" not in src and "def start_frame_at_arm(" not in src
 
