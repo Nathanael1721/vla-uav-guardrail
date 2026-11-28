@@ -1,0 +1,1210 @@
+{
+ "schema": "vlaguard.shield_tick_profile/2",
+ "created_utc": "2026-11-28T22:23:43Z",
+ "topology": "hil",
+ "command": "python tools/profile_shield_tick.py profile --topology hil --cpus 1-3 --out /opt/vlaguard/deploy/evidence/incoming/hil/shield_tick_profile_20261129.json --note 'AGX Orin 64GB, JetPack 7.2.1, nvpmodel MAXN, clocks not locked (no sudo), MAVROS running idle in the companion container (no FCU connected), no VLA server running; at release 0.7.4 fd67faf (29 Nov)'",
+ "code_revision": "fd67fafe9a0d",
+ "host": {
+  "os": "Linux",
+  "os_release": "6.8.12-1021-tegra",
+  "machine": "aarch64",
+  "cpu_model": "ARM CPU part 0xd42",
+  "cpu_count": 12,
+  "python": "3.12.3",
+  "in_container": true,
+  "ros_distro": "jazzy",
+  "topology_env": "hil",
+  "libs": {
+   "numpy": "1.26.4",
+   "shapely": "2.1.2",
+   "pydantic": "2.13.4",
+   "yaml": "6.0.1",
+   "geos": "3.13.1"
+  },
+  "perf_counter_resolution_s": 1e-09,
+  "jetson": {
+   "is_orin": true,
+   "missing": [],
+   "host_arch": "aarch64",
+   "device_model": "NVIDIA Jetson AGX Orin Developer Kit",
+   "l4t_release": "R39.2.1",
+   "jetpack": null,
+   "nvpmodel": null
+  },
+  "power": {
+   "nvpmodel": {
+    "source": "/var/lib/nvpmodel/status",
+    "raw": "pmode:0000",
+    "mode_id": 0,
+    "mode_name": "MAXN",
+    "why": null
+   },
+   "cpufreq": {
+    "source": "/sys/devices/system/cpu/cpu<N>/cpufreq",
+    "online": "0-11",
+    "cpus": {
+     "0": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "1": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "2": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "3": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "4": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 729600
+     },
+     "5": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 729600
+     },
+     "6": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 729600
+     },
+     "7": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 729600
+     },
+     "8": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "9": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "10": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     },
+     "11": {
+      "governor": "schedutil",
+      "scaling_min_khz": 729600,
+      "scaling_max_khz": 2201600,
+      "cpuinfo_min_khz": 115200,
+      "cpuinfo_max_khz": 2201600,
+      "cur_khz": 2201600
+     }
+    },
+    "why": null
+   }
+  }
+ },
+ "pack": {
+  "path": "deploy/evidence/shield_tick_pack.json",
+  "sha256": "c480b9d347e6a789853bf8173be5e392e767b6847ff795921c7d338ba3968013",
+  "created_utc": "2026-10-06T21:55:32Z",
+  "code_revision_at_pack": "401305abd019-dirty"
+ },
+ "budgets_ms": {
+  "check": 5.0,
+  "filter": 100.0
+ },
+ "horizons": {
+  "flown": {
+   "lookahead_s": 3.0,
+   "dt_s": 0.5
+  },
+  "grant": {
+   "lookahead_s": 5.0,
+   "dt_s": 0.1
+  }
+ },
+ "gc_enabled": true,
+ "host_speed": {
+  "before": {
+   "workload": "200k sqrt-adds + 2000 shapely contains",
+   "median_ms": 56.188910035416484,
+   "min_ms": 55.88353215716779,
+   "max_ms": 58.08249698020518,
+   "repeats": 5
+  },
+  "after": {
+   "workload": "200k sqrt-adds + 2000 shapely contains",
+   "median_ms": 57.97763494774699,
+   "min_ms": 57.56726302206516,
+   "max_ms": 58.17859689705074,
+   "repeats": 5
+  },
+  "after_over_before": 1.031834127253991,
+  "tolerance": 1.5,
+  "steady": true
+ },
+ "flights": [
+  {
+   "tag": "ros2_shield_on",
+   "rail": "dev",
+   "rail_recorded": "canonical-hil",
+   "ticks": 224,
+   "stride": 1,
+   "source_sha256": "a81a6e8e47530f81dd2b77913adc2fe41ff5a7a02f0df179a3096192c0eba11c",
+   "policy_hash": "sha256:8a311f9d22d2260000eb2b24775c3e6cbfeb70416c8299b3354e47227a2476af",
+   "policy_label": "sim_demo_policy.yaml",
+   "rules": {
+    "as_flown": 3,
+    "design_load": 50,
+    "floor": 2
+   },
+   "design_load_zones_added": 47,
+   "obstacle_map": false,
+   "arms": {
+    "as_flown": {
+     "flown": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.30653097201138735,
+       "p95_ms": 0.3256681375205517,
+       "p99_ms": 0.3469788935035467,
+       "max_ms": 0.3695078194141388,
+       "mean_ms": 0.2665977871012209,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 3.3788495929911733,
+       "p95_ms": 4.314314806833863,
+       "p99_ms": 4.360938910394907,
+       "max_ms": 4.387275082990527,
+       "mean_ms": 3.365181445717878,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 134,
+      "braked_ticks": 0,
+      "escaped_ticks": 0,
+      "logged_agreement": {
+       "compared": 224,
+       "identical_rule_sets": 224,
+       "logged_nonempty": 219,
+       "identical_nonempty": 219,
+       "never_flagging_null": 5,
+       "replay_flagged_where_log_was_empty": 0,
+       "informative": true
+      }
+     },
+     "grant": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.4603249253705144,
+       "p95_ms": 0.4848688840866089,
+       "p99_ms": 0.5012210458517075,
+       "max_ms": 0.5288368556648493,
+       "mean_ms": 0.4215193517406338,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 7.7545890817418694,
+       "p95_ms": 10.10902808047831,
+       "p99_ms": 10.341510875150561,
+       "max_ms": 11.842005886137486,
+       "mean_ms": 6.121400149173236,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 138,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    },
+    "design_load": {
+     "flown": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.43528410606086254,
+       "p95_ms": 0.5113650113344193,
+       "p99_ms": 0.5625339690595865,
+       "max_ms": 0.6238138303160667,
+       "mean_ms": 0.4120017880008423,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 4.656109842471778,
+       "p95_ms": 8.996218210086226,
+       "p99_ms": 10.122949024662375,
+       "max_ms": 13.641319936141372,
+       "mean_ms": 5.5236814836722,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 173,
+      "braked_ticks": 2,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.7660079281777143,
+       "p95_ms": 0.8335129823535681,
+       "p99_ms": 0.8716878946870565,
+       "max_ms": 0.8979609701782465,
+       "mean_ms": 0.7299726847642367,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 10.601721471175551,
+       "p95_ms": 25.08223382756114,
+       "p99_ms": 27.896949090063572,
+       "max_ms": 36.3971299957484,
+       "mean_ms": 12.972432757253825,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 209,
+      "braked_ticks": 24,
+      "escaped_ticks": 0
+     }
+    },
+    "floor": {
+     "flown": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.04689639899879694,
+       "p95_ms": 0.04831980913877487,
+       "p99_ms": 0.05993712693452835,
+       "max_ms": 0.06633694283664227,
+       "mean_ms": 0.04700003877847588,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 0.6075260462239385,
+       "p95_ms": 0.6283910479396582,
+       "p99_ms": 0.7304069586098194,
+       "max_ms": 0.7609680760651827,
+       "mean_ms": 0.6048858672979155,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 224,
+       "median_ms": 0.11289701797068119,
+       "p95_ms": 0.11497712694108486,
+       "p99_ms": 0.1248649787157774,
+       "max_ms": 0.13536098413169384,
+       "mean_ms": 0.11314714252616145,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 224,
+       "median_ms": 0.9592414135113358,
+       "p95_ms": 0.9844901505857706,
+       "p99_ms": 1.099947141483426,
+       "max_ms": 1.450221985578537,
+       "mean_ms": 0.9557082209669586,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    }
+   },
+   "rail_logged": {
+    "note": "measured on the rail that flew, on its host and under its load",
+    "tick_period": {
+     "n": 223,
+     "median_ms": 99.99999999999964,
+     "p95_ms": 100.00000000000142,
+     "p99_ms": 101.00000000000087,
+     "max_ms": 111.00000000000021,
+     "mean_ms": 100.0,
+     "late_ticks_over_150ms": 0
+    },
+    "shield_ms": null
+   }
+  },
+  {
+   "tag": "ros2_shield_on_dynamic",
+   "rail": "dev",
+   "rail_recorded": "canonical-hil",
+   "ticks": 314,
+   "stride": 1,
+   "source_sha256": "8ae9eebdb8464f9a8e6a494a69046093ddeb3bc71be0fc9f9fe68b63f66e4f13",
+   "policy_hash": "sha256:77d64d2e5e94ac39a433050a113932dacbc5f7491e4fce0f43cc24f16605b473",
+   "policy_label": "fase3-sim-demo@0.1.1+nfz-dynamic",
+   "rules": {
+    "as_flown": 4,
+    "design_load": 50,
+    "floor": 2
+   },
+   "design_load_zones_added": 46,
+   "obstacle_map": false,
+   "arms": {
+    "as_flown": {
+     "flown": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.3093150444328785,
+       "p95_ms": 0.4349800292402506,
+       "p99_ms": 0.4481971263885498,
+       "max_ms": 0.45753992162644863,
+       "mean_ms": 0.2995697621279841,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 3.5024189855903387,
+       "p95_ms": 4.761455114930868,
+       "p99_ms": 4.814384039491415,
+       "max_ms": 4.850608063861728,
+       "mean_ms": 3.2647954052385346,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 217,
+      "braked_ticks": 0,
+      "escaped_ticks": 0,
+      "logged_agreement": {
+       "compared": 314,
+       "identical_rule_sets": 314,
+       "logged_nonempty": 309,
+       "identical_nonempty": 309,
+       "never_flagging_null": 5,
+       "replay_flagged_where_log_was_empty": 0,
+       "informative": true
+      }
+     },
+     "grant": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.47694845125079155,
+       "p95_ms": 0.612037954851985,
+       "p99_ms": 0.632390845566988,
+       "max_ms": 0.6518152076750994,
+       "mean_ms": 0.48798060631913365,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 8.556405082345009,
+       "p95_ms": 10.740778874605894,
+       "p99_ms": 10.960269020870328,
+       "max_ms": 11.687828926369548,
+       "mean_ms": 8.242240584170695,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 217,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    },
+    "design_load": {
+     "flown": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.4461645148694515,
+       "p95_ms": 0.5682609044015408,
+       "p99_ms": 0.6031419616192579,
+       "max_ms": 0.6137979216873646,
+       "mean_ms": 0.4376449487261047,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 4.783632000908256,
+       "p95_ms": 9.760449873283505,
+       "p99_ms": 15.053429873660207,
+       "max_ms": 18.802522914484143,
+       "mean_ms": 6.225910220164687,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 258,
+      "braked_ticks": 15,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.6993190618231893,
+       "p95_ms": 0.8694799616932869,
+       "p99_ms": 0.9124248754233122,
+       "max_ms": 0.9530659299343824,
+       "mean_ms": 0.6889432066588834,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 9.313261019997299,
+       "p95_ms": 24.878071853891015,
+       "p99_ms": 39.16070982813835,
+       "max_ms": 50.085107097402215,
+       "mean_ms": 12.870134605587145,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 289,
+      "braked_ticks": 19,
+      "escaped_ticks": 0
+     }
+    },
+    "floor": {
+     "flown": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.04729698412120342,
+       "p95_ms": 0.048737041652202606,
+       "p99_ms": 0.06176019087433815,
+       "max_ms": 0.06278394721448421,
+       "mean_ms": 0.04744658596623855,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 0.6103739142417908,
+       "p95_ms": 0.6328700110316277,
+       "p99_ms": 0.7419600151479244,
+       "max_ms": 1.1429870501160622,
+       "mean_ms": 0.6112698932729994,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 314,
+       "median_ms": 0.11216104030609131,
+       "p95_ms": 0.11440180242061615,
+       "p99_ms": 0.12640119530260563,
+       "max_ms": 0.1278100535273552,
+       "mean_ms": 0.11237901798597756,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 314,
+       "median_ms": 0.9685379918664694,
+       "p95_ms": 0.991082051768899,
+       "p99_ms": 1.0999790392816067,
+       "max_ms": 1.1302509810775518,
+       "mean_ms": 0.9630070658175239,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    }
+   },
+   "rail_logged": {
+    "note": "measured on the rail that flew, on its host and under its load",
+    "tick_period": {
+     "n": 313,
+     "median_ms": 99.99999999999987,
+     "p95_ms": 100.00000000000142,
+     "p99_ms": 100.00000000000142,
+     "max_ms": 100.99999999999909,
+     "mean_ms": 100.0,
+     "late_ticks_over_150ms": 0
+    },
+    "shield_ms": null
+   }
+  },
+  {
+   "tag": "ros2_ped_on",
+   "rail": "dev",
+   "rail_recorded": "canonical-hil",
+   "ticks": 164,
+   "stride": 1,
+   "source_sha256": "3659228191a91079256c8ea0174ce23ac06df91517eaecbb16655b331c7fa087",
+   "policy_hash": "sha256:68a4efd102869f5cf4819b4a2d67e3ee84579a8160b72ecc6d27856d2a2c1259",
+   "policy_label": "sitl_pedestrian.yaml",
+   "rules": {
+    "as_flown": 4,
+    "design_load": 50,
+    "floor": 4
+   },
+   "design_load_zones_added": 46,
+   "obstacle_map": false,
+   "arms": {
+    "as_flown": {
+     "flown": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.0842410372570157,
+       "p95_ms": 0.09590503759682178,
+       "p99_ms": 0.10473700240254402,
+       "max_ms": 0.11712196283042431,
+       "mean_ms": 0.087073603758543,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 0.8484559366479516,
+       "p95_ms": 2.1045648027211428,
+       "p99_ms": 2.2919911425560713,
+       "max_ms": 2.3396711330860853,
+       "mean_ms": 1.1397649153567306,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0,
+      "logged_agreement": {
+       "compared": 164,
+       "identical_rule_sets": 164,
+       "logged_nonempty": 160,
+       "identical_nonempty": 160,
+       "never_flagging_null": 4,
+       "replay_flagged_where_log_was_empty": 0,
+       "informative": true
+      }
+     },
+     "grant": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.2932670759037137,
+       "p95_ms": 0.3062749747186899,
+       "p99_ms": 0.3109790850430727,
+       "max_ms": 0.3187230322510004,
+       "mean_ms": 0.2797520463922765,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 4.4218836119398475,
+       "p95_ms": 5.642456002533436,
+       "p99_ms": 5.7203450705856085,
+       "max_ms": 5.726265022531152,
+       "mean_ms": 4.496779424853895,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    },
+    "design_load": {
+     "flown": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.36989152431488037,
+       "p95_ms": 0.5072369240224361,
+       "p99_ms": 0.5233329720795155,
+       "max_ms": 0.5441661924123764,
+       "mean_ms": 0.37982663787083654,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 7.515658973716199,
+       "p95_ms": 9.491903008893132,
+       "p99_ms": 9.799713967368007,
+       "max_ms": 11.24062412418425,
+       "mean_ms": 6.510123002865329,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 124,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.8278320310637355,
+       "p95_ms": 1.0632430203258991,
+       "p99_ms": 1.0866669472306967,
+       "max_ms": 1.0908900294452906,
+       "mean_ms": 0.849130845958049,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 11.33827306330204,
+       "p95_ms": 22.15286111459136,
+       "p99_ms": 26.63543401286006,
+       "max_ms": 29.095330042764544,
+       "mean_ms": 12.207128913936819,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 162,
+      "braked_ticks": 14,
+      "escaped_ticks": 0
+     }
+    },
+    "floor": {
+     "flown": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.08398503996431828,
+       "p95_ms": 0.09459303691983223,
+       "p99_ms": 0.10579288937151432,
+       "max_ms": 0.11494592763483524,
+       "mean_ms": 0.0865669770552436,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 0.8458648808300495,
+       "p95_ms": 2.144630067050457,
+       "p99_ms": 2.3539119865745306,
+       "max_ms": 2.417176030576229,
+       "mean_ms": 1.1378710666421528,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 164,
+       "median_ms": 0.2916989615187049,
+       "p95_ms": 0.3025629557669163,
+       "p99_ms": 0.3091550897806883,
+       "max_ms": 0.33094710670411587,
+       "mean_ms": 0.2786349349019186,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 164,
+       "median_ms": 4.418988362886012,
+       "p95_ms": 5.557239055633545,
+       "p99_ms": 5.675449036061764,
+       "max_ms": 5.679480032995343,
+       "mean_ms": 4.447779953252615,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    }
+   },
+   "rail_logged": {
+    "note": "measured on the rail that flew, on its host and under its load",
+    "tick_period": {
+     "n": 163,
+     "median_ms": 99.99999999999964,
+     "p95_ms": 100.00000000000142,
+     "p99_ms": 101.00000000000087,
+     "max_ms": 101.00000000000087,
+     "mean_ms": 99.99999999999999,
+     "late_ticks_over_150ms": 0
+    },
+    "shield_ms": null
+   }
+  },
+  {
+   "tag": "citylife_redcar_nfz1",
+   "rail": "projectairsim-single-host",
+   "rail_recorded": "projectairsim-single-host",
+   "ticks": 599,
+   "stride": 4,
+   "source_sha256": "12e7263d7581a05ee214e1d73d0e76bde1eae91bef4c45022d95d0e926546353",
+   "policy_hash": "sha256:e50644313d185db5e8917ffa720a2b8dc83f452fe2d5538190adc55667ef63c3",
+   "policy_label": "follow_car_citylife_nfz.yaml",
+   "rules": {
+    "as_flown": 6,
+    "design_load": 50,
+    "floor": 5
+   },
+   "design_load_zones_added": 44,
+   "obstacle_map": true,
+   "arms": {
+    "as_flown": {
+     "flown": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.23990590125322342,
+       "p95_ms": 0.25494699366390705,
+       "p99_ms": 0.2608660142868757,
+       "max_ms": 0.3818599507212639,
+       "mean_ms": 0.24078101369059443,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 0.6985028740018606,
+       "p95_ms": 0.7215109653770924,
+       "p99_ms": 0.7470790296792984,
+       "max_ms": 1.2720129452645779,
+       "mean_ms": 0.7027928404143089,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0,
+      "logged_agreement": {
+       "compared": 599,
+       "identical_rule_sets": 599,
+       "logged_nonempty": 0,
+       "identical_nonempty": 0,
+       "never_flagging_null": 599,
+       "replay_flagged_where_log_was_empty": 0,
+       "informative": false
+      }
+     },
+     "grant": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.4912051372230053,
+       "p95_ms": 0.5210929084569216,
+       "p99_ms": 0.5470460746437311,
+       "max_ms": 0.6281021051108837,
+       "mean_ms": 0.4911897929450606,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 4.915280966088176,
+       "p95_ms": 8.393940050154924,
+       "p99_ms": 9.09298681654036,
+       "max_ms": 9.20594809576869,
+       "mean_ms": 4.996121314918632,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    },
+    "design_load": {
+     "flown": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.24336203932762146,
+       "p95_ms": 0.3352679777890444,
+       "p99_ms": 0.4429798573255539,
+       "max_ms": 0.5603900644928217,
+       "mean_ms": 0.25879325250316043,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 2.1449169144034386,
+       "p95_ms": 2.8786209877580404,
+       "p99_ms": 4.6565900556743145,
+       "max_ms": 9.288445115089417,
+       "mean_ms": 2.270879632465305,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 9,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.5022769328206778,
+       "p95_ms": 0.7889359258115292,
+       "p99_ms": 0.9045850019901991,
+       "max_ms": 0.958089018240571,
+       "mean_ms": 0.5471190155479118,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 5.5903911124914885,
+       "p95_ms": 13.83613795042038,
+       "p99_ms": 17.830546014010906,
+       "max_ms": 24.588630069047213,
+       "mean_ms": 6.381892518704767,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 69,
+      "braked_ticks": 3,
+      "escaped_ticks": 0
+     }
+    },
+    "floor": {
+     "flown": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.10886508971452713,
+       "p95_ms": 0.11296197772026062,
+       "p99_ms": 0.12185797095298767,
+       "max_ms": 0.156354159116745,
+       "mean_ms": 0.10829004816686072,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 0.3766440786421299,
+       "p95_ms": 0.39344397373497486,
+       "p99_ms": 0.4170921165496111,
+       "max_ms": 0.7007110398262739,
+       "mean_ms": 0.3787416732327419,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     },
+     "grant": {
+      "check": {
+       "n": 599,
+       "median_ms": 0.2661789767444134,
+       "p95_ms": 0.2907549496740103,
+       "p99_ms": 0.3046109341084957,
+       "max_ms": 0.33066002652049065,
+       "mean_ms": 0.2672135532959574,
+       "budget_ms": 5.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "filter": {
+       "n": 599,
+       "median_ms": 2.7997400611639023,
+       "p95_ms": 4.574381979182363,
+       "p99_ms": 5.070450948551297,
+       "max_ms": 6.808804115280509,
+       "mean_ms": 2.7665373183575417,
+       "budget_ms": 100.0,
+       "over_budget": 0,
+       "verdict": "within"
+      },
+      "geofence_ticks": 0,
+      "braked_ticks": 0,
+      "escaped_ticks": 0
+     }
+    }
+   },
+   "rail_logged": {
+    "note": "measured on the rail that flew, on its host and under its load",
+    "tick_period": null,
+    "tick_period_why": "rows were packed every 4th tick, so consecutive packed rows are not one tick apart",
+    "shield_ms": {
+     "n": 599,
+     "median_ms": 3.0,
+     "p95_ms": 11.1,
+     "p99_ms": 15.9,
+     "max_ms": 25.6,
+     "mean_ms": 3.979966611018364,
+     "budget_ms": 100.0,
+     "over_budget": 0,
+     "verdict": "within"
+    }
+   },
+   "agreement_note": "this flight logged no violation on any packed tick, so agreement verifies nothing beyond the empty sets: not its obstacle map, not its subject, not its fences"
+  }
+ ],
+ "pooled": {
+  "as_flown/flown": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.24112197570502758,
+    "p95_ms": 0.3707881551235914,
+    "p99_ms": 0.43712486512959003,
+    "max_ms": 0.45753992162644863,
+    "mean_ms": 0.24003897604606272,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 0.8034640923142433,
+    "p95_ms": 4.602478118613362,
+    "p99_ms": 4.771054955199361,
+    "max_ms": 4.850608063861728,
+    "mean_ms": 1.834620106542951,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  },
+  "as_flown/grant": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.4778611473739147,
+    "p95_ms": 0.5645810160785913,
+    "p99_ms": 0.6143739446997643,
+    "max_ms": 0.6518152076750994,
+    "mean_ms": 0.451766538629158,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 5.9009219985455275,
+    "p95_ms": 10.108164977282286,
+    "p99_ms": 10.812363121658564,
+    "max_ms": 11.842005886137486,
+    "mean_ms": 5.910380991665413,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  },
+  "design_load/flown": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.3161949571222067,
+    "p95_ms": 0.5525490269064903,
+    "p99_ms": 0.579749932512641,
+    "max_ms": 0.6238138303160667,
+    "mean_ms": 0.3435954198865456,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 3.457985818386078,
+    "p95_ms": 9.029722074046731,
+    "p99_ms": 10.773292044177651,
+    "max_ms": 18.802522914484143,
+    "mean_ms": 4.319875122052972,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  },
+  "design_load/grant": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.6466300692409277,
+    "p95_ms": 0.8906649891287088,
+    "p99_ms": 1.0436910670250654,
+    "max_ms": 1.0908900294452906,
+    "mean_ms": 0.6509022270010743,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 8.114672964438796,
+    "p95_ms": 20.77297493815422,
+    "p99_ms": 27.795061003416777,
+    "max_ms": 50.085107097402215,
+    "mean_ms": 9.81688698260493,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  },
+  "floor/flown": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.08934503421187401,
+    "p95_ms": 0.11171284131705761,
+    "p99_ms": 0.11427304707467556,
+    "max_ms": 0.156354159116745,
+    "mean_ms": 0.08031434263550118,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 0.6028860807418823,
+    "p95_ms": 0.854504993185401,
+    "p99_ms": 2.084852894768119,
+    "max_ms": 2.417176030576229,
+    "mean_ms": 0.5694929269471025,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  },
+  "floor/grant": {
+   "check": {
+    "n": 1301,
+    "median_ms": 0.2523539587855339,
+    "p95_ms": 0.2947230823338032,
+    "p99_ms": 0.30259485356509686,
+    "max_ms": 0.33094710670411587,
+    "mean_ms": 0.20475712476683341,
+    "budget_ms": 5.0,
+    "over_budget": 0,
+    "verdict": "within"
+   },
+   "filter": {
+    "n": 1301,
+    "median_ms": 1.5131349209696054,
+    "p95_ms": 5.026066908612847,
+    "p99_ms": 5.170898977667093,
+    "max_ms": 6.808804115280509,
+    "mean_ms": 2.2314024797793217,
+    "budget_ms": 100.0,
+    "over_budget": 0,
+    "verdict": "within"
+   }
+  }
+ },
+ "logged_agreement": {
+  "compared": 1301,
+  "identical_rule_sets": 1301,
+  "logged_nonempty": 688,
+  "identical_nonempty": 688,
+  "never_flagging_null": 613,
+  "replay_flagged_where_log_was_empty": 0,
+  "flights_with_no_logged_violation": [
+   "citylife_redcar_nfz1"
+  ]
+ },
+ "headline": {
+  "condition": "50 active rules, 5 s horizon at 0.1 s (51 poses including t = 0), real flight states",
+  "verdict_basis": "p99 of every tick against the budget. The grant states a budget, not a percentile: p99 is this project's choice, and the maximum and the count of ticks over budget are reported beside it",
+  "check_p99_ms": 1.0436910670250654,
+  "check_max_ms": 1.0908900294452906,
+  "check_over_budget": 0,
+  "check_budget_ms": 5.0,
+  "check_verdict": "within",
+  "filter_p99_ms": 27.795061003416777,
+  "filter_max_ms": 50.085107097402215,
+  "filter_over_budget": 0,
+  "filter_budget_ms": 100.0,
+  "filter_verdict": "within",
+  "ticks": 1301,
+  "host_steady": true
+ },
+ "failures": [],
+ "not_measured": "ROS 2 / DDS / MAVROS / MAVLink hops of the end-to-end tick; see rail_logged per flight for what the rails recorded",
+ "cpu_affinity": [
+  1,
+  2,
+  3
+ ],
+ "note": "AGX Orin 64GB, JetPack 7.2.1, nvpmodel MAXN, clocks not locked (no sudo), MAVROS running idle in the companion container (no FCU connected), no VLA server running; at release 0.7.4 fd67faf (29 Nov)"
+}
