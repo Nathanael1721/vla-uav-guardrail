@@ -363,7 +363,13 @@ events.jsonl, shield_audit.jsonl, flight_log.jsonl, the replay bundle),
 `ap_dds_adapter_log.jsonl`, `gcs_backstop.json`, `dataflash.BIN`, the SITL /
 agent / router / node logs, `stage2_post.json` (the autopilot watched to
 the ground on `/ap/status` after the Shield node exits) and
-`stage2_summary.json` (`sitl/ap_dds/stage2_summary.py`).
+`stage2_summary.json` (`sitl/ap_dds/stage2_summary.py`: ticks, P0 escapes,
+target, mode path, RTL confirmation, landing, delivery, and the dataflash
+MODE records with ArduPilot's logged reason - `DDS_COMMAND` for a mode set
+over `/ap/mode_switch`, `FENCE_BREACHED` for its own fence action). On
+S2-00 the observer's nodes are on the graph (`vehicle_io.mavros_nodes_seen`)
+while the Shield's evidence holds no MAVROS state, as it read none; the
+manifest's refusal text is guardrail/manifest.py's.
 
 What reads differently on AP_DDS (recorded in metrics.json `vehicle_io`,
 never papered over):
