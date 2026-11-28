@@ -9735,65 +9735,23 @@ def write_rail_episode_bundle(ep_dir: Path, run_dir: Path, spec: ScenarioSpec, s
     is NOT copied: it is in that signed bundle, and a bundle with a log
     beside its kpi.json is read by tools/kpi_report.py as a headless one
     re-scored from it. Nothing in the run folder is changed. A file the run
-    lacks is said in bundle_files, never made up. Returns bundle_files."""
-    import shutil
-    from guardrail.harness_service import (POLICY_BUNDLE_FILE, bundle_replay_inputs,
-                                           rail_bag_and_audit, read_held_generations,
-                                           write_policy_bundle)
-    from guardrail.manifest import is_kpi_grade
+    lacks is said in bundle_files, never made up. Returns bundle_files.
+
+    The scenario's part is the events, the generations and the policy file
+    the rail was handed; the rest is the spec-free core this shares with
+    the camera rail's bundle (guardrail.harness_service.
+    write_run_episode_bundle, 2026-11-28; tools/pas_episode_bundle.py)."""
+    from guardrail.harness_service import read_held_generations, write_run_episode_bundle
     run_dir, ep_dir = Path(run_dir), Path(ep_dir)
-    ep_dir.mkdir(parents=True, exist_ok=True)
-    files: dict[str, str] = {}
-
-    def read(name):
-        try:
-            doc = json.loads((run_dir / name).read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return None
-        return doc if isinstance(doc, dict) else None
-
-    manifest, metrics = read("manifest.json"), read("metrics.json")
-    if manifest is not None:
-        shutil.copyfile(run_dir / "manifest.json", ep_dir / "manifest.json")
-        files["manifest.json"] = "written: the mission's own manifest.json, byte for byte"
-        try:
-            grade, why_not = is_kpi_grade(manifest, metrics or {})
-        except Exception as err:                                 # noqa: BLE001
-            grade, why_not = False, [f"is_kpi_grade could not read the manifest: "
-                                     f"{type(err).__name__}: {err}"]
-    else:
-        files["manifest.json"] = (f"not written: the run folder {run_dir.name} has no "
-                                  f"readable manifest.json, and none is made up")
-        grade, why_not = False, [f"the run folder {run_dir.name} has no manifest.json"]
-
     held = read_held_generations(run_dir)
     events, gens = rail_bundle_events(run_dir, spec, seed, backend=backend, tag=tag, rc=rc,
                                       held=held)
-    pb = write_policy_bundle(ep_dir, rail_policy_source(spec, backend, bundles_dir), None,
-                             None, gens, held=held)
-    files[POLICY_BUNDLE_FILE] = ("written, complete" if pb["complete"]
-                                 else f"written, incomplete: {pb['missing']}")
-    got, bag_info = rail_bag_and_audit(run_dir, ep_dir, link_audit=True)
-    files.update(got)
-    with open(ep_dir / "harness_events.jsonl", "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("".join(json.dumps(_json_safe(e)) + "\n" for e in events))
-    files["harness_events.jsonl"] = "written: " + RAIL_EVENTS_NOTE
-    replay_files = bundle_replay_inputs(run_dir, ep_dir)
-    files["kpi.json"] = "written"
-    if extras:
-        with open(ep_dir / "manifest_extras.json", "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps(_json_safe(extras), indent=2) + "\n")
-    doc = _json_safe({**kpi_doc, "kpi_grade": bool(grade), "kpi_grade_reasons": why_not,
-                      "bundle_files": files,
-                      "rail_bundle": {"backend": backend, "run": run_dir.as_posix(),
-                                      "tag": tag, "mission_rc": rc,
-                                      "episode_bag": bag_info,
-                                      "replay_files": replay_files,
-                                      "flight_log.jsonl": "not copied: it is in the run's "
-                                                          "signed replay bundle"}})
-    with open(ep_dir / "kpi.json", "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(doc, indent=2, allow_nan=False) + "\n")
-    return files
+    return write_run_episode_bundle(
+        ep_dir, run_dir, kpi_doc, policy_source=rail_policy_source(spec, backend, bundles_dir),
+        events=events, generations=gens, held=held, events_note=RAIL_EVENTS_NOTE,
+        rail_bundle={"backend": backend, "run": run_dir.as_posix(), "tag": tag,
+                     "mission_rc": rc},
+        extras=extras)
 
 
 def runner_facts() -> dict:

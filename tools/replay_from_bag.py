@@ -164,11 +164,41 @@ the start frame is the first frame of the episode's own topics, not of the
 whole bag; the episode bundle's episode.bag2/ is trimmed to begin at it
 (guardrail/episode_bag.py, 2026-11-28), and there it is the first message.
 
-Since 2026-11-28 the start frame is published at arming with all six fields
-where they can be had then (guardrail/manifest.py, THE START FRAME AT
-ARMING); the ones that are the launch's word (the topology, and sim_speedup
-where the autopilot gave none at take-off) are named under its `declared`
-and marked `declared` in the record. Older start frames carry three.
+Since 2026-11-28 the start frame is published with all six fields where
+they can be had then (guardrail/manifest.py, THE START FRAME AT ARMING):
+release 0.7.3 published it once the arm was accepted, later releases
+before the first arm request, acknowledged by the recorder where a bag is
+recorded (sitl/ros2_shield_node.py, THE START FRAME BEFORE THE ARM
+REQUEST), so everything the arm causes lies after it. The fields that are
+the launch's word (the topology, and sim_speedup where the autopilot gave
+none at take-off) are named under its `declared` and marked `declared` in
+the record. Older start frames carry three.
+
+THE CAMERA RAIL (2026-11-28). A bag of the Project AirSim + ArduPilot rail
+(deploy/docker/entrypoint.sh, role record) holds /vla/observation/* and no
+/vla/action_4d: its pilot, Shield and link share one process, so there is
+no action topic to tick on, and the tick rebuild above (`rebuild`, the
+ROS 2 rail's) is not run - reported as a limit. Such a bag is replayed in
+`mode` "camera_rail", with three layers:
+
+  observation     every request the VLA was sent (vla_captures.jsonl, the
+                  warm-up's included; else vla_steps.jsonl) against the
+                  bag: a /vla/observation/meta message with its seq and its
+                  two digests, and a /vla/observation/front and /down image
+                  whose data's sha256 is the recorded front_jpg_sha256 /
+                  down_jpg_sha256. Counted matched, missing (no record or no
+                  image of that digest), altered (the record's digests are
+                  not the run's) and extra (a record or an image no request
+                  names); identical only with every request matched and
+                  nothing missing, altered or extra;
+  manifest_frame  compare_manifest_frames, as above;
+  executed        the setpoints in the bag (/mavros/setpoint_raw/local, or
+                  /shield/setpoint on the adapter route) beside the flight
+                  log's rows that flew one: reported, not a verdict (the
+                  hover before the mission streams setpoints too).
+
+The verdict is `identical` when the observation and the manifest frames
+are; `differs` on the first difference of either.
 
 WHAT "IDENTICAL" MEANS
 
@@ -266,6 +296,17 @@ MANIFEST_FRAME_TOPIC = MANIFEST_TOPIC                  # /guardrail/manifest
 READ_TOPICS = (ACTION_TOPIC, SETPOINT_TOPIC, INTERCEPT_TOPIC, FENCES_TOPIC,
                MODE_REQUEST_TOPIC, EXECUTED_TOPIC, POSE_TOPIC, STATE_TOPIC,
                MAVLINK_SINK_TOPIC, MANIFEST_FRAME_TOPIC)
+# The camera rail's (THE CAMERA RAIL, 2026-11-28; demo/pas_ardupilot/
+# mavros_link.py): the VLA's observations and the record copies of its
+# pilot's and Shield's actions. Read beside READ_TOPICS, never counted into
+# start_ns / end_ns.
+OBS_FRONT_TOPIC = "/vla/observation/front"
+OBS_DOWN_TOPIC = "/vla/observation/down"
+OBS_META_TOPIC = "/vla/observation/meta"
+OBSERVATION_TOPICS = (OBS_FRONT_TOPIC, OBS_DOWN_TOPIC, OBS_META_TOPIC)
+PAS_RAW_TOPIC = "/pas/raw_action_4d"
+PAS_SAFE_TOPIC = "/pas/safe_action_4d"
+CAMERA_READ_TOPICS = OBSERVATION_TOPICS + (PAS_RAW_TOPIC, PAS_SAFE_TOPIC)
 BAG_DIRS = ("bag", "episode.bag2")                # the run's, the grant's name
 
 # Message definitions for a bag that does not carry them (a bag rosbag2
@@ -325,6 +366,13 @@ class BagStreams:
     custom_data: dict | None = None                   # metadata.yaml custom_data (None: none)
     manifest_frames: list = field(default_factory=list)   # (ts, frame) on /guardrail/manifest
     bag_start_ns: int | None = None                   # the bag's first message, any topic
+    # The camera rail (2026-11-28): each image's digest and how it was
+    # published, each observation record, the action record copies.
+    obs_front: list = field(default_factory=list)     # {sha256, bytes, format, frame_id, stamp_ns}
+    obs_down: list = field(default_factory=list)
+    obs_meta: list = field(default_factory=list)      # the commit record (JSON)
+    pas_raw: list = field(default_factory=list)
+    pas_safe: list = field(default_factory=list)
 
 
 def f32(v: Any) -> float | None:
@@ -442,9 +490,13 @@ def read_streams(bag_dir: Path) -> BagStreams:
                 s.bag_start_ns = int(reader.start_time)
             except (AttributeError, TypeError, ValueError):
                 s.bag_start_ns = None
-            conns = [c for c in reader.connections if c.topic in READ_TOPICS]
+            conns = [c for c in reader.connections
+                     if c.topic in READ_TOPICS + CAMERA_READ_TOPICS]
             for conn, ts, raw in reader.messages(connections=conns):
                 ts = int(ts)
+                if conn.topic in CAMERA_READ_TOPICS:
+                    _take_camera(s, reader, conn, ts, raw)
+                    continue
                 if conn.topic != MANIFEST_FRAME_TOPIC:
                     s.start_ns = ts if s.start_ns is None else min(s.start_ns, ts)
                     s.end_ns = ts if s.end_ns is None else max(s.end_ns, ts)
@@ -455,7 +507,8 @@ def read_streams(bag_dir: Path) -> BagStreams:
         raise ReplayError(f"the bag could not be read with rosbags: "
                           f"{type(e).__name__}: {e}") from None
     for name in ("actions", "setpoints", "intercepts", "fences", "mode_requests",
-                 "executed", "poses", "states", "markers", "manifest_frames"):
+                 "executed", "poses", "states", "markers", "manifest_frames",
+                 "obs_front", "obs_down", "obs_meta", "pas_raw", "pas_safe"):
         getattr(s, name).sort(key=lambda x: x[0])
     s.custom_data, problem = read_custom_data(bag_dir)
     if problem:
@@ -504,6 +557,104 @@ def _take(s: BagStreams, reader, conn, ts: int, raw: bytes) -> None:
         except ValueError as e:
             s.problems.append(f"{topic}: a message that is not a manifest frame is "
                               f"left out ({e})")
+
+
+def _take_camera(s: BagStreams, reader, conn, ts: int, raw: bytes) -> None:
+    """The camera rail's topics (THE CAMERA RAIL): an image's digest, the
+    observation record, an action record copy."""
+    topic = conn.topic
+    m = _deserialize(reader, raw, conn.msgtype)
+    if topic in (OBS_FRONT_TOPIC, OBS_DOWN_TOPIC):
+        data = bytes(m.data)
+        st = m.header.stamp
+        (s.obs_front if topic == OBS_FRONT_TOPIC else s.obs_down).append((ts, {
+            "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+            "format": str(m.format), "frame_id": str(m.header.frame_id),
+            "stamp_ns": int(st.sec) * 1_000_000_000 + int(st.nanosec)}))
+    elif topic == OBS_META_TOPIC:
+        try:
+            doc = json.loads(m.data)
+        except ValueError:
+            s.problems.append(f"{topic}: a message that is not JSON is left out")
+            return
+        if isinstance(doc, dict):
+            s.obs_meta.append((ts, doc))
+    else:
+        (s.pas_raw if topic == PAS_RAW_TOPIC else s.pas_safe).append(
+            (ts, [float(x) for x in m.data]))
+
+
+def is_camera_rail(s: BagStreams) -> bool:
+    """A camera-rail bag (THE CAMERA RAIL): observation records, no action
+    topic to tick on."""
+    return bool(s.topics.get(OBS_META_TOPIC)) and not s.topics.get(ACTION_TOPIC)
+
+
+OBS_WHERE = (f"{OBS_META_TOPIC} (each request's record, by seq) and {OBS_FRONT_TOPIC} / "
+             f"{OBS_DOWN_TOPIC} (each request's JPEG bytes, sensor_msgs/CompressedImage), "
+             f"published by the perception node (demo/pas_ardupilot/mavros_link.py "
+             f"ObservationPublisher) against the run's vla_captures.jsonl")
+
+
+def compare_observations(s: BagStreams, requests: list[dict] | None,
+                         source: str | None = None) -> dict:
+    """The observation layer (THE CAMERA RAIL): every request the run says
+    its VLA was sent, against the bag's records and images. Verdicts:
+    identical, differs, absent (no observation topic in the bag),
+    not_compared (no request record beside the bag)."""
+    rec: dict[str, Any] = {"where": OBS_WHERE, "against": source,
+                           "records_in_bag": len(s.obs_meta),
+                           "front_images": len(s.obs_front), "down_images": len(s.obs_down)}
+    first = None
+    if not (s.obs_meta or s.obs_front or s.obs_down):
+        return {"verdict": "absent", **rec, "why": "no /vla/observation/* message in the bag",
+                "first_difference": None}
+    if not requests:
+        return {"verdict": "not_compared", **rec,
+                "why": "no vla_captures.jsonl or vla_steps.jsonl beside the bag",
+                "first_difference": None}
+    metas: dict[Any, dict] = {}
+    dup = 0
+    for _ts, m in s.obs_meta:
+        if m.get("seq") in metas:
+            dup += 1
+        metas.setdefault(m.get("seq"), m)
+    fronts = {x["sha256"] for _t, x in s.obs_front}
+    downs = {x["sha256"] for _t, x in s.obs_down}
+    counts = {"requests": len(requests), "matched": 0, "missing": 0, "altered": 0,
+              "extra": 0, "duplicate_records": dup}
+    seqs = set()
+    for r in requests:
+        seq = r.get("seq")
+        seqs.add(seq)
+        want = (r.get("front_jpg_sha256"), r.get("down_jpg_sha256"))
+        m = metas.get(seq)
+        if m is None:
+            why, got = "no record with this seq", None
+        elif (m.get("front_jpg_sha256"), m.get("down_jpg_sha256")) != want:
+            why, got = "altered", [m.get("front_jpg_sha256"), m.get("down_jpg_sha256")]
+        elif want[0] not in fronts or (want[1] is not None and want[1] not in downs):
+            why, got = ("no image with the recorded digest on "
+                        + (OBS_FRONT_TOPIC if want[0] not in fronts else OBS_DOWN_TOPIC)), None
+        else:
+            counts["matched"] += 1
+            continue
+        counts["altered" if why == "altered" else "missing"] += 1
+        if first is None:
+            first = {"layer": "observation", "field": f"seq {seq}", "tick": None,
+                     "bag": got if got is not None else why, "log": list(want)}
+    named_f = {r.get("front_jpg_sha256") for r in requests}
+    named_d = {r.get("down_jpg_sha256") for r in requests}
+    extra_records = sorted((q for q in metas if q not in seqs), key=str)
+    extra_images = len(fronts - named_f) + len(downs - named_d)
+    counts["extra"] = len(extra_records) + extra_images
+    if counts["extra"] and first is None:
+        first = {"layer": "observation", "field": "extra", "tick": None,
+                 "bag": {"records": extra_records[:5], "images": extra_images}, "log": None}
+    rec.update(counts)
+    verdict = ("identical" if counts["matched"] == len(requests) and not counts["extra"]
+               else "differs")
+    return {"verdict": verdict, **rec, "first_difference": first}
 
 
 # --------------------------------------------------------------------------- #
@@ -1438,6 +1589,10 @@ class Episode:
     terrain: Any = None
     terrain_source: str | None = None
     terrain_why: str | None = None
+    # THE CAMERA RAIL (2026-11-28): every request the run says its VLA was
+    # sent (vla_captures.jsonl, else vla_steps.jsonl), and which file.
+    vla_requests: list | None = None
+    vla_requests_source: str | None = None
 
 
 def _rel(p: Path | str) -> str:
@@ -1582,6 +1737,16 @@ def load_run(run: Path) -> Episode:
     man = _json_file(run / "manifest.json")
     if isinstance(man, dict):
         ep.manifest = man
+    for name in ("vla_captures.jsonl", "vla_steps.jsonl"):
+        # THE CAMERA RAIL: the requests sent, the warm-up's included in
+        # vla_captures.jsonl (vla_steps.jsonl names the mission's only)
+        if (run / name).is_file():
+            ep.vla_requests = [r for r in _jsonl((run / name).read_text(encoding="utf-8"))
+                               if r.get("front_jpg_sha256")]
+            ep.vla_requests_source = name
+            ep.not_from_bag.append(f"{name} (the requests sent, compared with the bag's "
+                                   f"observations)")
+            break
     adapter = run / "adapter_log.jsonl"
     if adapter.is_file():
         # The MAVLink adapter writes one line per setpoint it sent MAVROS
@@ -1657,6 +1822,17 @@ def load_bundle(path: Path, into: Path, *, trust_store: Any = None,
                 raise ReplayError(f"{path}: {name} does not match its digest")
             # A rosbag2 folder is flat: each file by its own name only.
             (into / Path(name[len(prefix):]).name).write_bytes(data)
+        caps = EPISODE + "vla_captures.jsonl"
+        if caps in declared:
+            # THE CAMERA RAIL: the requests sent, digest-checked as the bag is
+            data = tar.extractfile(caps).read()
+            if hashlib.sha256(data).hexdigest() != declared[caps]:
+                raise ReplayError(f"{path}: {caps} does not match its digest")
+            ep.vla_requests = [r for r in _jsonl(data.decode("utf-8"))
+                               if r.get("front_jpg_sha256")]
+            ep.vla_requests_source = "the bundle's vla_captures.jsonl"
+            ep.not_from_bag.append("the bundle's vla_captures.jsonl (the requests sent, "
+                                   "compared with the bag's observations)")
     if (into / "metadata.yaml").is_file():
         ep.bag_dir = into
         ep.bag_label = f"{prefix} in the bundle (digests checked; signature {sig.get('status')})"
@@ -1718,6 +1894,8 @@ def replay(ep: Episode) -> tuple[dict, list[dict] | None]:
             raise ReplayError(f"no rosbag2 here ({' or '.join(d + '/' for d in BAG_DIRS)} "
                               f"with a metadata.yaml)")
         s = read_streams(ep.bag_dir)
+        if is_camera_rail(s):
+            return replay_camera(ep, s), None
         rb = rebuild(s)
         start = log_start(s, rb, ep.rows)
         bag_first = rb.window["first_tick"]["action_index"]
@@ -1865,6 +2043,58 @@ def replay(ep: Episode) -> tuple[dict, list[dict] | None]:
     return rec, used
 
 
+CAMERA_LIMIT = ("the camera rail's pilot, Shield and link share one process: no "
+                f"{ACTION_TOPIC} carries its ticks, so the tick rebuild and the KPI "
+                f"re-derivation (the ROS 2 rail's) are not run on this bag; the bag "
+                f"is checked for the observations the VLA was sent, the manifest "
+                f"frames and the setpoints MAVROS was sent")
+
+
+def replay_camera(ep: Episode, s: BagStreams) -> dict:
+    """THE CAMERA RAIL's record of one episode (module docstring): the
+    observation layer, the manifest frames and the executed count."""
+    rec: dict[str, Any] = {"run": ep.name, "source": ep.source, "mode": "camera_rail",
+                           "verdict": None, "first_difference": None}
+    rec["bag"] = {"dir": ep.bag_label or ep.bag_dir.name, "reader": s.reader,
+                  "messages": sum(s.topics.values()),
+                  "topics_read": {t: s.topics.get(t, 0)
+                                  for t in READ_TOPICS + CAMERA_READ_TOPICS},
+                  "problems": s.problems}
+    if ep.bundle_signature is not None:
+        rec["bag"]["bundle_signature"] = ep.bundle_signature
+    rec["not_from_the_bag"] = ep.not_from_bag
+    limits: list[str] = list(ep.limits) + [CAMERA_LIMIT]
+    obs = compare_observations(s, ep.vla_requests, ep.vla_requests_source)
+    first = obs.pop("first_difference")
+    rec["observation"] = obs
+    if obs["verdict"] in ("absent", "not_compared"):
+        limits.append(f"observation not compared: {obs['why']}")
+    frames = compare_manifest_frames(s, ep.manifest, ep.launch_policy_hash,
+                                     ep.launch_policy_source)
+    if first is None:
+        first = frames["first_difference"]
+    frames.pop("first_difference")
+    rec["manifest_in_bag"] = frames
+    if frames["verdict"] == "absent":
+        limits.append(f"no manifest end frame on {MANIFEST_FRAME_TOPIC}: "
+                      + frames["why"].split(": ", 1)[-1])
+    flown = (None if ep.rows is None else
+             sum(1 for r in ep.rows if r.get("flown") or r.get("setpoint") == "pass"))
+    rec["executed"] = {
+        "setpoints_in_bag": {EXECUTED_TOPIC: len(s.executed), SETPOINT_TOPIC: len(s.setpoints)},
+        "action_record_copies": {PAS_SAFE_TOPIC: len(s.pas_safe), PAS_RAW_TOPIC: len(s.pas_raw)},
+        "log_rows_that_flew_a_setpoint": flown,
+        "note": ("reported, not compared: the hover before the mission streams setpoints "
+                 "too (hover_log.jsonl), so the bag holds at least the log's count")}
+    rec["limits"] = limits
+    rec["first_difference"] = first
+    layers = (obs["verdict"], frames["verdict"])
+    rec["verdict"] = ("differs" if first is not None or "differs" in layers else
+                      "identical" if obs["verdict"] == "identical"
+                      and frames["verdict"] in ("identical", "absent") else "incomplete")
+    return rec
+
+
 def replay_path(path: Path, *, trust_store: Any = None,
                 require_signature: bool = False) -> tuple[dict, list[dict] | None]:
     """A run folder or a .replay.tar.gz bundle. `trust_store` and
@@ -1927,7 +2157,7 @@ def summarise(records: list[dict], command: str, seconds: float,
     a trial on a few runs cannot read as a campaign's count."""
     by: dict[str, int] = {}
     layers = {"ticks": {}, "trajectory": {}, "kpi": {}, "manifest_in_the_bag": {},
-              "manifest_in_bag": {}}
+              "manifest_in_bag": {}, "observation": {}}
     fields: dict[str, dict] = {}
     totals = {"ticks": 0, "ticks_evidenced_by_the_bag": 0, "ticks_past_bag_end": 0,
               "runs_whose_end_is_not_in_the_bag": 0, "pose_points": 0, "pose_exact": 0,
@@ -1944,6 +2174,20 @@ def summarise(records: list[dict], command: str, seconds: float,
             per_run.append(row)
             continue
         reader = reader or (rec.get("bag") or {}).get("reader")
+        if rec.get("mode") == "camera_rail":
+            # THE CAMERA RAIL: the observation layer and the manifest frames
+            # only (no tick rebuild, no KPI re-derivation)
+            row["mode"] = "camera_rail"
+            for layer, key in (("observation", "observation"),
+                               ("manifest_in_bag", "manifest_in_bag")):
+                lv = (rec.get(key) or {}).get("verdict")
+                if lv:
+                    layers[layer][lv] = layers[layer].get(lv, 0) + 1
+                    row[layer] = lv
+            if rec["first_difference"] is not None:
+                firsts.append({"run": rec["run"], **rec["first_difference"]})
+            per_run.append(row)
+            continue
         c = rec.get("compared_with_the_log")
         if c:
             for layer in ("ticks", "trajectory"):

@@ -92,7 +92,15 @@ The release's smoke passes when, under the adopted reading (r2):
   KPI report's "Shield test matrix" section states both, `shield_matrix` in
   its JSON; since 2026-11-28, after smREL072 flew near-edge-at-12mps with its
   zone out of force);
-- no tick over 100 ms end to end (`e2e_with_wait_ms`).
+- no tick over 100 ms end to end (`e2e_with_wait_ms`);
+- every accepted flight's `episode.bag2/` begins with its manifest start
+  frame: the KPI report's Campaign section reads "episode.bag2 begins with
+  the start frame N/N" with N the flights accepted (52/52 on the 52-mission
+  smoke; `campaign.episode_bag` in its JSON, from each bundle's kpi.json
+  `rail_bundle.episode_bag.trim`). Since 2026-11-28 (ARCH-22): the start
+  frame goes out before the arm request (sitl/ros2_shield_node.py), and
+  release 0.7.3's smREL073 read 49/52, its three untrimmed bundles each with
+  one `/vla/action_4d` between the arm's ACK and the frame.
 
 The fail-safe reading of a ~50-mission smoke cannot show 0.99 with any error
 (section 8 of docs/FINAL-REPORT.md); the grant's figure is read on the

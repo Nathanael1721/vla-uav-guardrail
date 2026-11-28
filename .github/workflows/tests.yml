@@ -122,6 +122,11 @@
 #          guardrail/episode_bag.py; it writes real rosbag2 recordings, so
 #          it runs on the 3.11 extras job, which installs rosbags, and its
 #          tests SKIP on the other two),
+#          test_pas_episode_bundle (2026-11-28, ARCH-22: the camera rail's
+#          six-name episode bundle, tools/pas_episode_bundle.py, on the
+#          spec-free core the rail campaigns share; its bag is a real
+#          rosbag2, so it runs on the 3.11 extras job, which installs
+#          rosbags, and its tests SKIP on the other two),
 #          test_replay_q3 (2026-11-17, WP4-11: a stored rail run's logged
 #          raw actions re-run through the Shield with the generations it
 #          flew, tools/replay_q3.py; on synthetic run folders),
@@ -831,6 +836,7 @@ jobs:
               tests/test_harness_hil.py \
               tests/test_replay_from_bag.py \
               tests/test_episode_bag.py \
+              tests/test_pas_episode_bundle.py \
               tests/test_replay_q3.py               tests/test_replay_at_revision.py \
               tests/test_stack_revisions.py \
               tests/test_sweep_resume.py \

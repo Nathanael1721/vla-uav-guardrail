@@ -739,9 +739,11 @@ def test_the_exporters_heading_formula_is_the_adapters():
                        - A.heading_deg_from_enu_quaternion(*q)) < 1e-12, q
 
 
-def _write_rosbag(bag_dir: Path, sent: list, poses: list) -> None:
+def _write_rosbag(bag_dir: Path, sent: list, poses: list, images: list = ()) -> None:
     """A real rosbag2 with `rosbags` (>= 0.10): the setpoints as
-    mavros_msgs/PositionTarget, the poses as PoseStamped in MAVROS's ENU."""
+    mavros_msgs/PositionTarget, the poses as PoseStamped in MAVROS's ENU;
+    `images` (log ns, topic, JPEG bytes) as sensor_msgs/CompressedImage, as
+    the camera rail's recorder holds them (2026-11-28)."""
     from rosbags.rosbag2 import Writer
     from rosbags.typesys import Stores, get_typestore, get_types_from_msg
     store = get_typestore(getattr(Stores, "ROS2_JAZZY", None) or Stores.LATEST)
@@ -785,6 +787,90 @@ def _write_rosbag(bag_dir: Path, sent: list, poses: list) -> None:
                 orientation=Quaternion(x=0.0, y=0.0, z=math.sin(yaw_enu / 2),
                                        w=math.cos(yaw_enu / 2))))
             w.write(c_pose, ts, store.serialize_cdr(msg, "geometry_msgs/msg/PoseStamped"))
+        if images:
+            import numpy as np
+            typ = "sensor_msgs/msg/CompressedImage"
+            conns = {}
+            for ts, topic, data in images:
+                if topic not in conns:
+                    conns[topic] = conn(topic, typ)
+                msg = T[typ](header=Header(stamp=Time(sec=ts // 10 ** 9,
+                                                      nanosec=ts % 10 ** 9),
+                                           frame_id="FrontCamera" if topic.endswith("front")
+                                           else "VLADown"),
+                             format="jpeg", data=np.frombuffer(data, dtype=np.uint8).copy())
+                w.write(conns[topic], ts, store.serialize_cdr(msg, typ))
+
+
+def test_a_camera_rail_step_names_its_observation_image_in_the_bag():
+    """THE IMAGE (2026-11-28, ARCH-22): the camera rail's bag holds each
+    request's exact JPEG bytes on /vla/observation/front and /down. A step
+    whose row flew request `vla_seq` gets observation.image / image_down -
+    a reference (topic, sha256, log time, format, frame id, size, a
+    bag#topic@ns ref), never the bytes - and a step that flew no request
+    gets none; a KPI-rail run (no request record) gets none at all. With
+    --embed-images steps.parquet carries the bytes as binary columns, read
+    back against each reference's sha256, and the JSONL never does; with
+    --format jsonl it is refused. Fails on be8f562: no observation.image."""
+    if not X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    import hashlib
+    root = _tmp("wp4_obsimg_")
+    run, rows, sent, poses = _ros2_rail_run(root)
+    kpi_steps, _ = _export(run)
+    assert not any({"image", "image_down"} & set(s["observation"]) for s in kpi_steps)
+    shutil.rmtree(run / "bag")
+    jpg = {k: b"\xff\xd8front-%d" % k + bytes(range(64)) + b"\xff\xd9" for k in (1, 2, 3)}
+    down = {k: b"\xff\xd8down-%d\xff\xd9" % k for k in (1, 2, 3)}
+    # seq 1 a warm-up request; seq 2 flies ticks 1-3, seq 3 ticks 4-5; tick 6 none
+    seq_of = {1: 2, 2: 2, 3: 2, 4: 3, 5: 3, 6: None}
+    rows = [dict(r, vla_seq=seq_of[r["tick"]]) for r in rows]
+    (run / "flight_log.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows),
+                                          encoding="utf-8")
+    caps = [{"seq": k, "warmup": k == 1, "front_jpg_sha256": hashlib.sha256(jpg[k]).hexdigest(),
+             "down_jpg_sha256": hashlib.sha256(down[k]).hexdigest()} for k in (1, 2, 3)]
+    (run / "vla_captures.jsonl").write_text("".join(json.dumps(c) + "\n" for c in caps),
+                                            encoding="utf-8")
+    images = [(_M_NS - 2_000_000_000 + k * 1000, topic, b)
+              for k in (1, 2, 3) for topic, b in (("/vla/observation/front", jpg[k]),
+                                                   ("/vla/observation/down", down[k]))]
+    _write_rosbag(run / "bag", sent, poses, images)
+    steps, ep = _export(run)
+    by = {s["tick"]: s for s in steps}
+    img = by[1]["observation"]["image"]
+    assert img["sha256"] == caps[1]["front_jpg_sha256"] and img["vla_seq"] == 2, img
+    assert (img["topic"], img["format"], img["frame_id"], img["bytes"]) == \
+        ("/vla/observation/front", "jpeg", "FrontCamera", len(jpg[2])), img
+    assert img["ref"].endswith(f"#/vla/observation/front@{img['log_time_ns']}"), img
+    assert "data" not in img, "the bytes went into the step"
+    assert by[4]["observation"]["image"]["sha256"] == caps[2]["front_jpg_sha256"]
+    assert by[4]["observation"]["image_down"]["sha256"] == caps[2]["down_jpg_sha256"]
+    assert "image" not in by[6]["observation"], by[6]["observation"]
+    if not X.have_pyarrow():
+        print("      (parquet part SKIP: pyarrow is not installed)")
+        return None
+    out = root / "export"
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        rc = X.main([str(run), "--out", str(out), "--embed-images"])
+    assert rc == 0, buf.getvalue()
+    assert "observation.image from the bag on 5 of 6 steps" in buf.getvalue(), buf.getvalue()
+    lines = [json.loads(x) for x in (out / "steps.jsonl").read_text().splitlines()]
+    assert not any(k.endswith("_jpeg") for r in lines for k in r), "bytes in the JSONL"
+    back = X.read_parquet(out / "steps.parquet")
+    assert not any(k.endswith("_jpeg") for r in back for k in r)
+    blobs = X.read_parquet(out / "steps.parquet", binary=True)
+    got = {r["tick"]: (r["observation_front_jpeg"], r["observation_down_jpeg"]) for r in blobs}
+    assert got[1] == (jpg[2], down[2]) and got[5] == (jpg[3], down[3]) and \
+        got[6] == (None, None), got
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        try:
+            X.main([str(run), "--out", str(root / "j"), "--embed-images", "--format", "jsonl"])
+        except SystemExit as e:
+            assert e.code == 2
+        else:
+            raise AssertionError("--embed-images was taken with --format jsonl")
 
 
 def test_a_real_rosbag2_is_read_with_rosbags():

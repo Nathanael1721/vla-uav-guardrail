@@ -78,6 +78,36 @@ for the episodes. Typed columns: `step`, `tick`, `emitted_violations`, `n_steps`
 records (`observation`, `policy_state`, `action`, `violations`, `trajectory`, ...) JSON
 text.
 
+## The observation image (2026-11-28, ARCH-22)
+
+The grant's data record gives each step `observation` as "rosbag2 image + state topics".
+Since 2026-11-28 the camera rail (the perception node on the AGX Orin) records a rosbag2
+holding the exact JPEG bytes of every request its VLA was sent, as
+`sensor_msgs/CompressedImage` on `/vla/observation/front` and `/vla/observation/down`
+(`demo/pas_ardupilot/mavros_link.py` ObservationPublisher; `deploy/docker/entrypoint.sh`
+role `record`). The exporter reads them with `rosbags` (`BagData.images`, by sha256) and
+gives a step whose flight-log row names the request it flew (`vla_seq`) two references:
+
+| Key | What it is |
+|---|---|
+| `observation.image` | the front image: `topic`, `sha256` (the request's `front_jpg_sha256` in `vla_captures.jsonl` / `vla_steps.jsonl`), `vla_seq`, `log_time_ns`, `format` (`jpeg`), `frame_id` (`FrontCamera` or `VLAFront`), `bytes` (its size), `ref` (`<bag>#<topic>@<log ns>`) |
+| `observation.image_down` | the same for the lower tile (`VLADown`) |
+
+They stay references: the JSONL and the default Parquet carry no image bytes. A step that
+flew no request (no `vla_seq`, or a request whose image the bag does not hold) has neither
+key; a KPI-rail step has neither (its scripted pilot sees no image).
+
+`--embed-images` (opt-in, Parquet only; refused with `--format jsonl`) adds the bytes to
+`steps.parquet` as two **binary** columns, `observation_front_jpeg` and
+`observation_down_jpeg`, one value per step (null where the step names no image), listed in
+the file's metadata under `vlaguard.binary_columns`. `read_parquet` leaves them out unless
+asked (`binary=True`), so the read-back still compares every other column with the JSONL
+as above; each binary column is then read back on its own and every value's sha256
+compared with the step's `observation.image.sha256` / `image_down.sha256`. A file whose
+bytes do not match is deleted and the export exits 2. Size: a 420 s camera-rail follow
+sends about 4,650 requests of about 150 KB, so an embedded `steps.parquet` is about
+0.6-0.7 GB, the bag's own size.
+
 ## CI
 
 Since 2026-10-20 the **3.11 extras job** installs `pyarrow==26.0.0`

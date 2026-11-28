@@ -211,6 +211,12 @@ EPISODE_FILES = {
     # (tools/replay_at_revision.py, tools/replay_q3.py). Absent from every
     # earlier bundle; the run folder kept it beside.
     "trajectory.json": False,
+    # Since 2026-11-28 (ARCH-22): the camera rail's record of every request
+    # its VLA was sent (demo/vla_mission.VLAFrames: seq and both JPEG
+    # digests, the warm-up's included), which tools/replay_from_bag.py
+    # compares with the bag's /vla/observation/* (THE CAMERA RAIL). Only a
+    # VLA run of the perception rail writes it.
+    "vla_captures.jsonl": False,
 }
 
 # One policy IR and one CSP per policy generation, by generation number.
@@ -2095,10 +2101,22 @@ def verify_from_bag(bundle: str | Path,
         lines.append(f"trajectory {tr['verdict']}: {tr['exact']} of {tr['points']} points "
                      f"are the bag's pose message, {tr['next'] + tr['previous']} its "
                      f"neighbour, {tr['differs']} neither")
-    kp = rec["kpi"]
-    lines.append(f"KPI table {kp['verdict']}: {kp['equal']} field(s) from the bag equal, "
-                 f"{kp['differs']} differ, {kp['not_on_this_run']} out of reach on this "
-                 f"run, {kp['not_from_the_bag']} not on any topic (not re-derived)")
+    if rec.get("mode") == "camera_rail":
+        # The camera rail (2026-11-28; tools/replay_from_bag.py, THE CAMERA
+        # RAIL): no tick rebuild or KPI re-derivation, the observations.
+        obs = rec.get("observation") or {}
+        lines.append(f"camera rail: observations {obs.get('verdict')}"
+                     + ("" if "requests" not in obs else
+                        f": {obs['matched']} of {obs['requests']} requests' records and "
+                        f"images in the bag, {obs['missing']} missing, {obs['altered']} "
+                        f"altered, {obs['extra']} extra")
+                     + (f" ({obs['why']})" if obs.get("why") else ""))
+    else:
+        kp = rec["kpi"]
+        lines.append(f"KPI table {kp['verdict']}: {kp['equal']} field(s) from the bag "
+                     f"equal, {kp['differs']} differ, {kp['not_on_this_run']} out of reach "
+                     f"on this run, {kp['not_from_the_bag']} not on any topic (not "
+                     f"re-derived)")
     man = rec.get("manifest_in_the_bag") or {}
     if man.get("verdict") == "absent":
         lines.append("manifest: no field of it is in this bag's metadata (recorded "
