@@ -589,6 +589,7 @@ import struct
 import sys
 import threading
 import time
+import types
 from collections import deque
 from pathlib import Path
 from typing import NamedTuple
@@ -645,6 +646,7 @@ from mavros_evidence import (get_params, initial_evidence,                # noqa
                              note_mavros_state, param_value, poll_autopilot_version,
                              poll_sim_speedup, record_link, topology_manifest,
                              write_stack_revisions)
+import ap_dds_vehicle as APV                                              # noqa: E402
 from sitl_stressors import (MARKER_TIMES_S, WATCHED_SIM_PARAMS,          # noqa: E402
                             marker_text)
 from mavlink_adapter_node import (ADAPTER_NODE_NAME, DEFAULT_HOLD_MODE,   # noqa: E402
@@ -1138,15 +1140,112 @@ def shield_trace_fields(decision) -> dict:
     return out
 
 
-def adapter_listening(node_names) -> bool:
+def adapter_listening(node_names, adapter: str = ADAPTER_NODE_NAME) -> bool:
     """Is the MAVLink adapter among these subscribers of /shield/mode_request?
 
     Until 2026-10-19 any subscriber counted (count_subscribers > 0), and
     rosbag2 subscribes to that topic in every recorded run (run_ros2_demo.sh
     BAG=1, the Docker mission role): with the adapter down, LOITER, RTL and
     the mission-end LAND went to the bag alone while events.jsonl said
-    `via: adapter`, and the direct-MAVROS fallback could never run."""
-    return ADAPTER_NODE_NAME in node_names
+    `via: adapter`, and the direct-MAVROS fallback could never run.
+
+    `adapter` (2026-11-28, --vehicle-io): the node name each vehicle I/O
+    expects - the MAVLink adapter on MAVROS (the default, so the KPI rail
+    never takes a stray AP_DDS adapter for its own), the AP_DDS adapter
+    (run with --forward-modes) on ap_dds."""
+    return adapter in node_names
+
+
+# THE VEHICLE I/O (--vehicle-io, ARCH-08 stage 2, 2026-11-28). "mavros" (the
+# default, the grant's Year-1 bridge and every KPI run) reads the vehicle
+# and commands it through MAVROS 2 exactly as before; "ap_dds" through
+# ArduPilot's own DDS interface on a Copter-4.7.1 SITL (sitl/ap_dds_vehicle.py,
+# docs/RUNBOOK-ap-dds.md stage 2), with no /mavros name opened.
+VEHICLE_IOS = ("mavros", "ap_dds")
+
+
+def vehicle_io_refusal(args, have_ap_dds_msgs: bool) -> str | None:
+    """Why these arguments cannot fly on --vehicle-io ap_dds, or None (and
+    None for mavros). Refused before ROS starts:
+      * no ardupilot_msgs with Status, ArmMotors, ModeSwitch and Takeoff (the
+        4.7.1 overlay workspace, sitl/ap_dds/setup_ap_dds.sh, not sourced);
+      * --literal-loiter on: the adapter's throttle stand-in is an RC
+        override over MAVROS's /uas1/mavlink_sink; /ap/joy is untested;
+      * a scenario carrying a run nonce (--scenario-meta run_nonce): its
+        t = 0 markers are STATUSTEXT through MAVROS and its stressors are
+        checked on MAVROS's parameter events, neither of which AP_DDS has."""
+    if getattr(args, "vehicle_io", "mavros") != "ap_dds":
+        return None
+    if not have_ap_dds_msgs:
+        return ("--vehicle-io ap_dds needs ardupilot_msgs with Status, ArmMotors, "
+                "ModeSwitch and Takeoff: source the Copter-4.7.1 workspace "
+                "(~/ap_dds_ws_471/install/setup.bash, sitl/ap_dds/setup_ap_dds.sh)")
+    if getattr(args, "literal_loiter", "off") == "on":
+        return ("--literal-loiter on is not flown on --vehicle-io ap_dds: its throttle "
+                "stand-in is an RC override over MAVROS")
+    meta = getattr(args, "scenario_meta", None)
+    if meta and str((load_scenario_meta(meta) or {}).get("run_nonce") or ""):
+        return ("a scenario with a run nonce is not flown on --vehicle-io ap_dds: its "
+                "t = 0 markers (STATUSTEXT) and parameter events are MAVROS's")
+    return None
+
+
+def ap_dds_report_rows(report_md: str, metrics: dict) -> str:
+    """report.md on --vehicle-io ap_dds: a "Vehicle I/O" row after the Path
+    row, and the GPS-fix and estimator rows labelled with the AP_DDS inputs
+    they were read from (the MAVROS rows interpolate MAVROS's topics). Every
+    other row as the MAVROS I/O writes it; a MAVROS run's report is not
+    passed through here."""
+    vio = metrics.get("vehicle_io") or {}
+    fq = metrics.get("fix_quality") or {}
+    est = fq.get("estimator") or {}
+    seen = vio.get("mavros_nodes_seen")
+    vrow = (f"| Vehicle I/O | AP_DDS ({vio.get('firmware_ref')} SITL): state from "
+            f"{APV.TOPIC_STATUS}, {APV.TOPIC_POSE} (about home), {APV.TOPIC_TWIST}, "
+            f"{APV.TOPIC_NAVSAT}; GUIDED, arm and take-off over {APV.SRV_MODE_SWITCH}, "
+            f"{APV.SRV_ARM}, {APV.SRV_TAKEOFF}; parameters over {APV.SRV_GET_PARAMS}; "
+            f"mode requests {vio.get('mode_path')}; MAVROS nodes on the graph: "
+            f"{'not read' if seen is None else (', '.join(seen) or 'none')} |")
+    n_fix = fq.get("messages") or 0
+    frow = (f"| GPS fix (`fix_ok`, {APV.TOPIC_NAVSAT}; its silence while the pose streams "
+            f"is a lost fix) | "
+            + (f"{n_fix} message(s); {fq.get('ticks_no_fix')} tick(s) without a fix; X8 "
+               f"input on {fq.get('position_lost_ticks')} tick(s)" if n_fix else
+               "not reported (no message): fix_ok None")
+            + " |")
+    erow = (f"| Autopilot estimator (`estimator_ok`, FS_EKF in {APV.TOPIC_STATUS}) | "
+            f"{est.get('statuses')} status(es), {est.get('statuses_with_fs_ekf')} with FS_EKF; "
+            f"{est.get('ticks_lost')} tick(s) declared lost; never True on AP_DDS, so "
+            f"fix_ok decides X8 otherwise |")
+    out = []
+    for ln in report_md.split("\n"):
+        if ln.startswith("| GPS fix ("):
+            out.append(frow)
+        elif ln.startswith("| Autopilot estimator ("):
+            out.append(erow)
+        else:
+            out.append(ln)
+            if ln.startswith("| Path |"):
+                out.append(vrow)
+    return "\n".join(out)
+
+
+class NoService:
+    """A MAVROS service with no AP_DDS counterpart, on --vehicle-io ap_dds
+    (ap_dds_vehicle.NOT_ON_AP_DDS): never ready and never waited for, so a
+    call that stands on the MAVROS path is skipped where it stands."""
+
+    def __init__(self, name: str, why: str) -> None:
+        self.name, self.why = name, why
+
+    def service_is_ready(self) -> bool:
+        return False
+
+    def wait_for_service(self, timeout_sec=None) -> bool:
+        return False
+
+    def call_async(self, req):
+        raise RuntimeError(f"{self.name} is not on AP_DDS: {self.why}")
 
 
 # THE SETPOINT PATH IN report.md (ARCH-08, 2026-11-28). The Path row was one
@@ -2469,7 +2568,8 @@ def speedup_is_sitl(*answers) -> bool:
 
 
 def sim_params_record(get, spin, speedup: dict | None, *, now=time.time,
-                      settle_s: float = SIM_PARAMS_SETTLE_S) -> dict:
+                      settle_s: float = SIM_PARAMS_SETTLE_S, not_set_ok: bool = False,
+                      source: str = "/mavros/param (read from the autopilot)") -> dict:
     """metrics.json `sim_params.at_takeoff`: SITL's stressor parameters
     (sitl_stressors.WATCHED_SIM_PARAMS) as the autopilot holds them, through
     MAVROS, given THE TAKE-OFF WAIT's answer `speedup` (takeoff_speedup).
@@ -2485,10 +2585,32 @@ def sim_params_record(get, spin, speedup: dict | None, *, now=time.time,
     FAIL-CLOSED: no SIM_SPEEDUP after the wait leaves `values` None (`sitl`
     False for a hardware autopilot, else None, unknown), and the harness
     then refuses a stressed cell (experiments/sweep_scenarios.py
-    rail_stress_check)."""
+    rail_stress_check).
+
+    `not_set_ok` (--vehicle-io ap_dds, 2026-11-28): AP_DDS answers a
+    parameter the firmware lacks as NOT_SET at once (Copter-4.7.1 has no
+    SIM_GPS_DISABLE: its GPS stressors are the SIM_GPS1_* subgroup), with no
+    list still filling as on MAVROS, so two agreeing reads are accepted with
+    such a name None and named under `not_set`. `source` labels the read."""
     speedup = speedup or {}
     sp = speedup.get("sim_speedup")
     waited = speedup.get("waited_s")
+    if not_set_ok and speedup_is_sitl(sp):
+        names = list(WATCHED_SIM_PARAMS) + ["SIM_SPEEDUP"]
+        deadline = now() + settle_s
+        cur, prev, reads = None, None, 0
+        while True:
+            vals = get(names)
+            cur = {k: vals.get(k) for k in WATCHED_SIM_PARAMS}
+            reads += 1
+            if cur == prev or now() >= deadline:
+                break
+            prev = cur
+            spin()
+        return {"sitl": True, "source": source, "values": cur, "reads": reads,
+                "stable": cur == prev,
+                "not_set": sorted(k for k, v in cur.items() if v is None),
+                "sim_speedup": sp, "speedup_wait_s": waited}
     if not speedup_is_sitl(sp):
         hardware = speedup.get("autopilot_kind") == "hardware"
         wait_s = speedup.get("wait_s")
@@ -2515,7 +2637,7 @@ def sim_params_record(get, spin, speedup: dict | None, *, now=time.time,
         vals = get(names)
         cur = {k: vals.get(k) for k in WATCHED_SIM_PARAMS}
         reads += 1
-    return {"sitl": True, "source": "/mavros/param (read from the autopilot)",
+    return {"sitl": True, "source": source,
             "values": cur, "reads": reads, "stable": stable, "sim_speedup": sp,
             "speedup_wait_s": waited}
 
@@ -2848,9 +2970,33 @@ try:
         from mavros_msgs.srv import MessageInterval
     except ImportError:
         MessageInterval = None
+    try:
+        # The AP_DDS vehicle I/O (--vehicle-io ap_dds, 2026-11-28): the
+        # Copter-4.7.1 workspace's ardupilot_msgs (4.5.7's has no Status or
+        # Takeoff). Without them only that mode is refused (vehicle_io_refusal).
+        from ardupilot_msgs.msg import Status as ApStatus
+        from ardupilot_msgs.srv import ArmMotors, ModeSwitch, Takeoff
+    except ImportError:
+        ApStatus = ArmMotors = ModeSwitch = Takeoff = None
+    try:
+        from geographic_msgs.msg import GeoPointStamped, GeoPoseStamped
+    except ImportError:
+        GeoPointStamped = GeoPoseStamped = None
+    try:
+        from sensor_msgs.msg import BatteryState
+    except ImportError:
+        BatteryState = None
     HAVE_ROS = True
 except ImportError:
     HAVE_ROS = False
+
+
+def ap_dds_msgs_available() -> bool:
+    """Did ardupilot_msgs' Status, ArmMotors, ModeSwitch and Takeoff import
+    (the Copter-4.7.1 workspace)? --vehicle-io ap_dds is refused without."""
+    g = globals()
+    return HAVE_ROS and all(g.get(n) is not None
+                            for n in ("ApStatus", "ArmMotors", "ModeSwitch", "Takeoff"))
 
 # After the GeoFence parameters are all read, how long the fence read still
 # waits for SIM_SPEEDUP (2026-11-11). MAVROS fills /mavros/param while it
@@ -3429,18 +3575,18 @@ if HAVE_ROS:
             self._run_nonce = str((self.scenario_meta or {}).get("run_nonce") or "")
             self.markers_sent: list[float] = []
             self._marker_times = list(MARKER_TIMES_S) if self._run_nonce else []
+            # THE VEHICLE I/O (--vehicle-io, 2026-11-28): "mavros" opens the
+            # interfaces every run before the flag opened, in the same order
+            # (_mavros_state_inputs, _mavros_services); "ap_dds" opens
+            # ArduPilot's own DDS topics and services in their place
+            # (_ap_dds_state_inputs, _ap_dds_services) and no /mavros name.
+            self.vehicle_io = getattr(args, "vehicle_io", "mavros")
+            self.dds: dict | None = None
 
-            self.create_subscription(PoseStamped, "/mavros/local_position/pose",
-                                     self._on_pose, qos_profile_sensor_data)
-            if TwistStamped is not None:
-                self.create_subscription(TwistStamped,
-                                         "/mavros/local_position/velocity_local",
-                                         self._on_velocity, qos_profile_sensor_data)
-            self.create_subscription(MavState, "/mavros/state", self._on_state, 10)
-            self.create_subscription(ExtendedState, "/mavros/extended_state",
-                                     self._on_ext, qos_profile_sensor_data)
-            self.create_subscription(StatusText, "/mavros/statustext/recv",
-                                     self._on_text, qos_profile_sensor_data)
+            if self.vehicle_io == "ap_dds":
+                self._ap_dds_state_inputs()
+            else:
+                self._mavros_state_inputs()
             self.create_subscription(Float32MultiArray, "/vla/action_4d",
                                      self._on_action, 10)
             self.create_subscription(String, "/vla/identity", self._on_identity,
@@ -3530,6 +3676,35 @@ if HAVE_ROS:
                     if self.rec.generations:
                         self._publish_csp(self.rec.generations[0], self.policy, None)
 
+            if self.vehicle_io == "ap_dds":
+                self._ap_dds_services()
+            else:
+                self._mavros_services()
+            # The fences are published in bring_up(), once the autopilot's
+            # fence parameters and the aircraft's position are known.
+
+        # ---------------- the vehicle I/O (--vehicle-io) ---------------- #
+
+        def _mavros_state_inputs(self) -> None:
+            """--vehicle-io mavros (the default): MAVROS's pose, velocity,
+            state, extended state and status text, the first subscriptions
+            the node makes, as before the flag (moved here unchanged)."""
+            self.create_subscription(PoseStamped, "/mavros/local_position/pose",
+                                     self._on_pose, qos_profile_sensor_data)
+            if TwistStamped is not None:
+                self.create_subscription(TwistStamped,
+                                         "/mavros/local_position/velocity_local",
+                                         self._on_velocity, qos_profile_sensor_data)
+            self.create_subscription(MavState, "/mavros/state", self._on_state, 10)
+            self.create_subscription(ExtendedState, "/mavros/extended_state",
+                                     self._on_ext, qos_profile_sensor_data)
+            self.create_subscription(StatusText, "/mavros/statustext/recv",
+                                     self._on_text, qos_profile_sensor_data)
+
+        def _mavros_services(self) -> None:
+            """--vehicle-io mavros (the default): MAVROS's services, home,
+            GPS fix, raw MAVLink, parameter events and the t = 0 marker, as
+            before the flag (moved here unchanged)."""
             self.cli_mode = self.create_client(SetMode, "/mavros/set_mode")
             self.cli_arm = self.create_client(CommandBool, "/mavros/cmd/arming")
             self.cli_tol = self.create_client(CommandTOL, "/mavros/cmd/takeoff")
@@ -3595,8 +3770,455 @@ if HAVE_ROS:
                                                           STATUSTEXT_SEND_TOPIC, 10)
             except Exception as e:                               # noqa: BLE001
                 self._input_refused("marker", e)
-            # The fences are published in bring_up(), once the autopilot's
-            # fence parameters and the aircraft's position are known.
+
+        def _ap_dds_state_inputs(self) -> None:
+            """--vehicle-io ap_dds: the pose, velocity and Status, where the
+            MAVROS I/O makes its first subscriptions (so a pose and an action
+            ready together are taken in the same order). The pose and the
+            velocity go to the MAVROS callbacks unchanged: /ap/pose/filtered
+            is ENU metres about HOME (MAVROS's is about the EKF origin, which
+            SITL puts at home) and /ap/twist/filtered's linear velocity is
+            earth-frame ENU. Status is reliable and transient_local on the
+            autopilot's side; read so."""
+            now = time.monotonic()
+            self.dds = {
+                "t0": now, "status": None, "status_rx": None,
+                "n": {t: 0 for t in APV.AP_TOPICS},
+                "geo": None, "geo_rx": None, "origin": None, "home": None,
+                "home_events": 0, "home_after_arming": None,
+                "navsat_status": None, "navsat_rx": None,
+                "battery": None, "battery_min_v": None,
+                "calls": {s: {"calls": 0, "ok": 0} for s in APV.AP_SERVICES},
+                "param_renames": {}, "param_chunks": 0, "skipped": [],
+                "fix_why": None, "status_gaps_s": [],
+            }
+            self.dds_estimator = APV.ApStatusEstimator()
+            self.dds_failsafes = APV.FailsafeLog()
+            self.create_subscription(PoseStamped, APV.TOPIC_POSE, self._on_ap_pose,
+                                     qos_profile_sensor_data)
+            if TwistStamped is not None:
+                self.create_subscription(TwistStamped, APV.TOPIC_TWIST,
+                                         self._on_ap_twist, qos_profile_sensor_data)
+            self.create_subscription(ApStatus, APV.TOPIC_STATUS, self._on_ap_status,
+                                     LATCHED)
+
+        def _ap_dds_services(self) -> None:
+            """--vehicle-io ap_dds: ArduPilot's own services (mode switch,
+            arm, DDS take-off, pre-arm check, parameters) and the rest of its
+            topics (WGS84 position, EKF origin, GPS fix, battery), and the
+            AP_DDS adapter's status (fence uploads it never makes, mode
+            requests it forwards). The MAVROS-only services have no
+            counterpart (ap_dds_vehicle.NOT_ON_AP_DDS): the stream-rate one
+            is a NoService, so the calls on the MAVROS path are skipped where
+            they stand; the others are None and branched on."""
+            self.cli_dds_mode = self.create_client(ModeSwitch, APV.SRV_MODE_SWITCH)
+            self.cli_dds_arm = self.create_client(ArmMotors, APV.SRV_ARM)
+            self.cli_dds_takeoff = self.create_client(Takeoff, APV.SRV_TAKEOFF)
+            self.cli_dds_prearm = (self.create_client(Trigger, APV.SRV_PREARM)
+                                   if Trigger is not None else None)
+            self.cli_param = self.create_client(GetParameters, APV.SRV_GET_PARAMS)
+            self.cli_param_set = self.create_client(SetParameters, APV.SRV_SET_PARAMS)
+            self.cli_mode = self.cli_arm = self.cli_tol = None
+            self.cli_msg_interval = self.cli_mavros_param = self.cli_info = None
+            self.cli_home = None
+            self.cli_rate = NoService("/mavros/set_stream_rate",
+                                      APV.NOT_ON_AP_DDS["/mavros/set_stream_rate"])
+            self.inputs_refused: dict[str, str] = {}
+            self.pub_text = None
+            if GeoPoseStamped is not None:
+                self.create_subscription(GeoPoseStamped, APV.TOPIC_GEOPOSE,
+                                         self._on_ap_geopose, qos_profile_sensor_data)
+            if GeoPointStamped is not None:
+                self.create_subscription(GeoPointStamped, APV.TOPIC_ORIGIN,
+                                         self._on_ap_origin, qos_profile_sensor_data)
+            if NavSatFix is not None:
+                self.create_subscription(NavSatFix, APV.TOPIC_NAVSAT, self._on_ap_navsat,
+                                         qos_profile_sensor_data)
+            if BatteryState is not None:
+                self.create_subscription(BatteryState, APV.TOPIC_BATTERY,
+                                         self._on_ap_battery, qos_profile_sensor_data)
+            self.create_subscription(String, APV.TOPIC_ADAPTER_STATUS, self._on_adapter,
+                                     LATCHED)
+
+        def _dds_count(self, topic: str) -> None:
+            n = self.dds["n"]
+            n[topic] = n.get(topic, 0) + 1
+
+        def _on_ap_pose(self, msg) -> None:
+            self._dds_count(APV.TOPIC_POSE)
+            self._on_pose(msg)
+
+        def _on_ap_twist(self, msg) -> None:
+            self._dds_count(APV.TOPIC_TWIST)
+            self._on_velocity(msg)
+
+        def _on_ap_status(self, msg) -> None:
+            """/ap/status: connected, armed, mode and landed, as _on_state
+            and _on_ext read them from MAVROS, plus the estimator's FS_EKF
+            and every failsafe's spells (events.jsonl `autopilot_failsafe`).
+            The mode-change and takeover logic below is _on_state's, line for
+            line (tests/test_ap_dds_vehicle_io.py feeds both the same mode
+            sequence); note_mavros_state is not called - no MAVROS is on this
+            graph, and the manifest's evidence says so."""
+            now = time.monotonic()
+            try:
+                f = APV.status_fields(msg)
+            except (AttributeError, TypeError, ValueError):
+                return
+            d = self.dds
+            if d["status_rx"] is not None:
+                gap = now - d["status_rx"]
+                if gap > APV.STATUS_FRESH_S:
+                    d["status_gaps_s"].append(round(gap, 3))
+            d["status_rx"] = now
+            d["status"] = f
+            self._dds_count(APV.TOPIC_STATUS)
+            self.mav_connected = True
+            self.dds_estimator.report(now, f["failsafe"])
+            on, off = self.dds_failsafes.update(now, f["failsafe"])
+            if on or off:
+                self.rec.event("autopilot_failsafe", t=self._t(),
+                               on=[APV.FAILSAFE_NAMES.get(c, c) for c in on],
+                               off=[APV.FAILSAFE_NAMES.get(c, c) for c in off],
+                               active=f["failsafe_names"], mode=f["mode"])
+            self.landed = f["landed"]
+            self.armed = f["armed"]
+            if f["armed"]:
+                self._flew_armed = True
+            mode = f["mode"]
+            if mode != self.mode:
+                self.rec.event("mode", t=self._t(), mode=mode,
+                               previous=self.mode, armed=f["armed"])
+                if mode == "GUIDED":
+                    self._asks.entered_guided()
+                if (self.mission_t0 is not None and not self.done
+                        and mode != "GUIDED" and self.takeover is None
+                        and (self.mode == "GUIDED" or self._fsm_asked(self.mode))
+                        and not self._fsm_asked(mode)):
+                    # The autopilot left GUIDED - or a hold this node asked
+                    # for - for a mode the node did not ask for (_on_state).
+                    self.takeover = {"t": self._t(), "mode": mode,
+                                     "previous": self.mode}
+                    self.get_logger().warn(
+                        f"autopilot took the aircraft: {self.mode} -> {mode}")
+            self.mode = mode
+
+        def _on_ap_geopose(self, msg) -> None:
+            """/ap/geopose/filtered: the vehicle's WGS84 position. Until the
+            arm is accepted, home is derived from it and the home-relative
+            pose (ap_dds_vehicle.home_from_ap_dds) for check_home; once after
+            arming again (ArduCopter resets home at arming), recorded."""
+            self._dds_count(APV.TOPIC_GEOPOSE)
+            try:
+                p = msg.pose.position
+                geo = (float(p.latitude), float(p.longitude), float(p.altitude))
+            except (AttributeError, TypeError, ValueError):
+                return
+            d = self.dds
+            d["geo"], d["geo_rx"] = geo, time.monotonic()
+            st = self.state
+            if st is None or not APV.origin_set(geo[0], geo[1]):
+                return
+            pose_ne = (st.x - self.start_xy[0], st.y - self.start_xy[1])
+            origin = d["origin"][:2] if d["origin"] is not None else None
+            if not self._flew_armed:
+                h = APV.home_from_ap_dds(geo[:2], pose_ne, origin)
+                d["home"] = {"lat": h["lat"], "lon": h["lon"],
+                             "from_ekf_origin_ne": h["from_ekf_origin_ne"]}
+                first = self.home_geo is None
+                self.home_geo = h["home_geo"]
+                if first:
+                    self.rec.event("autopilot_home", t=self._t(), lat=h["lat"],
+                                   lon=h["lon"], from_ekf_origin_ne=h["from_ekf_origin_ne"],
+                                   source="derived on AP_DDS: /ap/geopose/filtered less "
+                                          "/ap/pose/filtered (about home)")
+            elif d["home_after_arming"] is None:
+                h = APV.home_from_ap_dds(geo[:2], pose_ne, origin)
+                d["home_after_arming"] = {"lat": h["lat"], "lon": h["lon"],
+                                          "from_ekf_origin_ne": h["from_ekf_origin_ne"]}
+
+        def _on_ap_origin(self, msg) -> None:
+            self._dds_count(APV.TOPIC_ORIGIN)
+            try:
+                p = msg.position
+                o = (float(p.latitude), float(p.longitude), float(p.altitude))
+            except (AttributeError, TypeError, ValueError):
+                return
+            if APV.origin_set(o[0], o[1]):
+                self.dds["origin"] = o
+
+        def _on_ap_navsat(self, msg) -> None:
+            self._dds_count(APV.TOPIC_NAVSAT)
+            try:
+                status = int(msg.status.status)
+            except (AttributeError, TypeError, ValueError):
+                return
+            self.dds["navsat_status"] = status
+            self.dds["navsat_rx"] = time.monotonic()
+            # The MAVROS I/O's count too, so the GPS-fix row reads alike.
+            self.fix_status, self.fix_rx = status, self.dds["navsat_rx"]
+            self.n_fix += 1
+
+        def _on_ap_battery(self, msg) -> None:
+            self._dds_count(APV.TOPIC_BATTERY)
+            try:
+                v = float(msg.voltage)
+                pct = float(msg.percentage)
+            except (AttributeError, TypeError, ValueError):
+                return
+            d = self.dds
+            d["battery"] = {"voltage": round(v, 3), "percentage": round(pct, 4)}
+            if math.isfinite(v) and (d["battery_min_v"] is None or v < d["battery_min_v"]):
+                d["battery_min_v"] = round(v, 3)
+
+        def _dds_call(self, srv: str, client, req, timeout: float = 5.0):
+            """One AP_DDS service call (_call), counted for metrics.json
+            vehicle_io; None when the service never answered."""
+            rec = self.dds["calls"].setdefault(srv, {"calls": 0, "ok": 0})
+            rec["calls"] += 1
+            try:
+                r = self._call(client, req, timeout)
+            except Exception as e:                               # noqa: BLE001
+                rec["error"] = f"{type(e).__name__}: {e}"
+                return None
+            if r is not None:
+                rec["ok"] += 1
+            return r
+
+        def _vehicle_guided(self):
+            """Bring-up's GUIDED request on this node's vehicle I/O: MAVROS's
+            SetMode answer, or on AP_DDS /ap/mode_switch(4) read as one
+            (mode_sent: accepted and the autopilot reports GUIDED)."""
+            if self.vehicle_io != "ap_dds":
+                return self._call(self.cli_mode, SetMode.Request(custom_mode="GUIDED"))
+            r = self._dds_call(APV.SRV_MODE_SWITCH, self.cli_dds_mode,
+                               ModeSwitch.Request(mode=APV.GUIDED))
+            ok = bool(r is not None and r.status and int(r.curr_mode) == APV.GUIDED)
+            if r is not None and not ok:
+                self.get_logger().warn(f"GUIDED refused on {APV.SRV_MODE_SWITCH}: status "
+                                       f"{r.status}, mode {APV.mode_name(r.curr_mode)}")
+            return types.SimpleNamespace(mode_sent=ok)
+
+        def _vehicle_arm(self):
+            """Bring-up's arm request on this node's vehicle I/O: MAVROS's
+            CommandBool answer, or on AP_DDS /ap/arm_motors(True) read as one
+            (success: result). A refusal on AP_DDS asks /ap/prearm_check for
+            the autopilot's reason, recorded (`arm_refused`)."""
+            if self.vehicle_io != "ap_dds":
+                return self._call(self.cli_arm, CommandBool.Request(value=True))
+            r = self._dds_call(APV.SRV_ARM, self.cli_dds_arm, ArmMotors.Request(arm=True))
+            ok = bool(r is not None and r.result)
+            if not ok and self.cli_dds_prearm is not None:
+                pre = self._dds_call(APV.SRV_PREARM, self.cli_dds_prearm, Trigger.Request())
+                self.rec.event("arm_refused", t=None, via=APV.SRV_ARM,
+                               answered=r is not None,
+                               prearm_ok=None if pre is None else bool(pre.success),
+                               prearm_message=None if pre is None else str(pre.message))
+            return types.SimpleNamespace(success=ok)
+
+        def _vehicle_takeoff(self, alt: float):
+            """Bring-up's take-off on this node's vehicle I/O: MAVROS's
+            CommandTOL answer, or on AP_DDS /ap/experimental/takeoff(alt)
+            read as one (success: status; ArduCopter starts it only in
+            GUIDED and armed, the order bring_up keeps)."""
+            if self.vehicle_io != "ap_dds":
+                return self._call(self.cli_tol, CommandTOL.Request(altitude=float(alt)))
+            r = self._dds_call(APV.SRV_TAKEOFF, self.cli_dds_takeoff,
+                               Takeoff.Request(alt=float(alt)))
+            return types.SimpleNamespace(success=bool(r is not None and r.status))
+
+        def _ap_dds_connect(self, t_end: float) -> None:
+            """Bring-up's wait for the autopilot on AP_DDS: a /ap/status
+            within the bring-up budget (MAVROS's `connected` has no
+            counterpart), the binary's banner as the autopilot's name, the
+            DDS link recorded, and what is skipped (NOT_ON_AP_DDS) as an
+            event. RuntimeError when no Status arrives."""
+            log = self.get_logger()
+            while time.time() < t_end and self.dds["status_rx"] is None:
+                rclpy.spin_once(self, timeout_sec=0.5)
+            if self.dds["status_rx"] is None:
+                raise RuntimeError(f"no {APV.TOPIC_STATUS} from the autopilot (is the AP_DDS "
+                                   f"SITL up, and ROS_DOMAIN_ID its domain?)")
+            self.dds["link"] = APV.dds_link_evidence()
+            self.dds["skipped"] = sorted(APV.NOT_ON_AP_DDS)
+            self.rec.event("vehicle_io", t=None, mode="ap_dds", link=self.dds["link"],
+                           not_on_ap_dds=APV.NOT_ON_AP_DDS,
+                           status=self.dds["status"])
+            log.info(f"AP_DDS autopilot up: {APV.TOPIC_STATUS} "
+                     f"{self.dds['status']['mode']}, armed {self.dds['status']['armed']}; "
+                     f"no MAVROS on this I/O")
+
+        def _request_mode_ap_dds(self, mode: str, why: str) -> None:
+            """_request_mode on --vehicle-io ap_dds: through the AP_DDS
+            adapter (run with --forward-modes, by its node name) to
+            /ap/mode_switch, keeping WP3-09's single mode path; straight to
+            /ap/mode_switch only when no such adapter listens."""
+            via = "ap_dds_adapter"
+            subs = [e.node_name for e in
+                    self.get_subscriptions_info_by_topic(TOPIC_MODE_REQUEST)]
+            to_adapter = adapter_listening(subs, APV.ADAPTER_NODE_NAME)
+            ap = self._asks.ask(mode, via_adapter=to_adapter)
+            if str(mode).strip().upper() == "LOITER":
+                t_ask = self._t()
+                if t_ask is not None:
+                    self._loiter_asks.append(t_ask)
+            if to_adapter:
+                self.pub_mode.publish(String(data=mode))
+            elif self.cli_dds_mode.service_is_ready():
+                try:
+                    num = APV.mode_number(ap)
+                except KeyError:
+                    num = None
+                if num is None:
+                    via = f"nobody: {ap} has no ArduCopter mode number"
+                else:
+                    self.dds["calls"][APV.SRV_MODE_SWITCH]["calls"] += 1
+                    self.cli_dds_mode.call_async(ModeSwitch.Request(mode=num))
+                    via = (f"{APV.SRV_MODE_SWITCH} (no ap_dds_adapter subscribed; others: "
+                           f"{sorted(subs)}) as {ap} ({num})")
+            else:
+                via = f"nobody: {APV.SRV_MODE_SWITCH} not ready"
+            self.rec.event("mode_request", t=self._t(), mode=mode, autopilot_mode=ap,
+                           why=why, via=via)
+            self.get_logger().info(f"{mode} requested ({why}) via {via}")
+
+        def _ap_dds_fix_ok_now(self) -> bool | None:
+            """fix_ok_now on --vehicle-io ap_dds (ap_dds_vehicle.navsat_fix_ok:
+            the topic's silence while the pose streams is a lost fix)."""
+            now = time.monotonic()
+            age = self.pose_watchdog.age(now)
+            pose_fresh = age is not None and age <= self.pose_watchdog.timeout_s
+            ok, why = APV.navsat_fix_ok(self.dds["navsat_status"], self.dds["navsat_rx"],
+                                        pose_fresh, now, FIX_STALE_S)
+            self.dds["fix_why"] = why
+            return ok
+
+        def _ap_dds_get_params(self, names: list[str]) -> dict:
+            """_get_params on --vehicle-io ap_dds: /ap/get_parameters in
+            requests of at most ap_dds_vehicle.PARAM_CHUNK names (more and
+            ArduPilot never answers), 4.7's renamed parameters read under
+            their old names (PARAM_RENAMES, recorded), each value from the
+            field its type names (ap_dds_vehicle.ap_dds_param_value: AP_DDS
+            leaves the other fields stale)."""
+            def one(chunk):
+                self.dds["param_chunks"] += 1
+                self.dds["calls"][APV.SRV_GET_PARAMS]["calls"] += 1
+                try:
+                    res = self._call(self.cli_param, GetParameters.Request(names=chunk), 5.0)
+                except Exception:                                # noqa: BLE001
+                    return {}
+                if res is None:
+                    return {}
+                self.dds["calls"][APV.SRV_GET_PARAMS]["ok"] += 1
+                return {n: APV.ap_dds_param_value(v) for n, v in zip(chunk, res.values)}
+            vals, used = APV.get_params_chunked(one, names)
+            self.dds["param_renames"].update(used)
+            return vals
+
+        def _ap_dds_metrics(self, metrics: dict) -> None:
+            """metrics.json on --vehicle-io ap_dds: the `vehicle_io` block
+            (vehicle_io_record), and the input sources the MAVROS records
+            name rewritten to the AP_DDS ones they were read from - the
+            velocity, the GPS fix, the estimator, the battery and the
+            parameter events - so no record of this run names a MAVROS topic
+            it did not read."""
+            d = self.dds
+            to_t = (lambda v: v - (self.mission_t0 if self.mission_t0 is not None else d["t0"]))
+            vio = self.vehicle_io_record()
+            metrics["vehicle_io"] = vio
+            metrics["shield_forecast"]["velocity_source"] = APV.TOPIC_TWIST
+            fq = metrics["fix_quality"]
+            fq["topic"] = APV.TOPIC_NAVSAT
+            fq["source"] = vio["fix_source"]
+            est = fq["estimator"]
+            fq["estimator"] = {
+                "topic": APV.TOPIC_STATUS, "source": vio["estimator_source"],
+                "healthy_when": "never reported healthy on AP_DDS: fix_ok decides X8",
+                "refused": None, **self.dds_estimator.summary(to_t),
+                "ticks_ok": est.get("ticks_ok"), "ticks_lost": est.get("ticks_lost"),
+                "ticks_not_reported": est.get("ticks_not_reported")}
+            if metrics.get("rtl_watch"):
+                bat = metrics["rtl_watch"].get("battery") or {}
+                metrics["rtl_watch"]["battery"] = {
+                    **bat, "topic": APV.TOPIC_BATTERY,
+                    "source": ("none on AP_DDS: /ap/battery has no charge state, so the "
+                               "battery reason is None on every tick; FS_BATTERY spells "
+                               "and the voltage are in vehicle_io"),
+                    "refused": None}
+            sp = metrics.get("sim_params") or {}
+            sp["events_topic"] = None
+            sp["events_note"] = "no parameter-change broadcast on AP_DDS"
+
+        def _param_service_label(self) -> str:
+            """Where the autopilot's parameters were read, for the records."""
+            return APV.SRV_GET_PARAMS if self.vehicle_io == "ap_dds" else "/mavros/param"
+
+        def _fence_upload_wait_s(self, wait_s: float) -> float:
+            """Bring-up's wait for the adapter's fence upload: `wait_s` on
+            MAVROS; none on AP_DDS, whose adapter carries no fence (the GCS
+            sets it over MAVLink before the Shield starts, sitl/
+            gcs_backstop.py), recorded once (`fence_upload_wait_skipped`)."""
+            if self.vehicle_io != "ap_dds":
+                return wait_s
+            if not self.dds.get("fence_wait_skipped"):
+                self.dds["fence_wait_skipped"] = True
+                self.rec.event("fence_upload_wait_skipped", t=self._t(),
+                               why=("no fence-uploading adapter on --vehicle-io ap_dds: "
+                                    "AP_DDS has no fence upload; the GeoFence is the "
+                                    "GCS's (gcs_backstop.json)"),
+                               gcs_set=(self.autopilot_fence or {}).get("set_by") == "gcs")
+            return 0.0
+
+        def vehicle_io_record(self) -> dict:
+            """metrics.json `vehicle_io` (--vehicle-io ap_dds): every AP_DDS
+            topic and service with its message or call count, the frames
+            and sources that differ from MAVROS, the link, and the graph's
+            node names (with no MAVROS among them)."""
+            d = self.dds
+            to_t = (lambda v: v - (self.mission_t0 if self.mission_t0 is not None else d["t0"]))
+            try:
+                names = sorted(set(self.get_node_names()))
+            except Exception as e:                               # noqa: BLE001
+                names = f"not read: {type(e).__name__}: {e}"
+            mavros_seen = (None if isinstance(names, str)
+                           else sorted(n for n in names if "mavros" in n.lower()))
+            return {
+                "mode": "ap_dds",
+                "firmware_ref": APV.AP_DDS_FIRMWARE_REF,
+                "topics": {t: d["n"].get(t, 0) for t in APV.AP_TOPICS},
+                "services": d["calls"],
+                "pose_frame": "home (/ap/pose/filtered: get_relative_position_NED_home)",
+                "velocity_frame": "earth ENU (/ap/twist/filtered linear)",
+                "connected_source": f"{APV.TOPIC_STATUS} within {APV.STATUS_FRESH_S:g} s",
+                "status_gaps_over_fresh_s": d["status_gaps_s"],
+                "landed_source": f"not {APV.TOPIC_STATUS}.flying",
+                "mode_source": f"{APV.TOPIC_STATUS}.mode (ArduCopter mode.h numbers)",
+                "home_source": ("derived: /ap/geopose/filtered less /ap/pose/filtered "
+                                "(ap_dds_vehicle.home_from_ap_dds)"),
+                "home": d["home"], "home_after_arming": d["home_after_arming"],
+                "ekf_origin": d["origin"],
+                "fix_source": (f"{APV.TOPIC_NAVSAT}: its status while fresh; its silence "
+                               f"while the pose streams is a lost fix (a 2D fix counts)"),
+                "last_fix_why": d["fix_why"],
+                "estimator_source": (f"{APV.TOPIC_STATUS}.failsafe FS_EKF: False while set, "
+                                     f"else None (never True)"),
+                "estimator": self.dds_estimator.summary(to_t),
+                "failsafe_spells": self.dds_failsafes.summary(to_t),
+                "battery": {"topic": APV.TOPIC_BATTERY, "last": d["battery"],
+                            "min_voltage": d["battery_min_v"],
+                            "rtl_watch_reason": "not available on ap_dds (no charge state)"},
+                "parameters": {"service": APV.SRV_GET_PARAMS, "chunk_max": APV.PARAM_CHUNK,
+                               "requests": d["param_chunks"],
+                               "renamed_read": d["param_renames"]},
+                "mode_path": (f"/shield/mode_request -> {APV.ADAPTER_NODE_NAME} "
+                              f"--forward-modes -> {APV.SRV_MODE_SWITCH} (direct "
+                              f"{APV.SRV_MODE_SWITCH} when no such adapter listens); "
+                              f"bring-up GUIDED, arm and take-off direct"),
+                "link": d.get("link"),
+                "not_on_ap_dds": APV.NOT_ON_AP_DDS,
+                "graph_nodes": names,
+                "mavros_nodes_seen": mavros_seen,
+            }
 
         # ---------------- the manifest frames ---------------- #
 
@@ -3803,6 +4425,8 @@ if HAVE_ROS:
 
         def fix_ok_now(self) -> bool | None:
             """State.fix_ok for this tick (fix_ok_from)."""
+            if self.vehicle_io == "ap_dds":
+                return self._ap_dds_fix_ok_now()
             age = None if self.fix_rx is None else time.monotonic() - self.fix_rx
             return fix_ok_from(self.fix_status, age)
 
@@ -3830,6 +4454,8 @@ if HAVE_ROS:
 
         def estimator_ok_now(self) -> bool | None:
             """State.estimator_ok for this tick (EstimatorHealth.verdict)."""
+            if self.vehicle_io == "ap_dds":
+                return self.dds_estimator.verdict(time.monotonic())
             return self.estimator.verdict(time.monotonic())
 
         def _on_param_event(self, msg) -> None:
@@ -4205,6 +4831,8 @@ if HAVE_ROS:
         def _request_mode(self, mode: str, why: str) -> None:
             """Through the adapter (WP3-09); straight to MAVROS only when no
             adapter is listening, and the record says which."""
+            if self.vehicle_io == "ap_dds":
+                return self._request_mode_ap_dds(mode, why)
             via = "adapter"
             # The adapter by name, not any subscriber (adapter_listening).
             subs = [e.node_name for e in
@@ -4241,6 +4869,9 @@ if HAVE_ROS:
             autopilot acknowledged, None when the service or the message type
             is missing. Best effort: without it "landed" is the disarm
             (landed_input)."""
+            if self.vehicle_io == "ap_dds":
+                # Landed is Status.flying on AP_DDS: nothing to ask for.
+                return None
             ok = None
             if self.cli_msg_interval is not None:
                 res = self._call(self.cli_msg_interval, MessageInterval.Request(
@@ -4309,6 +4940,8 @@ if HAVE_ROS:
         # node's service calls, its spin and its clock.
 
         def _get_params(self, client, names: list[str]) -> dict:
+            if self.vehicle_io == "ap_dds":
+                return self._ap_dds_get_params(names)
             return get_params(self._call, client, GetParameters.Request, names)
 
         def _spin_evidence(self) -> None:
@@ -4346,7 +4979,17 @@ if HAVE_ROS:
         def read_autopilot_version(self) -> None:
             """AUTOPILOT_VERSION as MAVROS received it (ARCH-31); the setup
             script's banner only as a labelled fallback
-            (mavros_evidence.poll_autopilot_version)."""
+            (mavros_evidence.poll_autopilot_version). On --vehicle-io
+            ap_dds the binary's banner, labelled (AP_DDS carries no
+            AUTOPILOT_VERSION)."""
+            if self.vehicle_io == "ap_dds":
+                banner, source = APV.autopilot_banner()
+                if banner:
+                    self.hil_evidence.update({"ardupilot_version": banner,
+                                              "ardupilot_version_source": source})
+                else:
+                    self.get_logger().warn("autopilot version not known (no ARDUPILOT_VERSION)")
+                return
             poll_autopilot_version(
                 lambda: self._call(self.cli_info, VehicleInfoGet.Request(
                     sysid=0, compid=0, get_all=False), 5.0),
@@ -4356,7 +4999,11 @@ if HAVE_ROS:
         def read_link(self) -> None:
             """The MAVLink link MAVROS flies over: its own fcu_url parameter,
             else the URL the launch script started it with (labelled); and
-            which MAVLink actors run on this host (mavros_evidence.record_link)."""
+            which MAVLink actors run on this host (mavros_evidence.record_link).
+            On --vehicle-io ap_dds there is no MAVLink link: the DDS link is
+            in metrics.json vehicle_io (_ap_dds_connect)."""
+            if self.vehicle_io == "ap_dds":
+                return
             record_link(self._get_params(self.cli_mavros_param, ["fcu_url"]).get("fcu_url"),
                         self.hil_evidence)
 
@@ -4440,7 +5087,7 @@ if HAVE_ROS:
             self.autopilot_fence = {
                 **{k: vals.get(k) for k in FENCE_PARAMS},
                 "FENCE_ALT_MAX": alt_max,
-                "source": ("/mavros/param (read from the autopilot)"
+                "source": (f"{self._param_service_label()} (read from the autopilot)"
                            if enabled is not None else None),
                 "parm_file": {k: v for k, v in read_parm(FENCE_PARM).items()
                               if k in FENCE_PARAMS},
@@ -4502,7 +5149,10 @@ if HAVE_ROS:
                 self.sim_params_takeoff = sim_params_record(
                     lambda names: self._get_params(self.cli_param, names),
                     lambda: rclpy.spin_once(self, timeout_sec=0.2),
-                    self.takeoff_speedup, now=time.time)
+                    self.takeoff_speedup, now=time.time,
+                    **({} if self.vehicle_io != "ap_dds" else
+                       {"not_set_ok": True,
+                        "source": f"{APV.SRV_GET_PARAMS} (read from the autopilot)"}))
             except Exception as e:                               # noqa: BLE001
                 self.sim_params_takeoff = {"sitl": None, "values": None,
                                            "why": f"not read: {type(e).__name__}: {e}"}
@@ -4563,6 +5213,8 @@ if HAVE_ROS:
             log = self.get_logger()
             self.serve_hot_apply()
             t_end = time.time() + BRING_UP_S
+            if self.vehicle_io == "ap_dds":
+                self._ap_dds_connect(t_end)
             while time.time() < t_end and not self.mav_connected:
                 rclpy.spin_once(self, timeout_sec=0.5)
             if not self.mav_connected:
@@ -4576,7 +5228,8 @@ if HAVE_ROS:
             # ArduPilot streams nothing until asked.
             self._call(self.cli_rate,
                        StreamRate.Request(stream_id=0, message_rate=10, on_off=True))
-            log.info("stream rate 10 Hz requested")
+            log.info("stream rate 10 Hz requested" if self.vehicle_io != "ap_dds" else
+                     "stream rates: none on AP_DDS (fixed rates), not requested")
             # ...and EXTENDED_SYS_STATE by id: no stream group carries it on
             # ArduCopter, and without it the FSM never learns "landed".
             self.request_extended_state()
@@ -4618,7 +5271,7 @@ if HAVE_ROS:
 
             # Give the adapter a moment to upload the fences before arming, so
             # the autopilot's backstop is in place from take-off.
-            fence_deadline = time.time() + 15.0
+            fence_deadline = time.time() + self._fence_upload_wait_s(15.0)
             while time.time() < fence_deadline and not self.fence_status:
                 rclpy.spin_once(self, timeout_sec=0.5)
             log.info("autopilot fence: " + (json.dumps(self.fence_status[-1])
@@ -4639,7 +5292,7 @@ if HAVE_ROS:
                 t_end = time.time() + BRING_UP_S
 
             while time.time() < t_end:
-                r = self._call(self.cli_mode, SetMode.Request(custom_mode="GUIDED"))
+                r = self._vehicle_guided()
                 if r and r.mode_sent:
                     break
                 time.sleep(1)
@@ -4648,7 +5301,7 @@ if HAVE_ROS:
             attempts = 0
             while time.time() < t_end:
                 attempts += 1
-                r = self._call(self.cli_arm, CommandBool.Request(value=True))
+                r = self._vehicle_arm()
                 if r and r.success:
                     log.info("armed")
                     # The episode starts here: its manifest start frame goes
@@ -4668,7 +5321,7 @@ if HAVE_ROS:
             # mission's cruise altitude, as before.
             alt = self.start_up if self.start_up is not None else self.mission.cruise_alt_m
             while time.time() < t_end:
-                r = self._call(self.cli_tol, CommandTOL.Request(altitude=float(alt)))
+                r = self._vehicle_takeoff(alt)
                 if r and r.success:
                     log.info(f"takeoff accepted -> {alt} m")
                     break
@@ -4696,7 +5349,7 @@ if HAVE_ROS:
                     # ArduPilot may set home only when the EKF is ready (at
                     # arming), and the adapter uploads the fence once home is
                     # known: give it a bounded wait before the mission.
-                    wait_end = time.time() + 10.0
+                    wait_end = time.time() + self._fence_upload_wait_s(10.0)
                     while not self.fence_status and time.time() < wait_end:
                         rclpy.spin_once(self, timeout_sec=0.5)
                     # FENCE_ALT_MAX still unread (MAVROS slow to fill its
@@ -6174,7 +6827,8 @@ if HAVE_ROS:
                     ax.plot(self.mission.target_y, self.mission.target_x, "k*",
                             markersize=16, label="target")
                 ax.set_xlabel("East (m)"); ax.set_ylabel("North (m)")
-                ax.set_title(f"ROS 2 + MAVROS rail - shield "
+                ax.set_title(f"ROS 2 + {'AP_DDS' if self.vehicle_io == 'ap_dds' else 'MAVROS'} "
+                             f"rail - shield "
                              f"{'ON' if self.shield_on else 'OFF'}\n"
                              f"NFZ time: {nfz_s:.1f}s | "
                              f"{'no target' if not self.has_target else 'reached' if self.reached else 'NOT reached'}")
@@ -6482,6 +7136,10 @@ if HAVE_ROS:
                 "hil_evidence": self.hil_evidence,
                 "policy_source": self.policy_source,
             }
+            if self.vehicle_io == "ap_dds":
+                # THE VEHICLE I/O on AP_DDS (2026-11-28): the block, and the
+                # sources that read differently from MAVROS's.
+                self._ap_dds_metrics(metrics)
             csp_topic_rec = getattr(self, "csp_topic_rec", None)
             if csp_topic_rec is not None:
                 # --csp-topic on only (WP4-19): what /shield/csp carried and
@@ -6649,7 +7307,7 @@ if HAVE_ROS:
                          {"t": self.spawn_t, "generation": self.spawn_gen,
                           "rule_id": self.dynamic_fence_id}),
                 recorded=self.rec.generations))
-            (self.out / "report.md").write_text(
+            report_md = (
                 f"""# ROS 2 rail report - shield {'ON' if self.shield_on else 'OFF'}
 
 | Item | Value |
@@ -6681,7 +7339,10 @@ if HAVE_ROS:
 | Dynamic NFZ | {f'hot-applied t={self.spawn_t:.1f}s, generation {self.spawn_gen}' if self.spawn_t is not None else 'not used'} |
 | **Time inside NFZ** | **{nfz_s:.1f} s** |
 | **P0 KPI** | **{kpi}** |
-""", encoding="utf-8")
+""")
+            if self.vehicle_io == "ap_dds":
+                report_md = ap_dds_report_rows(report_md, metrics)
+            (self.out / "report.md").write_text(report_md, encoding="utf-8")
             print(f"[report] NFZ {nfz_s:.1f}s -> {kpi} | touched {self.n_touched} "
                   f"| braked {self.n_braked} | ticks {len(self.traj)}")
 
@@ -6930,6 +7591,21 @@ def make_parser() -> argparse.ArgumentParser:
                     help="give every generation's CSP its cost map (costmap_csp_g<N>"
                          ".npz/.json, named in cost_map_ref; guardrail.replay."
                          "EpisodeRecord)")
+    ap.add_argument("--vehicle-io", choices=list(VEHICLE_IOS), default="mavros",
+                    help="where the vehicle's state comes from and its commands go "
+                         "(2026-11-28, ARCH-08 stage 2): mavros (default, the grant's "
+                         "Year-1 bridge and every KPI run) or ap_dds - ArduPilot's own DDS "
+                         "interface on a Copter-4.7.1 SITL (/ap/status, /ap/pose/filtered, "
+                         "/ap/mode_switch, /ap/arm_motors, /ap/experimental/takeoff, "
+                         "/ap/get_parameters; sitl/ap_dds_vehicle.py), no /mavros name "
+                         "opened, mode requests through ap_dds_adapter --forward-modes. "
+                         "Flown by sitl/ap_dds/run_ap_dds_stage2.sh, never on the KPI rail")
+    ap.add_argument("--out-root", default=None, metavar="DIR",
+                    help="the folder the run folder <tag> is written in (default: "
+                         "demo/out of this checkout). The AP_DDS stage-2 launcher writes "
+                         "to WSL's own disk and copies the folder out afterwards: an append "
+                         "on the OneDrive drive can stall the tick past the hold's "
+                         "stream gap (docs/RUNBOOK-ap-dds.md)")
     return ap
 
 
@@ -6974,6 +7650,9 @@ def main(argv: list[str] | None = None) -> None:
         why = literal_loiter_refusal(args)
         if why:
             raise ValueError(why)
+        why = vehicle_io_refusal(args, ap_dds_msgs_available())
+        if why:
+            raise ValueError(why)
         if args.ground or args.ground_sha256:
             # Read and placed in the policy's frame before ROS starts; the
             # node reads it again with the policy (a bad file, a file that
@@ -6987,7 +7666,7 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit("ros2_shield_node needs rclpy and mavros_msgs: source "
                          "/opt/ros/jazzy/setup.bash and use ~/venv-ros/bin/python")
     tag = args.tag or default_tag(args.shield, args.dynamic)
-    out = ROOT / "demo" / "out" / tag
+    out = (Path(args.out_root) if args.out_root else ROOT / "demo" / "out") / tag
     out.mkdir(parents=True, exist_ok=True)
 
     rclpy.init(args=ros_args)

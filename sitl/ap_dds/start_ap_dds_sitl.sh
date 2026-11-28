@@ -27,7 +27,21 @@
 #   export ROS_DOMAIN_ID=42 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 # A domain mismatch shows up as missing /ap/* topics (verify_ap_dds.py FAIL),
 # never as a silent pass.
+#
+# Stage 2 (Copter-4.7.1, docs/RUNBOOK-ap-dds.md) runs the separate 4.7.1
+# build and its overlay workspace (sitl/ap_dds/setup_ap_dds.sh):
+#
+#   AP_DDS_REF=Copter-4.7.1 bash sitl/ap_dds/start_ap_dds_sitl.sh
+#
+# The binary's banner ("ArduCopter V4.7.1 (dbe79216)") is exported as
+# ARDUPILOT_VERSION and written to $RUN_DIR/ardupilot_version: AP_DDS has no
+# AUTOPILOT_VERSION, so the Shield node's ap_dds mode names the autopilot
+# from it (labelled as the binary's banner).
 set -eo pipefail
+if [ "${AP_DDS_REF:-}" = "Copter-4.7.1" ]; then
+  AP_DDS_DIR="${AP_DDS_DIR:-$HOME/ardupilot-dds-471}"
+  WS="${AP_DDS_WS:-$HOME/ap_dds_ws_471}"
+fi
 AP_DDS_DIR="${AP_DDS_DIR:-$HOME/ardupilot-dds}"
 WS="${AP_DDS_WS:-$HOME/ap_dds_ws}"
 ROS_DISTRO="${ROS_DISTRO:-jazzy}"
@@ -63,12 +77,31 @@ printf 'DDS_DOMAIN_ID %s\n' "$DOMAIN" > "$RUN_DIR/dds_domain.parm"
 # reference (participant_profile, ...), so the agent loads the profile file
 # from the same checkout (libraries/AP_DDS/README.md: `-r dds_xrce_profile.xml`).
 # Without it the agent logs "Profile 'participant_profile' not found" and no
-# /ap/* topic appears.
+# /ap/* topic appears. From 4.6 the client creates its entities in binary
+# form and the file is gone from the tree (not in Copter-4.7.1): the agent
+# then runs without -r. A checkout that tracks the file but lacks it on
+# disk is still refused.
 PROFILE="$AP_DDS_DIR/libraries/AP_DDS/dds_xrce_profile.xml"
-[ -f "$PROFILE" ] || { echo "no $PROFILE in the DDS checkout"; exit 1; }
-nohup ros2 run micro_ros_agent micro_ros_agent udp4 -p "$DDS_PORT" -r "$PROFILE" \
-  > "$RUN_DIR/agent.log" 2>&1 &
+AGENT_ARGS=(udp4 -p "$DDS_PORT")
+if [ -f "$PROFILE" ]; then
+  AGENT_ARGS+=(-r "$PROFILE")
+elif git -C "$AP_DDS_DIR" cat-file -e "HEAD:libraries/AP_DDS/dds_xrce_profile.xml" 2>/dev/null; then
+  echo "no $PROFILE in the DDS checkout"
+  exit 1
+else
+  echo "no dds_xrce_profile.xml in this checkout (binary entity creation): agent without -r"
+fi
+BANNER="$(strings "$BIN" | grep -E '^ArduCopter V[0-9]' || true)"
+export ARDUPILOT_VERSION="${BANNER%%$'\n'*}"
+printf '%s\n' "$ARDUPILOT_VERSION" > "$RUN_DIR/ardupilot_version"
+echo "autopilot: $ARDUPILOT_VERSION (binary banner, $RUN_DIR/ardupilot_version)"
+# The agent's own executable rather than `ros2 run`, so $AGENT is the agent
+# and the trap below stops it (ros2 run's launcher can leave its child).
+AGENT_BIN="$(ros2 pkg prefix micro_ros_agent)/lib/micro_ros_agent/micro_ros_agent"
+[ -x "$AGENT_BIN" ] || { echo "no micro-ROS agent at $AGENT_BIN - run setup_ap_dds.sh"; exit 1; }
+nohup "$AGENT_BIN" "${AGENT_ARGS[@]}" > "$RUN_DIR/agent.log" 2>&1 &
 AGENT=$!
+printf '%s\n' "$AGENT" > "$RUN_DIR/agent.pid"
 trap 'kill $AGENT 2>/dev/null || true' EXIT INT TERM
 echo "micro-ROS agent pid $AGENT on udp4 $DDS_PORT (log $RUN_DIR/agent.log)"
 echo "SITL: $BIN  home $HOME_LOC  (EEPROM wiped, run dir $RUN_DIR)"
