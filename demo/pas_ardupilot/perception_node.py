@@ -299,6 +299,30 @@ THE PREFIX A/B (--vla-prefix off|csp|neutral, --ab-pair ID; 2026-11-18, WP4-15)
     deploy/orin/run_pas_prefix_ab.sh and reported by tools/kpi_report.py
     --runs (its A/B section, "Flown by a VLA that reads the prefix").
 
+THE EPISODE IN THE BAG (--bag-observations on, with --link mavros;
+2026-11-28, ARCH-22)
+
+  The grant's episode bundle holds "episode.bag2/ # rosbag2 capture:
+  sensors, actions, MAVLink, mode changes", its data record's observation
+  "rosbag2 image + state topics". On this rail the frames reach the node
+  over Project AirSim's client, not ROS 2, so no bag held an image. With
+  the flag, on the MAVROS link's node (mavros_link module docstring):
+  * the manifest as latched frames on /guardrail/manifest: the start frame
+    from MavrosLink.bring_up's on_arm_request, on the pad before the first
+    arm request (as sitl/ros2_shield_node.py's THE START FRAME BEFORE THE
+    ARM REQUEST), the end frame with manifest.json's six fields;
+  * with --pilot vla, each committed request's exact JPEG bytes as
+    sensor_msgs/CompressedImage on /vla/observation/front and /down, and
+    its vla_captures.jsonl line on /vla/observation/meta, off the loop
+    thread (ObservationPublisher, VLAFrames' sink).
+  * Recorded: metrics.json `bag_observations`, `manifest_frames`,
+    `observation_topics` (published, dropped, errors, and the frame
+    store's committed count beside them).
+  deploy/orin/run_pas_perception.sh (BAG=1) starts the recorder
+  (deploy/docker/entrypoint.sh, role record: PAS_BAG_TOPICS) before this
+  node, passes the flag, stops it after and re-packs the replay bundle with
+  the closed bag/; tools/pas_episode_bundle.py writes the six-name bundle.
+
 THE TARGET ESTIMATOR (--target-estimator, with --identity, for --pilot vla
 --mission follow; 2026-11-15)
 
@@ -5331,6 +5355,17 @@ def build_parser() -> argparse.ArgumentParser:
                          "/shield/setpoint for sitl/mavlink_adapter_node.py, started "
                          "with --no-fences, to convert; refused before arming when no "
                          "adapter listens: mavros_link.SETPOINT_VIA)")
+    ap.add_argument("--bag-observations", choices=["on", "off"], default="off",
+                    help="with --link mavros (2026-11-28, ARCH-22): publish, on the link's "
+                         "ROS 2 node, the episode's manifest frames on /guardrail/manifest "
+                         "(latched; the start frame before the first arm request, the end "
+                         "frame with manifest.json) and, with --pilot vla, each request's "
+                         "exact JPEG bytes as sensor_msgs/CompressedImage on "
+                         "/vla/observation/front and /down plus its record on "
+                         "/vla/observation/meta, for the recorder deploy/orin/"
+                         "run_pas_perception.sh starts with BAG=1 "
+                         "(mavros_link.ObservationPublisher, ManifestFramePublisher). "
+                         "off (default): nothing is published there, as before")
     ap.add_argument("--mavlink-url", default=None,
                     help="default: the router's TCP server as this network plan reaches it")
     ap.add_argument("--start-sitl", action="store_true",
@@ -5598,6 +5633,10 @@ def check_args(args) -> None:
         raise SystemExit("--setpoint-via adapter needs --link mavros: the MAVLink adapter "
                          "is a ROS 2 node (sitl/mavlink_adapter_node.py) that writes "
                          "MAVROS's setpoint topic")
+    if getattr(args, "bag_observations", "off") == "on" and args.link != "mavros":
+        raise SystemExit("--bag-observations on needs --link mavros: the observations and "
+                         "the manifest frames are published on the MAVROS link's ROS 2 "
+                         "node, for a rosbag2 recorder on the same graph")
     if args.scene_mode == "attach" and args.start_sitl:
         raise SystemExit("--scene-mode attach means the desktop already loaded the "
                          "scene and started ArduPilot after it (-Step scene, then "
@@ -6070,7 +6109,7 @@ def write_stack_record(out: Path, manifest: dict, ev: dict | None, scene_path) -
 def _vla_refusal_records(args, out: Path, VM, exc: "PreArmRefused", *, rec, policy,
                          policy_source: dict, scene_path, sim_cfg, link, backend, srv,
                          identity, vla_rec: dict, warmup, frames, saver,
-                         clock_record: dict) -> dict:
+                         clock_record: dict, bag_topics: tuple | None = None) -> dict:
     """A run refused in the pre-arm step (the VLA's warm-up gate), on record
     as the city rail records one (review of 4a0da6d, P2-3; until then it left
     events.jsonl alone, which the Dashboard does not read): the episode's
@@ -6106,12 +6145,45 @@ def _vla_refusal_records(args, out: Path, VM, exc: "PreArmRefused", *, rec, poli
     metrics["end_reason_means"] = VM.NOT_FLOWN_ENDS.get(exc.kind)
     manifest = build_manifest(policy.policy_hash, seed=args.seed, scene_path=scene_path,
                               topology=cls["stamp"], **vla_manifest_model(VM, identity, vla_rec))
+    if bag_topics is not None and bag_topics[2].get("enabled"):
+        # THE EPISODE IN THE BAG: the end frame (no start frame: the arm
+        # was never asked for) and the warm-up's observations' counts.
+        metrics.update(bag_topic_records(*bag_topics, manifest=manifest, frames=frames))
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     write_stack_record(out, manifest, ev, scene_path)
     print(f"[node]   *** REFUSED before arming ({exc.kind}): {exc}; metrics.json and "
           f"manifest.json say so")
     return metrics
+
+
+def bag_topic_records(manifest_pub, obs_pub, bag_rec: dict, *, manifest: dict,
+                      frames=None) -> dict:
+    """THE EPISODE IN THE BAG's records at the episode's end (2026-11-28;
+    --bag-observations on): the observations' publisher closed (its queue
+    published out) and counted against the frame store's committed
+    requests, then the manifest's end frame published with the six fields
+    manifest.json is written from, so it is the last frame of the
+    episode. Returns metrics.json's `bag_observations`, `manifest_frames`
+    and `observation_topics`; never raises."""
+    out: dict = {"bag_observations": dict(bag_rec)}
+    if obs_pub is not None:
+        try:
+            st = obs_pub.close()
+            committed = (getattr(frames, "counts", None) or {}).get("committed")
+            st["committed"] = committed
+            st["published_equals_committed"] = (committed is not None
+                                                and st.get("published") == committed)
+            out["observation_topics"] = st
+        except Exception as exc:                                  # noqa: BLE001
+            out["observation_topics"] = {"why": f"{type(exc).__name__}: {exc}"}
+    if manifest_pub is not None:
+        try:
+            manifest_pub.end(manifest)
+            out["manifest_frames"] = manifest_pub.summary()
+        except Exception as exc:                                  # noqa: BLE001
+            out["manifest_frames"] = {"why": f"{type(exc).__name__}: {exc}"}
+    return out
 
 
 def gpu_memory(run_cmd=subprocess.run, timeout_s: float = 5.0) -> dict:
@@ -7285,6 +7357,13 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
     # the loop feeds) whose SENT captures are kept for the offline replay gate
     # (vla_frames/, vla_captures.jsonl), the server, the backend and the pilot.
     vla_saver = vla_srv = vla_backend = vla = vla_identity = None
+    # THE EPISODE IN THE BAG (--bag-observations on, 2026-11-28): the
+    # manifest frames' and the observations' publishers on the MAVROS
+    # link's node (mavros_link.ManifestFramePublisher, ObservationPublisher)
+    # and what became of them (metrics.json `bag_observations`).
+    bag_manifest = bag_obs = None
+    bag_rec: dict = {"enabled": getattr(args, "bag_observations", "off") == "on",
+                     "why": None}
     vla_warmup: dict | None = None
     vla_rec: dict = {}
     # vla_captures.jsonl: written with the records, else on the way out (a
@@ -7457,6 +7536,27 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
             # The VLA server's host (its hello) into the link's own hil
             # evidence, as the ROS rail records a VLA node's (note_vla_host).
             note_vla_host(link, vla_rec.get("vla_host"))
+        if bag_rec["enabled"]:
+            # THE EPISODE IN THE BAG (--bag-observations on; mavros_link
+            # module docstring): the manifest frames, and with the VLA
+            # pilot each request's observation, on the link's ROS 2 node
+            # for the recorder deploy/orin/run_pas_perception.sh starts
+            # (BAG=1). Built before the pre-arm step, so the warm-up's
+            # requests are published too. A link without them, or one that
+            # refuses, is recorded and the run flies without them.
+            try:
+                bag_manifest = link.manifest_publisher(
+                    policy_hash=policy.policy_hash, seed=args.seed,
+                    episode_id=rec.episode_id)
+                if vla_on and vla_frames is not None:
+                    from guardrail.aerialvla_codec import FRONT_SOURCES
+                    bag_obs = link.observation_publisher(
+                        front_frame_id=FRONT_SOURCES[args.vla_front_source]["camera"],
+                        down_frame_id="VLADown")
+                    vla_frames.sink = bag_obs.put
+            except Exception as exc:                              # noqa: BLE001
+                bag_rec["why"] = f"{type(exc).__name__}: {exc}"
+                print(f"[bag]    *** the episode's topics are not published: {bag_rec['why']}")
         ap_fence = backstop = None
         pre_arm: dict = {}
         # The detector's first inference (wait_for_detector): waited for in the
@@ -7565,14 +7665,48 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
                     if not vla_warmup["pass"]:
                         raise PreArmRefused("warmup_refused", f"not arming: {vla_warmup['why']}")
 
+        def on_arm_request() -> None:
+            """THE START FRAME BEFORE THE ARM REQUEST on this rail
+            (2026-11-28; sitl/ros2_shield_node.py's rule): MavrosLink.
+            bring_up calls this once, after GUIDED and before its first arm
+            request. The manifest's start frame goes out here, with the
+            pilot's identity as the end frame will compute it (the VLA's
+            hello: vla_manifest_model; the no-VLA id otherwise) and the
+            autopilot's SIM_SPEEDUP read in the bring-up, so everything the
+            arm causes lies after it in the bag. Never raises."""
+            if bag_manifest is None:
+                return
+            try:
+                if vla_on:
+                    mm = vla_manifest_model(VM, vla_identity, vla_rec)
+                    identity = (mm["model_id"], mm.get("reported_digest"))
+                else:
+                    identity = (NO_VLA, None)
+            except Exception as exc:                              # noqa: BLE001
+                identity = None
+                bag_rec["identity_why"] = f"{type(exc).__name__}: {exc}"
+            r = bag_manifest.start(identity, getattr(link, "sim_speedup", None)) or {}
+            print(f"[bag]    manifest start frame before the arm request: "
+                  + ("published" if r.get("published") else f"NOT published ({r.get('why')})")
+                  + ("" if r.get("acked") is None else
+                     f", acknowledged {r.get('acked')}")
+                  + f", {r.get('subscribers')} subscriber(s)")
+
         print(f"[link]   {link.name}: bring-up to {args.cruise_alt} m")
         stage = "the take-off"
         live.beat(detail=f"EKF, arming and take-off to {args.cruise_alt:g} m")  # memory only
-        try:
-            if "before_arm" in inspect.signature(link.bring_up).parameters:
-                link.bring_up(args.cruise_alt, before_arm=before_arm)
+        bring_up_kw: dict = {}
+        bring_up_params = inspect.signature(link.bring_up).parameters
+        if "before_arm" in bring_up_params:
+            bring_up_kw["before_arm"] = before_arm
+        if bag_manifest is not None:
+            if "on_arm_request" in bring_up_params:
+                bring_up_kw["on_arm_request"] = on_arm_request
             else:
-                link.bring_up(args.cruise_alt)
+                bag_rec["why"] = (f"the {link.name} link's bring_up has no arm-request "
+                                  f"step: no start frame before the arm")
+        try:
+            link.bring_up(args.cruise_alt, **bring_up_kw)
         except PreArmRefused as exc:
             # REFUSED IN THE PRE-ARM STEP, DISARMED (the VLA's warm-up gate):
             # nothing was armed. On record as the city rail records it
@@ -7584,7 +7718,8 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
                                  policy_source=policy_source, scene_path=scene_path,
                                  sim_cfg=sim_cfg, link=link, backend=vla_backend, srv=vla_srv,
                                  identity=vla_identity, vla_rec=vla_rec, warmup=vla_warmup,
-                                 frames=vla_frames, saver=vla_saver, clock_record=clock_record)
+                                 frames=vla_frames, saver=vla_saver, clock_record=clock_record,
+                                 bag_topics=(bag_manifest, bag_obs, bag_rec))
             vla_captures_written = True
             return EXIT_REFUSED
         # Armed and at altitude: from here on no way out of run() skips a
@@ -9455,6 +9590,12 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
             manifest = build_manifest(**common, topology=cls["stamp"])
         metrics["manifest_refusal"] = refusal
         metrics["topology"] = manifest["topology"]
+        if bag_rec["enabled"]:
+            # THE EPISODE IN THE BAG: the observations published out and
+            # counted, then the end frame with the dict manifest.json is
+            # written from (bag_topic_records).
+            metrics.update(bag_topic_records(bag_manifest, bag_obs, bag_rec,
+                                             manifest=manifest, frames=vla_frames))
         (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         write_stack_record(out, manifest, ev, scene_path)
@@ -9806,6 +9947,9 @@ def run(args, *, link=None, camera=None, grounder=None, obs=None,
                  True),
                 ("camera", (camera.stop if camera is not None and hasattr(camera, "stop")
                             else None), False),
+                # The observations' thread, before the link's node goes
+                # (idempotent: the records closed it on a normal end).
+                ("bag topics", None if bag_obs is None else bag_obs.close, True),
                 ("link", (link.close if own_link and link is not None
                           and callable(getattr(link, "close", None)) else None), True),
                 ("sitl", None if sitl_proc is None else _stop_sitl, False),

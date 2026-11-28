@@ -151,6 +151,37 @@ services:
     environment: *companion-env
     volumes: *evidence-volumes
 
+  # The camera rail's rosbag2 recorder (2026-11-28, ARCH-22): the perception
+  # node runs natively on the Orin (deploy/orin/run_pas_perception.sh), and
+  # this records its observations, manifest frames and actions with MAVROS's
+  # state and raw MAVLink (entrypoint.sh, role record: PAS_BAG_TOPICS) into
+  # demo/out/<tag>/bag, MCAP (this image's rosbag2 storage plugin). Started
+  # and stopped by that script with BAG=1 (the default, hil.env's
+  # VLAGUARD_BAG):
+  #   docker compose --env-file deploy/topologies/hil.env \
+  #       -f deploy/compose/docker-compose.orin.yml run -d --rm \
+  #       --name vlaguard-bag-<tag> bag record --tag <tag>
+  #   docker stop -t 20 vlaguard-bag-<tag>
+  # The role is read from the mounted checkout's entrypoint.sh, so an image
+  # built before the role existed records too. It runs as the uid:gid the
+  # script exports (VLAGUARD_UID, VLAGUARD_GID: the caller's own), so bag/
+  # belongs to the user whose node wrote the run folder; ROS_HOME is /tmp
+  # (that user has no home in the image). `init` forwards docker stop's
+  # SIGTERM to rosbag2, which then closes the file and writes metadata.yaml.
+  bag:
+    image: ${VLAGUARD_IMAGE:?}
+    profiles: ["record"]
+    runtime: runc
+    network_mode: host
+    init: true
+    user: "${VLAGUARD_UID:-0}:${VLAGUARD_GID:-0}"
+    entrypoint: ["bash", "/opt/vlaguard/deploy/docker/entrypoint.sh"]
+    command: ["record"]
+    environment:
+      <<: *companion-env
+      ROS_HOME: /tmp/ros
+    volumes: *companion-volumes
+
   profile:
     image: ${VLAGUARD_IMAGE:?}
     profiles: ["tools"]

@@ -36,6 +36,7 @@ never PASS.
 import ast
 import collections
 import glob
+import hashlib
 import json
 import math
 import os
@@ -828,6 +829,242 @@ def test_mavros_gets_a_position_target_in_enu_and_record_copies_off_the_grant_ch
     assert sp.yaw_rate == -0.2 and (sp.coordinate_frame, sp.type_mask) == (1, 1479)
     assert node.pubs[ml.TOPIC_SAFE_ACTION].msgs[-1].data == [3.0, 1.0, 0.5, 0.2]
     assert node.pubs[ml.TOPIC_RAW_ACTION].msgs[-1].data == [4.0, 0.0, 0.5, 0.2]
+
+
+# --------------------------------------------------------------------------- #
+# THE EPISODE IN THE BAG (2026-11-28, ARCH-22; mavros_link module docstring):
+# the camera rail's observations and manifest frames for the recorder. Each
+# fails on be8f562: no ObservationPublisher, no ManifestFramePublisher, and
+# bring_up had no on_arm_request.
+# --------------------------------------------------------------------------- #
+
+class FakeCompressedImage:
+    def __init__(self):
+        self.header = SimpleNamespace(stamp=SimpleNamespace(sec=0, nanosec=0), frame_id="")
+        self.format, self.data = "", b""
+
+
+class FakeString:
+    def __init__(self, data=""):
+        self.data = data
+
+
+class BagPub(FakePub):
+    """A publisher that records the thread each message was published on,
+    can be told to fail, and answers wait_for_all_acked (`acked`; None: the
+    method is absent, as on an rclpy without it)."""
+
+    def __init__(self, acked=True, fail=None):
+        super().__init__()
+        self.threads, self.fail, self.acks = [], fail, []
+        if acked is not None:
+            self.wait_for_all_acked = lambda timeout: (self.acks.append(
+                (timeout, len(self.msgs))), acked)[1]
+
+    def publish(self, m):
+        if self.fail is not None:
+            raise self.fail
+        import threading
+        self.threads.append(threading.get_ident())
+        super().publish(m)
+
+
+class BagNode(FakeNode):
+    """FakeNode with the graph query and publishers as BagPub; `subscribers`
+    is what count_subscribers answers."""
+
+    def __init__(self, subscribers=1, acked=True, fail_topics=(), refuse=()):
+        super().__init__()
+        self.subscribers, self.acked = subscribers, acked
+        self.fail_topics, self.refuse, self.pub_qos = set(fail_topics), set(refuse), {}
+
+    def create_publisher(self, typ, topic, qos):
+        if topic in self.refuse:
+            raise RuntimeError(f"Failed to create publisher for {topic}: not permitted")
+        self.pubs[topic] = BagPub(self.acked, RuntimeError("publish failed")
+                                  if topic in self.fail_topics else None)
+        self.pub_qos[topic] = qos
+        return self.pubs[topic]
+
+    def count_subscribers(self, topic):
+        return self.subscribers
+
+
+BAG_MSGS = SimpleNamespace(**vars(FAKE_MSGS), CompressedImage=FakeCompressedImage,
+                           String=FakeString, qos_observation="qos_observation",
+                           qos_latched="qos_latched", duration=lambda s: ("duration", s))
+
+
+def test_mavros_bring_up_publishes_nothing_of_the_bag_unless_asked():
+    """A plain MavrosLink creates no observation or manifest publisher: the
+    record copies and the setpoint are its only topics, as before."""
+    link, node = _mavros()
+    assert not set(node.pubs) & set(ml.OBSERVATION_TOPICS + ("/guardrail/manifest",))
+    assert ml.OBSERVATION_TOPICS == ("/vla/observation/front", "/vla/observation/down",
+                                     "/vla/observation/meta")
+    from guardrail.episode_bag import OBSERVATION_TOPICS
+    assert ml.OBSERVATION_TOPICS == OBSERVATION_TOPICS, "the trim's topic class differs"
+
+
+def test_mavros_bring_up_calls_on_arm_request_once_before_the_first_arm_request():
+    """MavrosLink.bring_up(on_arm_request=...): called once, after GUIDED was
+    accepted and before the first CommandBool - also when the first arm is
+    refused and asked again - so the manifest's start frame lies before
+    everything the arm causes (THE START FRAME BEFORE THE ARM REQUEST, as
+    sitl/ros2_shield_node.py)."""
+    node = FakeNode()
+    link = ml.MavrosLink(node=node, rclpy=FAKE_RCLPY, msgs=FAKE_MSGS, clock=Clock(0.05))
+    order: list = []
+    st = lambda **k: node.subs["/mavros/state"](SimpleNamespace(
+        **{"connected": True, "armed": False, "mode": "STABILIZE", **k}))
+    st()
+    node.subs["/mavros/global_position/global"](
+        SimpleNamespace(latitude=35.6895, longitude=139.6917, altitude=40.0))
+    node.subs["/mavros/global_position/rel_alt"](SimpleNamespace(data=0.0))
+
+    def set_mode(req):
+        order.append(("mode", req.custom_mode))
+        st(mode=req.custom_mode)
+        return SimpleNamespace(mode_sent=True)
+    answers = [False, True]
+
+    def arm(req):
+        ok = answers.pop(0)
+        order.append(("arm", ok))
+        if ok:
+            st(mode="GUIDED", armed=True)
+        return SimpleNamespace(success=ok)
+
+    def takeoff(req):
+        order.append("takeoff")
+        node.subs["/mavros/global_position/rel_alt"](SimpleNamespace(data=req.altitude))
+        return SimpleNamespace(success=True)
+    node.clients["/mavros/set_mode"].response = set_mode
+    node.clients["/mavros/cmd/arming"].response = arm
+    node.clients["/mavros/cmd/takeoff"].response = takeoff
+    link.bring_up(10.0, timeout=30.0, before_arm=lambda: order.append("before_arm"),
+                  on_arm_request=lambda: order.append(("on_arm_request", link.snap.armed)))
+    assert order == ["before_arm", ("mode", "GUIDED"), ("on_arm_request", False),
+                     ("arm", False), ("arm", True), "takeoff"], order
+
+
+def test_the_observations_are_the_exact_bytes_sent_published_off_the_loop_thread():
+    """ObservationPublisher (VLAFrames' sink): each committed request's front
+    and down JPEG bytes, unchanged, as CompressedImage (format jpeg, stamp
+    the capture time, the camera's frame id), and its commit record as JSON
+    on /vla/observation/meta - published by a thread of its own; a queue
+    that is full drops and counts, a publish that fails is counted, and
+    nothing is raised into the caller."""
+    import threading
+    import vla_mission as VM
+    from guardrail.vla_link import Capture, Pose
+    node = BagNode()
+    pub = ml.ObservationPublisher(node, BAG_MSGS, front_frame_id="FrontCamera")
+    assert set(node.pubs) == set(ml.OBSERVATION_TOPICS)
+    assert node.pub_qos[ml.TOPIC_OBS_FRONT] == "qos_observation"
+    frames = VM.VLAFrames(obs=None, sink=pub.put)
+    front, down = b"\xff\xd8front" + bytes(range(200)) + b"\xff\xd9", b"\xff\xd8down\xff\xd9"
+    cap = Capture(1_795_000_000.25, Pose(1.0, 2.0, 30.0, 0.5), front, down)
+    frames.commit(cap, None, 7, warmup=True)
+    st = pub.close()
+    assert st["put"] == st["published"] == 1 and st["dropped"] == st["errors"] == 0, st
+    f = node.pubs[ml.TOPIC_OBS_FRONT].msgs
+    d = node.pubs[ml.TOPIC_OBS_DOWN].msgs
+    m = node.pubs[ml.TOPIC_OBS_META].msgs
+    assert len(f) == len(d) == len(m) == 1
+    assert bytes(f[0].data) == front and bytes(d[0].data) == down
+    assert f[0].format == "jpeg" and f[0].header.frame_id == "FrontCamera" \
+        and d[0].header.frame_id == "VLADown"
+    assert (f[0].header.stamp.sec, f[0].header.stamp.nanosec) == (1_795_000_000, 250_000_000)
+    meta = json.loads(m[0].data)
+    assert meta == json.loads(json.dumps(frames.log[-1])), (meta, frames.log[-1])
+    assert meta["seq"] == 7 and meta["warmup"] is True
+    assert meta["front_jpg_sha256"] == hashlib.sha256(front).hexdigest()
+    assert node.pubs[ml.TOPIC_OBS_FRONT].threads[0] != threading.get_ident(), \
+        "published on the caller's (the loop's) thread"
+    # a full queue drops and counts, never waits
+    node2 = BagNode()
+    gate = threading.Event()
+    slow = ml.ObservationPublisher(node2, BAG_MSGS, max_queue=2)
+    real = slow._publish
+    slow._publish = lambda *a: (gate.wait(10), real(*a))
+    for k in range(5):
+        slow.put(front, down, {"seq": k})
+    gate.set()
+    st = slow.close()
+    assert st["put"] == 5 and st["dropped"] >= 2 and \
+        st["published"] + st["dropped"] == 5 and st["errors"] == 0, st
+    # a publish that fails is counted; put never raises
+    node3 = BagNode(fail_topics=(ml.TOPIC_OBS_FRONT,))
+    bad = ml.ObservationPublisher(node3, BAG_MSGS)
+    bad.put(front, down, {"seq": 1})
+    st = bad.close()
+    assert st["errors"] == 1 and st["published"] == 0 and "publish failed" in st["last_error"]
+    # publishers the graph refused: recorded, every request dropped
+    node4 = BagNode(refuse=(ml.TOPIC_OBS_DOWN,))
+    refused = ml.ObservationPublisher(node4, BAG_MSGS)
+    refused.put(front, down, {"seq": 1})
+    st = refused.close()
+    assert "not permitted" in st["refused"] and st["dropped"] == 1 and st["published"] == 0
+    # a sink that raises is counted by the frame store, never raised
+    frames = VM.VLAFrames(obs=None, sink=lambda *a: 1 / 0)
+    frames.commit(cap, None, 8)
+    assert frames.counts["sink_errors"] == 1 and frames.counts["committed"] == 1
+
+
+def test_the_camera_rails_manifest_frames_are_the_shield_nodes():
+    """ManifestFramePublisher: latched on /guardrail/manifest; the start
+    frame (from on_arm_request) with the launch's three fields and the
+    three read then - the pilot's identity, the autopilot's SIM_SPEEDUP,
+    the launch's VLAGUARD_TOPOLOGY, declared - then the recorder's
+    acknowledgement waited for; once per episode; where a bag is recorded,
+    a bounded wait for a subscriber, recorded; the end frame the six
+    fields of manifest.json; a refused publisher recorded, never raised."""
+    from guardrail.manifest import MANIFEST_FIELDS, code_revision, resolve_vla_hash
+    node = BagNode(subscribers=1)
+    env = {"VLAGUARD_TOPOLOGY": "hil", "VLAGUARD_BAG": "1"}
+    mp = ml.ManifestFramePublisher(node, BAG_MSGS, policy_hash="sha256:" + "a" * 64, seed=41,
+                                   episode_id="ep-7", clock=Clock(0.01), environ=env)
+    assert node.pub_qos["/guardrail/manifest"] == "qos_latched" and mp.bag is True
+    ident = ("aerialvla-lora/aero_vla@196f2f32", "ab" * 32)
+    rec = mp.start(ident, 1.0)
+    assert mp.start(ident, 1.0) is rec, "a second start frame"
+    pub = node.pubs["/guardrail/manifest"]
+    assert len(pub.msgs) == 1
+    start = json.loads(pub.msgs[0].data)
+    assert start["phase"] == "start" and start["episode_id"] == "ep-7"
+    assert start["manifest"] == {
+        "code_revision": code_revision(),
+        "vla_model_hash": resolve_vla_hash(ident[0], None, ident[1])[0],
+        "policy_hash": "sha256:" + "a" * 64, "random_seed": 41, "sim_speedup": 1.0,
+        "topology": "hil"}, start
+    assert list(start["declared"]) == ["topology"] and start["not_known_yet"] == {}
+    assert rec["published"] and rec["at"] == "arm_request" and rec["acked"] is True, rec
+    assert pub.acks == [(("duration", ml.MANIFEST_ACK_WAIT_S), 1)], pub.acks
+    assert rec["subscriber_wait"]["bag"] is True and rec["subscribers"] == 1, rec
+    man = dict(zip(MANIFEST_FIELDS, ("r", "m@sha256:" + "ab" * 32, "p", 41, 1.0, "hil")))
+    mp.end(man)
+    end = json.loads(pub.msgs[-1].data)
+    assert end["phase"] == "end" and end["manifest"] == man
+    s = mp.summary()
+    assert s["start"]["published"] and s["end"]["published"] and s["refused"] is None, s
+    # no subscriber: the bounded wait, recorded; the frame goes out all the same
+    node = BagNode(subscribers=0)
+    mp = ml.ManifestFramePublisher(node, BAG_MSGS, policy_hash=None, seed=1,
+                                   clock=Clock(0.5), environ={"BAG": "1"},
+                                   rclpy=SimpleNamespace(spin_once=lambda *a, **k: None))
+    rec = mp.start(None, None)
+    w = rec["subscriber_wait"]
+    assert w["subscribers"] == 0 and w["waited_s"] >= ml.MANIFEST_SUBSCRIBER_WAIT_S, w
+    assert rec["published"] and set(rec["not_known_yet"]) == {
+        "vla_model_hash", "sim_speedup", "topology"}, rec
+    # never asked to arm: the summary says so; a refused publisher is recorded
+    node = BagNode(refuse=("/guardrail/manifest",))
+    mp = ml.ManifestFramePublisher(node, BAG_MSGS, policy_hash="p", seed=1, environ={})
+    mp.end(man)
+    s = mp.summary()
+    assert "not permitted" in s["refused"] and s["end"]["published"] is False
+    assert "never asked to arm" in s["start"]["why"], s
 
 
 def test_the_record_copies_never_feed_the_ros2_shield_chain():

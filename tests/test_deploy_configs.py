@@ -576,8 +576,8 @@ def test_the_orin_file_serves_hil_and_flight_and_only_flight_maps_a_device():
 
 def test_every_companion_service_runs_a_role_the_entrypoint_knows():
     roles = entrypoint_roles()
-    assert roles == {"router", "mavros", "mission", "profile", "facts", "vla-table",
-                     "versions", "shell"}, roles
+    assert roles == {"router", "mavros", "mission", "record", "profile", "facts",
+                     "vla-table", "versions", "shell"}, roles
     for name, p in compose_files().items():
         doc = load_compose(p)
         for svc_name, svc in companion_services(doc).items():
@@ -787,6 +787,143 @@ def test_both_recorders_take_the_manifest_frame_transient_local():
     at = bag.index("--qos-profile-overrides-path")
     assert bag[at + 1] == f"{ROOT.as_posix()}/sitl/bag_qos_overrides.yaml", bag
     assert bag[at + 2:] == _topics(mine) and "--custom-data" not in bag, bag
+
+
+def _pas_bag_topics() -> list[str]:
+    text = ENTRYPOINT.read_text(encoding="utf-8")
+    return _topics(text.split("PAS_BAG_TOPICS=(", 1)[1].split(")", 1)[0])
+
+
+def test_the_camera_rails_recorder_records_its_observations_and_state():
+    """ARCH-22 (2026-11-28): the camera rail (the perception node on the Orin,
+    deploy/orin/run_pas_perception.sh) had no recorder, so no bag held an
+    image. The entrypoint's record role records PAS_BAG_TOPICS: the
+    manifest frames first, the VLA's observations (the node's publisher's
+    and the trim's topic names), the node's action copies and setpoints,
+    every MAVROS sensor and mode topic the KPI rail records plus the FCU
+    clock and the RC channels, and the raw MAVLink both ways - into
+    demo/out/<tag>/bag (MCAP) with the latched topics subscribed
+    transient_local; nothing is created by a dry run, and a bad tag or
+    argument is refused. Fails on be8f562: no record role."""
+    sys.path.insert(0, str(ROOT / "demo" / "pas_ardupilot"))
+    import mavros_link as ml
+    from guardrail.episode_bag import EPISODE_TOPICS, OBSERVATION_TOPICS
+    from guardrail.manifest import MANIFEST_TOPIC
+    mine = _pas_bag_topics()
+    kpi = _topics(ENTRYPOINT.read_text(encoding="utf-8").split("BAG_TOPICS=(", 1)[1]
+                  .split(")", 1)[0])
+    assert mine[0] == MANIFEST_TOPIC and len(set(mine)) == len(mine), mine
+    assert set(ml.OBSERVATION_TOPICS) == set(OBSERVATION_TOPICS) <= set(mine), mine
+    assert {ml.TOPIC_RAW_ACTION, ml.TOPIC_SAFE_ACTION, ml.TOPIC_SETPOINT,
+            ml.TOPIC_ADAPTER_SETPOINT, ml.TOPIC_RC_OVERRIDE} <= set(mine), mine
+    assert {t for t in kpi if t.startswith(("/mavros/", "/uas1/"))} <= set(mine), \
+        sorted({t for t in kpi if t.startswith(("/mavros/", "/uas1/"))} - set(mine))
+    assert {"/mavros/time_reference", "/mavros/rc/in", "/mavros/rc/out"} <= set(mine)
+    assert {"/pas/safe_action_4d", "/pas/raw_action_4d", "/mavros/rc/override"} <= \
+        set(EPISODE_TOPICS), "the trim does not know the camera rail's actions"
+    # only latched topics are overridden: the observations stay volatile
+    qos = yaml.safe_load((ROOT / "sitl" / "bag_qos_overrides.yaml").read_text(encoding="utf-8"))
+    assert MANIFEST_TOPIC in qos and not set(OBSERVATION_TOPICS) & set(qos), qos
+    if not find_bash():
+        return SKIP
+    tag = f"recdry_{os.getpid()}"
+    r = dry_run(ENTRYPOINT, ["record", "--tag", tag], _env_for("hil"))
+    assert r.returncode == 0, r.stderr
+    argv = printed(r)
+    root = ROOT.as_posix()
+    assert argv[:7] == ["ros2", "bag", "record", "-s", "mcap", "-o",
+                        f"{root}/demo/out/{tag}/bag"], argv
+    at = argv.index("--qos-profile-overrides-path")
+    assert argv[at + 1] == f"{root}/sitl/bag_qos_overrides.yaml" and argv[at + 2:] == mine
+    assert not (ROOT / "demo" / "out" / tag).exists(), "a dry run created the run folder"
+    for bad in (["record"], ["record", "--tag", "../x"], ["record", "--tag", "a/b"],
+                ["record", "--tag", "t", "--shield", "on"]):
+        r = dry_run(ENTRYPOINT, bad, _env_for("hil"))
+        assert r.returncode == 64 and "EXEC:" not in r.stdout, (bad, r.returncode, r.stderr)
+
+
+def test_the_bag_service_records_as_the_caller_on_the_host_graph():
+    """docker-compose.orin.yml's `bag` (2026-11-28): the record role in the
+    companion image, only when asked (profile record), runc, on the host's
+    network beside MAVROS, the companion's environment and volumes (the
+    checkout read-only, demo/out writable), as the uid:gid the launcher
+    exports (so bag/ is the node's user's), ROS_HOME in /tmp, an init that
+    forwards docker stop's SIGTERM, and the role read from the mounted
+    checkout's entrypoint.sh (no image rebuild for it)."""
+    doc = load_compose(COMPOSE_DIR / "docker-compose.orin.yml")
+    s = doc["services"]["bag"]
+    assert s["profiles"] == ["record"] and s["runtime"] == "runc", s
+    assert s["network_mode"] == "host" and s["init"] is True and "pid" not in s, s
+    assert s["command"] == ["record"] and "depends_on" not in s, s
+    assert s["user"] == "${VLAGUARD_UID:-0}:${VLAGUARD_GID:-0}", s["user"]
+    assert s["entrypoint"] == ["bash", "/opt/vlaguard/deploy/docker/entrypoint.sh"], s
+    assert ENTRYPOINT == ROOT / "deploy" / "docker" / "entrypoint.sh"
+    assert s["volumes"] == doc["x-companion-volumes"], s["volumes"]
+    assert "../..:/opt/vlaguard:ro" in s["volumes"] and \
+        "../../demo/out:/opt/vlaguard/demo/out" in s["volumes"]
+    env = dict(s["environment"])
+    assert env.pop("ROS_HOME") == "/tmp/ros" and env == doc["x-companion-env"], env
+    for t in ("hil", "flight"):
+        e = read_env(t)
+        assert (e["VLAGUARD_UID"], e["VLAGUARD_GID"]) == ("0", "0"), t
+    run_script = RUN_PAS_PERCEPTION.read_text(encoding="utf-8")
+    assert 'VLAGUARD_UID="$(id -u)"' in run_script and 'VLAGUARD_GID="$(id -g)"' in run_script
+    assert "export VLAGUARD_UID VLAGUARD_GID" in run_script
+
+
+def test_the_perception_rail_hil_script_records_a_bag_around_the_node():
+    """deploy/orin/run_pas_perception.sh BAG (2026-11-28, ARCH-22): by
+    default hil.env's VLAGUARD_BAG (1), the caller's VLAGUARD_BAG or BAG
+    winning. With 1 the recorder starts first (compose service bag, record
+    --tag <TAG>, detached, named after the tag), the node publishes the
+    episode's topics (--bag-observations on) with VLAGUARD_TOPOLOGY and
+    VLAGUARD_BAG declared, then the recorder is stopped and the replay
+    bundle re-packed; the node is not exec'd, and any way out stops the
+    recorder (trap). With 0 the command is the one before this date and the
+    node is exec'd. A flag the script sets is refused."""
+    if not find_bash():
+        return SKIP
+    hil = read_env("hil")
+    assert hil["VLAGUARD_BAG"] == "1"
+    r = _pas_perception([], TAG="pas_hil_bag_t")
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    lines = [ln.split(":", 1)[0] for ln in r.stdout.splitlines() if not ln.startswith("ENV:")]
+    assert lines == ["BAG", "EXEC", "STOP", "THEN"], r.stdout
+    env = dict(ln[len("ENV: "):].split("=", 1) for ln in r.stdout.splitlines()
+               if ln.startswith("ENV: "))
+    assert (env["VLAGUARD_TOPOLOGY"], env["VLAGUARD_BAG"]) == ("hil", "1"), env
+    assert printed(r, "BAG") == [
+        "docker", "compose", "--env-file", "deploy/topologies/hil.env", "-f",
+        "deploy/compose/docker-compose.orin.yml", "run", "-d", "--rm", "--name",
+        "vlaguard-bag-pas_hil_bag_t", "bag", "record", "--tag", "pas_hil_bag_t"], r.stdout
+    assert printed(r, "STOP") == ["docker", "stop", "-t", "20", "vlaguard-bag-pas_hil_bag_t"]
+    assert printed(r, "THEN") == ["python", "-m", "guardrail.replay", "pack",
+                                  "demo/out/pas_hil_bag_t"]
+    argv = printed(r)
+    assert options(argv)["--bag-observations"] == "on", argv
+    reads = _node_reads(argv[2:])                  # the node's parser and checks take it
+    assert reads[:2] == ["vla", "follow"], reads
+    # 0: the command as before, exec'd; the caller's VLAGUARD_BAG, and BAG over it
+    for kw in ({"BAG": "0"}, {"VLAGUARD_BAG": "0"}, {"BAG": "0", "VLAGUARD_BAG": "1"}):
+        r = _pas_perception([], TAG="t", **kw)
+        assert r.returncode == 0 and [ln[:4] for ln in r.stdout.splitlines()
+                                      if not ln.startswith("ENV:")] == ["EXEC"], (kw, r.stdout)
+        assert "--bag-observations" not in printed(r), kw
+    r = _pas_perception([], TAG="t", BAG="1", VLAGUARD_BAG="0")
+    assert "BAG:" in r.stdout, "BAG did not win over VLAGUARD_BAG"
+    for bad_env in ({"BAG": "2"}, {"BAG": "yes"}):
+        r = _pas_perception([], TAG="t", **bad_env)
+        assert r.returncode == 64 and "EXEC:" not in r.stdout, (bad_env, r.stderr)
+    for bad in ("--bag-observations", "--bag"):
+        r = _pas_perception([bad, "off"])
+        assert r.returncode == 64 and "BAG=1" in r.stderr, (bad, r.stderr)
+    text = RUN_PAS_PERCEPTION.read_text(encoding="utf-8")
+    body = text.split('rm -f "demo/out/$TAG/metrics.json"', 1)[1]
+    assert body.count("exec python") == 1 and \
+        body.index('if [ "$BAG" != "1" ]') < body.index("exec python") < \
+        body.index("trap stop_bag EXIT"), "the node is exec'd with a recorder running"
+    assert body.index("stop_bag\n") < body.index('"${pack_cmd[@]}"'), \
+        "the bundle is re-packed before the recorder closed the bag"
 
 
 def test_nothing_starts_a_second_vla_stub():
@@ -2585,7 +2722,8 @@ def _pas_perception(args: list[str], cwd: str | None = None, script: Path | None
             if k not in ("VLAGUARD_DRY_RUN", "G1_VERDICT", "TAG", "BUNDLE", "VLA_PORT",
                          "FRONT_CAPTURE_INTERVAL_S", "SECONDS_", "FAMILY", "VLA_FEED",
                          "STRESS", "PREFIX", "AB_PAIR", "CAMPAIGN", "N_PAIRS", "ARMS",
-                         "SEED", "PAUSE_S", "AA", "OPENVLA_DIR")}
+                         "SEED", "PAUSE_S", "AA", "OPENVLA_DIR", "BAG", "VLAGUARD_BAG",
+                         "VLAGUARD_TOPOLOGY", "VLAGUARD_UID", "VLAGUARD_GID")}
     full.update({"VLAGUARD_DRY_RUN": "1", "G1_VERDICT": g1.as_posix()})
     for k, v in env.items():
         if v is None:
@@ -2773,7 +2911,13 @@ def test_the_family_switch_leaves_aiotvla_as_it_flew_and_gives_each_family_its_o
     after = ["--tag", "pin_tag", "--max-s", "420", "--pilot", "vla", "--mission", "follow",
              "--vla-server", "127.0.0.1:8791"]
     assert argv[:9] == fixed and argv[10:20] == after, argv
-    assert argv[20:] == _PAS_AIOT_OPTIONS, f"the default option set changed: {argv[20:]}"
+    # hil.env's VLAGUARD_BAG=1 since 2026-11-28 (ARCH-22): the recorder's
+    # topics are published (--bag-observations on); BAG=0 is the command the
+    # script passed at afd040c, word for word
+    assert argv[20:] == _PAS_AIOT_OPTIONS + ["--bag-observations", "on"],         f"the default option set changed: {argv[20:]}"
+    unbagged = printed(_pas_perception([], TAG="pin_tag", BAG="0"))
+    assert unbagged[20:] == _PAS_AIOT_OPTIONS and unbagged[:9] == argv[:9] and \
+        unbagged[10:20] == argv[10:20], unbagged
     named = printed(_pas_perception([], TAG="pin_tag", FAMILY="aiotvla"))
     assert named[10:] == argv[10:], "FAMILY=aiotvla is not the default"
     # the default run folder keeps its name, a stressor's too

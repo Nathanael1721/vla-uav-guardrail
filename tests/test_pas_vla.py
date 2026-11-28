@@ -92,6 +92,14 @@ WHAT IS BEING CLAIMED (to-do VLA-03 and VLA-07, wave V2b, 2026-10-23)
     100 ms) and says which clock and that capture time is arrival time.
     Shown failing first: against 0df7ee8 none of the fields existed.
 
+13. THE EPISODE IN THE BAG (2026-11-28; ARCH-22): with --link mavros
+    --bag-observations on the manifest's start frame goes out after GUIDED
+    and before the arm request with all six fields, the end frame is
+    manifest.json, and every request sent is published as its exact bytes
+    and record (published equal to committed, none dropped); a run refused
+    before arming publishes the end frame alone. Against be8f562 the flag
+    did not exist.
+
 Shown failing first: against 5b00e6b (the tree before this change) every
 test below failed (0/16 of the first version of this file) - the parser
 had no --pilot, the robot config no VLA camera, vla_mission no hud_lines or
@@ -901,6 +909,168 @@ def test_the_warm_up_refuses_a_server_that_refuses_and_nothing_is_armed():
     assert rec["status"] == "failed" and "refused" in (rec.get("detail") or ""), rec
     fr = BD.flight_record(ROOT, r.run)
     assert fr is not None and fr["end_reason"] == "warmup_refused", fr
+
+
+# --------------------------------------------------------------------------- #
+# THE EPISODE IN THE BAG (--bag-observations on, 2026-11-28; ARCH-22): the
+# camera rail's manifest frames around the arm and each observation sent.
+# Each fails on be8f562: no --bag-observations, no frames, no observations.
+# --------------------------------------------------------------------------- #
+
+class BagMavrosLink(VLALink):
+    """VLALink behind a live-looking MAVROS 2: the bag's publishers run on
+    its stand-in node (mavros_link.ObservationPublisher and
+    ManifestFramePublisher on tests/test_pas_ardupilot.BagNode), and its
+    bring_up has the arm-request step MavrosLink.bring_up has. `order`
+    says what the recorder had by GUIDED, the arm request and the arm."""
+    name = "mavros"
+
+    def __init__(self, clock, anchor, on_arm=None, **kw):
+        super().__init__(clock, anchor, on_arm=on_arm, **kw)
+        self.node = T.BagNode()
+        self.order: list = []
+        self.arm_requests = 0
+
+    def manifest_publisher(self, **kw):
+        import mavros_link as ml
+        return ml.ManifestFramePublisher(
+            self.node, T.BAG_MSGS, clock=self.clock,
+            rclpy=SimpleNamespace(spin_once=lambda *a, **k: self.clock.sleep(0.1)), **kw)
+
+    def observation_publisher(self, **kw):
+        import mavros_link as ml
+        return ml.ObservationPublisher(self.node, T.BAG_MSGS, **kw)
+
+    def phases(self) -> list:
+        pub = self.node.pubs.get("/guardrail/manifest")
+        return [json.loads(m.data)["phase"] for m in (pub.msgs if pub else [])]
+
+    def bring_up(self, alt, before_arm=None, on_arm_request=None):
+        self.snap.armed = False
+        self.pump()
+        if before_arm is not None:
+            self.armed_in_before_arm = self.snap.armed
+            before_arm()
+        self.requests_at_arm = None if self.on_arm is None else self.on_arm()
+        self._mode("GUIDED")
+        self.order.append(("guided", self.phases()))
+        if on_arm_request is not None:
+            on_arm_request()
+            self.order.append(("arm_request", self.snap.armed, self.phases()))
+        self.arm_requests += 1
+        self.snap.armed = True
+        self.order.append(("armed", self.phases()))
+        self.pump()
+
+    def evidence(self):
+        return {"link": "mavros", "heartbeat": True, "is_ardupilot": True,
+                "topology_evidence": T._ev()["topology_evidence"]}
+
+
+class SinkFrames(FakeVLAFrames):
+    """FakeVLAFrames that, as vla_mission.VLAFrames does, logs each sent
+    capture's digests and capture time and hands its bytes and record to
+    its `sink` (the run sets ObservationPublisher.put there)."""
+    sink = None
+
+    @property
+    def counts(self):
+        return {"committed": len(self.log)}
+
+    def commit(self, capture, hint=None, seq=None, **extra):
+        super().commit(capture, hint, seq, t_capture=capture.t_capture,
+                       front_jpg_sha256=hashlib.sha256(capture.front_jpg).hexdigest(),
+                       down_jpg_sha256=hashlib.sha256(capture.down_jpg).hexdigest(), **extra)
+        if self.sink is not None:
+            self.sink(capture.front_jpg, capture.down_jpg, dict(self.log[-1]))
+
+
+def _bag_env(fn):
+    """fn() with the launch's declarations the start frame reads set as
+    deploy/orin/run_pas_perception.sh exports them (hil, a bag recorded),
+    restored after."""
+    keys = ("VLAGUARD_TOPOLOGY", "VLAGUARD_BAG", "BAG", "VLAGUARD_SIM_SPEEDUP")
+    saved = {k: os.environ.pop(k, None) for k in keys}
+    os.environ.update({"VLAGUARD_TOPOLOGY": "hil", "VLAGUARD_BAG": "1"})
+    try:
+        return fn()
+    finally:
+        for k in keys:
+            os.environ.pop(k, None)
+            if saved[k] is not None:
+                os.environ[k] = saved[k]
+
+
+def test_a_bag_run_publishes_the_start_frame_before_the_arm_and_every_observation_sent():
+    """--link mavros --bag-observations on: the manifest start frame goes out
+    once, after GUIDED and before the arm request (on_arm_request), with all
+    six fields - the VLA's hello identity resolved as manifest.json resolves
+    it, the autopilot's SIM_SPEEDUP, the launch's declared topology - and
+    the end frame carries exactly manifest.json; every request sent (the
+    three warm-up requests disarmed, then the mission's) is published as
+    its exact JPEG bytes with its record, off the loop thread, published
+    equal to committed and none dropped; metrics.json says all of it."""
+    r = _bag_env(lambda: _vfly(_real(F.goto_responder(GOAL, 8.0)), link_cls=BagMavrosLink,
+                               frames_cls=SinkFrames,
+                               extra=("--link", "mavros", "--bag-observations", "on")))
+    assert r.rc == 0
+    assert r.link.order == [("guided", []), ("arm_request", False, ["start"]),
+                            ("armed", ["start"])], r.link.order
+    assert r.link.phases() == ["start", "end"]
+    pub = r.link.node.pubs["/guardrail/manifest"]
+    start, end = (json.loads(m.data) for m in pub.msgs)
+    man = _json(r.run, "manifest.json")
+    m = _json(r.run, "metrics.json")
+    assert end["manifest"] == man and end["episode_id"] == start["episode_id"] == \
+        m["episode_id"], (end, man)
+    assert start["manifest"] == {**man, "topology": "hil"}, (start["manifest"], man)
+    assert list(start["declared"]) == ["topology"] and start["not_known_yet"] == {}
+    mf = m["manifest_frames"]
+    assert mf["start"]["at"] == "arm_request" and mf["start"]["published"] and \
+        mf["start"]["acked"] is True and mf["end"]["published"], mf
+    assert mf["start"]["subscriber_wait"]["bag"] is True, mf["start"]
+    ot = m["observation_topics"]
+    n = len(r.frames.log)
+    assert n > 3 and ot["put"] == ot["published"] == ot["committed"] == n, ot
+    assert ot["dropped"] == ot["errors"] == 0 and ot["published_equals_committed"], ot
+    assert ot["frame_ids"] == {"front": "VLAFront", "down": "VLADown"}, ot
+    fronts = r.link.node.pubs["/vla/observation/front"]
+    metas = [json.loads(x.data) for x in r.link.node.pubs["/vla/observation/meta"].msgs]
+    assert [bytes(x.data) for x in fronts.msgs] == [JPG] * n
+    assert [x["seq"] for x in metas] == [x["seq"] for x in r.frames.log]
+    assert all(x["front_jpg_sha256"] == hashlib.sha256(JPG).hexdigest() for x in metas)
+    assert sum(1 for x in metas if x.get("warmup")) == 3
+    assert m["bag_observations"] == {"enabled": True, "why": None}, m["bag_observations"]
+
+
+def test_a_bag_run_refused_before_arming_publishes_the_end_frame_alone():
+    """The warm-up refused: no arm was asked for, so no start frame; the end
+    frame carries the refused run's manifest.json, the warm-up's three
+    observations are published, and metrics.json says why there is no start
+    frame. Without the flag nothing is published."""
+    r = _bag_env(lambda: _vfly(
+        _real(lambda req: F.error_reply(req, "inference failed: CUDA out of memory")),
+        link_cls=BagMavrosLink, frames_cls=SinkFrames,
+        extra=("--link", "mavros", "--bag-observations", "on")))
+    assert r.rc == pn.EXIT_REFUSED, r.rc
+    assert r.link.phases() == ["end"], r.link.phases()
+    end = json.loads(r.link.node.pubs["/guardrail/manifest"].msgs[0].data)
+    assert end["manifest"] == _json(r.run, "manifest.json")
+    m = _json(r.run, "metrics.json")
+    assert "never asked to arm" in m["manifest_frames"]["start"]["why"], m["manifest_frames"]
+    assert m["observation_topics"]["published"] == 3 == m["observation_topics"]["committed"]
+    r = _bag_env(lambda: _vfly(_real(F.goto_responder(GOAL, 8.0)), link_cls=BagMavrosLink,
+                               frames_cls=SinkFrames, max_s="3",
+                               extra=("--link", "mavros")))
+    assert r.rc == 0 and r.link.node.pubs == {}, sorted(r.link.node.pubs)
+    m = _json(r.run, "metrics.json")
+    assert "manifest_frames" not in m and "observation_topics" not in m
+    try:
+        pn.check_args(_args("--bag-observations", "on"))
+    except SystemExit as e:
+        assert "needs --link mavros" in str(e)
+    else:
+        raise AssertionError("--bag-observations on was taken without --link mavros")
 
 
 def test_a_slow_cold_first_answer_gets_its_own_timeout_and_the_warm_up_passes():

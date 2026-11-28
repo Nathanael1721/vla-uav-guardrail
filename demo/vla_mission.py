@@ -1586,7 +1586,15 @@ class VLAFrames:
     words, window); build_infer_fields appends the words to the object. No
     history reaching the window back (the first half second, a stalled
     loop): NO REQUEST this tick (counted no_speed). The log line and
-    stats() say the speed and the words."""
+    stats() say the speed and the words.
+
+    THE OBSERVATIONS IN THE BAG (`sink`, 2026-11-28; ARCH-22). A committed
+    request's front and down JPEG bytes and its log line are also handed to
+    `sink(front, down, rec)` when one is set - the perception rail's
+    mavros_link.ObservationPublisher.put, which queues them for
+    /vla/observation/* off the loop thread. The sink must not block; one
+    that raises is counted (`counts["sink_errors"]`), never raised into the
+    loop."""
 
     # prev_front: frames kept beyond dt + tol (s of arrival time)
     RING_MARGIN_S = 0.5
@@ -1595,10 +1603,12 @@ class VLAFrames:
                  saver: FrameSaver | None = None, clock: Callable[[], float] = time.time,
                  max_pair_dt_s: float = 0.25, max_log: int = 20000,
                  bottom_tile: "C.BottomTile | None" = None,
-                 speed_words: "C.SpeedWords | None" = None):
+                 speed_words: "C.SpeedWords | None" = None,
+                 sink: Callable[[bytes, bytes | None, dict], None] | None = None):
         self.obs = obs
         self.encode = encode or jpeg_from_msg
         self.saver = saver
+        self.sink = sink
         self.clock = clock
         self.max_pair_dt_s = float(max_pair_dt_s)
         self.tile = bottom_tile if bottom_tile is not None else C.BottomTile()
@@ -1770,6 +1780,13 @@ class VLAFrames:
                     **extra})
         self.counts["committed"] += 1
         self.log.append(rec)
+        if self.sink is not None:
+            # THE OBSERVATIONS IN THE BAG: the very bytes sent, queued for
+            # /vla/observation/* (class docstring); never raised into the loop
+            try:
+                self.sink(front, down, dict(rec))
+            except Exception:                                    # noqa: BLE001
+                self.counts["sink_errors"] += 1
 
     def stats(self) -> dict:
         """The counts, the sent captures' sizes and pairing, and how each

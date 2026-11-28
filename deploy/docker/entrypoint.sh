@@ -20,6 +20,15 @@
 #              bundle re-packed with the closed bag.
 #                mission [--shield on|off] [--dynamic] [args for the nodes ...]
 #              Refused in flight unless VLAGUARD_ALLOW_FLIGHT_MISSION=yes.
+#   record     (2026-11-28, ARCH-22) the camera rail's rosbag2 recorder alone:
+#              ros2 bag record of PAS_BAG_TOPICS into demo/out/<tag>/bag
+#              (MCAP; an older bag/ moved to _previous/ first), exec'd so a
+#              docker stop's SIGTERM reaches rosbag2, which then closes the
+#              file and writes metadata.yaml. The perception node runs
+#              natively beside it (deploy/orin/run_pas_perception.sh, BAG=1,
+#              compose service `bag`), publishing the VLA's observations and
+#              the manifest frames (--bag-observations on).
+#                record --tag <tag>
 #   profile    tools/profile_shield_tick.py profile --topology $VLAGUARD_TOPOLOGY
 #   facts      tools/profile_shield_tick.py facts
 #   vla-table  tools/vla_backend_table.py
@@ -79,6 +88,28 @@ BAG_TOPICS=(/guardrail/manifest /shield/csp /vla/prefix_csp
             /mavros/altitude /mavros/battery /mavros/home_position/home
             /camera/front/image_raw /camera/down/image_raw
             /uas1/mavlink_source /uas1/mavlink_sink)
+
+# The camera rail's topics (role record, 2026-11-28; ARCH-22): the perception
+# node's manifest frames (latched, subscribed transient_local through
+# sitl/bag_qos_overrides.yaml) and the VLA's observations - the exact JPEG
+# bytes of each request as sensor_msgs/CompressedImage and its record
+# (demo/pas_ardupilot/mavros_link.py ObservationPublisher) - its actions'
+# record copies (/pas/*), the setpoints MAVROS was sent (its own
+# PositionTarget, or the adapter's input), the LOITER hold's throttle,
+# MAVROS's sensor and mode topics as BAG_TOPICS names them plus the FCU
+# clock and the RC channels, and the raw MAVLink both ways.
+PAS_BAG_TOPICS=(/guardrail/manifest
+                /vla/observation/front /vla/observation/down /vla/observation/meta
+                /pas/raw_action_4d /pas/safe_action_4d /shield/setpoint
+                /mavros/setpoint_raw/local /mavros/setpoint_raw/target_local
+                /mavros/rc/override
+                /mavros/state /mavros/local_position/pose
+                /mavros/extended_state /mavros/statustext/recv
+                /mavros/local_position/velocity_local /mavros/imu/data
+                /mavros/global_position/global /mavros/global_position/rel_alt
+                /mavros/altitude /mavros/battery /mavros/home_position/home
+                /mavros/time_reference /mavros/rc/in /mavros/rc/out
+                /uas1/mavlink_source /uas1/mavlink_sink)
 
 die() { echo "vlaguard-entrypoint: $2" >&2; exit "$1"; }
 
@@ -169,7 +200,7 @@ if [ -n "${ROS_DISTRO:-}" ] && [ -f "/opt/ros/${ROS_DISTRO}/setup.bash" ]; then
   source "/opt/ros/${ROS_DISTRO}/setup.bash"
 elif [ "$DRY" != "1" ]; then
   case "$role" in
-    mavros|mission|shell)
+    mavros|mission|record|shell)
       die 64 "ROS 2 is not installed in this image (ROS_DISTRO='${ROS_DISTRO:-}')" ;;
   esac
 fi
@@ -281,6 +312,29 @@ case "$role" in
     "${pack[@]}" || echo "vlaguard-entrypoint: [replay] re-pack FAILED (see above)" >&2
     exit "$rc"
     ;;
+  record)
+    tag=""
+    while [ "$#" -gt 0 ]; do
+      case "$1" in
+        --tag) [ "$#" -ge 2 ] || die 64 "--tag needs the run folder's name"; tag="$2"; shift 2 ;;
+        *) die 64 "record takes --tag <tag> only, not '$1'" ;;
+      esac
+    done
+    case "$tag" in
+      ""|*/*|.*) die 64 "--tag '$tag' must be a plain directory name under demo/out" ;;
+    esac
+    out="$ROOT/demo/out/$tag"
+    bag=(ros2 bag record -s mcap -o "$out/bag"
+         --qos-profile-overrides-path "$ROOT/sitl/bag_qos_overrides.yaml" "${PAS_BAG_TOPICS[@]}")
+    if [ "$DRY" != "1" ]; then
+      mkdir -p "$out"
+      if [ -e "$out/bag" ]; then
+        mkdir -p "$out/_previous"
+        mv "$out/bag" "$out/_previous/bag-$(date -u +%Y%m%dT%H%M%SZ)"
+      fi
+    fi
+    run "${bag[@]}"
+    ;;
   profile)
     run "$PY" "$ROOT/tools/profile_shield_tick.py" profile --topology "$VLAGUARD_TOPOLOGY" "$@"
     ;;
@@ -294,6 +348,6 @@ case "$role" in
     run bash
     ;;
   *)
-    die 64 "unknown role '$role' (router, mavros, mission, profile, facts, vla-table, versions, shell)"
+    die 64 "unknown role '$role' (router, mavros, mission, record, profile, facts, vla-table, versions, shell)"
     ;;
 esac
