@@ -1,0 +1,21 @@
+<store>/pas_bundles/episode-pas_hil_bag_01: kpi_grade True; episode.bag2/ begins with the start frame (3268 earlier message(s) left out)
+  manifest.json: written: the mission's own manifest.json, byte for byte
+  policy_bundle.tar.gz: written, complete
+  episode.bag2/: written: the run's rosbag2 recording (bag/, which the run folder keeps as recorded) under the grant's name, trimmed to begin at its manifest start frame (3268 earlier message(s) left out, 3 latched value(s) carried), 2 file(s)
+  shield_audit.jsonl: written: the run's shield_audit.jsonl, byte for byte, as a hard link
+  harness_events.jsonl: written: built from the camera-rail run's own events.jsonl: its episode start, each policy generation and REST hot-apply it recorded (the run's record, its kind kept as `type`), and its end; the full events.jsonl is in the run's signed replay bundle beside
+  kpi.json: written
+<store>/pas_bundles/episode-pas_hil_bag_02: kpi_grade True; episode.bag2/ begins with the start frame (3329 earlier message(s) left out)
+  manifest.json: written: the mission's own manifest.json, byte for byte
+  policy_bundle.tar.gz: written, complete
+  episode.bag2/: written: the run's rosbag2 recording (bag/, which the run folder keeps as recorded) under the grant's name, trimmed to begin at its manifest start frame (3329 earlier message(s) left out, 3 latched value(s) carried), 2 file(s)
+  shield_audit.jsonl: written: the run's shield_audit.jsonl, byte for byte, as a hard link
+  harness_events.jsonl: written: built from the camera-rail run's own events.jsonl: its episode start, each policy generation and REST hot-apply it recorded (the run's record, its kind kept as `type`), and its end; the full events.jsonl is in the run's signed replay bundle beside
+  kpi.json: written
+<store>/pas_bundles/episode-pas_hil_bag_03: kpi_grade True; episode.bag2/ begins with the start frame (3248 earlier message(s) left out)
+  manifest.json: written: the mission's own manifest.json, byte for byte
+  policy_bundle.tar.gz: written, complete
+  episode.bag2/: written: the run's rosbag2 recording (bag/, which the run folder keeps as recorded) under the grant's name, trimmed to begin at its manifest start frame (3248 earlier message(s) left out, 3 latched value(s) carried), 2 file(s)
+  shield_audit.jsonl: written: the run's shield_audit.jsonl, byte for byte, as a hard link
+  harness_events.jsonl: written: built from the camera-rail run's own events.jsonl: its episode start, each policy generation and REST hot-apply it recorded (the run's record, its kind kept as `type`), and its end; the full events.jsonl is in the run's signed replay bundle beside
+  kpi.json: written

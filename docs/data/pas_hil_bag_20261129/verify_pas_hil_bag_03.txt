@@ -1,0 +1,6 @@
+OK: <store>/jetson_runs/pas_hil_bag_03/pas_hil_bag_03.replay.tar.gz
+  - rosbag topics with 0 messages: /mavros/altitude, /mavros/setpoint_raw/target_local
+OK from the bag: <store>/jetson_runs/pas_hil_bag_03/pas_hil_bag_03.replay.tar.gz
+  - bag read from the bundle with its signature verified
+  - camera rail: observations identical: 4793 of 4793 requests' records and images in the bag, 0 missing, 0 altered, 0 extra
+  - manifest frames in the bag identical: 12 field(s) equal, 0 differ, 0 not compared
