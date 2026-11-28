@@ -72,7 +72,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 # Wording rules
 # --------------------------------------------------------------------------- #
 
-# Hedges and filler (the user's style rule: assertive, direct, no apology).
+# Hedges and filler (the deck's style rule: assertive, direct, no apology).
 HEDGES = [r"we believe", r"i believe", r"we think", r"seems?\b", r"seemingly", r"somewhat",
           r"hopefully", r"we hope", r"perhaps", r"maybe", r"might\b", r"arguably", r"probably",
           r"fairly", r"quite", r"rather", r"kind of", r"sort of", r"a bit\b", r"basically",

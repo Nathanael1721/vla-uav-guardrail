@@ -3,7 +3,7 @@ Copy the tracked source into the fork's contrib/ntut-vla/, one direction only.
 
 Why this exists
 ---------------
-Our work is shared with Prof. Lai through `kuanting-vla-uav-guardrail`, a fork
+Our work is shared through `kuanting-vla-uav-guardrail`, a fork
 whose `contrib/ntut-vla/` subtree holds a copy of this repository's source. That
 copy used to be maintained by hand, and by 2026-08-20 it had drifted a long way:
 the last sync was commit fe0dc0f, and everything after it - the target-state
@@ -30,7 +30,7 @@ That is the whole point; a sync that only ever adds is how the drift started.
 What it does not do
 -------------------
 It does not `git add`, `git commit`, or `git push`. Publishing to a remote is a
-decision, and the fork's `origin` is the professor's repository. Review the diff
+decision, and the fork's `origin` is the reference implementation's repository. Review the diff
 in the fork and commit there yourself.
 
 Usage:
@@ -96,7 +96,7 @@ def existing_files() -> set[str]:
 
 # Paths under contrib/ntut-vla/ that are AUTHORED IN THE FORK and must survive
 # a sync. The mirror is generated, but the directory it writes into is not
-# purely generated - these were written there, for Prof. Lai, and never existed
+# purely generated - these were written there, for the fork, and never existed
 # in this repository.
 #
 # Without this the prune below treated them as drift and deleted them: the

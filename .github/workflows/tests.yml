@@ -688,10 +688,9 @@
 # the job's is the only one in this file (nightly.yml has its own, 300).
 # The requirements are pinned
 # (shapely, numpy by interpreter) since the same day. The nightly profile is
-# defined in .github/workflows/nightly.yml, not here, and has not run: GitHub
-# schedules only the default branch's workflows, which is `main` on GitHub,
-# while this file, nightly.yml and every push are on `master` (that file's
-# header).
+# defined in .github/workflows/nightly.yml, not here; GitHub schedules only
+# the default branch's workflows, which is `master` since 2026-11-28, the
+# branch of this file, nightly.yml and every push (that file's header).
 #
 # WHAT DOES NOT RUN HERE, AND WHY
 #

@@ -660,7 +660,7 @@ def _row_stop_illegal(row: dict) -> bool:
 def _theta_governs(rep: dict, stop_illegal: bool = False) -> bool:
     """Is this repair one theta judges? guardrail/fsm.py's rule when present:
     not a kinematic clamp, Sanitise or Brake (no position correction), and not
-    a recovery (exempt in the PI's reference, repair.py) - GeofenceEscape and
+    a recovery (exempt in the reference implementation, repair.py) - GeofenceEscape and
     StandoffRecover by name, ClearanceEscape only where a stop is illegal,
     any operator that says `recovery: true`. A malformed entry is judged - the
     strict reading - rather than waved through."""
@@ -876,8 +876,8 @@ def _repair_outcome(row: dict, priorities: dict[str, str], arm: str | None = Non
                       capped at brake) is also answered by a stop, where a stop
                       is legal, with projection skipped on purpose (shield.py's
                       stop-rule branch), and lands here too. Whether that stop
-                      is a failed repair is a definition the PI has not ruled
-                      on; no shipped policy has such a rule.
+                      is a failed repair is not defined by the grant; no
+                      shipped policy has such a rule.
       not_measurable  the row predates `emitted_violations`, so whether the
                       flown action was legal is unknown.
       residual_p0     the flown action still violated a P0 rule - an escape.

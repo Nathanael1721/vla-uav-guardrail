@@ -57,8 +57,8 @@ scenarios:
   # ---- the SITL rail's own mission, headless (2026-10-07) ----------------- #
   - scenario_id: rail-mission-stub-vla
     template: static_nfz
-    # ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md section 7; the user's
-    # decision of 9-10 November, taken after the rig had shown the
+    # ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md section 7; taken
+    # after the rig had shown the
     # autopilot's lag on 7 November - not a pre-registered reading): E5 read on the
     # flight the grant prescribes. The stub's first command from the pad sends the
     # 5 s forecast 8.1 m into nfz-square's margin ring, over theta on the

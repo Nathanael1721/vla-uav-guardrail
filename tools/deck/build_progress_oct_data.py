@@ -63,11 +63,12 @@ that produced it, or re-runs the code that does:
 
 WHAT THE DECK MUST NOT SAY
 
-The deck goes to ITRI. The PI's rule (6 Oct): progress-focused, but every
+The deck goes to ITRI. The pack's rule (6 Oct): progress-focused, but every
 stated fact true, with corrected numbers, and never a retracted claim.
 `WITHDRAWN` lists the claims this project has retracted (CHANGELOG.md
-"Retracted" sections, 29 Sept - 6 Oct) and the claims docs/PI-DECISIONS-2026-
-10-06.md says not to make. The deck builder dumps every slide's text and
+"Retracted" sections, 29 Sept - 6 Oct) and the claims the 2026-10-06
+correction record corrects (docs/CORRECTION-2026-10-06-mid-evaluation-and-deck.md,
+local only). The deck builder dumps every slide's text and
 speaker notes to JSON, writes the README cover note, and runs `--check-deck`
 on both before it writes the deck; a hit fails the build. A guard that never
 says no is not a guard, so
@@ -193,14 +194,14 @@ WITHDRAWN: list[tuple[str, str, tuple[str, ...]]] = [
      # "The CSP was in OpenVLA's prompt on every flight" (review, 7 Oct).
      r"|\b(csp|rule summary)\b[^.\n]{0,30}\bin (the )?(open)?vla.?s prompt\b[^.\n]{0,30}\b(every|each|all)\b",
      "no flight has yet flown a VLA with the CSP in its prompt "
-     "(docs/PI-DECISIONS-2026-10-06.md, claims not to make)",
+     "(docs/CORRECTION-2026-10-06-mid-evaluation-and-deck.md, A5)",
      # Not "can ", "first " or "planned": each also opens a past-tense claim
      # ("We can confirm the CSP reached OpenVLA", "On the first flight OpenVLA
      # followed the CSP"), and no true sentence of the deck needs them (7 Oct).
      ("will ", "to be ", "next")),
     (r"\b(open)?vla\b[^.\n]{0,20}?\bfl(ies|ew) (the|in the) city",
      "the city flights are flown by the follow controller, not a VLA "
-     "(docs/PI-DECISIONS-2026-10-06.md)", ()),
+     "(docs/CORRECTION-2026-10-06-mid-evaluation-and-deck.md, A10)", ()),
     (r"\b(measured|timed|benchmarked|flown|tested|verified) on (an? |the )?(jetson )?orin",
      "nothing has been measured on the Orin yet (CHANGELOG 2026-10-06: 'Not "
      "measured on a Jetson Orin')", ("will be ", "to be ", "will ")),
@@ -228,7 +229,7 @@ WITHDRAWN: list[tuple[str, str, tuple[str, ...]]] = [
 UNFILLED_RE = re.compile(r"\b(undefined|NaN|Infinity)\b"
                          r"|\bnull ?(%|ms\b|m\b|s\b|/|tokens?\b)|/ ?null\b")
 
-# The PI's rule for this pack (6 Oct): no slide of obstacles or shortcomings.
+# The pack's rule (6 Oct): no slide of obstacles or shortcomings.
 FORBIDDEN_TITLE_WORDS = ("limit", "obstacle", "shortcoming", "weakness", "known issue",
                          "open issue", "problem", "risk", "gap", "caveat", "backup")
 SLIDES_MIN, SLIDES_MAX = 10, 14

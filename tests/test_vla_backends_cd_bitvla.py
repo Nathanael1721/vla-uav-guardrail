@@ -7,8 +7,8 @@ Run either way:
     python tests/test_vla_backends_cd_bitvla.py
 
 Neither model's weights are on this machine (CognitiveDrone has published
-none; BitVLA's are LIBERO arm fine-tunes whose download needs the user's
-approval), so no test here loads a model or touches a GPU: the models are
+none; BitVLA's are LIBERO arm fine-tunes whose download is a separate,
+explicit step), so no test here loads a model or touches a GPU: the models are
 ScriptedForeignModel stand-ins that return each family's NATIVE output (the
 OpenVLA action tokens of CognitiveDrone, BitVLA's un-normalised action
 chunk). What is tested:

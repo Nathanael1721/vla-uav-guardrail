@@ -43,9 +43,8 @@
 # 2 -> 3, two new fail-safe cells; experiments/templates say why). Measured on
 # the desktop on 2026-10-13: 732 episodes in 1251 s (789 in 477 s before the
 # change), 508 pass, 66 tracked, 0 fail, 158 known failures. A scheduled job
-# for it is defined in .github/workflows/nightly.yml but has not run: GitHub
-# schedules only the default branch's workflows, `main` on GitHub, while that
-# file is on `master` (its header says what the lead must decide).
+# for it is defined in .github/workflows/nightly.yml and fires from the
+# default branch, `master` since 2026-11-28 (that file's header).
 #
 #   python experiments/sweep_scenarios.py --profile nightly
 

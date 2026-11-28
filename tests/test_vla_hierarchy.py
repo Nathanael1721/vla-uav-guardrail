@@ -12,7 +12,7 @@ WHAT IS AT STAKE (2026-10-25)
 
 End-to-end AerialVLA reached at best 0.238 within 30 m against the
 hand-written follow's 0.963, and the ceiling flights showed the decision rate
-is the bottleneck. The user chose a hierarchy: the VLA sets the intent, the
+is the bottleneck. The design is a hierarchy: the VLA sets the intent, the
 controller flies it. So, pinned here:
 
   1. OFF BY DEFAULT, and the flight unchanged when off: nothing imported,

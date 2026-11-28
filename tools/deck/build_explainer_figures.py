@@ -930,10 +930,12 @@ def arch_evidence() -> Fig:
     f.name_in("tools/kpi_report.py", "tabulated SEPARATELY and never pooled",
               "The null beside every score")
     f.box(1190, 286, 370, 150, "KPI-grade gate",
-          ["sim_speedup 1.0, topology", "hil (dev only by waiver);", "bundle binds the log"],
+          ["sim_speedup 1.0, topology", "hil only (dev is not KPI-grade);",
+           "bundle binds the log"],
           style="ours", tag="WP4", size=SMALL, lead=26)
     f.fact("1.0", "guardrail/manifest.py", r"sim_speedup=1\.0 is\s+mandatory")
-    f.name_in("guardrail/manifest.py", "def is_kpi_grade", "written PI waiver")
+    f.name_in("guardrail/manifest.py", "def is_kpi_grade",
+              "it does not use for reported KPI numbers")
     f.name_in("tools/kpi_report.py", "bundle_binding")
     f.box(1190, 462, 370, 150, "Episode exporters",
           ["step and episode records,", "JSONL; Parquet when", "pyarrow is installed"],
@@ -950,12 +952,12 @@ def arch_evidence() -> Fig:
     # CI band
     f.box(40, 648, 1520, 100, "CI on GitHub",
           ["tests.yml, every push: the standalone test files and the smoke profile;",
-           "nightly.yml: the nightly profile, headless; it cannot run until it is on main"],
+           "nightly.yml: the nightly profile, headless, on the default branch (master)"],
           style="ext", size=SMALL, lead=27, tsize=24)
     f.file(".github/workflows/tests.yml", ".github/workflows/nightly.yml")
     f.name_in(".github/workflows/tests.yml", "The smoke profile of the stress harness",
               "on:\n  push:")
-    f.name_in(".github/workflows/nightly.yml", "IT DOES NOT RUN YET")
+    f.name_in(".github/workflows/nightly.yml", "the repository's default branch")
     f.arrow([(220, 648), (220, 520)], dashed=True)
     return f
 

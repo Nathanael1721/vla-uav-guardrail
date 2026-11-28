@@ -25,8 +25,8 @@ Also corrected 2026-10-06: the detector rate rows read the MISSION rate
 before 2026-09-29 counted the start-gate wait (CHANGELOG.md, 2026-09-29
 evening, Retracted); "the acceptance criterion is met on every flight" became
 the five-KPI wording (correction row C1); and the dev-topology paragraph no
-longer offers a PI waiver (the PI decided on 6 Oct that KPI runs move to the
-hil topology on a Jetson Orin).
+longer offers a waiver (since 6 Oct KPI runs come from the hil topology on a
+Jetson Orin).
 
 Usage:
     python tools/build_report_results.py

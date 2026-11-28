@@ -56,7 +56,7 @@ def picture_in_picture(main, inset, height: Optional[int] = None, frac: float = 
     """The drone's view at full size with the chase view inset, `frac` of its
     width, in the BOTTOM-LEFT corner - the corner the HUD leaves free
     (telemetry top-left, the policy panel top-right, the map bottom-right).
-    The user's layout for test videos (27 Oct): one view to watch, the other
+    The layout for test videos (since 27 Oct): one view to watch, the other
     for context. A white `border` frames the inset. Like side_by_side, either
     may be None (the other alone) and `height` scales the result; the input
     arrays are not drawn on."""

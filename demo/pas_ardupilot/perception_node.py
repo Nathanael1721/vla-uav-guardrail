@@ -761,9 +761,9 @@ def theta_horizon(arg: str | None = "auto") -> float | None:
     """What the FSM measures theta on. 'auto' (and 'none'): the default
     basis, guardrail.fsm.DEFAULT_THETA_HORIZON_S - each repair's own
     magnitude_m, the forecast depth it corrected (the grant's p5 audit
-    field; the PI reference's metric). A number: the setpoint change |dv|
+    field; the reference implementation's metric). A number: the setpoint change |dv|
     over that many seconds; 0.1 is the one-period reading
-    (guardrail.fsm.THETA_HORIZON_S), a PI question and not the default,
+    (guardrail.fsm.THETA_HORIZON_S), selectable and not the default,
     because under the shipped caps it can never exceed theta. (A builder
     made 0.1 the default on 2026-10-08; reverted on review the next day.)"""
     if arg is None or str(arg).strip().lower() in ("auto", "none"):
@@ -781,7 +781,7 @@ def theta_basis(horizon: float | None) -> dict:
     if horizon is None:
         return {"source": "per-operator magnitude_m", "horizon_s": None}
     return {"source": ("setpoint change |dv| over one control period (the one-period "
-                       "reading; selectable, pending the PI)"
+                       "reading; selectable, not the default)"
                        if abs(horizon - THETA_HORIZON_S) < 1e-9
                        else "velocity proxy |dv| * h"),
             "horizon_s": horizon}
@@ -5279,7 +5279,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="theta's basis: 'auto' / 'none' (the default: each repair's "
                          "own magnitude_m, the forecast depth), or seconds (0.1 = the "
                          "one-period reading, the setpoint change over one control "
-                         "period; pending the PI)")
+                         "period; selectable, not the default)")
     ap.add_argument("--hold-mode", choices=list(HOLD_MODES), default=HOLD_MODE,
                     help="ArduCopter mode the FSM's Loiter is flown as: BRAKE (default; "
                          "holds with no pilot input) or LOITER (the grant's word; on "

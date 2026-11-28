@@ -9,7 +9,7 @@ local NED (grant: Architecture constraints p2, Safety Shield p5).
 
 The grant locks the VLA action as "a = (vx, vy, vz, yaw_rate) # body-frame
 velocities + yaw rate" and puts the conversion to NED in the MAVLink adapter,
-after the Shield. The PI's reference implementation (kuanting-vla-uav-
+after the Shield. The reference implementation (kuanting-vla-uav-
 guardrail/ros2_ws/src/mavlink_adapter/) has this node; this one keeps its
 topic, message and type_mask.
 

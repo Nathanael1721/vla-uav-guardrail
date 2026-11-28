@@ -40,8 +40,8 @@ ENFORCEMENT (2026-10-07; docs/DESIGN-shield-enforcement.md has the whole story)
     default to each repair's own `magnitude_m` / `axis` (the grant's audit
     fields: the depth of the forecast it corrected, as in the p5 audit
     example). `theta_horizon_s=fsm.THETA_HORIZON_S` selects the one-period
-    reading instead (the setpoint change over one 0.1 s control period; a PI
-    question, docs/DESIGN-escalation-fsm.md). A caller
+    reading instead (the setpoint change over one 0.1 s control period;
+    selectable, not the default, docs/DESIGN-escalation-fsm.md). A caller
     that flies this verdict reports the autopilot's side through
     `filter(..., rtl_failed=, home_reached=, landed=)`; the flight rails run
     their own FSM instead (guardrail/replay.py, `rail_shield`).
@@ -311,7 +311,7 @@ ENFORCED_TYPES = frozenset({
     # DistanceEnvelope.runtime_rule), see _build_runtime.
     "distance_envelope"})
 
-# Breach actions that skip projection and stop. The PI reference's shield.py
+# Breach actions that skip projection and stop. The reference implementation's shield.py
 # skips projection only when the WORST violation's action is RTL or land ("Rules
 # whose action is a direct fail-safe skip projection entirely"), emits the raw
 # action and lets its FSM change mode; it still repairs for brake and loiter.
@@ -1502,10 +1502,10 @@ class Repair(BaseModel):
     # operator made, in metres, and on which axis: for a lateral operator the
     # penetration depth of the forecast it repaired into the ring this Shield
     # enforces (a zone's MARGIN ring, the clearance / stand-off radius, the
-    # corridor half-width), for a vertical one the altitude error. The PI
-    # reference measures a zone's depth into the authored polygon, with no
-    # margin; measuring into the margin ring is this project's reading (open PI
-    # question, docs/DESIGN-shield-enforcement.md). The escalation FSM applies the
+    # corridor half-width), for a vertical one the altitude error. The
+    # reference implementation measures a zone's depth into the authored
+    # polygon, with no margin; measuring into the margin ring is this
+    # project's reading (an open question, docs/DESIGN-shield-enforcement.md). The escalation FSM applies the
     # conservative cap theta (2.0 m lateral / 0.5 m vertical) to their per-axis
     # sum. None for the kinematic clamps, Sanitise and Brake, which correct a
     # velocity, not a position.
@@ -2286,7 +2286,7 @@ class Shield:
         theta_horizon_s: what theta is measured on. None (the default,
         fsm.DEFAULT_THETA_HORIZON_S) applies it to each repair's own
         `magnitude_m`: the forecast depth it corrected, the grant's p5 audit
-        field and the PI reference's metric. fsm.THETA_HORIZON_S (0.1 s)
+        field and the reference implementation's metric. fsm.THETA_HORIZON_S (0.1 s)
         selects the one-period reading, the setpoint change |dv| over one
         control period (p4's "||action_repaired - action_original||" read
         literally); it is not the default because under the shipped speed
@@ -4087,7 +4087,7 @@ class Shield:
                 # horizontal speed whatever the heading (the one-sided
                 # derivative of |p - s| at p = s), which is also what a
                 # one-second probe of the range would read - the trend test the
-                # PI reference takes for a zone. (Relative to a moving
+                # reference implementation takes for a zone. (Relative to a moving
                 # subject: the speed of the motion relative to it.)
                 opening = math.hypot(action.vx - svx, action.vy - svy)
             if opening <= 0.1:
@@ -8210,7 +8210,7 @@ class Shield:
                 # slides (two zones, or a slide and a stand-off hold in two
                 # iterations) were "within theta" here and 3.0 m over it in
                 # the FSM, which then abandoned the projection (X1) the
-                # selection had just accepted. (The PI reference checks each
+                # selection had just accepted. (The reference implementation checks each
                 # attempt alone; it has no FSM to agree with.)
                 gov = [r for r in _dedupe(list(ctx.repairs) + list(att.repairs))
                        if r.magnitude_m is not None and _fsm.theta_governs(r)]

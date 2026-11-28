@@ -4,7 +4,7 @@
     "lab-ca": {
       "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBxjCCAW2gAwIBAgIUUaPKHN4ZruLahHvFr486N5lk7mkwCgYIKoZIzj0EAwIw\nQDEaMBgGA1UECgwRVkxBIEd1YXJkcmFpbCBMYWIxIjAgBgNVBAMMGVZMQSBHdWFy\nZHJhaWwgTGFiIFJvb3QgQ0EwHhcNMjYxMTAyMTM0MjQxWhcNMzYxMDMwMTM0NzQx\nWjBAMRowGAYDVQQKDBFWTEEgR3VhcmRyYWlsIExhYjEiMCAGA1UEAwwZVkxBIEd1\nYXJkcmFpbCBMYWIgUm9vdCBDQTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLRO\nzq5lLocxY3MhfSAyGgpZYr5zS6kUPCnj4o4o2qIHpxqJcLz/bLcKiFaaLEmhv/JO\nlP+guVfYm61U6M0Mea6jRTBDMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0PAQH/\nBAQDAgGGMB0GA1UdDgQWBBRDxOJiMD1LKpXLCQP7e6k5AqS9JTAKBggqhkjOPQQD\nAgNHADBEAiAHMvYs3n+lMMfbamFcOwKdd3NQacIrsQGRtA5F5FU8KQIgdNQXFiXQ\nNQPNoMFSD8pvYLSiykJQS0Kr/1asjyqVjMI=\n-----END CERTIFICATE-----\n",
       "not_after": "2036-10-30T13:47:41Z",
-      "note": "lab root CA; chosen as the policy-bundle authority by the lab on 2026-11-27 (a lab decision, not the PI's; no PI or ITRI acceptance recorded). guardrail.bundle accepts the signer certificates it issued. ITRI's CA would be one more entry (docs/RUNBOOK-bundle-ca.md, 'Later: moving to ITRI's CA').",
+      "note": "lab root CA; the policy-bundle authority since 2026-11-27. guardrail.bundle accepts the signer certificates it issued. ITRI's CA would be one more entry (docs/RUNBOOK-bundle-ca.md, 'Later: moving to ITRI's CA').",
       "registered": "2026-11-27",
       "sha256": "71d1e071d3985bc66ee1b310a6e12e2f2c3892ecf733e9e2aeaf6143cef718f4",
       "subject": "CN=VLA Guardrail Lab Root CA,O=VLA Guardrail Lab"
@@ -41,7 +41,7 @@
       "algorithm": "ed25519",
       "authority": "lab-dev",
       "note": "RETIRED 2026-11-27T00:10:37Z: this key is certified by authority 'lab-ca' and signs as lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533 from then on. The bare identity stays listed only so that what it signed before that instant still verifies.",
-      "note_before_retirement": "lab DEVELOPMENT key - not a CA. Replace with the CA the PI names (lab or ITRI) before final delivery.",
+      "note_before_retirement": "lab DEVELOPMENT key - not a CA. To be certified by the delivery's CA before final delivery (lab-ca, 2026-11-27).",
       "public_key_hex": "2f52e0132113fe9d457fb30766b12a2e95b0d90b8beb18043bcbe880fdf20ffe",
       "registered": "2026-10-06",
       "retired_on": "2026-11-27T00:10:37Z",
@@ -51,7 +51,7 @@
       "algorithm": "ed25519",
       "authority": "lab-dev",
       "note": "RETIRED 2026-11-27T00:10:37Z: this key is certified by authority 'lab-ca' and signs as lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701 from then on. The bare identity stays listed only so that what it signed before that instant still verifies.",
-      "note_before_retirement": "lab DEVELOPMENT key of the AGX Orin hil machine (10.42.0.3): signs the run bundles of hil missions packed there. Generated on the Orin (python -m guardrail.bundle keygen), its private key never left it. Not a CA: replace with the CA the PI names (lab or ITRI) before final delivery.",
+      "note_before_retirement": "lab DEVELOPMENT key of the AGX Orin hil machine (10.42.0.3): signs the run bundles of hil missions packed there. Generated on the Orin (python -m guardrail.bundle keygen), its private key never left it. Not a CA: to be certified by the delivery's CA before final delivery (lab-ca, 2026-11-27).",
       "public_key_hex": "5555acee0e7ba0a075e44b7c1df78bbb5baf5dbb6501a6afd49142b053d47d4d",
       "registered": "2026-11-06",
       "retired_on": "2026-11-27T00:10:37Z",

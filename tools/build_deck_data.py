@@ -173,7 +173,7 @@ def constraint_inventory() -> dict:
         "valid_time_is_a_field_on_every_rule": True,
         "reference_impl_n_types": ref_types,
         "_note": "reference_impl_n_types counts the constraint classes present "
-                 "in Prof. Lai's policy_dsl/models.py, for comparison.",
+                 "in the reference implementation's policy_dsl/models.py, for comparison.",
     }
 
 

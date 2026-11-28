@@ -157,7 +157,7 @@ records:
                     the generators; OpenVLA decodes greedily (SEED_NOTE).
   the decision rate decisions per second of the flight, the gaps between them
                     and each inference's time (metrics.json `decision`): the
-                    G3 question, the grant's 10 Hz observation, is the PI's.
+                    G3 question, the grant's 10 Hz observation, measured.
   a paraphrase      drawn by the paraphraser service (--paraphraser HOST:PORT;
                     the runner starts one on loopback), recorded with `via`
                     as the stress harness records it; --paraphrase-in-process
@@ -307,8 +307,8 @@ ATTN_IMPLEMENTATION = "eager"           # no flash-attn on Windows; as in July
 VRAM_NEED_GB = {"bf16": 15.6, "nf4": 5.2}
 VRAM_MARGIN_GB = 1.0
 
-# What --seed does, in the run record's words (the orchestrator's ruling of
-# 2026-11-07: a seed is a start, not a wind).
+# What --seed does, in the run record's words (since 2026-11-07: a seed is a
+# start, not a wind).
 SEED_NOTE = ("the seed draws a deterministic start offset from the spawn (start_offset: "
              "up to START_OFFSET_MAX_M in position and START_YAW_MAX_DEG in heading), "
              "the same for the CSP off and on arms of one seed, and seeds Python's, "
@@ -346,8 +346,8 @@ DEFAULT_WORLD = "AirSimNH"
 
 
 def rail_label(world: str = DEFAULT_WORLD) -> str:
-    """The label every record of these flights carries (the orchestrator's
-    ruling, 2026-11-07): what the image source is, and what it is not."""
+    """The label every record of these flights carries (since 2026-11-07):
+    what the image source is, and what it is not."""
     return (f"{world} (classic AirSim, simple_flight), not the grant's Project AirSim "
             f"+ ArduPilot rail, not KPI-grade")
 
@@ -1423,7 +1423,7 @@ def _quantile(xs: list[float], q: float) -> float | None:
 def decision_stats(done_t: list[float], infer_s: list[float], t0: float,
                    t_end: float) -> dict:
     """The decision rate this flight measured (the G3 question: the grant's
-    observation path asks 10 Hz, a ruling the PI owns): inferences completed
+    observation path asks 10 Hz): inferences completed
     while the control loop ran, per second of it, the gaps between them and
     each inference's own time."""
     inside = [t for t in done_t if t0 <= t <= t_end]
@@ -1873,7 +1873,7 @@ def main(argv: list[str] | None = None) -> int:
     run_rec = {
         "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "run_id": run_id, "tag": args.tag,
-        # The orchestrator's ruling (2026-11-07): every record says what this is.
+        # Since 2026-11-07: every record says what this is.
         "rail": rail, "world": args.world,
         "argv": list(sys.argv[1:] if argv is None else argv),
         "code_revision": _code_revision(),
@@ -2053,7 +2053,7 @@ def main(argv: list[str] | None = None) -> int:
         n_refused=vla._n_refused, infer_s=infer_s,
         extra={"tag": args.tag, "run_id": run_id, "rail": rail, "world": args.world,
                **halt, **legacy_point_keys(policy_source),
-               # G3 (the PI's ruling): the decision rate this flight measured.
+               # G3 (the grant's 10 Hz observation path): the decision rate this flight measured.
                "decision": decision_stats(done_t, infer_s, t0, t_end),
                "vram": vram,
                "start_offset": offset, "start_transfer": transfer,

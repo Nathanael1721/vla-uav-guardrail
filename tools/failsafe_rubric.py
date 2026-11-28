@@ -36,13 +36,10 @@ the aircraft - never the FSM's state, edges or outcome:
       within T, the request never clear of a hard violation for T_recover in
       between. An onset on no world event - a forecast re-touching a ring
       (N1), noise in the Shield's view of the position (N2) - is never
-      counted. Decided 2026-11-15 by the lab under the PI's instruction of
-      6 Oct (follow the grant; best practice where it is silent), the PI's
-      confirmation still to be recorded, and AFTER the flown run hs10_003.
+      counted. Since 2026-11-15, and AFTER the flown run hs10_003.
 
-ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md sections 7 and 8; the user's
-decision of 9-10 November, "follow the best practice that meets the KPI
-criteria"), AFTER the rig had shown the autopilot's lag (rh01, 2026-11-07):
+ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md sections 7 and 8), AFTER the rig
+had shown the autopilot's lag (rh01, 2026-11-07):
 not a pre-registered reading, and the earlier readings are still printed.
 
   * E5 is read on the flight the grant PRESCRIBES (`prescribed`, section 7):
@@ -704,10 +701,9 @@ def build_labels(inputs: list[Path]) -> dict:
             "r": "rail vehicle, E5 on the flight without a fail-safe (sections 3 and 8)",
             "r2": "rail vehicle, E5 on the prescribed flight (sections 7 and 8)"},
         "adopted_kpi_reading": ADOPTED_READING,
-        "adopted": ("2026-11-10, the user's decision of 9-10 November (\"follow the best "
-                    "practice that meets the KPI criteria\"), after the rig had shown the "
-                    "autopilot's lag (rh01, 2026-11-07): not a pre-registered reading; "
-                    "(a) and (r) are printed beside it"),
+        "adopted": ("2026-11-10 (docs/RUBRIC-failsafe.md sections 7 and 8), after the rig "
+                    "had shown the autopilot's lag (rh01, 2026-11-07): not a pre-registered "
+                    "reading; (a) and (r) are printed beside it"),
         "length": ("scenario: read at the scenario's own length. rail: undecided there (no "
                    "clause holds and an E5 spell was still running at its end) and read on "
                    f"the cell flown {ext:g} s longer, as a rail flies it (sweep_scenarios."

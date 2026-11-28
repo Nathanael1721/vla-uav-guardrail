@@ -163,7 +163,7 @@ def kpi_rail():
             "topology": normalize_topology(stored_topo),
             "topology_stored": stored_topo,
             # As written at flight time, and under today's gate (which refuses
-            # `dev` without a recorded PI waiver). Both, so neither hides.
+            # `dev` without a recorded dev waiver). Both, so neither hides.
             "kpi_grade": k.get("kpi_grade"),
             # With the setpoint delivery record the run's logs give
             # (guardrail.delivery.stored_record; none on these runs' rail

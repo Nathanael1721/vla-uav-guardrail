@@ -8,7 +8,7 @@
  * metrics.json / kpi.json / flight_log.jsonl. The build refuses to write a
  * slide that would print 'undefined' or 'NaN'.
  *
- * Writing rule for this deck (the user, 28 Oct): plain words, one idea per
+ * Writing rule for this deck (28 Oct): plain words, one idea per
  * line, numbers stand alone; technical terms only where they carry meaning.
  *
  *   C:/Users/natha/.conda/envs/vla-real/python.exe tools/deck/build_progress_1028_data.py

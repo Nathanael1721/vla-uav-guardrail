@@ -7,7 +7,7 @@ Run either way:
 WHY THIS FILE EXISTS
 
 `corridor` and time windows are both named in the grant's DSL taxonomy and were
-implemented in NEITHER repository - not here, and not in Prof. Lai's reference,
+implemented in NEITHER repository - not here, and not in the reference implementation,
 whose `policy_dsl/models.py` carries only PolygonFence and AltitudeEnvelope. So
 there was no prior art to match and no existing test to extend, which is exactly
 when a new rule is most likely to be subtly wrong.

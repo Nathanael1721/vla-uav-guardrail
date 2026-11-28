@@ -1325,7 +1325,7 @@ def test_a_rail_scenario_run_is_read_over_the_window_its_score_was():
 
 
 def test_the_report_shows_what_the_autopilot_flew_on_the_rail_runs():
-    """2026-11-07 (the user's ruling): the harness gates the autopilot's
+    """Since 2026-11-07: the harness gates the autopilot's
     keep-out breaches and polygon entries on a rail run and only reports its
     departures from a keep-in corridor or an altitude band while a fail-safe
     mode flew. The report lists every rail run of the library with any of

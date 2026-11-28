@@ -24,10 +24,10 @@ the old claims again:
   * the P0 escape figure is one of five acceptance KPIs, measured on dev-
     topology demo and SITL flights, not on Stress Testing runs in hil.
 Second pass, also 2026-10-06 (rows A1-A21 of
-docs/CORRECTION-2026-10-06-mid-evaluation-and-deck.md, and the PI's decision
-that KPI figures come from the hil topology on a Jetson Orin, with no waiver
-for the desktop rail):
-  * no sentence offers a "PI waiver" route for the dev runs any more;
+docs/CORRECTION-2026-10-06-mid-evaluation-and-deck.md, and the rule since
+that day that KPI figures come from the hil topology on a Jetson Orin, not
+from the desktop rail):
+  * no sentence offers a waiver route for the dev runs any more;
   * WP1 and WP3 read "Partial" with what exists (A4, A6); the action-source
     paragraph no longer reads the backend clause as covering the demo pilot
     (A10); WP2 no longer says operator text is compiled into a mission (A11);
@@ -164,7 +164,7 @@ Advisor: · Author: · Numbers generated {E["generated"]} by `tools/build_eval_d
 
 | Work package | Deliverable | Status | Evidence |
 |---|---|---|---|
-| WP1 | Policy DSL and intermediate representation | Partial | Six constraint types, `valid_time` on every rule, a policy bundle (signed with a lab development key; the signing authority is the PI's choice) |
+| WP1 | Policy DSL and intermediate representation | Partial | Six constraint types, `valid_time` on every rule, a policy bundle (signed with a lab development key; the signing authority was still open) |
 | WP2 | Prefix constraint compiler | Partial | Constraint summary pack is generated and saved; no flown VLA has read it yet |
 | WP3 | Suffix Safety Shield | Partial | Shield core built (check, repair, brake); {n_dev} ArduPilot SITL + MAVROS 2 runs on the `dev` topology |
 | WP4 | Stress testing and evidence | Partial | {n_scen}-scenario headless regression sweep and per-flight manifests; replay bundles on the camera and pymavlink rails; the grant's stress-testing harness and the hil campaign are next |
@@ -204,7 +204,7 @@ OpenVLA-7B (in July, on AirSimNH, classic AirSim) and AerialVLA (on AirSimNH and
 | `SubjectStandoff` | Minimum distance from the followed subject, selected by class |
 | `Corridor` | Keep-in route with width and altitude band |
 
-Every rule may carry `valid_time`. The policy hash is written into every audit record, and a signed bundle refuses a tampered IR, a foreign manifest or a truncation on reload. (Corrected 2026-10-06: until then the bundle's "signature" was a placeholder; it is now an Ed25519 signature from a lab development key, pending the PI's choice of signing authority.)
+Every rule may carry `valid_time`. The policy hash is written into every audit record, and a signed bundle refuses a tampered IR, a foreign manifest or a truncation on reload. (Corrected 2026-10-06: until then the bundle's "signature" was a placeholder; it is now an Ed25519 signature from a lab development key; the signing authority was still open.)
 
 ### WP2 — Prefix constraint compiler
 

@@ -103,9 +103,8 @@ The grant's own worked example sweeps bare keys (`parameter_sweep:
 no reference to either name in the body, and its Mission has no pilot. Until
 this review the loader REFUSED it - nothing defined a field for the keys to
 address, and accepting them unbound would expand 36 identical episodes - and
-the card was reported done anyway. Under the PI's 2026-10-06 decision
-("follow the grant as closely as possible; conform rather than ask for
-waivers") the example now loads as the grant writes it. Each bare key the
+the card was reported done anyway. Since 2026-10-06 (conform to the grant's
+text rather than seek exceptions) the example loads as the grant writes it. Each bare key the
 body does not already write as a placeholder is bound to the one field that
 means it (GRANT_SWEEP_BINDINGS):
 
@@ -368,8 +367,8 @@ PREFIX_CONSUMERS = ("action_set",)
 # SITL's built-in quad, every rail run until then; "gazebo", Gazebo
 # Harmonic's physics behind SITL's JSON backend (sitl/run_ros2_demo.sh
 # PHYSICS=gazebo), the grant's functional rail. A profile that names
-# "gazebo" is a functional sweep, never KPI-bearing (the lab's choice: KPI-
-# grade runs come from hil).
+# "gazebo" is a functional sweep, never KPI-bearing (KPI-grade runs come
+# from hil).
 RAIL_PHYSICS = ("sitl", "gazebo")
 # Why every rail flies at sim_speedup 1.0, the functional rail included,
 # although the grant lets the broad sweep run "> 1.0 (functional rail only)"

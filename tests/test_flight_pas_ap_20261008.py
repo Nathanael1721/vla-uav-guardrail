@@ -12,7 +12,7 @@ commanding ArduPilot) showed two defects:
     sizes were StandoffHold extrapolating the range in a straight line
     through the subject, deeper than the 5 m ring itself; it now reports the
     forecast's closest approach. Theta stays on each repair's own depth (the
-    default basis; the one-period reading is a PI question,
+    default basis; the one-period reading is selectable, not the default,
     docs/DESIGN-escalation-fsm.md "Theta: two readings, one default").
 
 These tests replay the logged state, subject and raw action of every tick

@@ -19,8 +19,8 @@ robustness", mission outcome stability across paraphrased task prompts.
 
 Every record is labelled real_vla_demo.rail_label: "AirSimNH (classic AirSim,
 simple_flight), not the grant's Project AirSim + ArduPilot rail, not
-KPI-grade" (the orchestrator's ruling of 2026-11-07, as are bf16, the seed's
-start and the paraphraser service below). The plan, in order:
+KPI-grade" (since 2026-11-07, as are bf16, the seed's start and the
+paraphraser service below). The plan, in order:
 
   1. the A/B: for each seed (default 1001, 1002, 1003: the grant's example
      seeds, Stress Testing PDF p2-3), the same flight with --csp off, then on.
@@ -91,7 +91,7 @@ DEFAULT_POLICY = "policies/urban_demo_policy.yaml"
 FAMILIES = ("verb_phrase", "utterance")
 DEFAULT_PER_FAMILY = 4
 DEFAULT_MAX_S = 60.0
-# The orchestrator's rulings of 2026-11-07: the campaign flies bf16, in
+# Since 2026-11-07: the campaign flies bf16, in
 # AirSimNH, and its paraphrases come from the paraphraser service (the runner
 # starts one on this loopback address; `check` starts one in process when
 # nothing listens there).

@@ -216,7 +216,7 @@ async function main() {
     H.card(s, 0.55, cy, cw, ch, ic.clock, "Nightly running", "591 missions (~20 h), final KPI numbers.", 10.5);
     H.card(s, 0.55 + cw + gap, cy, cw, ch, ic.wind, "Wind 12 m/s miss", "Beyond hold authority; fail-safe must fire.", 10.5);
     H.card(s, 0.55, cy + ch + 0.2, cw, ch, ic.chip, "AIoT-VLA on the rig", "Own VLA through MAVROS 2 on the Orin.", 10.5);
-    H.card(s, 0.55 + cw + gap, cy + ch + 0.2, cw, ch, ic.flag, "Final report", "Due 30 Nov; signer and CA from the PI.", 10.5);
+    H.card(s, 0.55 + cw + gap, cy + ch + 0.2, cw, ch, ic.flag, "Final report", "Due 30 Nov; signer and CA still open.", 10.5);
     note(s, "Also open: 2 stress missions refused by the scorer (SITL parameters read too early, fix is small); " +
       "one ~110 ms Shield tick per long mission around 130 s in the grant example sweep (29 of 82,971 ticks), cause under investigation.");
   }

@@ -38,8 +38,8 @@ scenarios:
       23.2 / 0.3 on 1001-1003. With the onset limit at 0 s (every return
       counts) every one of those cells fails again, on every seed measured
       (2026-10-12, the library and the nightly profile). The
-      limit is the PI's question 11 (docs/DESIGN-escalation-fsm.md,
-      Questions for the PI): if the PI picks 0 s, the pins come back.
+      onset limit is settled since 2026-11-02 (docs/DESIGN-escalation-fsm.md,
+      Open choices, item 11): at 0 s the pins come back.
       At the grant's 5 s forecast (later on 2026-10-12) the seeds that
       flicker moved again: only latency 0 / 23.2 / 0.3 fails, on 1001 and
       1003.

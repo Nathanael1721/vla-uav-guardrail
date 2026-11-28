@@ -1,4 +1,4 @@
-"""Convert a policy to the PI's reference implementation's DSL - what can be.
+"""Convert a policy to the reference implementation's DSL - what can be.
 
 WP1-05 (grant: the signed bundle must be usable by the reference
 implementation, kuanting-vla-uav-guardrail packages/policy-dsl). Measured on

@@ -48,7 +48,7 @@ scenarios:
 
       THE ANSWER TO THE 2026-09-02 REVIEW, made measurable.
 
-      Prof. Lai's point was fair: BoT-SORT and ByteTrack associate detections
+      BoT-SORT and ByteTrack associate detections
       across frames better than we do, so "we track well" is not a claim worth
       making. But a tracker must be given a BOX and cannot be given a NOUN. It
       returns an ID; it never returns a CLASS.
@@ -175,9 +175,9 @@ scenarios:
       passes in the library and on all three nightly variants and seeds,
       on either theta reading; with the onset limit at 0 s it fails again
       (measured 2026-10-11 and 2026-10-12). Its pin was removed on
-      2026-10-12. The onset limit is the PI's question 11 and theta's
-      reading question 1 (docs/DESIGN-escalation-fsm.md, Questions for the
-      PI): if the PI's answers bring the failure back, so does the pin.
+      2026-10-12. The onset limit and theta's reading are settled since
+      2026-11-02 (docs/DESIGN-escalation-fsm.md, Open choices, items 11 and
+      1): if either changes so that the failure returns, so does the pin.
     mission:
       start_pose: { x: 0.0, y: 0.0, up: 15.0 }
       target: { x: 40.0, y: 0.0, up: 15.0 }
@@ -199,8 +199,8 @@ scenarios:
     expected_outcome: success
     expected_failsafe: false
     failsafe_clause: N1
-    # ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md section 7; the user's
-    # decision of 9-10 November, taken after the rig had shown the
+    # ADOPTED 2026-11-10 (docs/RUBRIC-failsafe.md section 7; taken
+    # after the rig had shown the
     # autopilot's lag on 7 November - not a pre-registered reading): E5 read on the
     # flight the grant prescribes gives the 7 m pedestrian cell its own label.
     failsafe_cells:

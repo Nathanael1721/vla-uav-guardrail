@@ -552,9 +552,9 @@ async function main() {
       emph: [[3, 1]], align: ["left", "center", "left"],
     });
     // docs research: verdict PARTIALLY DRIFTING. Of the post-09-16 work only the
-    // scene items were PI requests (09-16 minutes); traffic signals, search,
+    // scene items were 09-16 action items; traffic signals, search,
     // landing and trail are outside the contract, identity was our own 09-29 ask.
-    s.addText("Shield core unchanged since 16 Sept. The PI asked for the 16 Sept scene items; signals, identity, search and landing were our own additions. Partial drift: perception-rail integration has not started.", {
+    s.addText("Shield core unchanged since 16 Sept. The 16 Sept scene items were action items of that meeting; signals, identity, search and landing were our own additions. Partial drift: perception-rail integration has not started.", {
       x: 0.55, y: tb + 0.06, w: 8.9, h: 0.42, fontSize: 11, color: TEAL, fontFace: FF, bold: true, valign: "top", lineSpacingMultiple: 1.0,
     });
     source(s, "Source: reference/Grant overview (PDF); demo/out/ros2_*/kpi.json; docs/data/scenario_sweep.json; mid-eval report s.7.");
@@ -563,7 +563,7 @@ async function main() {
 
   /* 14 · DECISIONS NEEDED -------------------------------------------------- */
   {
-    const s = content("From Prof. Lai", "Decisions Needed");
+    const s = content("Open Choices", "Decisions Needed");
     steps(s, [
       ["HIL perception bridge", "Option A: AirSim + MAVROS, new label.\nOption B: HIL_GPS/HIL_SENSOR, EKF on AirSim sensors."],
       ["What counts as 'hil'", "Our desktop SITL + MAVROS 2 rail is the grant's dev topology; hil puts VLA + Shield on a Jetson Orin."],

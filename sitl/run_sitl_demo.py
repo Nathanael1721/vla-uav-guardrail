@@ -154,8 +154,8 @@ FENCE_PARAMS = ("FENCE_ENABLE", "FENCE_ALT_MAX", "FENCE_ACTION", "FENCE_TYPE",
 # What the FSM measures theta's repair magnitude on (2026-10-11, as on the
 # ROS 2 and Project AirSim rails): by default each repair's own magnitude_m
 # (guardrail.fsm.DEFAULT_THETA_HORIZON_S, None); `--theta-horizon-s 0.1`
-# selects the one-period reading (guardrail.fsm.THETA_HORIZON_S), pending the
-# PI. Until then this rail alone flew the 0.1 s velocity proxy, on which theta
+# selects the one-period reading (guardrail.fsm.THETA_HORIZON_S), not the
+# default. Until 2026-10-11 this rail alone flew the 0.1 s velocity proxy, on which theta
 # can never fire under the shipped caps (docs/DESIGN-escalation-fsm.md).
 # After the FSM entered RTL / Land, how long to keep recording.
 FAILSAFE_GRACE_S = 40.0
@@ -199,8 +199,8 @@ def theta_basis(horizon_s: float | None) -> dict:
         return {"source": "per-operator magnitude_m", "horizon_s": None}
     one = abs(horizon_s - THETA_HORIZON_S) < 1e-9
     return {"source": ("setpoint change |dv| over one control period, the one-period "
-                       "reading (guardrail.fsm.THETA_HORIZON_S; selectable, pending "
-                       "the PI)" if one else
+                       "reading (guardrail.fsm.THETA_HORIZON_S; selectable, not the "
+                       "default)" if one else
                        "velocity proxy |dv| * h (guardrail.fsm.magnitude_from_actions)"),
             "horizon_s": horizon_s}
 
@@ -542,7 +542,7 @@ def main() -> int:
                          "DEFAULT_THETA_HORIZON_S: per-operator magnitude_m, the "
                          "forecast depth), 'none' (the same, explicitly), or seconds "
                          "(0.1 = the one-period reading: the setpoint change over one "
-                         "control period; pending the PI)")
+                         "control period; selectable, not the default)")
     ap.add_argument("--hold-mode", choices=list(HOLD_MODES), default=DEFAULT_HOLD_MODE,
                     help="ArduCopter mode the FSM's Loiter (and a refused FSM input) "
                          "is flown as: BRAKE (default; ArduCopter's LOITER sinks with "

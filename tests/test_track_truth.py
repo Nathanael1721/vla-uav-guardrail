@@ -733,7 +733,7 @@ def test_an_audit_s_stop_advised_record_is_not_a_firing():
 
 
 def test_the_recorded_flight_reproduces_the_retraction():
-    """The number that was reported to the PI as proof, scored.
+    """The number that was reported as proof, scored.
 
     Reported: "the 10 m pedestrian ring fired 6 times". True: 0 TP, 6 FP, 49 FN
     - every firing against an estimate 6-12 m from any real person, and silence

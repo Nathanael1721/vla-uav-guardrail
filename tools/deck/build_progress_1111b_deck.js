@@ -4,7 +4,7 @@
  * and the guardrail's KPI rig (AGX Orin + ArduPilot SITL over MAVROS 2).
  * nathan-deck design system (tools/deck/nathan_theme.js).
  *
- * The user's rules for this deck (11 Nov): show the topology as a picture,
+ * The rules for this deck (11 Nov): show the topology as a picture,
  * keep the Project AirSim videos, show what is finished; the KPI scoreboard
  * and the contract status stay in the cheat sheet, not on slides.
  *

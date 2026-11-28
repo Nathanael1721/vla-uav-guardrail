@@ -67,7 +67,7 @@ def test_height_argument_scales_both_panels():
 
 
 def test_picture_in_picture_keeps_the_drone_view_whole_and_insets_the_chase_bottom_left():
-    """The user's layout (27 Oct): the drone's view at full size, the chase
+    """The layout (since 27 Oct): the drone's view at full size, the chase
     view small in the bottom-left corner - the corner the HUD leaves free
     (telemetry top-left, the policy panel top-right, the map bottom-right)."""
     main, chase = _img(540, 960, 10), _img(540, 960, 200)

@@ -403,21 +403,22 @@ def test_a_dev_run_with_evidence_is_accepted_but_not_kpi_grade_without_a_waiver(
     """ARCH-13. This test used to assert the opposite - that our desktop
     SITL + MAVROS 2 rail, then labelled `canonical-hil`, IS KPI-grade. The
     grant calls that configuration `dev` and says it is not used for reported
-    KPI numbers; those come from `hil` (Jetson Orin). Until the PI waives that
-    in writing, the gate says so instead of quietly passing."""
+    KPI numbers; those come from `hil` (Jetson Orin). Without a recorded dev
+    waiver, the gate says so instead of quietly passing, and names no one."""
     m = _dev_run()
     assert m["topology"] == "dev"
     ok, why = is_kpi_grade({**m, "code_revision": "abc123abc123"}, GOOD_METRICS,
                            dev_waiver="")
     assert not ok
-    assert len(why) == 1 and "'hil'" in why[0] and "waiver" in why[0], why
+    assert len(why) == 1 and "'hil'" in why[0] and "Jetson Orin" in why[0], why
+    assert "the PI" not in why[0] and "PQ1" not in why[0] and "waiver" not in why[0], why
 
 
 def test_with_a_recorded_waiver_the_dev_gate_can_actually_be_met():
     """And when the waiver exists it must pass, or the gate can never be met
     and the field is decorative."""
     ok, why = is_kpi_grade({**_dev_run(), "code_revision": "abc123abc123"},
-                           GOOD_METRICS, dev_waiver="PI email 2026-10-14 (test)")
+                           GOOD_METRICS, dev_waiver="recorded waiver (test)")
     assert ok, why
 
 
@@ -474,7 +475,7 @@ def _hil_run(ev=None):
 
 
 def test_an_orin_with_a_remote_sitl_link_may_claim_hil():
-    """The PI's 2026-10-06 decision: the Orin is the hil machine. With its own
+    """Since 2026-10-06 the Orin is the hil machine. With its own
     evidence the label is accepted, and the gate then has no topology
     objection. On the code before this change this raised: hil was refused
     outright, so the Orin could never produce a KPI-grade run."""
@@ -578,8 +579,8 @@ def test_the_grants_hil_layout_and_the_runbooks_layout_are_both_hil():
     """Review 2026-10-07. The grant's table: "Desktop runs sims + MAVROS +
     GCS; Jetson Orin runs VLA + Shield over network". The runbook: MAVROS on
     the Orin with fcu_url udp://:14555@. The old check demanded a
-    non-loopback fcu_url remote, so it refused BOTH and passed only the PI
-    reference's layout: no Orin run made by the runbook could ever be hil."""
+    non-loopback fcu_url remote, so it refused BOTH and passed only the
+    reference implementation's layout: no Orin run made by the runbook could ever be hil."""
     from guardrail.manifest import check_topology_evidence, mavros_location
     grant = {**ORIN_HIL, "network_link": {
                  "fcu_url": "udp://:14555@", "peer": None,

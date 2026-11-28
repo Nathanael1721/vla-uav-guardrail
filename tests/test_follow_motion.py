@@ -4,7 +4,7 @@ Run either way:
     pytest tests/test_follow_motion.py -v
     python tests/test_follow_motion.py
 
-The user's complaint: the drone pitches and rolls abruptly when the red car
+The problem: the drone pitches and rolls abruptly when the red car
 turns or pulls away. On citylife_redcar_nfz_20261013 body tilt follows
 horizontal acceleration (correlation 0.977 with atan(a/g)); pitch reached
 -14.9 deg and roll -12.2 deg. Four causes, each answered by a piece tested here:

@@ -3,7 +3,7 @@
 #
 # EVERY RECORD OF THESE FLIGHTS SAYS WHAT THEY ARE: "AirSimNH (classic AirSim,
 # simple_flight), not the grant's Project AirSim + ArduPilot rail, not
-# KPI-grade" (the orchestrator's ruling, 2026-11-07; real_vla_demo.rail_label).
+# KPI-grade" (since 2026-11-07; real_vla_demo.rail_label).
 #
 # WHAT IT FLIES, IN ORDER (the plan is tools\score_csp_flights.py plan's):
 #   1. the A/B: for each -Seeds (1001, 1002, 1003), demo\real_vla_demo.py with
@@ -23,8 +23,8 @@
 # Each run is demo\out\<Prefix>_ab_s<seed>_<off|on> or
 # demo\out\<Prefix>_pp_<family>_<index>; the frames go to <OffloadRoot>\<tag>\
 # frames on E: through a junction; then the scorer prints the WP4-15 deltas,
-# the WP4-09 outcome stability, each flight's decision rate (the G3 question,
-# the PI's) and peak VRAM, and writes demo\out\<Prefix>_score.json.
+# the WP4-09 outcome stability, each flight's decision rate (the G3 question)
+# and peak VRAM, and writes demo\out\<Prefix>_score.json.
 #
 # THE SIMULATOR IS CLASSIC AIRSIM, AirSimNH - NOT CityLife. real_vla_demo talks
 # to AirSim through the `airsim` package (msgpack-rpc, port 41451) and flies
@@ -85,7 +85,7 @@ param(
     [string]$Prefix = "cspab_$(Get-Date -Format yyyyMMdd)",
     [ValidateSet("all", "ab", "paraphrase")][string]$Phase = "all",
     [int[]]$Seeds = @(1001, 1002, 1003),
-    # bf16: the orchestrator's ruling of 2026-11-07 (unquantized, faster on the
+    # bf16: since 2026-11-07 (unquantized, faster on the
     # 4090); refused with the numbers when it does not fit, never nf4 instead.
     [ValidateSet("nf4", "bf16")][string]$Precision = "bf16",
     [string]$Instruction = "fly forward and avoid restricted areas",

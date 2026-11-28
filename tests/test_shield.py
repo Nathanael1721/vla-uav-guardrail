@@ -1562,10 +1562,10 @@ def test_theta_defaults_to_the_operators_depth_and_one_period_is_opt_in():
     basis to the setpoint change over one 0.1 s period and called it the
     grant's. The grant's own audit example logs LateralProjection with
     magnitude_m 0.7 for a 1.53 m/s change (Safety Shield p5) - not |dv| x
-    0.1 s - and the PI reference escalates a deep head-on dive "rather than
-    projected". Under the shipped 4-5 m/s caps the one-period reading can
-    never exceed theta, so making it the default waived the cap before the
-    PI answered. This slide's forecast goes 9 m into the zone's ring: on the
+    0.1 s - and the reference implementation escalates a deep head-on dive
+    "rather than projected". Under the shipped 4-5 m/s caps the one-period
+    reading can never exceed theta, so making it the default waived the cap
+    while the reading was still open. This slide's forecast goes 9 m into the zone's ring: on the
     default basis it is escalated (X1, a stop, then LOITER); the one-period
     reading, opted into, trusts it (0.3 m). Failed on the builder's code,
     whose default Shield trusted it (G1)."""

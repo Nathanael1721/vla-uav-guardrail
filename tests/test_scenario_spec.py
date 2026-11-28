@@ -218,7 +218,7 @@ def test_the_grants_worked_example_loads_verbatim_and_expands_to_36_episodes():
     """REGRESSION (review of stress-harness-2; follow-up #139). The grant's own
     example, written as the grant writes it, was REFUSED: its bare sweep keys
     addressed fields its Mission never defines, and the card was reported
-    done anyway. Under the PI's 2026-10-06 decision (conform to the grant)
+    done anyway. Since 2026-10-06 (conform to the grant)
     the bare keys are bound - vehicle_speed_mps to mission.pilot.speed,
     wind_speed_mps to stress.wind_speed_mps, random_seed to the seeds - and a
     mission with no pilot flies the SITL rail's stub_vla. 4 x 3 x 3 = 36, and

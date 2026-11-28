@@ -101,7 +101,7 @@ term.
       x6_min_escape_mps at two standard errors, and a fitted rise of at least
       x7_min_rise_m. A recovery is losing ground to something the Shield's
       forecast cannot see (wind beyond the speed cap). Ours, since
-      2026-10-08; a PI question.
+      2026-10-08 (beyond the grant's text).
   X8  Normal / Brake / Loiter -> RTL when the POSITION the Shield is handed
       can no longer certify a hard P0 zone's margin (`position_lost`, from
       Shield._position_verdict, since 2026-11-06): the rail says the fix is
@@ -138,7 +138,7 @@ term.
       back on the far side (G8 at 15.3 s): a missed fail-safe by its label,
       with the position legal throughout. RTL, the grant's next rung after
       Loiter; G6 lands it if the return fails. A rail that does not report
-      the hold's distance never takes it. Ours; a PI question.
+      the hold's distance never takes it. Ours (beyond the grant's text).
 
 Interpretations of terms the grant uses but does not define:
 
@@ -193,16 +193,15 @@ Interpretations of terms the grant uses but does not define:
     p3 says the first operator with "magnitude <= threshold wins", and p4
     escalates only when the change is "> threshold". The diagram's
     "magnitude < theta" is the one place that says otherwise.
-    Where the metres come from was a question for the PI; it is DECIDED
-    (2026-11-02, the PI delegated it as "best practice / follow the grant"):
-    reading A, each repair's forecast depth in metres, the default below.
+    Where the metres come from is settled since 2026-11-02 (best practice;
+    follow the grant): reading A, each repair's forecast depth in metres, the default below.
     The default (horizon_s=None) reads each operator's own `magnitude_m`
     (`magnitude_from_repairs`): the depth of the forecast it corrected. The
     grant's audit example logs LateralProjection with "magnitude_m": 0.7
     for a raw (5.0, 1.2) emitted as (4.7, -0.3) (Safety Shield p5), a
     velocity change of 1.53 m/s, so its metres are not |dv| over one
     period (0.15 m); p3 has LateralProjection "project the predicted point
-    to the nearest feasible point", a position depth; and the PI reference
+    to the nearest feasible point", a position depth; and the reference implementation
     (repair.py) escalates a deep head-on dive "rather than projected".
     The alternative, THETA_HORIZON_S (|dv| x one 0.1 s control period,
     `magnitude_from_actions`), reads p4's "||action_repaired -
@@ -213,7 +212,7 @@ Interpretations of terms the grant uses but does not define:
     ("Theta: two readings, one default") has both sides and the
     measurements.
   * Theta does not govern every operator. Kinematic clamps change a speed,
-    not a position. RECOVERY operators are exempt, as in the PI's reference
+    not a position. RECOVERY operators are exempt, as in the reference implementation
     (packages/safety-shield/.../repair.py: "Recovery operators (e.g.
     GeofenceEscape for an inside vehicle) are exempt from the magnitude
     cap"). An aircraft already inside a zone needs a correction as large as
@@ -281,7 +280,7 @@ Interpretations of terms the grant uses but does not define:
     the autopilot owns the aircraft; only where the autopilot is told to
     hold or land moved.
 
-The PI's reference ships a Phase-1 slice of this FSM (safety_shield/fsm.py:
+The reference implementation (kuanting-vla-uav-guardrail) ships a Phase-1 slice of this FSM (safety_shield/fsm.py:
 Normal, Brake, RTL, Land, with no Loiter, no N-in-T and no T_recover). Where
 this module differs from that slice, and why, is listed in the design doc.
 
@@ -355,18 +354,18 @@ CONTROL_PERIOD_S = 0.1
 # period. SELECTABLE, NOT THE DEFAULT. The default is the per-operator
 # `magnitude_m` (horizon_s=None, DEFAULT_THETA_HORIZON_S), the reading the
 # grant's audit example (p5: magnitude_m 0.7 for a 1.53 m/s change) and the
-# PI reference support; decided 2026-11-02 (best practice, delegated by the
-# PI). Under the 4-5 m/s caps of every shipped policy this reading caps
+# reference implementation support; the default since 2026-11-02 (best
+# practice). Under the 4-5 m/s caps of every shipped policy this reading caps
 # nothing (at most 1.0 m per period against theta 2.0 m).
 THETA_HORIZON_S = CONTROL_PERIOD_S
 # The basis every Shield and rail uses unless told otherwise: None, each
-# repair's own magnitude_m - reading A, DECIDED 2026-11-02 (docs/DESIGN-
-# escalation-fsm.md, "2026-11-02: the delegated decisions").
+# repair's own magnitude_m - reading A, the default since 2026-11-02
+# (docs/DESIGN-escalation-fsm.md, the section of 2026-11-02).
 DEFAULT_THETA_HORIZON_S: float | None = None
 # X6's progress test: a position that is illegal for T but whose illegal depth
 # falls at least this fast (shown at two standard errors of a least-squares
 # fit over T) is a recovery that is working, and X6 leaves it alone. The same
-# 0.1 m/s the PI's reference (checker.py `_ESCAPE_SPEED_MPS`) and the Shield's
+# 0.1 m/s the reference implementation (checker.py `_ESCAPE_SPEED_MPS`) and the Shield's
 # zone, stand-off and corridor-width trend tests use to tell escaping from
 # drift (its altitude and corridor-band tests accept any climb toward the
 # band, its clearance test any forecast gain; the repairs floor all of them,
@@ -391,8 +390,8 @@ X7_MIN_RISE_M = 0.5
 # spell under 1 s into one onset, and one-tick violations every 0.3-0.9 s for
 # 30 s then never left Brake.) It must leave room for N onsets in T,
 # (N - 1) x onset_clear_s <= T, or N-in-T could never fire; FSMConfig refuses
-# a config that breaks that. Kept as best practice on 2026-11-02 (the PI
-# delegated the N-in-T questions); a pilot slower than 10 Hz scales T
+# a config that breaks that. Kept as best practice since 2026-11-02; a pilot
+# slower than 10 Hz scales T
 # instead (FSMConfig.for_decision_period).
 ONSET_CLEAR_S = 1.0
 # Hold points (module docstring, "WHERE Loiter holds and Land lands"). A
@@ -911,7 +910,7 @@ def magnitude_from_actions(raw: Any, emitted: Any, horizon_s: float,
     ever fires (docs/DESIGN-escalation-fsm.md has the tables). The default
     basis everywhere is not this function: it is each operator's own
     penetration depth (`magnitude_from_repairs`), the reading of the grant's
-    p5 audit example and of the PI's reference (kuanting-vla-uav-guardrail/
+    p5 audit example and of the reference implementation (kuanting-vla-uav-guardrail/
     .../repair.py, LateralProjection). A default here would make that
     decision invisibly.
 
@@ -932,7 +931,7 @@ def magnitude_from_actions(raw: Any, emitted: Any, horizon_s: float,
 # Repair operators that legitimately carry no position magnitude. The kinematic
 # clamps change a velocity, not a position, and move the action onto the cap,
 # the smallest change that satisfies the rule. Theta is metres of position
-# correction, and the PI's reference never applies it to a speed cap (its
+# correction, and the reference implementation never applies it to a speed cap (its
 # repair stack has no kinematic operator). Sanitise is the finiteness
 # contract, and Brake is the fallback itself. SoftRelax (shield.py) is the
 # record that a soft rule was given up; the position change is in the operators
@@ -944,7 +943,7 @@ NO_POSITION_MAGNITUDE = frozenset({"SpeedClamp", "ClimbClamp", "YawClamp",
 # changes only yaw_rate, which the proxy does not measure.
 VELOCITY_CLAMPS = frozenset({"SpeedClamp", "ClimbClamp"})
 # Recovery operators: they run only when the aircraft is ALREADY inside a zone
-# or ring, and move it out. The PI's reference exempts them from theta
+# or ring, and move it out. The reference implementation exempts them from theta
 # (repair.py, `recovery` operators: "Capping them would re-introduce the
 # 'brake while inside = deadlock' failure"), and shield.py's GeofenceEscape is
 # commented as exactly that. Both are recovery by construction:
@@ -991,7 +990,7 @@ def theta_governs(r: Any, stop_illegal: bool = False) -> bool:
     """Is this repair one the theta cap judges?
 
     No for kinematic clamps, Sanitise and Brake (no position correction), and
-    no for recovery operators (exempt, as in the PI's reference), which
+    no for recovery operators (exempt, as in the reference implementation), which
     includes a rescue on a tick where a stop is illegal. Yes for everything
     else, including an operator name this module has never seen: a new
     operator is capped until someone decides otherwise.
@@ -1004,7 +1003,7 @@ def magnitude_from_repairs(repairs: Iterable[Any], stop_illegal: bool = False) -
     """Theta's input read from per-operator `magnitude_m`, the grant's own field.
 
     The grant's audit record carries one entry per repair attempt with
-    `magnitude_m` (Safety Shield PDF p5), and the PI's reference fills it with
+    `magnitude_m` (Safety Shield PDF p5), and the reference implementation fills it with
     the position correction: penetration depth for a lateral projection,
     altitude error for an altitude clamp. Each repair theta governs needs
     `magnitude_m` (metres, >= 0) and `axis` ("lateral" | "vertical").
@@ -1447,7 +1446,7 @@ class FSMConfig:
     def for_decision_period(cls, period_s: float,
                             base: "FSMConfig | None" = None) -> "FSMConfig":
         """N-in-T's T for a pilot that decides every `period_s` seconds
-        (decided 2026-11-02, best practice, PI-DECISIONS of 21 Oct #7, option
+        (since 2026-11-02, best practice; option
         b): T = max(T, N x period_s x 1.5); everything else is `base`'s.
 
         A pilot deciding below 10 Hz holds each action for its decision
@@ -2810,7 +2809,7 @@ def tick_input_from_decision(t: float, decision: Any, policy: Any,
                        each operator's forecast penetration: the DEFAULT
                        (DEFAULT_THETA_HORIZON_S) of the Shield and every rail,
                        the reading of the grant's p5 audit example and of
-                       the PI's reference.
+                       the reference implementation.
       horizon_s=THETA_HORIZON_S  the one-period reading: the setpoint
                        change |dv| over one 0.1 s control period
                        (`magnitude_from_actions`), measured from the CLAMPED

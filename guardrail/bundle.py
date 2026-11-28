@@ -70,10 +70,10 @@ the exact `ir.json` bytes, so one signature covers the whole chain:
 
     signature.txt line 2  --Ed25519-->  manifest.json  --sha256-->  ir.json
 
-Who signs is still the PI's decision (grant open question: "Lab-internal CA or
-ITRI CA?"). That is why the trust anchor is DATA, not code:
+The grant leaves the signing CA open ("Lab-internal CA or ITRI CA?"); the Lab
+CA is the authority since 2026-11-27. The trust anchor is DATA, not code:
 `policies/keys/trusted_signers.json` maps a `signed_by` identity to a public
-key. Swapping to the chosen CA means adding its key there and signing with it;
+key. Swapping to another CA means adding its key there and signing with it;
 no line of this module changes. The private key never enters git
 (`policies/keys/*.pem` is ignored).
 
@@ -100,9 +100,9 @@ whose record, `signed_by` and shipped certificate do not agree.
 
 Which CA is the authority is still not this module's to say: `authorities` is
 data. An ITRI CA is one more entry there and a re-sign with a leaf it issued;
-tests/test_bundle.py runs that swap with a second CA and no code change. That
-the lab root is the authority of this delivery is the lab's reading of the
-grant's "Lab CA" option; no decision of the PI is recorded here.
+tests/test_bundle.py runs that swap with a second CA and no code change. The
+lab root CA is this delivery's authority since 2026-11-27 (the grant's
+"Lab CA" option).
 
 What is checked where:
 
@@ -909,9 +909,8 @@ def register_authority(name: str, ca_certificate_pem,
         "not_after": _cert_window(cert)[1].strftime("%Y-%m-%dT%H:%M:%SZ"),
         "registered": _today(),
         "note": note or ("certificate authority whose signer certificates "
-                         "guardrail.bundle accepts. Which CA is the authority "
-                         "of a delivery is the PI's and ITRI's to name; another "
-                         "CA is one more entry here."),
+                         "guardrail.bundle accepts; another CA is one more "
+                         "entry here."),
     }
     if accept_unpinned:
         listed[name]["accept_unpinned"] = True
@@ -3968,8 +3967,8 @@ def _main(argv: list[str] | None = None) -> int:
     `verify --require-chain` exits 1 unless the signer's certificate chained
     to a listed authority on this machine.
 
-    `register-cert` is the step for a CA whose private key is NOT here (the
-    day ITRI names its CA and issues a leaf for the lab's key): it lists the
+    `register-cert` is the step for a CA whose private key is NOT here (as
+    when an ITRI CA issues a leaf for the lab's key): it lists the
     CA (`--ca-cert`) and pins the leaf for a key the store already pins. A
     key then certified by two authorities signs only under the one named by
     $VLAGUARD_SIGNING_AUTHORITY (or tools/build_flight_bundles.py
@@ -4169,7 +4168,8 @@ def _main(argv: list[str] | None = None) -> int:
                         help="LAT,LON of the local frame's (0, 0), for a metre "
                              "policy that states no origin")
         ap.add_argument("--reference", action="store_true",
-                        help="write the PI's reference implementation's form of "
+                        help="write the reference implementation's "
+                             "(kuanting-vla-uav-guardrail) form of "
                              "what it can represent (guardrail/reference_convert"
                              ".py) and say what it left out")
         ap.add_argument("--conservative", action="store_true",

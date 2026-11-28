@@ -1,7 +1,7 @@
 """
 Hierarchical control of the red-car follow: AerialVLA decides the INTENT at
 its own rate (~2 Hz), the hand-written controller of demo/follow_vlm.py
-executes it at 10 Hz (the user's decision, 2026-10-25).
+executes it at 10 Hz (since 2026-10-25).
 
     # the fine-tuned model behind its socket (vla-real env, the GPU)
     python demo/vla_server_v2.py serve --precision bf16 --attn sdpa --merge \\
