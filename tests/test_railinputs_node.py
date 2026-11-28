@@ -1051,8 +1051,10 @@ def _frames(N, node) -> list[dict]:
 
 
 # The launch's declarations the start frame reads (2026-11-28), held out of
-# the tests' process environment except where a test sets them.
-_DECL_ENV = ("VLAGUARD_TOPOLOGY", "VLAGUARD_SIM_SPEEDUP")
+# the tests' process environment except where a test sets them: the
+# topology, the simulator rate, and whether a bag is recorded (the start
+# frame then waits for the recorder; THE START FRAME BEFORE THE ARM REQUEST).
+_DECL_ENV = ("VLAGUARD_TOPOLOGY", "VLAGUARD_SIM_SPEEDUP", "VLAGUARD_BAG", "BAG")
 
 
 def _with_env(fn, **env):
@@ -1073,26 +1075,27 @@ STUB_IDENTITY = {"model_id": "guardrail.vla_stub.StubVLA", "kind": "stub", "host
 
 
 def _arm(node) -> None:
-    """What bring_up does once the autopilot accepts the arm. The launch's
+    """What bring_up does right before its first arm request. The launch's
     fields are computed first, as on a flown episode (git status, from the
-    node's start), so the frame is published by the caller before
-    start_frame_at_arm returns, no thread of its own (review of 4edd3f7)."""
+    node's start); the frame is published by the caller before
+    start_frame_at_arm_request returns (2026-11-28)."""
     node._manifest_start.join(60)
-    node.start_frame_at_arm()
-    assert node._manifest_armed and node._manifest_arm is None, \
-        "the start frame went to a thread of its own with git finished"
+    node.start_frame_at_arm_request()
+    assert node._manifest_armed and node.manifest_frames["start"] is not None, \
+        "no start frame record after the arm request"
+    assert not hasattr(node, "_manifest_arm"), "a start-frame thread is back"
 
 
 def test_the_manifest_is_published_latched_at_the_episodes_start_and_end():
-    """THE START FRAME AT ARMING (2026-11-28): nothing goes out before the
-    arm; at arming the start frame carries all six - the code revision,
-    generation 0's policy hash, the seed, vla_model_hash from the identity
-    received before arming, sim_speedup as the autopilot answered at
-    take-off, the topology the launch declared (named under `declared`) -
-    and the end frame all six as measured, exactly the manifest.json beside
-    it; both latched (reliable, transient_local, depth 1), on the topic both
-    recorders record. Fails on 69e9545: the start frame went out at the
-    node's start, with three fields."""
+    """THE START FRAME BEFORE THE ARM REQUEST (2026-11-28): nothing goes out
+    before it; at the arm request the start frame carries all six - the
+    code revision, generation 0's policy hash, the seed, vla_model_hash
+    from the identity received before arming, sim_speedup as the autopilot
+    answered at take-off, the topology the launch declared (named under
+    `declared`) - and the end frame all six as measured, exactly the
+    manifest.json beside it; both latched (reliable, transient_local, depth
+    1), on the topic both recorders record. Fails on 69e9545: the start
+    frame went out at the node's start, with three fields."""
     _with_env(_check_start_and_end_frames, VLAGUARD_TOPOLOGY="hil")
 
 
@@ -1108,8 +1111,8 @@ def _check_start_and_end_frames():
     node._on_identity(N.String(data=json.dumps(STUB_IDENTITY)))
     node.takeoff_speedup = {"sim_speedup": 1.0}
     _arm(node)
-    node.start_frame_at_arm()                     # once per episode
-    assert node._manifest_armed and node._manifest_arm is None
+    node.start_frame_at_arm_request()             # once per episode
+    assert node._manifest_armed
     start = _frames(N, node)
     assert len(start) == 1, start
     start = start[0]
@@ -1147,7 +1150,11 @@ def _check_start_and_end_frames():
     assert rec["qos"] == {"reliability": "reliable", "durability": "transient_local",
                           "depth": 1}
     assert rec["start"]["published"] and rec["start"]["fields"] == list(start["manifest"])
-    assert rec["start"]["at"] == "arming" and rec["start"]["declared"] == ["topology"]
+    assert rec["start"]["at"] == "arm_request" and rec["start"]["declared"] == ["topology"]
+    assert rec["start"]["arm_request_wall_time"] is not None, rec["start"]
+    # no bag declared: no subscriber wait (THE START FRAME BEFORE THE ARM REQUEST)
+    assert rec["start"]["subscriber_wait"]["bag"] is False, rec["start"]
+    assert rec["start"]["subscriber_wait"]["wait_s"] is None, rec["start"]
     assert rec["end"]["published"] and rec["end"]["fields"] == list(MANIFEST_FIELDS)
 
 
@@ -1189,8 +1196,10 @@ def test_the_start_frame_does_not_wait_for_git_past_its_bound():
     at most MANIFEST_REVISION_WAIT_S and goes out with the policy hash and
     the seed, code_revision named under `not_known_yet`; the end frame
     carries all six. A git status that failed is named the same way, at
-    once. Fails on 346713b: the frame waited for git, and a failed one
-    published no start frame."""
+    once. Since 2026-11-28 the wait is on bring_up's own thread, on the pad
+    before the arm request (THE START FRAME BEFORE THE ARM REQUEST): the
+    frame is out when start_frame_at_arm_request returns. Fails on 346713b:
+    the frame waited for git, and a failed one published no start frame."""
     import threading
     import time as real_time
     N, node, clk, out = _build(["--seed", "43"])
@@ -1202,17 +1211,22 @@ def test_the_start_frame_does_not_wait_for_git_past_its_bound():
     node._manifest_start.start()                  # git status, not answering
     N.MANIFEST_REVISION_WAIT_S = 0.2
     t0 = real_time.monotonic()
-    node.start_frame_at_arm()
-    node._manifest_arm.join(10)
+    caller = threading.get_ident()
+    by: list[int] = []
+    pub = node.pubs[N.MANIFEST_TOPIC]
+    real_publish = pub.publish
+    pub.publish = lambda msg: (by.append(threading.get_ident()), real_publish(msg))
+    node.start_frame_at_arm_request()
     waited = real_time.monotonic() - t0
-    assert not node._manifest_arm.is_alive() and waited < 5.0, waited
+    assert 0.15 <= waited < 5.0, waited
+    assert by == [caller], "the start frame was not published by the arm request's thread"
     assert node._manifest_start.is_alive(), "git answered: the bound was not exercised"
     frames = _frames(N, node)
     assert [f["phase"] for f in frames] == ["start"], frames
     man, nk = frames[0]["manifest"], frames[0]["not_known_yet"]
     assert "code_revision" not in man and man["policy_hash"] == node.policy.policy_hash \
         and man["random_seed"] == 43, frames[0]
-    assert "0.2 s after arming" in nk["code_revision"], nk
+    assert "0.2 s before the arm request" in nk["code_revision"], nk
     rec = node.manifest_frames["start"]
     assert rec["published"] is True and "code_revision" in rec["not_known_yet"], rec
     gate.set()
@@ -1226,8 +1240,7 @@ def test_the_start_frame_does_not_wait_for_git_past_its_bound():
     N, node, clk, out = _build([])
     node._manifest_start.join(60)
     node._start_fields, node._start_fields_why = None, "CalledProcessError: git died"
-    node.start_frame_at_arm()
-    assert node._manifest_arm is None            # git has finished: published here
+    node.start_frame_at_arm_request()
     start = _frames(N, node)[0]
     assert "code_revision" not in start["manifest"] and "random_seed" in start["manifest"]
     assert "could not be computed: CalledProcessError: git died" in \
@@ -1266,8 +1279,9 @@ def test_an_identity_not_ready_at_arming_gives_no_vla_model_hash():
 
 
 def test_an_episode_that_never_armed_publishes_no_start_frame():
-    """The start frame is the episode's start, the arm: an episode the node
-    ended without arming publishes the end frame alone and says why."""
+    """The start frame is the episode's start, the arm request: an episode
+    the node ended without asking for the arm publishes the end frame alone
+    and says why."""
     def run():
         N, node, clk, out = _build([])
         node._manifest_start.join(60)
@@ -1278,18 +1292,166 @@ def test_an_episode_that_never_armed_publishes_no_start_frame():
     N, node, out = _with_env(run)
     assert [f["phase"] for f in _frames(N, node)] == ["end"], _frames(N, node)
     rec = json.loads((out / "metrics.json").read_text(encoding="utf-8"))["manifest_frames"]
-    assert rec["start"]["published"] is False and "never armed" in rec["start"]["why"], rec
+    assert rec["start"]["published"] is False and \
+        "never asked to arm" in rec["start"]["why"], rec
+    assert rec["start"]["at"] == "arm_request", rec
 
 
-def test_bring_up_publishes_the_start_frame_once_the_arm_is_accepted():
-    """bring_up is not run on the stand-in: its source calls
-    start_frame_at_arm right after the arm is accepted, and nowhere else."""
+def test_bring_up_publishes_the_start_frame_before_its_first_arm_request():
+    """Its source calls start_frame_at_arm_request once, after GUIDED and
+    before the arm loop's first request, and nowhere else; the call after
+    the accepted arm (start_frame_at_arm, 0.7.3) is gone. Fails on be8f562:
+    the frame went out after the arm was accepted."""
     src = (ROOT / "sitl" / "ros2_shield_node.py").read_text(encoding="utf-8")
     body = src[src.index("        def bring_up(self)"):src.index("        def check_home(self)")]
-    assert body.count("self.start_frame_at_arm()") == 1, "not called once in bring_up"
-    armed = body.index('log.info("armed")')
-    assert armed < body.index("self.start_frame_at_arm()") < body.index("break", armed)
-    assert src.count("self.start_frame_at_arm()") == 1
+    call = "self.start_frame_at_arm_request()"
+    assert body.count(call) == 1, "not called once in bring_up"
+    assert body.index('log.info("GUIDED requested")') < body.index(call) \
+        < body.index("self.cli_arm"), "not between GUIDED and the first arm request"
+    assert src.count(call) == 1
+    assert "start_frame_at_arm()" not in src and "def start_frame_at_arm(" not in src
+
+
+class _Answering:
+    """A MAVROS service the stand-in answers: each call_async is logged
+    (with the manifest frames published by then) and answered from
+    `answers` in turn, the last one repeated."""
+
+    def __init__(self, name, answers, log, frames):
+        self.name, self.answers, self.log, self.frames = name, list(answers), log, frames
+
+    def wait_for_service(self, timeout_sec=None):
+        return True
+
+    def call_async(self, req):
+        self.log.append((self.name, [f["phase"] for f in self.frames()],
+                         getattr(req, "value", None)))
+        ans = self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
+        if isinstance(ans, BaseException):
+            raise ans
+        return types.SimpleNamespace(result=lambda: ans)
+
+
+def _bring_up_to_take_off(arm_answers, *, subscribers=None, acked=True, env=None,
+                          spin=None):
+    """bring_up on the stand-in, every step before GUIDED answered at once,
+    through the node's own _call: the arm answered from `arm_answers`, the
+    take-off call stops it. Returns (N, node, clk, calls, acks): each call
+    with the frames published by then, and each wait_for_all_acked call
+    with the frames published by then."""
+    class TakeOffAsked(Exception):
+        pass
+
+    def run():
+        N, node, clk, out = _build([])
+        node._manifest_start.join(60)
+        for name in ("serve_hot_apply", "read_autopilot_version", "read_link",
+                     "request_extended_state", "wait_sim_speedup", "read_autopilot_fence",
+                     "read_sim_params", "read_ekf_failsafe", "read_rtl_params",
+                     "_publish_fences", "check_home", "wait_for_vla"):
+            setattr(node, name, lambda *a, **kw: None)
+        N.takeoff_fence_refusal = lambda *a, **kw: None
+        node.mav_connected = True
+        node.fence_status = [{"success": True}]
+        if subscribers is not None:
+            node.subscribers = subscribers
+        if spin is not None:
+            N.rclpy.spin_once = lambda *a, **kw: spin(clk)
+        calls: list = []
+        acks: list = []
+        frames = (lambda: _frames(N, node))
+        ok = _Msg(success=True, mode_sent=True)
+        node.cli_rate = _Answering("cli_rate", [ok], calls, frames)
+        node.cli_mode = _Answering("cli_mode", [ok], calls, frames)
+        node.cli_arm = _Answering("cli_arm", arm_answers, calls, frames)
+        node.cli_tol = _Answering("cli_tol", [TakeOffAsked()], calls, frames)
+        if acked is not None:
+            pub = node.pubs[N.MANIFEST_TOPIC]
+
+            def wait_for_all_acked(timeout):
+                acks.append([f["phase"] for f in frames()])
+                return acked
+            pub.wait_for_all_acked = wait_for_all_acked
+        try:
+            node.bring_up()
+        except TakeOffAsked:
+            pass
+        return N, node, clk, calls, acks
+    return _with_env(run, **(env or {}))
+
+
+def test_the_start_frame_goes_out_and_is_acknowledged_before_the_first_arm_request():
+    """THE START FRAME BEFORE THE ARM REQUEST (2026-11-28). On smREL073 the
+    frame went out 3.3 to 7.4 ms after the autopilot's accepted arm ACK, and
+    on 3 of 52 bags a 10 Hz /vla/action_4d landed in that gap, so
+    guardrail/episode_bag.py refused the trim. bring_up now publishes it,
+    and waits for the recorder's acknowledgement (wait_for_all_acked),
+    before its first arm request; a refused arm asked again is one
+    episode, one frame; the record says at "arm_request", the arm
+    attempts and when the arm was accepted. Fails on be8f562: no frame yet
+    at the first arm request."""
+    refused, ok = _Msg(success=False), _Msg(success=True)
+    N, node, clk, calls, acks = _bring_up_to_take_off([refused, ok],
+                                                      env={"VLAGUARD_TOPOLOGY": "hil"})
+    arm = [c for c in calls if c[0] == "cli_arm"]
+    assert [c[0] for c in calls] == ["cli_rate", "cli_mode", "cli_arm", "cli_arm",
+                                     "cli_tol"], calls
+    assert arm[0][1] == ["start"], f"no start frame at the first arm request: {calls}"
+    assert acks == [["start"]], acks
+    assert [f["phase"] for f in _frames(N, node)] == ["start"], "one frame per episode"
+    rec = node.manifest_frames["start"]
+    assert rec["published"] and rec["at"] == "arm_request", rec
+    assert rec["acked"] is True and rec["ack_why"] is None, rec
+    assert rec["arm_attempts"] == 2, rec
+    assert rec["arm_accepted_wall_time"] is not None and \
+        rec["arm_accepted_wall_time"] >= rec["arm_request_wall_time"], rec
+    assert rec["subscribers"] == 1, rec
+
+
+def test_without_wait_for_all_acked_or_an_ack_the_frame_stays_published_and_says_so():
+    """An rclpy whose Publisher has no wait_for_all_acked, or a recorder
+    that does not acknowledge in MANIFEST_ACK_WAIT_S: the frame is out, the
+    arm asked for all the same, and the record says why it is not
+    confirmed."""
+    ok = _Msg(success=True)
+    N, node, clk, calls, acks = _bring_up_to_take_off([ok], acked=None)
+    rec = node.manifest_frames["start"]
+    assert rec["published"] and rec["acked"] is None and \
+        "wait_for_all_acked" in rec["ack_why"], rec
+    assert [c[0] for c in calls][-2:] == ["cli_arm", "cli_tol"], calls
+    N, node, clk, calls, acks = _bring_up_to_take_off([ok], acked=False)
+    rec = node.manifest_frames["start"]
+    assert rec["published"] and rec["acked"] is False and \
+        "acknowledged" in rec["ack_why"], rec
+    assert rec["arm_attempts"] == 1
+
+
+def test_with_a_bag_the_start_frame_waits_a_bounded_time_for_the_recorder():
+    """VLAGUARD_BAG=1 (BAG=1 on the native rail): the start frame waits for a
+    subscriber on /guardrail/manifest, at most MANIFEST_SUBSCRIBER_WAIT_S,
+    so the latched sample is not handed to a late recorder with a late
+    receive time; the wait is recorded, and a recorder that never comes
+    does not stop the arm. Without a bag nothing is waited for."""
+    ok = _Msg(success=True)
+    N, node, clk, calls, acks = _bring_up_to_take_off([ok], env={"VLAGUARD_BAG": "1"})
+    w = node.manifest_frames["start"]["subscriber_wait"]
+    assert w["bag"] is True and w["wait_s"] == N.MANIFEST_SUBSCRIBER_WAIT_S, w
+    assert w["subscribers"] == 1 and w["waited_s"] == 0.0, w
+
+    def spin(clk):
+        clk.t += 0.5
+    N, node, clk, calls, acks = _bring_up_to_take_off(
+        [ok], subscribers=(), env={"BAG": "1"}, spin=spin)
+    rec = node.manifest_frames["start"]
+    w = rec["subscriber_wait"]
+    assert w["bag"] is True and w["subscribers"] == 0, w
+    assert N.MANIFEST_SUBSCRIBER_WAIT_S <= w["waited_s"] <= N.MANIFEST_SUBSCRIBER_WAIT_S + 1, w
+    assert rec["published"] and [c[0] for c in calls][-2:] == ["cli_arm", "cli_tol"], calls
+    N, node, clk, calls, acks = _bring_up_to_take_off([ok], subscribers=(),
+                                                      env={"VLAGUARD_BAG": "0", "BAG": "1"})
+    w = node.manifest_frames["start"]["subscriber_wait"]
+    assert w["bag"] is False and w["wait_s"] is None, "VLAGUARD_BAG=0 wins over BAG"
+    assert N.bag_recording({}) is False and N.bag_recording({"BAG": "1"}) is True
 
 
 def test_the_start_frame_is_published_before_bring_up_asks_for_the_take_off():
@@ -1382,30 +1544,18 @@ def test_a_refused_manifest_publisher_is_recorded_and_the_node_flies_on():
         assert rec[phase]["published"] is False and "not permitted" in rec[phase]["why"], rec
 
 
-def test_a_start_frame_still_computing_at_the_end_is_never_published_over_it():
-    """The start frame's git status runs on its own thread from the node's
-    start, and the frame waits for it from arming on. An episode that ends
-    before it finished publishes the end frame and drops the start frame, so
-    the latched sample a late subscriber is handed stays the end frame (one
-    sample, depth 1)."""
-    import threading
+def test_a_start_frame_asked_for_after_the_end_is_never_published_over_it():
+    """The latched sample a late subscriber is handed stays the end frame
+    (one sample, depth 1): a start frame asked for once the end frame is
+    out is dropped, and its record says why. Since 2026-11-28 the start
+    frame is published on bring_up's thread before the arm request, so no
+    start frame is still being computed when an episode ends."""
     N, node, clk, out = _build([])
     node._manifest_start.join(60)
-    fields, node._start_fields = node._start_fields, None
-    gate = threading.Event()
-    node._manifest_start = threading.Thread(target=gate.wait, args=(30,), daemon=True)
-    node._manifest_start.start()                  # git status, still running
-    N.MANIFEST_START_WAIT_S = 0.05
-    N.MANIFEST_REVISION_WAIT_S = 60.0             # the frame still waits at the end
-    node.start_frame_at_arm()
     node.start_mission()
     _fly(N, node, clk, 1)
     node._finish("time cap")
-    rec = json.loads((out / "metrics.json").read_text(encoding="utf-8"))["manifest_frames"]
-    assert rec["start"]["published"] is False and "still being computed" in rec["start"]["why"]
-    node._start_fields = fields                   # git status answers, too late
-    gate.set()
-    node._manifest_arm.join(60)
+    node.start_frame_at_arm_request()
     assert [f["phase"] for f in _frames(N, node)] == ["end"], _frames(N, node)
     assert "not published over the end frame" in node.manifest_frames["start"]["why"]
 
