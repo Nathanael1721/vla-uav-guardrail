@@ -689,7 +689,7 @@ def test_every_image_is_reviewed_and_unchanged():
     # the project corrected, the other comes from a different run set.
     pages, _ = committed_build()
     # The evidence-chain figure of 14 Oct stays off as well: its text says
-    # "KPI-grade" and "dev only by waiver", wording the text scan refuses.
+    # "KPI-grade", wording the text scan refuses.
     for gone in ("flowchart_system.png", "fig2_simultaneity.png", "hil_nfz_off_on.png",
                  "explainer_arch_evidence", "arch_evidence"):
         assert not any(gone in h for h in pages.values()), f"{gone} is on a page"

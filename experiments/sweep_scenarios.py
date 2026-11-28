@@ -6416,8 +6416,8 @@ def rail_meta(spec: ScenarioSpec, ep, seed: int, backend: str, run_id: str,
 GAZEBO_TAG_PREFIX = "gzsweep_"
 # Why a functional-rail mission is never KPI-grade: KPI-grade runs come from
 # hil only (since 2026-11-17, WP4-04). The grant reports every KPI from a run
-# "executed in the
-# canonical HIL topology" (02-implementation/stress-testing.md, Purpose), and
+# "executed in the canonical HIL topology" (02-implementation/stress-testing.md,
+# Purpose), and
 # this rail runs the Shield on the desktop (`dev`); but its
 # 03-simulation/dual-rail.md also gives the functional rail the "determinism
 # contract for KPI runs" at sim_speedup=1, and the sentence that keeps a
@@ -8125,9 +8125,10 @@ def check_gates_keyed(gates: dict, result: dict) -> list[tuple[str, str]]:
 
 # THE AUTOPILOT'S GEOFENCE AS THE FAIL-SAFE (2026-11-15; docs/RUBRIC-failsafe.md
 # sections 1 and 9, decision 14), in force since 2026-11-15. The grant names
-# ArduPilot's fence as the ultimate backstop (Grant overview, the WP3 row), so a run in
-# which the autopilot took the aircraft to RTL or LAND on a fence breach while
-# the FSM was holding in Brake or Loiter IS a fail-safe that triggered - by the
+# ArduPilot's fence as the ultimate backstop (Grant overview, the WP3 row), so
+# a run in which the autopilot took the aircraft to RTL or LAND on a fence
+# breach while the FSM was holding in Brake or Loiter IS a fail-safe that
+# triggered - by the
 # backstop, not by the FSM - and is scored against the scenario's label like
 # any other trigger: correct where a fail-safe is expected, a false trigger
 # where it is not. Until then such a run was censored (its Loiter frozen by

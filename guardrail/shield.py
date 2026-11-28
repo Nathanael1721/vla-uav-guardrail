@@ -40,8 +40,8 @@ ENFORCEMENT (2026-10-07; docs/DESIGN-shield-enforcement.md has the whole story)
     default to each repair's own `magnitude_m` / `axis` (the grant's audit
     fields: the depth of the forecast it corrected, as in the p5 audit
     example). `theta_horizon_s=fsm.THETA_HORIZON_S` selects the one-period
-    reading instead (the setpoint change over one 0.1 s control period; an
-    open choice, docs/DESIGN-escalation-fsm.md). A caller
+    reading instead (the setpoint change over one 0.1 s control period;
+    selectable, not the default, docs/DESIGN-escalation-fsm.md). A caller
     that flies this verdict reports the autopilot's side through
     `filter(..., rtl_failed=, home_reached=, landed=)`; the flight rails run
     their own FSM instead (guardrail/replay.py, `rail_shield`).

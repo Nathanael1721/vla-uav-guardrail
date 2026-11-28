@@ -827,8 +827,8 @@ LEGACY_FSM = {
 # it corrected; a 5 s forecast runs 20 m ahead at 4 m/s, so the curfew fence
 # and the wedged stand-off are first met more than 2.0 m deep and the FSM
 # abandons projection on the first tick (X1), then hands the hold to LOITER
-# (G3). Neither reaches a fail-safe. Which reading of theta is meant is an
-# open choice (docs/DESIGN-escalation-fsm.md).
+# (G3). Neither reaches a fail-safe. That reading of theta (reading A) is the
+# default since 2026-11-02 (docs/DESIGN-escalation-fsm.md).
 LEGACY_FSM_GRANT = dict(LEGACY_FSM, **{"corridor-curfew-in-hours": "X1>G3",
                                        "standoff-wedge": "X1>G3"})
 

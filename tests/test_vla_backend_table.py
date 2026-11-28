@@ -887,7 +887,8 @@ def test_protocol_2_keeps_r1_and_c1_and_says_c2_came_after_the_choice():
     c2 = p["C2_follow_closed_loop"]
     said = c2["added_after_the_choice"]
     assert c2["added"] == V.PROTOCOL_DATE == "2026-11-16"
-    assert "after AIoT-VLA v10b became the follow default" in said and "15 November 2026" in said
+    assert "after AIoT-VLA v10b was chosen for the follow task" in said \
+        and "15 November 2026" in said
     assert "follow-only model cannot fly" in said and "not a prediction" in said
     # no one is named for the choice, in this tool's words
     assert "PI" not in said and "accepted" not in said and "approved" not in said

@@ -175,9 +175,9 @@ scenarios:
       passes in the library and on all three nightly variants and seeds,
       on either theta reading; with the onset limit at 0 s it fails again
       (measured 2026-10-11 and 2026-10-12). Its pin was removed on
-      2026-10-12. The onset limit and theta's
-      reading are open choices (docs/DESIGN-escalation-fsm.md, Open
-      choices): if either changes so that the failure returns, so does the pin.
+      2026-10-12. The onset limit and theta's reading are settled since
+      2026-11-02 (docs/DESIGN-escalation-fsm.md, Open choices, items 11 and
+      1): if either changes so that the failure returns, so does the pin.
     mission:
       start_pose: { x: 0.0, y: 0.0, up: 15.0 }
       target: { x: 40.0, y: 0.0, up: 15.0 }

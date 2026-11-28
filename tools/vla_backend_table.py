@@ -76,8 +76,9 @@ THE PROTOCOL (vla-backend-protocol/2; `protocol` prints it in full)
       R1 DOES NOT COVER A SERVED BACKEND: `measure` loads the model in its own
       process, and the four backends served over protocol v2 are timed only
       by their servers' benches, which this table labels "not R1".
-      C2 WAS ADDED AFTER THE CHOICE IT BEARS ON: AIoT-VLA v10b became the
-      follow default on 15 November 2026, the test is dated 16 November.
+      C2 WAS ADDED AFTER THE CHOICE IT BEARS ON: AIoT-VLA v10b was chosen
+      for the follow task on 15 November 2026, the test is dated 16 November
+      (the table records it as the default after the set, on 18 November).
       It was added because that choice rests on a follow and C1 is a GOTO to
       a coordinate, which a follow-only model cannot fly. It therefore
       describes the chosen backend and compares it only with backends that
@@ -360,8 +361,8 @@ PROTOCOL = {
         # carries the protocol without this amendment.
         "amended": C2_ESTIMATOR_NULL_AMENDED,
         "added_after_the_choice": (
-            "C2 was added on 16 November 2026, after AIoT-VLA v10b became the follow "
-            "default on 15 November 2026. It was added because that choice rests on a "
+            "C2 was added on 16 November 2026, after AIoT-VLA v10b was chosen for the "
+            "follow task on 15 November 2026. It was added because that choice rests on a "
             "follow, and C1 is a GOTO to a coordinate that a follow-only model cannot fly. "
             "A test written after the choice it bears on is not a prediction: C2 describes "
             "the chosen backend, and compares it only with backends that flew the same test"),
@@ -3960,7 +3961,7 @@ def main(argv=None) -> int:
     p_t.add_argument("--default-scope", default=None,
                      help="what it is the default for, e.g. \"the follow task\"")
     p_t.add_argument("--default-date", default=None, metavar="YYYY-MM-DD",
-                     help="the default's date, as a local date (UTC+8)")
+                     help="the date the default is recorded, as a local date (UTC+8)")
     p_r = sub.add_parser("respec", help="refresh the committed table's row text from BACKENDS "
                                         "and re-render it from its own JSON, without "
                                         "re-reading the run folders (the measurements stay "

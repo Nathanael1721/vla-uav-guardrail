@@ -763,7 +763,7 @@ def theta_horizon(arg: str | None = "auto") -> float | None:
     magnitude_m, the forecast depth it corrected (the grant's p5 audit
     field; the reference implementation's metric). A number: the setpoint change |dv|
     over that many seconds; 0.1 is the one-period reading
-    (guardrail.fsm.THETA_HORIZON_S), an open choice and not the default,
+    (guardrail.fsm.THETA_HORIZON_S), selectable and not the default,
     because under the shipped caps it can never exceed theta. (A builder
     made 0.1 the default on 2026-10-08; reverted on review the next day.)"""
     if arg is None or str(arg).strip().lower() in ("auto", "none"):

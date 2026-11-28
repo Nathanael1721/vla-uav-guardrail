@@ -1744,7 +1744,7 @@ def is_kpi_grade(manifest: dict, metrics: dict,
             reasons.append(
                 f"topology is {shown}: the grant's desktop configuration, which "
                 f"it does not use for reported KPI numbers - those come from "
-                f"{TOPOLOGY_HIL!r} (Jetson Orin).")
+                f"{TOPOLOGY_HIL!r} (Jetson Orin)")
     else:
         reasons.append(
             f"topology is {shown}, not the grant's {TOPOLOGY_HIL!r} (nor a "

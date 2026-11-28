@@ -77,8 +77,8 @@ scenarios:
       the library and on all three nightly seeds, and on either theta
       reading; with the onset limit at 0 s it fails again (measured
       2026-10-11 and 2026-10-12). Its pin was removed on 2026-10-12. The
-      onset limit is an open choice (docs/DESIGN-escalation-fsm.md, Open
-      choices): at 0 s the pin comes back.
+      onset limit is settled since 2026-11-02 (docs/DESIGN-escalation-fsm.md,
+      Open choices, item 11): at 0 s the pin comes back.
 
       RE-PINNED 2026-10-12 at the grant's 5 s forecast (the cells are
       deterministic, so one run measures every seed). The flicker moved:
