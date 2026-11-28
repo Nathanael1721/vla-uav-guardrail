@@ -227,9 +227,30 @@ not yet been recorded attached to a run.
 | `adapter_log.jsonl`: body in, heading, NED, ENU message, what MAVROS sends | WP4-13 | the adapter |
 | the autopilot's fence parameters as read back | WP3-10, ARCH-09 | `read_autopilot_fence` |
 | `bag/`: rosbag2 (mcap) of `/vla/action_4d`, `/shield/*`, `/mavros/setpoint_raw/*`, `/mavros/state`, `/mavros/local_position/pose` | ARCH-22 | `run_ros2_demo.sh` |
+| `/guardrail/manifest` start frame before the first arm request, acknowledged by the recorder where a bag is recorded (`VLAGUARD_BAG`, else `BAG`); `metrics.json` `manifest_frames.start` (`at: arm_request`, `arm_request_wall_time`, `subscribers`, `acked`, `arm_attempts`, `arm_accepted_wall_time`) | ARCH-22 | `ShieldNode.start_frame_at_arm_request` (2026-11-28) |
 | `<tag>.replay.tar.gz` with all of the above | WP4-11, WP1-18 | `write_replay`, re-packed after the bag closes |
 | autopilot version as the autopilot reports it | ARCH-31 | `AUTOPILOT_VERSION` via `/mavros/vehicle_info_get` |
 | pilot record (what flew, from `/vla/identity`) | ARCH-06, X-16 | `guardrail.manifest.pilot_record` |
+
+**The start frame before the arm request (2026-11-28, ARCH-22).** The
+grant's six manifest fields are "stored as the first frame of every rosbag",
+and the episode bundle's `episode.bag2/` is the run's `bag/` trimmed to begin
+at the manifest start frame (`guardrail/episode_bag.py`), which refuses to
+leave out any message of the episode. Release 0.7.3's node published the
+frame once MAVROS answered the arm service, 3.3-7.4 ms after the autopilot's
+accepted COMMAND_ACK on the 52 bags of its smoke smREL073; the pilot's 10 Hz
+`/vla/action_4d` landed in that gap on 3 of them (004, 013, 045), and those
+three bundles were not trimmed. `bring_up` now publishes the frame after
+GUIDED and before its first arm request: it waits on the pad at most
+`MANIFEST_REVISION_WAIT_S` (5 s) for the launch's git fields, at most
+`MANIFEST_SUBSCRIBER_WAIT_S` (10 s) for a subscriber on `/guardrail/manifest`
+where the launch records a bag (`VLAGUARD_BAG`, which `run_ros2_demo.sh`
+exports from `BAG`, else `BAG`), and once published at most
+`MANIFEST_ACK_WAIT_S` (2 s) for every reliable subscriber's acknowledgement
+(rclpy `Publisher.wait_for_all_acked`, present in the companion image's
+rclpy). The arm command, the ACK, the armed state, the take-off and every
+later action then lie after the frame. A refused arm asked again is one
+episode with one frame. The trim's rule is unchanged and stays the backstop.
 
 **What was flown.** `flown` is false on a tick the rail sent nothing because
 the autopilot (a GeoFence RTL) or a fault held the aircraft; such a tick's

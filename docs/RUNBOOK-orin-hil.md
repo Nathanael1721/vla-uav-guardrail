@@ -563,6 +563,14 @@ says anything else, `metrics.json` has a `topology_refused` entry naming what
 was missing: usually the device tree (step 10), an ArduPilot SITL running on
 the Orin itself, or an `FCU_URL` without the desktop's address.
 
+**The start frame (since 2026-11-28).** The Shield node publishes the
+manifest's start frame on `/guardrail/manifest` before its first arm
+request, and with `VLAGUARD_BAG=1` (hil.env) waits up to 10 s for the
+recorder to subscribe and up to 2 s for its acknowledgement; on the pad,
+disarmed. `metrics.json` `manifest_frames.start` says `at: arm_request`,
+`acked`, `subscribers` and the arm attempts. The episode bundle's
+`episode.bag2/` begins with that frame (`guardrail/episode_bag.py`).
+
 ## 11a. MSL over a DEM (X-11): the SITL profile
 
 MSL rules flown over a declared ground. Step 2a was flown on the desktop
@@ -749,6 +757,35 @@ pose's height above home. The headless harness
 does the same over a declared ground since wf20: its modelled RTL climbs
 to `RTL_ALT` above home and flies the leg level in MSL, and its
 `home_reached` and RTL watch read the height above home.
+
+## 11b. The camera rail's rosbag2 (ARCH-22, 2026-11-28)
+
+The perception rail's VLA follow (`deploy/orin/run_pas_perception.sh`,
+[DESIGN-projectairsim-ardupilot.md](DESIGN-projectairsim-ardupilot.md), hil)
+records its own rosbag2 since 2026-11-28 with `BAG=1`, the default
+(`hil.env`'s `VLAGUARD_BAG`). The recorder is the compose service `bag` in
+the companion image (role `record`, read from the mounted checkout's
+`deploy/docker/entrypoint.sh`, so the image needs no rebuild for it); the
+script starts it detached as your own uid:gid, the node publishes the VLA's
+observations and the manifest frames (`--bag-observations on`), and the
+script stops the recorder and re-packs the replay bundle after the node:
+
+```bash
+df -h ~/vla-drone/demo/out          # a 420 s follow records about 0.6-0.7 GB
+G1_VERDICT=~/g1_verdict.json BAG=1 TAG=pas_hil_bag_01 \
+    bash deploy/orin/run_pas_perception.sh --identity --target-estimator
+VLAGUARD_DRY_RUN=1 G1_VERDICT=~/g1_verdict.json TAG=t bash deploy/orin/run_pas_perception.sh
+#   prints BAG: (the recorder), EXEC: (the node), STOP: and THEN: (the re-pack)
+```
+
+The bag lands in `~/vla-drone/demo/out/<TAG>/bag/` (MCAP). Check after the
+run: `metrics.json` `observation_topics` (`published` equal to `committed`,
+`dropped` 0, `errors` 0), `manifest_frames.start.at` `arm_request` with
+`acked` true, and the replay bundle's index listing `bag/`. A recorder left
+running after a crash of the script is stopped by hand:
+`docker stop -t 20 vlaguard-bag-<TAG>`, then
+`python -m guardrail.replay pack demo/out/<TAG>`. `BAG=0` flies the node
+as before, with no bag.
 
 ## 12. Profile the Shield on the Orin
 

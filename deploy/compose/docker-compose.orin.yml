@@ -165,8 +165,8 @@ services:
   # The role is read from the mounted checkout's entrypoint.sh, so an image
   # built before the role existed records too. It runs as the uid:gid the
   # script exports (VLAGUARD_UID, VLAGUARD_GID: the caller's own), so bag/
-  # belongs to the user whose node wrote the run folder; ROS_HOME is /tmp
-  # (that user has no home in the image). `init` forwards docker stop's
+  # belongs to the account whose node wrote the run folder; ROS_HOME is /tmp
+  # (that account has no home in the image). `init` forwards docker stop's
   # SIGTERM to rosbag2, which then closes the file and writes metadata.yaml.
   bag:
     image: ${VLAGUARD_IMAGE:?}
