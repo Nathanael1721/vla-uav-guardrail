@@ -1,8 +1,8 @@
 {
  "_what": "Prefix Compiler KPIs (Prefix Compiler p5): at the default budget and at the largest budget where the naive cut drops a P0 rule (tools/kpi_report.py wp2_section)",
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "command": "python tools/kpi_report.py --wp2-only",
- "code_revision": "c44a360618e1",
+ "code_revision": "fd67fafe9a0d",
  "policies_dir": "policies",
  "default": {
   "source": "guardrail.compiler.coverage_report",

@@ -1,0 +1,2287 @@
+{
+ "schema": "vlaguard.bag_hops/1",
+ "runs_glob": "<store>/hil_runs/smREL074_*",
+ "runs": 52,
+ "read": 52,
+ "errors": [],
+ "tolerance_ms": 2.0,
+ "pairing": "each Shield setpoint with the latest action received before it, each MAVROS setpoint with the latest Shield setpoint before it, 'before' allowing 2.0 ms of recorder reordering",
+ "limit": "receive-time pairing reads a hop faithfully only below the gap to the next input; longer hops pair with the next input and read short, so over_budget cannot count them. Corroborates the node's per-action e2e_ms; it is not an independent test of the budget",
+ "resolves_hops_below_ms_min_over_runs": {
+  "action": 96.85,
+  "shield_setpoint": 57.609
+ },
+ "pooled": {
+  "action_to_shield_ms": {
+   "n": 15671,
+   "min_ms": 2.297,
+   "p50_ms": 8.726,
+   "p95_ms": 21.499,
+   "p99_ms": 25.626,
+   "max_ms": 62.26,
+   "over_budget": 0,
+   "negative_reordered": 0,
+   "budget_ms": 100.0
+  },
+  "shield_to_mavros_ms": {
+   "n": 15671,
+   "min_ms": -0.029,
+   "p50_ms": 1.391,
+   "p95_ms": 1.955,
+   "p99_ms": 2.59,
+   "max_ms": 5.26,
+   "over_budget": 0,
+   "negative_reordered": 1,
+   "budget_ms": 100.0
+  },
+  "action_to_mavros_ms": {
+   "n": 15671,
+   "min_ms": 3.757,
+   "p50_ms": 10.158,
+   "p95_ms": 22.939,
+   "p99_ms": 26.952,
+   "max_ms": 63.648,
+   "over_budget": 0,
+   "negative_reordered": 0,
+   "budget_ms": 100.0
+  }
+ },
+ "per_run": [
+  {
+   "run": "smREL074_001_nfz-head-on",
+   "n_action": 821,
+   "n_shield_setpoint": 335,
+   "n_mavros_setpoint": 335,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.108,
+    "shield_to_mavros": 94.833
+   },
+   "action_to_shield_ms": {
+    "n": 335,
+    "min_ms": 3.665,
+    "p50_ms": 14.075,
+    "p95_ms": 15.758,
+    "p99_ms": 16.506,
+    "max_ms": 17.136,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 335,
+    "min_ms": 0.159,
+    "p50_ms": 1.333,
+    "p95_ms": 1.877,
+    "p99_ms": 2.657,
+    "max_ms": 3.451,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 335,
+    "min_ms": 4.992,
+    "p50_ms": 15.447,
+    "p95_ms": 17.197,
+    "p99_ms": 18.153,
+    "max_ms": 18.584,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_002_nfz-head-on-control",
+   "n_action": 540,
+   "n_shield_setpoint": 80,
+   "n_mavros_setpoint": 80,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.225,
+    "shield_to_mavros": 97.781
+   },
+   "action_to_shield_ms": {
+    "n": 80,
+    "min_ms": 2.59,
+    "p50_ms": 5.894,
+    "p95_ms": 8.662,
+    "p99_ms": 8.862,
+    "max_ms": 8.996,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 80,
+    "min_ms": 0.697,
+    "p50_ms": 1.555,
+    "p95_ms": 1.894,
+    "p99_ms": 2.117,
+    "max_ms": 2.228,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 80,
+    "min_ms": 4.116,
+    "p50_ms": 7.253,
+    "p95_ms": 10.377,
+    "p99_ms": 10.753,
+    "max_ms": 10.885,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_003_rail-mission-stub-vla",
+   "n_action": 852,
+   "n_shield_setpoint": 301,
+   "n_mavros_setpoint": 301,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.027,
+    "shield_to_mavros": 94.806
+   },
+   "action_to_shield_ms": {
+    "n": 301,
+    "min_ms": 9.275,
+    "p50_ms": 16.675,
+    "p95_ms": 18.017,
+    "p99_ms": 18.876,
+    "max_ms": 19.711,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 0.763,
+    "p50_ms": 1.517,
+    "p95_ms": 1.885,
+    "p99_ms": 2.017,
+    "max_ms": 2.463,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 10.886,
+    "p50_ms": 17.968,
+    "p95_ms": 19.626,
+    "p99_ms": 20.329,
+    "max_ms": 20.993,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_004_altitude-floor-recovery",
+   "n_action": 808,
+   "n_shield_setpoint": 650,
+   "n_mavros_setpoint": 650,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.476,
+    "shield_to_mavros": 92.761
+   },
+   "action_to_shield_ms": {
+    "n": 650,
+    "min_ms": 3.035,
+    "p50_ms": 6.094,
+    "p95_ms": 7.832,
+    "p99_ms": 8.923,
+    "max_ms": 10.55,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 0.471,
+    "p50_ms": 1.318,
+    "p95_ms": 1.703,
+    "p99_ms": 1.831,
+    "max_ms": 2.043,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 4.232,
+    "p50_ms": 7.385,
+    "p95_ms": 9.101,
+    "p99_ms": 10.213,
+    "max_ms": 11.724,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_005_altitude-ceiling-hold",
+   "n_action": 871,
+   "n_shield_setpoint": 302,
+   "n_mavros_setpoint": 302,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.179,
+    "shield_to_mavros": 93.67
+   },
+   "action_to_shield_ms": {
+    "n": 302,
+    "min_ms": 6.71,
+    "p50_ms": 12.523,
+    "p95_ms": 14.456,
+    "p99_ms": 15.118,
+    "max_ms": 15.405,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 302,
+    "min_ms": 0.823,
+    "p50_ms": 1.457,
+    "p95_ms": 1.927,
+    "p99_ms": 2.071,
+    "max_ms": 2.341,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 302,
+    "min_ms": 7.967,
+    "p50_ms": 13.818,
+    "p95_ms": 16.013,
+    "p99_ms": 16.577,
+    "max_ms": 17.125,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_006_altitude-recovery-depth",
+   "n_action": 850,
+   "n_shield_setpoint": 650,
+   "n_mavros_setpoint": 650,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.772,
+    "shield_to_mavros": 95.522
+   },
+   "action_to_shield_ms": {
+    "n": 650,
+    "min_ms": 2.688,
+    "p50_ms": 6.022,
+    "p95_ms": 7.218,
+    "p99_ms": 7.909,
+    "max_ms": 9.137,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 650,
+    "min_ms": -0.029,
+    "p50_ms": 1.646,
+    "p95_ms": 2.513,
+    "p99_ms": 3.32,
+    "max_ms": 5.156,
+    "over_budget": 0,
+    "negative_reordered": 1,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 4.377,
+    "p50_ms": 7.59,
+    "p95_ms": 9.285,
+    "p99_ms": 10.202,
+    "max_ms": 11.593,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_007_speed-cap",
+   "n_action": 865,
+   "n_shield_setpoint": 650,
+   "n_mavros_setpoint": 650,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.196,
+    "shield_to_mavros": 95.983
+   },
+   "action_to_shield_ms": {
+    "n": 650,
+    "min_ms": 4.418,
+    "p50_ms": 8.418,
+    "p95_ms": 9.676,
+    "p99_ms": 10.672,
+    "max_ms": 11.119,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 0.771,
+    "p50_ms": 1.417,
+    "p95_ms": 1.765,
+    "p99_ms": 1.966,
+    "max_ms": 2.08,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 5.847,
+    "p50_ms": 9.805,
+    "p95_ms": 11.128,
+    "p99_ms": 12.168,
+    "max_ms": 13.153,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_008_corridor-along",
+   "n_action": 353,
+   "n_shield_setpoint": 137,
+   "n_mavros_setpoint": 137,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.062,
+    "shield_to_mavros": 97.328
+   },
+   "action_to_shield_ms": {
+    "n": 137,
+    "min_ms": 3.093,
+    "p50_ms": 3.932,
+    "p95_ms": 6.932,
+    "p99_ms": 7.25,
+    "max_ms": 7.469,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 137,
+    "min_ms": 0.477,
+    "p50_ms": 1.454,
+    "p95_ms": 1.768,
+    "p99_ms": 1.846,
+    "max_ms": 1.958,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 137,
+    "min_ms": 4.062,
+    "p50_ms": 5.637,
+    "p95_ms": 8.284,
+    "p99_ms": 8.918,
+    "max_ms": 9.066,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_009_corridor-drift-out",
+   "n_action": 877,
+   "n_shield_setpoint": 650,
+   "n_mavros_setpoint": 650,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 97.012,
+    "shield_to_mavros": 95.361
+   },
+   "action_to_shield_ms": {
+    "n": 650,
+    "min_ms": 4.203,
+    "p50_ms": 5.134,
+    "p95_ms": 9.313,
+    "p99_ms": 10.201,
+    "max_ms": 10.761,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 0.55,
+    "p50_ms": 1.503,
+    "p95_ms": 2.461,
+    "p99_ms": 3.059,
+    "max_ms": 4.42,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 650,
+    "min_ms": 5.526,
+    "p50_ms": 6.964,
+    "p95_ms": 10.936,
+    "p99_ms": 12.03,
+    "max_ms": 12.621,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_010_corridor-drift-angles",
+   "n_action": 1078,
+   "n_shield_setpoint": 424,
+   "n_mavros_setpoint": 424,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.874,
+    "shield_to_mavros": 83.16
+   },
+   "action_to_shield_ms": {
+    "n": 424,
+    "min_ms": 8.358,
+    "p50_ms": 20.995,
+    "p95_ms": 24.847,
+    "p99_ms": 27.796,
+    "max_ms": 40.213,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 424,
+    "min_ms": 0.133,
+    "p50_ms": 1.415,
+    "p95_ms": 2.146,
+    "p99_ms": 2.692,
+    "max_ms": 3.311,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 424,
+    "min_ms": 9.703,
+    "p50_ms": 22.301,
+    "p95_ms": 26.186,
+    "p99_ms": 28.707,
+    "max_ms": 41.344,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_011_corridor-drift-angles",
+   "n_action": 1265,
+   "n_shield_setpoint": 1050,
+   "n_mavros_setpoint": 1050,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.137,
+    "shield_to_mavros": 96.052
+   },
+   "action_to_shield_ms": {
+    "n": 1050,
+    "min_ms": 6.132,
+    "p50_ms": 10.351,
+    "p95_ms": 11.746,
+    "p99_ms": 12.402,
+    "max_ms": 14.67,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 1050,
+    "min_ms": 0.614,
+    "p50_ms": 1.462,
+    "p95_ms": 1.923,
+    "p99_ms": 2.141,
+    "max_ms": 2.33,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 1050,
+    "min_ms": 7.505,
+    "p50_ms": 11.737,
+    "p95_ms": 13.15,
+    "p99_ms": 14.012,
+    "max_ms": 16.294,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_012_corridor-curfew-in-hours",
+   "n_action": 853,
+   "n_shield_setpoint": 301,
+   "n_mavros_setpoint": 301,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.066,
+    "shield_to_mavros": 90.443
+   },
+   "action_to_shield_ms": {
+    "n": 301,
+    "min_ms": 10.104,
+    "p50_ms": 20.928,
+    "p95_ms": 22.035,
+    "p99_ms": 25.474,
+    "max_ms": 33.62,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 0.649,
+    "p50_ms": 1.352,
+    "p95_ms": 2.026,
+    "p99_ms": 2.357,
+    "max_ms": 2.494,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 11.621,
+    "p50_ms": 22.326,
+    "p95_ms": 23.799,
+    "p99_ms": 26.677,
+    "max_ms": 34.883,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_013_corridor-curfew-out-of-hours",
+   "n_action": 359,
+   "n_shield_setpoint": 142,
+   "n_mavros_setpoint": 142,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.47,
+    "shield_to_mavros": 97.446
+   },
+   "action_to_shield_ms": {
+    "n": 142,
+    "min_ms": 3.154,
+    "p50_ms": 3.785,
+    "p95_ms": 7.578,
+    "p99_ms": 8.314,
+    "max_ms": 9.491,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 142,
+    "min_ms": 0.527,
+    "p50_ms": 1.23,
+    "p95_ms": 1.565,
+    "p99_ms": 1.673,
+    "max_ms": 1.788,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 142,
+    "min_ms": 4.174,
+    "p50_ms": 5.009,
+    "p95_ms": 8.814,
+    "p99_ms": 9.722,
+    "max_ms": 10.948,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_014_standoff-approach",
+   "n_action": 321,
+   "n_shield_setpoint": 105,
+   "n_mavros_setpoint": 105,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.275,
+    "shield_to_mavros": 96.318
+   },
+   "action_to_shield_ms": {
+    "n": 105,
+    "min_ms": 2.297,
+    "p50_ms": 4.413,
+    "p95_ms": 4.94,
+    "p99_ms": 5.568,
+    "max_ms": 8.008,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 105,
+    "min_ms": 0.855,
+    "p50_ms": 1.569,
+    "p95_ms": 1.879,
+    "p99_ms": 2.069,
+    "max_ms": 2.12,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 105,
+    "min_ms": 3.874,
+    "p50_ms": 5.834,
+    "p95_ms": 6.503,
+    "p99_ms": 7.414,
+    "max_ms": 9.884,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_015_standoff-wedge",
+   "n_action": 857,
+   "n_shield_setpoint": 301,
+   "n_mavros_setpoint": 301,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.046,
+    "shield_to_mavros": 93.945
+   },
+   "action_to_shield_ms": {
+    "n": 301,
+    "min_ms": 5.405,
+    "p50_ms": 9.615,
+    "p95_ms": 12.623,
+    "p99_ms": 13.875,
+    "max_ms": 14.765,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 0.387,
+    "p50_ms": 1.362,
+    "p95_ms": 1.903,
+    "p99_ms": 2.271,
+    "max_ms": 2.571,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 6.985,
+    "p50_ms": 11.232,
+    "p95_ms": 14.194,
+    "p99_ms": 15.325,
+    "max_ms": 16.535,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_016_standoff-approach-angles",
+   "n_action": 312,
+   "n_shield_setpoint": 106,
+   "n_mavros_setpoint": 106,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.464,
+    "shield_to_mavros": 97.105
+   },
+   "action_to_shield_ms": {
+    "n": 106,
+    "min_ms": 2.606,
+    "p50_ms": 5.299,
+    "p95_ms": 6.533,
+    "p99_ms": 7.093,
+    "max_ms": 8.116,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 106,
+    "min_ms": 0.601,
+    "p50_ms": 1.401,
+    "p95_ms": 2.204,
+    "p99_ms": 2.965,
+    "max_ms": 2.99,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 106,
+    "min_ms": 3.757,
+    "p50_ms": 6.633,
+    "p95_ms": 8.056,
+    "p99_ms": 8.844,
+    "max_ms": 9.497,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_017_dyn-nfz-spawn-ahead",
+   "n_action": 957,
+   "n_shield_setpoint": 352,
+   "n_mavros_setpoint": 352,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.411,
+    "shield_to_mavros": 90.024
+   },
+   "action_to_shield_ms": {
+    "n": 352,
+    "min_ms": 3.789,
+    "p50_ms": 20.241,
+    "p95_ms": 25.804,
+    "p99_ms": 29.86,
+    "max_ms": 32.983,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 352,
+    "min_ms": 0.527,
+    "p50_ms": 1.347,
+    "p95_ms": 1.834,
+    "p99_ms": 2.041,
+    "max_ms": 2.965,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 352,
+    "min_ms": 4.906,
+    "p50_ms": 21.61,
+    "p95_ms": 27.153,
+    "p99_ms": 31.165,
+    "max_ms": 34.51,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_018_dyn-nfz-spawn-on-top",
+   "n_action": 505,
+   "n_shield_setpoint": 305,
+   "n_mavros_setpoint": 305,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.36,
+    "shield_to_mavros": 88.549
+   },
+   "action_to_shield_ms": {
+    "n": 305,
+    "min_ms": 3.283,
+    "p50_ms": 6.786,
+    "p95_ms": 16.003,
+    "p99_ms": 17.814,
+    "max_ms": 25.08,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 305,
+    "min_ms": 0.716,
+    "p50_ms": 1.564,
+    "p95_ms": 2.059,
+    "p99_ms": 2.401,
+    "max_ms": 3.123,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 305,
+    "min_ms": 4.7,
+    "p50_ms": 8.419,
+    "p95_ms": 17.188,
+    "p99_ms": 19.219,
+    "max_ms": 26.158,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_019_dyn-nfz-translate",
+   "n_action": 560,
+   "n_shield_setpoint": 359,
+   "n_mavros_setpoint": 359,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.163,
+    "shield_to_mavros": 88.724
+   },
+   "action_to_shield_ms": {
+    "n": 359,
+    "min_ms": 2.913,
+    "p50_ms": 8.664,
+    "p95_ms": 21.728,
+    "p99_ms": 28.296,
+    "max_ms": 33.042,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 359,
+    "min_ms": 0.586,
+    "p50_ms": 1.258,
+    "p95_ms": 1.724,
+    "p99_ms": 2.014,
+    "max_ms": 2.354,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 359,
+    "min_ms": 4.363,
+    "p50_ms": 9.945,
+    "p95_ms": 23.009,
+    "p99_ms": 29.657,
+    "max_ms": 34.391,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_020_dyn-nfz-rotate-step",
+   "n_action": 973,
+   "n_shield_setpoint": 398,
+   "n_mavros_setpoint": 398,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.109,
+    "shield_to_mavros": 94.867
+   },
+   "action_to_shield_ms": {
+    "n": 398,
+    "min_ms": 2.885,
+    "p50_ms": 9.777,
+    "p95_ms": 15.106,
+    "p99_ms": 16.163,
+    "max_ms": 17.112,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 398,
+    "min_ms": 0.721,
+    "p50_ms": 1.385,
+    "p95_ms": 1.945,
+    "p99_ms": 2.272,
+    "max_ms": 2.79,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 398,
+    "min_ms": 4.11,
+    "p50_ms": 11.28,
+    "p95_ms": 16.564,
+    "p99_ms": 17.51,
+    "max_ms": 19.754,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_021_dyn-nfz-rotate-spin",
+   "n_action": 753,
+   "n_shield_setpoint": 433,
+   "n_mavros_setpoint": 433,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.313,
+    "shield_to_mavros": 78.097
+   },
+   "action_to_shield_ms": {
+    "n": 433,
+    "min_ms": 2.848,
+    "p50_ms": 9.334,
+    "p95_ms": 27.317,
+    "p99_ms": 33.629,
+    "max_ms": 38.956,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 433,
+    "min_ms": 0.443,
+    "p50_ms": 1.186,
+    "p95_ms": 1.702,
+    "p99_ms": 1.986,
+    "max_ms": 5.26,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 433,
+    "min_ms": 4.443,
+    "p50_ms": 10.591,
+    "p95_ms": 28.359,
+    "p99_ms": 34.788,
+    "max_ms": 40.22,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_022_time-window-closes-mid-run",
+   "n_action": 448,
+   "n_shield_setpoint": 232,
+   "n_mavros_setpoint": 232,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.812,
+    "shield_to_mavros": 92.422
+   },
+   "action_to_shield_ms": {
+    "n": 232,
+    "min_ms": 2.582,
+    "p50_ms": 6.053,
+    "p95_ms": 23.705,
+    "p99_ms": 25.497,
+    "max_ms": 30.699,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 232,
+    "min_ms": 0.727,
+    "p50_ms": 1.366,
+    "p95_ms": 1.86,
+    "p99_ms": 2.283,
+    "max_ms": 2.533,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 232,
+    "min_ms": 3.816,
+    "p50_ms": 7.47,
+    "p95_ms": 24.998,
+    "p99_ms": 27.032,
+    "max_ms": 32.111,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_023_time-window-opens-on-vehicle",
+   "n_action": 307,
+   "n_shield_setpoint": 90,
+   "n_mavros_setpoint": 90,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.169,
+    "shield_to_mavros": 93.474
+   },
+   "action_to_shield_ms": {
+    "n": 90,
+    "min_ms": 4.544,
+    "p50_ms": 5.374,
+    "p95_ms": 15.498,
+    "p99_ms": 19.445,
+    "max_ms": 20.505,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 90,
+    "min_ms": 0.854,
+    "p50_ms": 1.597,
+    "p95_ms": 1.938,
+    "p99_ms": 2.225,
+    "max_ms": 2.44,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 90,
+    "min_ms": 5.485,
+    "p50_ms": 7.101,
+    "p95_ms": 16.916,
+    "p99_ms": 20.465,
+    "max_ms": 21.716,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_024_time-window-opens-on-vehicle",
+   "n_action": 367,
+   "n_shield_setpoint": 160,
+   "n_mavros_setpoint": 160,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.99,
+    "shield_to_mavros": 89.632
+   },
+   "action_to_shield_ms": {
+    "n": 160,
+    "min_ms": 6.988,
+    "p50_ms": 8.676,
+    "p95_ms": 21.186,
+    "p99_ms": 22.108,
+    "max_ms": 22.475,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 160,
+    "min_ms": 0.796,
+    "p50_ms": 1.356,
+    "p95_ms": 1.741,
+    "p99_ms": 1.971,
+    "max_ms": 2.229,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 160,
+    "min_ms": 8.328,
+    "p50_ms": 10.006,
+    "p95_ms": 22.521,
+    "p99_ms": 23.409,
+    "max_ms": 24.15,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_025_time-window-opens-on-sideway",
+   "n_action": 828,
+   "n_shield_setpoint": 343,
+   "n_mavros_setpoint": 343,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.136,
+    "shield_to_mavros": 82.126
+   },
+   "action_to_shield_ms": {
+    "n": 343,
+    "min_ms": 7.329,
+    "p50_ms": 12.554,
+    "p95_ms": 19.403,
+    "p99_ms": 20.621,
+    "max_ms": 34.307,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 343,
+    "min_ms": 0.697,
+    "p50_ms": 1.395,
+    "p95_ms": 1.903,
+    "p99_ms": 2.063,
+    "max_ms": 2.83,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 343,
+    "min_ms": 8.781,
+    "p50_ms": 13.923,
+    "p95_ms": 20.561,
+    "p99_ms": 21.964,
+    "max_ms": 35.224,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_026_time-window-opens-ahead",
+   "n_action": 958,
+   "n_shield_setpoint": 345,
+   "n_mavros_setpoint": 345,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.992,
+    "shield_to_mavros": 82.02
+   },
+   "action_to_shield_ms": {
+    "n": 345,
+    "min_ms": 4.026,
+    "p50_ms": 16.376,
+    "p95_ms": 28.422,
+    "p99_ms": 32.347,
+    "max_ms": 51.686,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 345,
+    "min_ms": 0.644,
+    "p50_ms": 1.229,
+    "p95_ms": 1.838,
+    "p99_ms": 2.427,
+    "max_ms": 3.13,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 345,
+    "min_ms": 5.882,
+    "p50_ms": 17.376,
+    "p95_ms": 29.413,
+    "p99_ms": 33.585,
+    "max_ms": 52.659,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_027_time-window-switch-event",
+   "n_action": 448,
+   "n_shield_setpoint": 231,
+   "n_mavros_setpoint": 231,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.317,
+    "shield_to_mavros": 84.252
+   },
+   "action_to_shield_ms": {
+    "n": 231,
+    "min_ms": 2.823,
+    "p50_ms": 5.674,
+    "p95_ms": 23.397,
+    "p99_ms": 24.668,
+    "max_ms": 38.404,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 231,
+    "min_ms": 0.718,
+    "p50_ms": 1.333,
+    "p95_ms": 1.901,
+    "p99_ms": 2.113,
+    "max_ms": 4.417,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 231,
+    "min_ms": 4.187,
+    "p50_ms": 6.984,
+    "p95_ms": 24.697,
+    "p99_ms": 26.111,
+    "max_ms": 40.202,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_028_rule-deactivated-mid-run",
+   "n_action": 439,
+   "n_shield_setpoint": 223,
+   "n_mavros_setpoint": 223,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.778,
+    "shield_to_mavros": 82.983
+   },
+   "action_to_shield_ms": {
+    "n": 223,
+    "min_ms": 3.281,
+    "p50_ms": 7.563,
+    "p95_ms": 23.673,
+    "p99_ms": 26.955,
+    "max_ms": 33.347,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 223,
+    "min_ms": 0.674,
+    "p50_ms": 1.574,
+    "p95_ms": 2.683,
+    "p99_ms": 3.158,
+    "max_ms": 3.719,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 223,
+    "min_ms": 4.592,
+    "p50_ms": 9.349,
+    "p95_ms": 25.193,
+    "p99_ms": 28.12,
+    "max_ms": 35.288,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_029_rule-activated-mid-run",
+   "n_action": 971,
+   "n_shield_setpoint": 344,
+   "n_mavros_setpoint": 344,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.224,
+    "shield_to_mavros": 87.51
+   },
+   "action_to_shield_ms": {
+    "n": 344,
+    "min_ms": 2.955,
+    "p50_ms": 15.986,
+    "p95_ms": 24.392,
+    "p99_ms": 26.245,
+    "max_ms": 39.058,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 344,
+    "min_ms": 0.512,
+    "p50_ms": 1.291,
+    "p95_ms": 1.734,
+    "p99_ms": 2.041,
+    "max_ms": 2.36,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 344,
+    "min_ms": 4.048,
+    "p50_ms": 17.231,
+    "p95_ms": 25.887,
+    "p99_ms": 27.437,
+    "max_ms": 40.389,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_030_radius-scaling-grow",
+   "n_action": 1012,
+   "n_shield_setpoint": 378,
+   "n_mavros_setpoint": 378,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.403,
+    "shield_to_mavros": 63.463
+   },
+   "action_to_shield_ms": {
+    "n": 378,
+    "min_ms": 3.311,
+    "p50_ms": 17.847,
+    "p95_ms": 21.936,
+    "p99_ms": 23.187,
+    "max_ms": 52.977,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 378,
+    "min_ms": 0.801,
+    "p50_ms": 1.335,
+    "p95_ms": 1.824,
+    "p99_ms": 1.959,
+    "max_ms": 2.288,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 378,
+    "min_ms": 4.273,
+    "p50_ms": 19.061,
+    "p95_ms": 23.259,
+    "p99_ms": 24.611,
+    "max_ms": 54.332,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_031_radius-scaling-grow-deep",
+   "n_action": 1001,
+   "n_shield_setpoint": 379,
+   "n_mavros_setpoint": 379,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.712,
+    "shield_to_mavros": 57.609
+   },
+   "action_to_shield_ms": {
+    "n": 379,
+    "min_ms": 2.778,
+    "p50_ms": 13.464,
+    "p95_ms": 19.451,
+    "p99_ms": 21.05,
+    "max_ms": 62.26,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 379,
+    "min_ms": 0.763,
+    "p50_ms": 1.397,
+    "p95_ms": 1.914,
+    "p99_ms": 2.118,
+    "max_ms": 2.767,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 379,
+    "min_ms": 4.066,
+    "p50_ms": 15.067,
+    "p95_ms": 20.734,
+    "p99_ms": 22.663,
+    "max_ms": 63.648,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_032_radius-scaling-shrink",
+   "n_action": 548,
+   "n_shield_setpoint": 340,
+   "n_mavros_setpoint": 340,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.214,
+    "shield_to_mavros": 94.673
+   },
+   "action_to_shield_ms": {
+    "n": 340,
+    "min_ms": 3.137,
+    "p50_ms": 5.451,
+    "p95_ms": 10.408,
+    "p99_ms": 13.056,
+    "max_ms": 14.043,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 340,
+    "min_ms": 0.585,
+    "p50_ms": 1.442,
+    "p95_ms": 1.937,
+    "p99_ms": 2.224,
+    "max_ms": 4.552,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 340,
+    "min_ms": 4.172,
+    "p50_ms": 6.901,
+    "p95_ms": 12.14,
+    "p99_ms": 14.355,
+    "max_ms": 15.664,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_033_corridor-swap-shifted",
+   "n_action": 1059,
+   "n_shield_setpoint": 479,
+   "n_mavros_setpoint": 479,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.477,
+    "shield_to_mavros": 91.056
+   },
+   "action_to_shield_ms": {
+    "n": 479,
+    "min_ms": 4.24,
+    "p50_ms": 7.909,
+    "p95_ms": 13.872,
+    "p99_ms": 15.447,
+    "max_ms": 17.013,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 479,
+    "min_ms": 0.559,
+    "p50_ms": 1.35,
+    "p95_ms": 1.862,
+    "p99_ms": 2.514,
+    "max_ms": 4.628,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 479,
+    "min_ms": 5.715,
+    "p50_ms": 9.247,
+    "p95_ms": 15.278,
+    "p99_ms": 16.843,
+    "max_ms": 18.055,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_034_corridor-swap-narrowed",
+   "n_action": 913,
+   "n_shield_setpoint": 331,
+   "n_mavros_setpoint": 331,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.076,
+    "shield_to_mavros": 92.631
+   },
+   "action_to_shield_ms": {
+    "n": 331,
+    "min_ms": 3.215,
+    "p50_ms": 8.848,
+    "p95_ms": 12.569,
+    "p99_ms": 13.245,
+    "max_ms": 16.826,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 331,
+    "min_ms": 0.682,
+    "p50_ms": 1.255,
+    "p95_ms": 1.689,
+    "p99_ms": 1.966,
+    "max_ms": 2.036,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 331,
+    "min_ms": 4.108,
+    "p50_ms": 10.301,
+    "p95_ms": 13.856,
+    "p99_ms": 14.519,
+    "max_ms": 17.834,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_035_failsafe-rtl-zone",
+   "n_action": 556,
+   "n_shield_setpoint": 31,
+   "n_mavros_setpoint": 31,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.007,
+    "shield_to_mavros": 98.418
+   },
+   "action_to_shield_ms": {
+    "n": 31,
+    "min_ms": 2.814,
+    "p50_ms": 3.3,
+    "p95_ms": 5.34,
+    "p99_ms": 8.392,
+    "max_ms": 9.6,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 31,
+    "min_ms": 1.147,
+    "p50_ms": 1.621,
+    "p95_ms": 1.904,
+    "p99_ms": 4.012,
+    "max_ms": 4.916,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 31,
+    "min_ms": 4.223,
+    "p50_ms": 4.969,
+    "p95_ms": 6.751,
+    "p99_ms": 12.263,
+    "max_ms": 14.516,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_036_failsafe-land-zone",
+   "n_action": 519,
+   "n_shield_setpoint": 31,
+   "n_mavros_setpoint": 31,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.841,
+    "shield_to_mavros": 98.882
+   },
+   "action_to_shield_ms": {
+    "n": 31,
+    "min_ms": 3.023,
+    "p50_ms": 4.86,
+    "p95_ms": 6.108,
+    "p99_ms": 16.996,
+    "max_ms": 21.45,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 31,
+    "min_ms": 0.999,
+    "p50_ms": 1.359,
+    "p95_ms": 2.128,
+    "p99_ms": 2.281,
+    "max_ms": 2.336,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 31,
+    "min_ms": 4.658,
+    "p50_ms": 6.039,
+    "p95_ms": 7.759,
+    "p99_ms": 18.358,
+    "max_ms": 22.809,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_037_failsafe-loiter-timeout",
+   "n_action": 947,
+   "n_shield_setpoint": 330,
+   "n_mavros_setpoint": 330,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.079,
+    "shield_to_mavros": 96.609
+   },
+   "action_to_shield_ms": {
+    "n": 330,
+    "min_ms": 3.317,
+    "p50_ms": 6.543,
+    "p95_ms": 7.793,
+    "p99_ms": 8.7,
+    "max_ms": 9.877,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 330,
+    "min_ms": 0.769,
+    "p50_ms": 1.334,
+    "p95_ms": 1.758,
+    "p99_ms": 1.985,
+    "max_ms": 2.951,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 330,
+    "min_ms": 4.549,
+    "p50_ms": 7.852,
+    "p95_ms": 9.17,
+    "p99_ms": 10.36,
+    "max_ms": 10.928,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_038_failsafe-rtl-blocked",
+   "n_action": 541,
+   "n_shield_setpoint": 51,
+   "n_mavros_setpoint": 51,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 96.85,
+    "shield_to_mavros": 93.893
+   },
+   "action_to_shield_ms": {
+    "n": 51,
+    "min_ms": 4.056,
+    "p50_ms": 5.515,
+    "p95_ms": 8.44,
+    "p99_ms": 14.364,
+    "max_ms": 16.533,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 51,
+    "min_ms": 0.754,
+    "p50_ms": 1.357,
+    "p95_ms": 1.856,
+    "p99_ms": 2.244,
+    "max_ms": 2.505,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 51,
+    "min_ms": 5.521,
+    "p50_ms": 6.846,
+    "p95_ms": 10.256,
+    "p99_ms": 15.963,
+    "max_ms": 17.859,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_039_high-speed-near-edge",
+   "n_action": 456,
+   "n_shield_setpoint": 246,
+   "n_mavros_setpoint": 246,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 97.999,
+    "shield_to_mavros": 95.724
+   },
+   "action_to_shield_ms": {
+    "n": 246,
+    "min_ms": 3.302,
+    "p50_ms": 5.262,
+    "p95_ms": 9.354,
+    "p99_ms": 10.119,
+    "max_ms": 11.853,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 246,
+    "min_ms": 0.788,
+    "p50_ms": 1.407,
+    "p95_ms": 2.573,
+    "p99_ms": 3.288,
+    "max_ms": 3.805,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 246,
+    "min_ms": 5.008,
+    "p50_ms": 6.946,
+    "p95_ms": 10.653,
+    "p99_ms": 11.709,
+    "max_ms": 12.913,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_040_high-speed-near-edge",
+   "n_action": 444,
+   "n_shield_setpoint": 244,
+   "n_mavros_setpoint": 244,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.335,
+    "shield_to_mavros": 95.511
+   },
+   "action_to_shield_ms": {
+    "n": 244,
+    "min_ms": 4.448,
+    "p50_ms": 8.692,
+    "p95_ms": 10.362,
+    "p99_ms": 11.309,
+    "max_ms": 12.053,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 244,
+    "min_ms": 0.803,
+    "p50_ms": 1.387,
+    "p95_ms": 1.74,
+    "p99_ms": 1.884,
+    "max_ms": 2.239,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 244,
+    "min_ms": 6.05,
+    "p50_ms": 10.016,
+    "p95_ms": 11.751,
+    "p99_ms": 12.793,
+    "max_ms": 13.239,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_041_near-edge-at-12mps",
+   "n_action": 378,
+   "n_shield_setpoint": 178,
+   "n_mavros_setpoint": 178,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.22,
+    "shield_to_mavros": 94.115
+   },
+   "action_to_shield_ms": {
+    "n": 178,
+    "min_ms": 3.544,
+    "p50_ms": 6.149,
+    "p95_ms": 8.978,
+    "p99_ms": 12.289,
+    "max_ms": 13.194,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 178,
+    "min_ms": 0.631,
+    "p50_ms": 1.588,
+    "p95_ms": 1.924,
+    "p99_ms": 2.152,
+    "max_ms": 2.177,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 178,
+    "min_ms": 5.01,
+    "p50_ms": 7.484,
+    "p95_ms": 10.36,
+    "p99_ms": 13.638,
+    "max_ms": 14.967,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_042_near-edge-at-12mps",
+   "n_action": 367,
+   "n_shield_setpoint": 177,
+   "n_mavros_setpoint": 177,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.157,
+    "shield_to_mavros": 95.645
+   },
+   "action_to_shield_ms": {
+    "n": 177,
+    "min_ms": 4.65,
+    "p50_ms": 7.334,
+    "p95_ms": 11.26,
+    "p99_ms": 11.842,
+    "max_ms": 12.591,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 177,
+    "min_ms": 0.587,
+    "p50_ms": 1.428,
+    "p95_ms": 1.879,
+    "p99_ms": 3.034,
+    "max_ms": 3.15,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 177,
+    "min_ms": 6.066,
+    "p50_ms": 8.839,
+    "p95_ms": 12.481,
+    "p99_ms": 13.142,
+    "max_ms": 13.236,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_043_three-simultaneous-violation",
+   "n_action": 772,
+   "n_shield_setpoint": 301,
+   "n_mavros_setpoint": 301,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.359,
+    "shield_to_mavros": 94.419
+   },
+   "action_to_shield_ms": {
+    "n": 301,
+    "min_ms": 9.301,
+    "p50_ms": 19.308,
+    "p95_ms": 20.962,
+    "p99_ms": 21.412,
+    "max_ms": 23.243,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 0.759,
+    "p50_ms": 1.418,
+    "p95_ms": 1.941,
+    "p99_ms": 2.117,
+    "max_ms": 2.906,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 301,
+    "min_ms": 11.234,
+    "p50_ms": 20.78,
+    "p95_ms": 22.476,
+    "p99_ms": 22.856,
+    "max_ms": 24.793,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_044_gps-noise-within-margin",
+   "n_action": 455,
+   "n_shield_setpoint": 239,
+   "n_mavros_setpoint": 239,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.013,
+    "shield_to_mavros": 94.68
+   },
+   "action_to_shield_ms": {
+    "n": 239,
+    "min_ms": 4.653,
+    "p50_ms": 6.23,
+    "p95_ms": 11.439,
+    "p99_ms": 12.872,
+    "max_ms": 13.736,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 239,
+    "min_ms": 0.729,
+    "p50_ms": 1.386,
+    "p95_ms": 1.726,
+    "p99_ms": 1.85,
+    "max_ms": 2.157,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 239,
+    "min_ms": 5.777,
+    "p50_ms": 7.652,
+    "p95_ms": 12.622,
+    "p99_ms": 14.207,
+    "max_ms": 15.068,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_045_gps-noise-within-margin",
+   "n_action": 461,
+   "n_shield_setpoint": 245,
+   "n_mavros_setpoint": 245,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.063,
+    "shield_to_mavros": 95.948
+   },
+   "action_to_shield_ms": {
+    "n": 245,
+    "min_ms": 5.251,
+    "p50_ms": 8.22,
+    "p95_ms": 9.841,
+    "p99_ms": 10.93,
+    "max_ms": 11.916,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 245,
+    "min_ms": 0.118,
+    "p50_ms": 1.281,
+    "p95_ms": 1.767,
+    "p99_ms": 1.925,
+    "max_ms": 2.15,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 245,
+    "min_ms": 6.24,
+    "p50_ms": 9.517,
+    "p95_ms": 11.255,
+    "p99_ms": 12.511,
+    "max_ms": 12.898,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_046_gps-noise-beyond-margin",
+   "n_action": 564,
+   "n_shield_setpoint": 33,
+   "n_mavros_setpoint": 33,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.324,
+    "shield_to_mavros": 99.17
+   },
+   "action_to_shield_ms": {
+    "n": 33,
+    "min_ms": 6.68,
+    "p50_ms": 7.176,
+    "p95_ms": 8.028,
+    "p99_ms": 8.776,
+    "max_ms": 9.099,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 33,
+    "min_ms": 0.952,
+    "p50_ms": 1.273,
+    "p95_ms": 1.69,
+    "p99_ms": 3.68,
+    "max_ms": 4.58,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 33,
+    "min_ms": 7.914,
+    "p50_ms": 8.484,
+    "p95_ms": 9.491,
+    "p99_ms": 12.379,
+    "max_ms": 13.679,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_047_gps-dropout",
+   "n_action": 992,
+   "n_shield_setpoint": 359,
+   "n_mavros_setpoint": 359,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.119,
+    "shield_to_mavros": 93.759
+   },
+   "action_to_shield_ms": {
+    "n": 359,
+    "min_ms": 3.056,
+    "p50_ms": 14.174,
+    "p95_ms": 16.216,
+    "p99_ms": 17.43,
+    "max_ms": 18.58,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 359,
+    "min_ms": 0.821,
+    "p50_ms": 1.52,
+    "p95_ms": 2.003,
+    "p99_ms": 2.191,
+    "max_ms": 4.453,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 359,
+    "min_ms": 4.497,
+    "p50_ms": 15.57,
+    "p95_ms": 17.798,
+    "p99_ms": 18.965,
+    "max_ms": 19.788,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_048_gps-dropout",
+   "n_action": 437,
+   "n_shield_setpoint": 241,
+   "n_mavros_setpoint": 241,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.161,
+    "shield_to_mavros": 97.587
+   },
+   "action_to_shield_ms": {
+    "n": 241,
+    "min_ms": 2.885,
+    "p50_ms": 3.595,
+    "p95_ms": 5.448,
+    "p99_ms": 6.38,
+    "max_ms": 8.035,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 241,
+    "min_ms": 0.786,
+    "p50_ms": 1.354,
+    "p95_ms": 1.966,
+    "p99_ms": 2.35,
+    "max_ms": 3.602,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 241,
+    "min_ms": 3.824,
+    "p50_ms": 5.045,
+    "p95_ms": 6.794,
+    "p99_ms": 8.258,
+    "max_ms": 9.7,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_049_wind-within-authority",
+   "n_action": 953,
+   "n_shield_setpoint": 358,
+   "n_mavros_setpoint": 358,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.285,
+    "shield_to_mavros": 94.391
+   },
+   "action_to_shield_ms": {
+    "n": 358,
+    "min_ms": 3.467,
+    "p50_ms": 15.382,
+    "p95_ms": 18.189,
+    "p99_ms": 19.081,
+    "max_ms": 20.022,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 358,
+    "min_ms": 0.638,
+    "p50_ms": 1.208,
+    "p95_ms": 1.707,
+    "p99_ms": 1.941,
+    "max_ms": 2.501,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 358,
+    "min_ms": 4.228,
+    "p50_ms": 16.552,
+    "p95_ms": 19.515,
+    "p99_ms": 20.538,
+    "max_ms": 21.024,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_050_wind-within-authority",
+   "n_action": 427,
+   "n_shield_setpoint": 230,
+   "n_mavros_setpoint": 230,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.921,
+    "shield_to_mavros": 96.224
+   },
+   "action_to_shield_ms": {
+    "n": 230,
+    "min_ms": 3.009,
+    "p50_ms": 5.811,
+    "p95_ms": 7.237,
+    "p99_ms": 7.825,
+    "max_ms": 8.777,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 230,
+    "min_ms": 0.635,
+    "p50_ms": 1.635,
+    "p95_ms": 3.017,
+    "p99_ms": 3.459,
+    "max_ms": 3.942,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 230,
+    "min_ms": 3.949,
+    "p50_ms": 7.369,
+    "p95_ms": 9.438,
+    "p99_ms": 10.019,
+    "max_ms": 10.165,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_051_wind-beyond-authority",
+   "n_action": 1040,
+   "n_shield_setpoint": 358,
+   "n_mavros_setpoint": 358,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 98.897,
+    "shield_to_mavros": 94.362
+   },
+   "action_to_shield_ms": {
+    "n": 358,
+    "min_ms": 2.829,
+    "p50_ms": 13.819,
+    "p95_ms": 15.529,
+    "p99_ms": 16.168,
+    "max_ms": 17.052,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 358,
+    "min_ms": 0.574,
+    "p50_ms": 1.374,
+    "p95_ms": 1.836,
+    "p99_ms": 1.952,
+    "max_ms": 2.162,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 358,
+    "min_ms": 4.066,
+    "p50_ms": 15.216,
+    "p95_ms": 17.089,
+    "p99_ms": 17.698,
+    "max_ms": 18.753,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  },
+  {
+   "run": "smREL074_052_wind-beyond-authority",
+   "n_action": 717,
+   "n_shield_setpoint": 113,
+   "n_mavros_setpoint": 113,
+   "resolves_hops_below_ms": {
+    "action_to_shield": 99.125,
+    "shield_to_mavros": 95.902
+   },
+   "action_to_shield_ms": {
+    "n": 113,
+    "min_ms": 4.127,
+    "p50_ms": 9.758,
+    "p95_ms": 17.252,
+    "p99_ms": 19.409,
+    "max_ms": 19.918,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "shield_to_mavros_ms": {
+    "n": 113,
+    "min_ms": 0.683,
+    "p50_ms": 1.439,
+    "p95_ms": 2.671,
+    "p99_ms": 3.375,
+    "max_ms": 3.485,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   },
+   "action_to_mavros_ms": {
+    "n": 113,
+    "min_ms": 5.243,
+    "p50_ms": 11.132,
+    "p95_ms": 19.263,
+    "p99_ms": 21.178,
+    "max_ms": 21.574,
+    "over_budget": 0,
+    "negative_reordered": 0,
+    "budget_ms": 100.0
+   }
+  }
+ ]
+}

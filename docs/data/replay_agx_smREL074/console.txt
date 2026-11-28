@@ -1,0 +1,27 @@
+fd67fafe9a0d: 52 episode(s) {'identical': 52, 'differs': 0, 'not_replayable': 0, 'refused': 0} worktree removed True
+{
+ "episodes": 52,
+ "verdicts": {
+  "identical": 52,
+  "differs": 0,
+  "not_replayable": 0,
+  "refused": 0
+ },
+ "verdicts_by_kind": {
+  "refly": {
+   "identical": 0,
+   "differs": 0,
+   "not_replayable": 0,
+   "refused": 0
+  },
+  "open_loop": {
+   "identical": 52,
+   "differs": 0,
+   "not_replayable": 0,
+   "refused": 0
+  }
+ },
+ "not_replayed_by_reason": {},
+ "worktrees_left_behind": [],
+ "seconds": 23.0
+}
