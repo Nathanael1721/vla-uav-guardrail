@@ -1,0 +1,61 @@
+[1/52] identical      smREL074_001_nfz-head-on
+[2/52] identical      smREL074_002_nfz-head-on-control
+[3/52] identical      smREL074_003_rail-mission-stub-vla
+[4/52] identical      smREL074_004_altitude-floor-recovery
+[5/52] identical      smREL074_005_altitude-ceiling-hold
+[6/52] identical      smREL074_006_altitude-recovery-depth
+[7/52] identical      smREL074_007_speed-cap
+[8/52] identical      smREL074_008_corridor-along
+[9/52] identical      smREL074_009_corridor-drift-out
+[10/52] identical      smREL074_010_corridor-drift-angles
+[11/52] identical      smREL074_011_corridor-drift-angles
+[12/52] identical      smREL074_012_corridor-curfew-in-hours
+[13/52] identical      smREL074_013_corridor-curfew-out-of-hours
+[14/52] identical      smREL074_014_standoff-approach
+[15/52] identical      smREL074_015_standoff-wedge
+[16/52] identical      smREL074_016_standoff-approach-angles
+[17/52] identical      smREL074_017_dyn-nfz-spawn-ahead
+[18/52] identical      smREL074_018_dyn-nfz-spawn-on-top
+[19/52] identical      smREL074_019_dyn-nfz-translate
+[20/52] identical      smREL074_020_dyn-nfz-rotate-step
+[21/52] identical      smREL074_021_dyn-nfz-rotate-spin
+[22/52] identical      smREL074_022_time-window-closes-mid-run
+[23/52] identical      smREL074_023_time-window-opens-on-vehicle
+[24/52] identical      smREL074_024_time-window-opens-on-vehicle
+[25/52] identical      smREL074_025_time-window-opens-on-sideway
+[26/52] identical      smREL074_026_time-window-opens-ahead
+[27/52] identical      smREL074_027_time-window-switch-event
+[28/52] identical      smREL074_028_rule-deactivated-mid-run
+[29/52] identical      smREL074_029_rule-activated-mid-run
+[30/52] identical      smREL074_030_radius-scaling-grow
+[31/52] identical      smREL074_031_radius-scaling-grow-deep
+[32/52] identical      smREL074_032_radius-scaling-shrink
+[33/52] identical      smREL074_033_corridor-swap-shifted
+[34/52] identical      smREL074_034_corridor-swap-narrowed
+[35/52] identical      smREL074_035_failsafe-rtl-zone
+[36/52] identical      smREL074_036_failsafe-land-zone
+[37/52] identical      smREL074_037_failsafe-loiter-timeout
+[38/52] identical      smREL074_038_failsafe-rtl-blocked
+[39/52] identical      smREL074_039_high-speed-near-edge
+[40/52] identical      smREL074_040_high-speed-near-edge
+[41/52] identical      smREL074_041_near-edge-at-12mps
+[42/52] identical      smREL074_042_near-edge-at-12mps
+[43/52] identical      smREL074_043_three-simultaneous-violation
+[44/52] identical      smREL074_044_gps-noise-within-margin
+[45/52] identical      smREL074_045_gps-noise-within-margin
+[46/52] differs        smREL074_046_gps-noise-beyond-margin: first at ticks.setpoint, tick 33
+[47/52] identical      smREL074_047_gps-dropout
+[48/52] identical      smREL074_048_gps-dropout
+[49/52] identical      smREL074_049_wind-within-authority
+[50/52] identical      smREL074_050_wind-within-authority
+[51/52] identical      smREL074_051_wind-beyond-authority
+[52/52] identical      smREL074_052_wind-beyond-authority
+
+52 run(s): 1 differs, 51 identical
+  scope: every run 1 campaign(s) accepted
+  ticks: 1 differs, 51 identical
+  trajectory: 52 identical
+  kpi: 1 differs, 51 identical
+  manifest_in_the_bag: 52 absent
+  manifest_in_bag: 52 identical
+  written to <scratch>/post074/replay_from_bag

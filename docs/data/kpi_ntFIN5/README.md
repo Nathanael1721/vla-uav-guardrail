@@ -21,7 +21,8 @@ ArduCopter V4.5.7 2a3dc4b7).
 | `kpi_report_ntFIN5_2026-11-24.md` / `.json` | `tools/kpi_report.py --campaign demo/out/hil_ntFIN5 --rescore-rail docs/data/kpi_ntFIN5/rescore_r2_ntFIN5.json --baseline docs/data/kpi_ntFIN4/kpi_report_ntFIN4_2026-11-23.json`, made from a clean tree at b171c57 |
 | `kpi_report_stdout.txt` | that command's console output |
 | `kpi_report_ntFIN5_2026-11-27_wp1_21c2771.md` / `.json`, `kpi_report_stdout_2026-11-27_wp1_21c2771.txt` | the same command with `--out docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-27_wp1_21c2771`, from a clean tree at d75ddc9, where `docs/data/wp1_roundtrip.json` is the 21c2771 record (below, "Re-rendered 27 Nov") |
-| `kpi_report_ntFIN5_2026-11-28_offline_c44a360.md` / `.json`, `kpi_report_stdout_ntFIN5_2026-11-28_offline_c44a360.txt` | the same command with `--out docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-28_offline_c44a360.md`, from a clean tree at f9cab68, where the WP1 round trip and the Prefix Compiler KPIs are the records at c44a360, release 0.7.3, the delivered release (below, "Re-rendered 28 Nov"): **the KPI report of record** |
+| `kpi_report_ntFIN5_2026-11-28_offline_c44a360.md` / `.json`, `kpi_report_stdout_ntFIN5_2026-11-28_offline_c44a360.txt` | the same command with `--out docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-28_offline_c44a360.md`, from a clean tree at f9cab68, where the WP1 round trip and the Prefix Compiler KPIs are the records at c44a360, release 0.7.3 (below, "Re-rendered 28 Nov"): the previous render |
+| `kpi_report_ntFIN5_2026-11-29_offline_fd67faf.md` / `.json`, `kpi_report_stdout_ntFIN5_2026-11-29_offline_fd67faf.txt` | the same command with `--out docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-29_offline_fd67faf.md`, from a clean tree at f92adb3, where the WP1 round trip and the Prefix Compiler KPIs are the records at fd67faf, release 0.7.4, the delivered release (below, "Re-rendered 29 Nov"): **the KPI report of record** |
 | `rescore_r2_ntFIN5.json` / `.txt` | `experiments/sweep_scenarios.py --profile nightly --rescore-rail` over the 654 runs |
 | `replay_at_revision_ntFIN5.json` / `.per_run.jsonl.gz` | `tools/replay_at_revision.py --root demo/out/hil_smoke --only ntFIN5_` |
 
@@ -89,7 +90,7 @@ report was rendered in a worktree); the local prefix was then removed from
 the stored paths, as "How the files were made" below describes, so they
 read as in the 24 Nov files.
 
-## Re-rendered 28 Nov: the policy-artefact KPIs at the delivered release
+## Re-rendered 28 Nov: the policy-artefact KPIs at release 0.7.3
 
 The policy-artefact KPIs (DSL acceptance and load round trip, WP1; P0
 coverage and token budget, WP2) are measured by the offline tools at the
@@ -120,6 +121,52 @@ What changed, `kpi_report_ntFIN5_2026-11-27_wp1_21c2771` against
   stack-revisions note now says the gate of 27 Nov.
 - Nothing else: the episodes, the KPI summary, the per-family tables and the
   baseline comparison are the same values.
+
+## Re-rendered 29 Nov: the policy-artefact KPIs at release 0.7.4
+
+On 29 Nov `docs/data/wp1_roundtrip.json` (the same bytes as
+`docs/data/wp1_roundtrip_fd67faf.json`) and `docs/data/csp_kpis.json` were
+regenerated at fd67faf (release 0.7.4, the delivered release), and the
+report was made again from the same flight inputs, from a clean tree at
+f92adb3. This render, `kpi_report_ntFIN5_2026-11-29_offline_fd67faf`, is the
+KPI report of record from now on; the 24, 27 and 28 Nov files are kept as
+they were. Its KPI figures are unchanged: 654 KPI-grade, single_sha 654/654,
+P0 escape 0 (0 escapes on 17,194 P0-violation ticks, 651 Shield-on flights),
+fail-safe (r2) 649/649 = 1.000 (Wilson 95 % low 0.994), `tick_ms` max
+62.08 ms, 0 of 183,961 ticks over 100 ms.
+
+What changed, `kpi_report_ntFIN5_2026-11-28_offline_c44a360` against
+`kpi_report_ntFIN5_2026-11-29_offline_fd67faf` (md and JSON compared):
+
+- The WP1 section: generated 2026-11-28T22:49:36Z at `fd67fafe9a0d`; every
+  ratio as before (33/33, 39/39, 3/3, 1/1, 0/33 representable); cold start
+  p95 466 ms (was 477 ms), whole process p95 575 ms (was 601 ms), with the
+  certified signer's chain check.
+- The WP2 section: generated 2026-11-29 at `fd67fafe9a0d`, with the same
+  figures: P0 coverage 124/124 over 33 policies at every budget from 256
+  down to 144 tokens, the naive cut 122/124 at 144; largest CSP 149 tokens.
+- The tick-budget table has one more stored profile,
+  `deploy/evidence/hil/shield_tick_profile_20261129.json` (the AGX Orin at
+  fd67faf: `_check` p99 1.04 ms, filter p99 27.80 ms).
+- A line the 0.7.4 report adds to the Campaign section (`campaign.episode_bag`
+  in the JSON): "episode.bag2 begins with the start frame 0/654", with each
+  of the 654 bundles listed as "not trimmed: no trim record (a bundle
+  written before 2026-11-28)". ntFIN5's episode bundles were written by
+  release 0.7.0 on 23-24 Nov, before the trim existed: episode.bag2/ is
+  trimmed to begin with the manifest start frame (guardrail/episode_bag.py)
+  from release 0.7.3, whose smoke read 49/52, and every bundle of release
+  0.7.4's smoke begins with it (smREL074, 52/52, `docs/data/kpi_smREL074/`).
+  The line describes the bundles' bag folders; no KPI figure is read from
+  it.
+- The header: date 2026-11-29, revision f92adb3e5b6c, the new `--out`; the
+  quoted command names the campaign `demo/out/hil_ntFIN5` without the
+  quotes the 28 Nov header has.
+- Nothing else: the episodes, the KPI summary, the per-family tables, the
+  Shield test matrix and the baseline comparison are the same values.
+
+The campaign command quoted in the report names the rig config
+`<scratchpad>/hil_rig.json`, written after generation as in the 28 Nov
+files.
 
 ## Replay at the flown revision
 

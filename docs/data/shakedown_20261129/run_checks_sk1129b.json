@@ -1,0 +1,90 @@
+{
+ "_what": "Per-run checks of a hil campaign, read from its run folders and episode bundles.",
+ "runs_glob": "sk1129b_*",
+ "summary": {
+  "runs": 5,
+  "kpi_grade": 5,
+  "start_frame_at_arm_request_acked": 5,
+  "start_frame_with_six_fields": 5,
+  "signed_by": [
+   "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701"
+  ],
+  "chain_verified": 5,
+  "bundles": 5,
+  "episode_bag2_begins_with_start_frame": 5
+ },
+ "per_run": [
+  {
+   "run": "sk1129b_001_nfz-head-on",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "sk1129b_002_altitude-floor-recovery",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "sk1129b_003_failsafe-rtl-zone",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "sk1129b_004_gps-noise-within-margin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "sk1129b_005_gps-noise-within-margin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  }
+ ],
+ "per_bundle": [
+  {
+   "bundle": "episode-2026-11-28T19-24-25Z--altitude-floor-recovery--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T19-24-25Z--failsafe-rtl-zone@ahead_m=12,variant=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T19-24-25Z--gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T19-24-25Z--gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T19-24-25Z--nfz-head-on--canonical,prefix-on--seed1001",
+   "trimmed": true,
+   "why": null
+  }
+ ]
+}

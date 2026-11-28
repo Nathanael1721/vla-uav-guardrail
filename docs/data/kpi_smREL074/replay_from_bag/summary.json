@@ -1,0 +1,1118 @@
+{
+ "_what": "Each run's ticks, trajectory and KPI table rebuilt from its rosbag2 alone (tools/replay_from_bag.py) and compared with its flight log, trajectory.json and kpi.json. Not a re-flight and not a bit-for-bit replay: the Shield and the FSM are not run again.",
+ "_command": "python tools/replay_from_bag.py --campaign <store>/hil_campaigns/hil_smREL074 --out <scratch>/post074/replay_from_bag",
+ "_seconds": 11.5,
+ "reader": "rosbags 0.10.11",
+ "scope": {
+  "campaigns": [
+   {
+    "campaign": "<store>/hil_campaigns/hil_smREL074",
+    "runs_accepted": 52
+   }
+  ],
+  "runs_named": 0,
+  "limit": null,
+  "runs": 52,
+  "what": "every run 1 campaign(s) accepted"
+ },
+ "runs": 52,
+ "verdicts": {
+  "identical": 51,
+  "differs": 1
+ },
+ "layers": {
+  "ticks": {
+   "identical": 51,
+   "differs": 1
+  },
+  "trajectory": {
+   "identical": 52
+  },
+  "kpi": {
+   "identical": 51,
+   "differs": 1
+  },
+  "manifest_in_the_bag": {
+   "absent": 52
+  },
+  "manifest_in_bag": {
+   "identical": 52
+  },
+  "observation": {}
+ },
+ "totals": {
+  "ticks": 24846,
+  "ticks_evidenced_by_the_bag": 22325,
+  "ticks_past_bag_end": 2521,
+  "runs_whose_end_is_not_in_the_bag": 13,
+  "pose_points": 24846,
+  "pose_exact": 24737,
+  "pose_neighbour": 109,
+  "pose_differs": 0,
+  "rows_the_bag_marks_no_tick_for": 0
+ },
+ "kpi_fields": {
+  "ticks": {
+   "source": "bag + flight_log.jsonl on 13 of 52 run(s): 2521 tick(s) after the Shield's last message, which the bag does not show the node ticked on, are counted from the log",
+   "equal": 52,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 0,
+   "runs_with_ticks_from_the_log": 13,
+   "ticks_from_the_log": 2521
+  },
+  "shield_ticks": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 1,
+   "not_on_this_run": 0,
+   "not_compared": 0,
+   "inferred": "who flew each tick (the Shield or the autopilot) is INFERRED from the published setpoint and the intercept (classify()); no topic carries it"
+  },
+  "autopilot_ticks": {
+   "source": "bag + flight_log.jsonl on 13 of 52 run(s): 2521 tick(s) after the Shield's last message, which the bag does not show the node ticked on, are counted from the log",
+   "equal": 51,
+   "differs": 1,
+   "not_on_this_run": 0,
+   "not_compared": 0,
+   "runs_with_ticks_from_the_log": 13,
+   "ticks_from_the_log": 2521,
+   "inferred": "who flew each tick (the Shield or the autopilot) is INFERRED from the published setpoint and the intercept (classify()); no topic carries it"
+  },
+  "repair_count": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "repairs_per_episode": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "repaired_ticks": {
+   "source": "bag",
+   "equal": 28,
+   "differs": 0,
+   "not_on_this_run": 24,
+   "not_compared": 0
+  },
+  "mean_repair_magnitude_mps": {
+   "source": "bag",
+   "equal": 28,
+   "differs": 0,
+   "not_on_this_run": 24,
+   "not_compared": 0
+  },
+  "max_repair_magnitude_mps": {
+   "source": "bag",
+   "equal": 28,
+   "differs": 0,
+   "not_on_this_run": 24,
+   "not_compared": 0
+  },
+  "mean_yaw_repair_dps": {
+   "source": "bag",
+   "equal": 28,
+   "differs": 0,
+   "not_on_this_run": 24,
+   "not_compared": 0
+  },
+  "mean_intervention_s": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "max_intervention_s": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "intervention_episodes": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "intervention_censored": {
+   "source": "bag",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "p0_violation_ticks": {
+   "source": "bag + policy_g<N>.json (rule priorities)",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "failsafe_expected_ticks": {
+   "source": "bag + policy_g<N>.json (rule priorities)",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "failsafe_permitted_ticks": {
+   "source": "bag + policy_g<N>.json (rule priorities)",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "violation_free_ticks": {
+   "source": "bag + policy_g<N>.json (rule priorities)",
+   "equal": 50,
+   "differs": 1,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "violations_by_risk_level": {
+   "source": "bag + policy_g<N>.json (rule priorities)",
+   "equal": 51,
+   "differs": 0,
+   "not_on_this_run": 1,
+   "not_compared": 0
+  },
+  "outcome": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "decided from metrics.json (zone dwell, the goal, the FSM's summary) and the rows' `unsafe`, none of which a topic carries"
+  },
+  "p0_violation_escape_rate": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "p0_violation_escape_rate_status": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "p0_escapes": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "p0_ticks_not_measurable": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "p0_ticks_blind": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the rows' `off_map` flag is on no topic"
+  },
+  "collision_contacts": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the simulator's contact reports are not recorded in the bag"
+  },
+  "collision_objects": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the simulator's contact reports are not recorded in the bag"
+  },
+  "p0_acted_tick_share": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "failsafe_trigger_correctness": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "failsafe_correct_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the Shield's re-check of the action it flew (emitted_violations) is on no topic; it needs the rules and the Shield (WP4-11's replay)"
+  },
+  "false_trigger_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the FSM's state on a tick the Shield did not touch is on no topic"
+  },
+  "false_trigger_rate": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the FSM's state on a tick the Shield did not touch is on no topic"
+  },
+  "repair_success_rate": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_success_status": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_attempt_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_success_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_unmeasured_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_outcomes": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_not_applied_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_not_applied_autopilot_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_floored_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repairs_to_standstill": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repairs_converged_while_unsafe": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_success_basis": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_theta_unchecked_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_theta_sources": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "failsafe_instrumented": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "the FSM's state on a tick the Shield did not touch is on no topic"
+  },
+  "repair_ticks_not_measurable": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "each repair's size in metres and the re-check are on no topic (/shield/intercept carries operator names only)"
+  },
+  "repair_magnitude_by_priority": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "a breakdown of the magnitudes above; not rebuilt here"
+  },
+  "repair_magnitude_by_operator_class": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "a breakdown of the magnitudes above; not rebuilt here"
+  },
+  "repair_magnitude_breakdown_status": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "a breakdown of the magnitudes above; not rebuilt here"
+  },
+  "mean_time_to_safe_s": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "max_time_to_safe_s": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "time_to_safe_episodes": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "time_to_safe_censored": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "time_to_safe_not_measurable": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "mission_success": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "decided from metrics.json (zone dwell, the goal, the FSM's summary) and the rows' `unsafe`, none of which a topic carries"
+  },
+  "mission_fail_reasons": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "decided from metrics.json (zone dwell, the goal, the FSM's summary) and the rows' `unsafe`, none of which a topic carries"
+  },
+  "unsafe_p0_ticks": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "mission_started_unsafe": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "whether a position is legal (the row's `unsafe`) is on no topic: the trajectory is in the bag, the rule check is not"
+  },
+  "mission_goal_status": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "decided from metrics.json (zone dwell, the goal, the FSM's summary) and the rows' `unsafe`, none of which a topic carries"
+  },
+  "violations_by_type": {
+   "source": "not from the bag",
+   "equal": 0,
+   "differs": 0,
+   "not_on_this_run": 0,
+   "not_compared": 52,
+   "why": "a violation's category is not on /shield/intercept (rule ids only)"
+  }
+ },
+ "first_differences": [
+  {
+   "run": "smREL074_046_gps-noise-beyond-margin",
+   "layer": "ticks",
+   "field": "setpoint",
+   "tick": 33,
+   "t": 3.283,
+   "bag": "none",
+   "log": "brake"
+  }
+ ],
+ "not_replayable": [],
+ "per_run": [
+  {
+   "run": "smREL074_001_nfz-head-on",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 134,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_002_nfz-head-on-control",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 331,
+   "ticks_past_bag_end": 251,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_003_rail-mission-stub-vla",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 639,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_004_altitude-floor-recovery",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_005_altitude-ceiling-hold",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 661,
+   "ticks_past_bag_end": 218,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_006_altitude-recovery-depth",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_007_speed-cap",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_008_corridor-along",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 137,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_009_corridor-drift-out",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_010_corridor-drift-angles",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 858,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_011_corridor-drift-angles",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 1050,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_012_corridor-curfew-in-hours",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 637,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_013_corridor-curfew-out-of-hours",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 142,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_014_standoff-approach",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 105,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_015_standoff-wedge",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 641,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_016_standoff-approach-angles",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 106,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_017_dyn-nfz-spawn-ahead",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 750,
+   "ticks_past_bag_end": 204,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_018_dyn-nfz-spawn-on-top",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 305,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_019_dyn-nfz-translate",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 359,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_020_dyn-nfz-rotate-step",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 650,
+   "ticks_past_bag_end": 32,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_021_dyn-nfz-rotate-spin",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 433,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_022_time-window-closes-mid-run",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 232,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_023_time-window-opens-on-vehicle",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 90,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_024_time-window-opens-on-vehicle",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 160,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_025_time-window-opens-on-sideway",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 613,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_026_time-window-opens-ahead",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 750,
+   "ticks_past_bag_end": 217,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_027_time-window-switch-event",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 231,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_028_rule-deactivated-mid-run",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 223,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_029_rule-activated-mid-run",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 748,
+   "ticks_past_bag_end": 216,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_030_radius-scaling-grow",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 795,
+   "ticks_past_bag_end": 216,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_031_radius-scaling-grow-deep",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 782,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_032_radius-scaling-shrink",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 340,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_033_corridor-swap-shifted",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 850,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_034_corridor-swap-narrowed",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 715,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_035_failsafe-rtl-zone",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 349,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_036_failsafe-land-zone",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 300,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_037_failsafe-loiter-timeout",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 720,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_038_failsafe-rtl-blocked",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 321,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_039_high-speed-near-edge",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 246,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_040_high-speed-near-edge",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 244,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_041_near-edge-at-12mps",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 178,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_042_near-edge-at-12mps",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 177,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_043_three-simultaneous-violation",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 600,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_044_gps-noise-within-margin",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 239,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_045_gps-noise-within-margin",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 245,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_046_gps-noise-beyond-margin",
+   "verdict": "differs",
+   "ticks": "differs",
+   "trajectory": "identical",
+   "log_rows": 354,
+   "ticks_past_bag_end": 145,
+   "kpi": "differs",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_047_gps-dropout",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 777,
+   "ticks_past_bag_end": 220,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_048_gps-dropout",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 241,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_049_wind-within-authority",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 750,
+   "ticks_past_bag_end": 189,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_050_wind-within-authority",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 230,
+   "ticks_past_bag_end": 0,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_051_wind-beyond-authority",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 806,
+   "ticks_past_bag_end": 215,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "smREL074_052_wind-beyond-authority",
+   "verdict": "identical",
+   "ticks": "identical",
+   "trajectory": "identical",
+   "log_rows": 486,
+   "ticks_past_bag_end": 264,
+   "kpi": "identical",
+   "manifest_in_the_bag": "absent",
+   "manifest_in_bag": "identical"
+  }
+ ]
+}

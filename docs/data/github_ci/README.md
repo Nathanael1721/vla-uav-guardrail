@@ -52,3 +52,20 @@ conclusion,createdAt,databaseId,displayTitle,event,headBranch,headSha,jobs,statu
   tag done 09:43). Conclusion success on all three jobs of each run;
   "Standalone test files" and "Smoke profile (stress harness, headless)"
   succeeded in each job.
+
+## Release 0.7.4 and the first nightly from the default branch (28 Nov)
+
+Exported the same way on 29 Nov (`gh run view <id> --json
+conclusion,createdAt,databaseId,event,headBranch,headSha,jobs,name,status,updatedAt,workflowName`):
+
+- `run_46183532984.json` (master) and `run_46183532646.json` (tag v0.7.4):
+  the release 0.7.4 push of fd67faf, 28 Nov 19:53 UTC (master done 20:36,
+  tag done 20:45). Conclusion success on all three jobs of each run.
+- `run_46143747489.json`: the `nightly` workflow (.github/workflows/nightly.yml)
+  dispatched on master be8f562, 28 Nov 12:15-12:54 UTC, the first run after
+  the repository's default branch became master the same day. The `nightly`
+  job and all twelve `broad (N)` shards succeeded; `broad-merge` failed in
+  "Merge the broad sweep": it refused the downloaded checkpoints as another
+  sweep's (code_revision differs), because the download put an untracked
+  folder in the checkout. Fixed on docs-1129 in 5c9f711 (the broad sweep's
+  folders under runner.temp; tests/test_harnesstruth_ci.py).

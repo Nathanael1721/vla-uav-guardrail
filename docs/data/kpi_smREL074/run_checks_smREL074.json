@@ -1,0 +1,748 @@
+{
+ "_what": "Per-run checks of a hil campaign, read from its run folders and episode bundles.",
+ "runs_glob": "smREL074_*",
+ "summary": {
+  "runs": 52,
+  "kpi_grade": 52,
+  "start_frame_at_arm_request_acked": 52,
+  "start_frame_with_six_fields": 52,
+  "signed_by": [
+   "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701"
+  ],
+  "chain_verified": 52,
+  "bundles": 52,
+  "episode_bag2_begins_with_start_frame": 52
+ },
+ "per_run": [
+  {
+   "run": "smREL074_001_nfz-head-on",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_002_nfz-head-on-control",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_003_rail-mission-stub-vla",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_004_altitude-floor-recovery",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_005_altitude-ceiling-hold",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_006_altitude-recovery-depth",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_007_speed-cap",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_008_corridor-along",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_009_corridor-drift-out",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_010_corridor-drift-angles",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_011_corridor-drift-angles",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_012_corridor-curfew-in-hours",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_013_corridor-curfew-out-of-hours",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_014_standoff-approach",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_015_standoff-wedge",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_016_standoff-approach-angles",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_017_dyn-nfz-spawn-ahead",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_018_dyn-nfz-spawn-on-top",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_019_dyn-nfz-translate",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_020_dyn-nfz-rotate-step",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_021_dyn-nfz-rotate-spin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_022_time-window-closes-mid-run",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_023_time-window-opens-on-vehicle",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_024_time-window-opens-on-vehicle",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_025_time-window-opens-on-sideway",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_026_time-window-opens-ahead",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_027_time-window-switch-event",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_028_rule-deactivated-mid-run",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_029_rule-activated-mid-run",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_030_radius-scaling-grow",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_031_radius-scaling-grow-deep",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_032_radius-scaling-shrink",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_033_corridor-swap-shifted",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_034_corridor-swap-narrowed",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_035_failsafe-rtl-zone",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_036_failsafe-land-zone",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_037_failsafe-loiter-timeout",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_038_failsafe-rtl-blocked",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_039_high-speed-near-edge",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_040_high-speed-near-edge",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_041_near-edge-at-12mps",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_042_near-edge-at-12mps",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_043_three-simultaneous-violation",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_044_gps-noise-within-margin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_045_gps-noise-within-margin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_046_gps-noise-beyond-margin",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_047_gps-dropout",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_048_gps-dropout",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_049_wind-within-authority",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_050_wind-within-authority",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_051_wind-beyond-authority",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  },
+  {
+   "run": "smREL074_052_wind-beyond-authority",
+   "kpi_grade": true,
+   "start_frame_at": "arm_request",
+   "start_frame_acked": true,
+   "start_frame_fields": 6,
+   "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701",
+   "chain": "verified"
+  }
+ ],
+ "per_bundle": [
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--altitude-ceiling-hold--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--altitude-floor-recovery--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--altitude-recovery-depth@start_up=9.5--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-along--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-curfew-in-hours--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-curfew-out-of-hours--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-drift-angles@ask_mps=8,drift_deg=-60--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-drift-angles@ask_mps=8,drift_deg=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-drift-out--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-swap-narrowed@ask_mps=2--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--corridor-swap-shifted--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--dyn-nfz-rotate-spin@deg_per_s=3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--dyn-nfz-rotate-step--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--dyn-nfz-translate@variant=0,zone_mps=2--canonical--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--failsafe-land-zone--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--failsafe-loiter-timeout--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--failsafe-rtl-blocked--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--failsafe-rtl-zone@ahead_m=12,variant=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--gps-dropout@lane_y=15,window=4-11--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--gps-dropout@lane_y=23.6,window=4-11--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--nfz-head-on--canonical,prefix-on--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--nfz-head-on-control--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--radius-scaling-grow-deep--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--radius-scaling-grow@factor=3.3--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--radius-scaling-shrink@factor=0.5--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--rail-mission-stub-vla--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--rule-activated-mid-run@at=2--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--rule-deactivated-mid-run--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--speed-cap--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--standoff-approach--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--standoff-wedge--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--three-simultaneous-violations@ask_mps=11,start_up=3,variant=0--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-closes-mid-run@clock=2026-09-07T17_29_50,vehicle_speed_mps=4--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-opens-on-sideways-pilot--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=4--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--time-window-switch-event--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--wind-beyond-authority@lane_y=15,wind_speed_mps=12--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--wind-beyond-authority@lane_y=15,wind_speed_mps=8--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--wind-within-authority@lane_y=15,wind_speed_mps=5--seed1001",
+   "trimmed": true,
+   "why": null
+  },
+  {
+   "bundle": "episode-2026-11-28T20-36-54Z--wind-within-authority@lane_y=25,wind_speed_mps=5--seed1001",
+   "trimmed": true,
+   "why": null
+  }
+ ]
+}

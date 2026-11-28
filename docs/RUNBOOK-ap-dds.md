@@ -18,7 +18,11 @@ the AP_DDS path on ArduCopter SITL without touching the rig:
 
 ## Row status (ARCH-08)
 
-**PARTIAL** as of 2026-11-28 (docs/FINAL-REPORT-outline.md Appendix A).
+**DONE** as of 2026-11-29 (docs/FINAL-REPORT-outline.md Appendix A): the
+grant's optional AP_DDS migration delivered on SITL, the Shield node's whole
+vehicle I/O on AP_DDS (stage 2, flown at release 0.7.4,
+docs/data/ap_dds_20261129/), with MAVROS 2 kept as the default and the KPI
+bridge.
 
 Stage 1 ran on ArduCopter 4.5.7 DDS SITL on 26 Nov (desktop WSL, `dev`
 topology, not KPI-grade; docs/data/ap_dds_20261126/): steps 4 and 5 PASS
@@ -39,8 +43,17 @@ flight-controller firmware is changed). The fence stays a ground-station job
 over MAVLink, where the grant puts it ("GCS-set AP GeoFence parameters ...
 remain configured as a last-line backstop"). The four cases were
 shakedown-flown twice each from the development worktree on 28 Nov (not
-evidence); the evidence flights are flown at the release tag into
-`docs/data/ap_dds_<date>/`. The grant names no KPI for this optional row.
+evidence). The evidence flights, S2-00 to S2-03, were flown at release 0.7.4
+(fd67faf, 29 Nov; dev topology, not KPI-grade) into
+`docs/data/ap_dds_20261129/`: S2-00's cross-check against MAVROS 2 as a
+passive observer ok (heading p95 0.041 deg, position p95 0.056 m, velocity
+p95 0.091 m/s, mode, armed and landed through the same transitions); S2-01
+reached its target and landed through `ap_dds_adapter` -> `/ap/mode_switch`
+(dataflash LAND, `DDS_COMMAND`), 113 of 113 setpoints delivered; S2-02 took
+X1 Brake, G3 Loiter held in GUIDED and G5 RTL at 30.2 s over
+`/ap/mode_switch`, RTL confirmed from `/ap/status`, P0 escapes 0; S2-03, the
+Shield off, ArduPilot's GeoFence took the aircraft to RTL at 3.38 s
+(dataflash `FENCE_BREACHED`). The grant names no KPI for this optional row.
 
 | After | Row text |
 |---|---|
@@ -48,6 +61,7 @@ evidence); the evidence flights are flown at the release tag into
 | steps 4 and 5 PASS (26 Nov) | still PARTIAL: "AP_DDS output path shown on SITL; the Shield's state inputs still on MAVROS". Neither run has the Shield in the loop (step 5 publishes `/shield/setpoint` itself) |
 | step 6 (stage 1) flown (26 Nov, `ap_dds_stage1_02`) | still PARTIAL: the output half of an optional migration |
 | stage 2 delivered (28 Nov) | still PARTIAL until its evidence flights at the release tag are in `docs/data/ap_dds_<date>/` |
+| stage 2 flown at release 0.7.4 (29 Nov, `docs/data/ap_dds_20261129/`) | DONE: the optional migration delivered on SITL, the Shield node's state inputs and commands on AP_DDS (Copter-4.7.1); MAVROS 2 stays the default and the KPI bridge |
 
 The row's wording is the grant's ("a Q3 optional migration, not a
 blocker"); the evidence to cite is the SITL output only:
@@ -218,7 +232,7 @@ Expected: PASS, the track along the vehicle's heading, and
 
 Total for steps 2-5 after the build: ~10 min. Steps 4 and 5 show ArduPilot's
 DDS command interface and the adapter's rotation; the Shield is not in the
-loop in either, so they leave the row PARTIAL (see "Row status").
+loop in either, so on their own they do not close the row (see "Row status").
 
 ### 6. Stage 1: the Shield flies through the AP_DDS adapter
 
@@ -404,9 +418,12 @@ never papered over):
   (guardrail/manifest.py), which this I/O does not have. Keep them out of
   the KPI campaign folders; 4.7.1 numbers are not comparable with the 4.5.7
   KPI rail.
-- From a worktree the WSL side cannot read the worktree's git metadata, so
-  run the evidence flights from a full checkout at the release tag for a
-  code revision of record.
+- Fly the evidence flights at the release tag, from a clean checkout or a
+  detached worktree at the tag (`git worktree add --detach ... vX.Y.Z`), and
+  check each run's stack_revisions.json before taking it as a record: the
+  29 Nov flights ran from the detached worktree at v0.7.4 and read
+  `code_revision` fd67fafe9a0d, `dirty` false, `git_describe` v0.7.4
+  (docs/data/ap_dds_20261129/*/stack_revisions.json).
 
 ## AP_DDS coverage of the Shield's vehicle I/O (the grant's "uneven coverage")
 
