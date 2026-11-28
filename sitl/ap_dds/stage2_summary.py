@@ -33,9 +33,12 @@ def dataflash_modes(path: Path) -> list[dict] | None:
     log or pymavlink."""
     if not Path(path).is_file():
         return None
+    here = Path(__file__).resolve()
+    for p in (here.parents[2], here.parents[1]):          # the repo, sitl/
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
     try:
         from pymavlink import mavutil
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import ap_dds_vehicle as APV
     except ImportError:
         return None
