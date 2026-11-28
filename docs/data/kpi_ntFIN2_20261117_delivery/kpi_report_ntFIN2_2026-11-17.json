@@ -5758,7 +5758,6 @@
    "since": "2026-11-15",
    "rule": "a run in which the autopilot took the aircraft to RTL or LAND on a fence breach while the FSM held in Brake or Loiter is a fail-safe triggered by the backstop (failsafe_by autopilot_geofence), scored against the label like any other trigger",
    "before": "such a run was left out as censored where the FSM held in Loiter with its operator timeout pending, and scored as not triggered where it held in Brake",
-   "decided": "2026-11-15 by the lab under the PI's instruction of 6 Oct (follow the grant; best practice where it is silent); the PI's confirmation is still to be recorded",
    "doc": "docs/RUBRIC-failsafe.md sections 1 and 9"
   },
   "readings": {
