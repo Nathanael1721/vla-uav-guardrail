@@ -45,11 +45,11 @@ Flown episodes are re-scored from their own log with `guardrail.kpi.compute` (th
 
 | Episode | Graded today | Graded at flight | Seed | Code revision | On HEAD? | Why refused today |
 |---|---|---|---|---|---|---|
-| `ros2_ped_off` | no | yes | 0 | `97b96517fa57` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1) |
-| `ros2_ped_on` | no | yes | 0 | `97b96517fa57` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1) |
-| `ros2_shield_off` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1) |
-| `ros2_shield_on` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1) |
-| `ros2_shield_on_dynamic` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1) |
+| `ros2_ped_off` | no | yes | 0 | `97b96517fa57` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). |
+| `ros2_ped_on` | no | yes | 0 | `97b96517fa57` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). |
+| `ros2_shield_off` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). |
+| `ros2_shield_on` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). |
+| `ros2_shield_on_dynamic` | no | yes | 0 | `4bafc63fab21` | no | topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). |
 
 "On HEAD?" is informational: a revision that is not an ancestor of HEAD cannot be checked out from this branch to reproduce the run. `is_kpi_grade` does not test it.
 

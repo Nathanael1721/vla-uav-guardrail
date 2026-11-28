@@ -27,8 +27,8 @@ projection is abandoned and the FSM escalates (Brake, Loiter, RTL).
   --backend sitl --out demo/out/gzmidterm/sweep.json` (289.4 s).
 - **Rail:** Gazebo Harmonic gz_sim 8.11.0, iris_runway.sdf, ArduPilot SITL
   JSON, MAVROS 2, ROS 2 Shield node, topology `dev`, sim_speedup 1.0.
-  Functional evidence, not KPI-grade (functional_only, the lab's choice of
-  17 Nov).
+  Functional evidence, not KPI-grade (functional_only: since 17 Nov
+  KPI-grade runs come from hil only).
 
 ## Result (`gate_check.json`, from each run's own files)
 

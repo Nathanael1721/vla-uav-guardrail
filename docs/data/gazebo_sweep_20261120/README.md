@@ -18,7 +18,7 @@ perception stress)".
   `gazebo-iris.parm`, ArduCopter 4.5.7; topology `dev`, sim_speedup 1.0;
   pilot `guardrail.vla_stub.GotoPilot`; seed 1001.
 - **Not KPI-grade, by design:** every mission's record is `functional_only`
-  (the lab's choice of 17 Nov: KPI-grade runs come from hil only), so
+  (since 17 Nov KPI-grade runs come from hil only), so
   `guardrail.manifest.is_kpi_grade` refuses it and the KPI report files it
   apart from the hil figures.
 

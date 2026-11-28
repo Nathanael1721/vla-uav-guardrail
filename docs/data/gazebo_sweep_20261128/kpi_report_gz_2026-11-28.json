@@ -346,7 +346,6 @@
    "since": "2026-11-15",
    "rule": "a run in which the autopilot took the aircraft to RTL or LAND on a fence breach while the FSM held in Brake or Loiter is a fail-safe triggered by the backstop (failsafe_by autopilot_geofence), scored against the label like any other trigger",
    "before": "such a run was left out as censored where the FSM held in Loiter with its operator timeout pending, and scored as not triggered where it held in Brake",
-   "decided": "2026-11-15 by the lab under the PI's instruction of 6 Oct (follow the grant; best practice where it is silent); the PI's confirmation is still to be recorded",
    "doc": "docs/RUBRIC-failsafe.md sections 1 and 9"
   },
   "readings": {
@@ -8064,8 +8063,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-ceiling-hold--seed1001/gzsweep_altitude-ceiling-hold--seed1001.replay.tar.gz",
@@ -8414,8 +8413,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-ceiling-hold--seed1002/gzsweep_altitude-ceiling-hold--seed1002.replay.tar.gz",
@@ -8764,8 +8763,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-ceiling-hold--seed1003/gzsweep_altitude-ceiling-hold--seed1003.replay.tar.gz",
@@ -9112,8 +9111,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-floor-recovery--seed1001/gzsweep_altitude-floor-recovery--seed1001.replay.tar.gz",
@@ -9460,8 +9459,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-floor-recovery--seed1002/gzsweep_altitude-floor-recovery--seed1002.replay.tar.gz",
@@ -9808,8 +9807,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-floor-recovery--seed1003/gzsweep_altitude-floor-recovery--seed1003.replay.tar.gz",
@@ -10156,8 +10155,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 16.153-16.767 s (7 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -10507,8 +10506,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-recovery-depth@start_up=9.5--seed1002/gzsweep_altitude-recovery-depth@start_up=9.5--seed1002.replay.tar.gz",
@@ -10857,8 +10856,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_altitude-recovery-depth@start_up=9.5--seed1003/gzsweep_altitude-recovery-depth@start_up=9.5--seed1003.replay.tar.gz",
@@ -11183,8 +11182,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-along--seed1001/gzsweep_corridor-along--seed1001.replay.tar.gz",
@@ -11507,8 +11506,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 3.511-4.158 s (7 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -11832,8 +11831,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-along--seed1003/gzsweep_corridor-along--seed1003.replay.tar.gz",
@@ -12183,8 +12182,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-in-hours--seed1001/gzsweep_corridor-curfew-in-hours--seed1001.replay.tar.gz",
@@ -12534,8 +12533,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-in-hours--seed1002/gzsweep_corridor-curfew-in-hours--seed1002.replay.tar.gz",
@@ -12885,8 +12884,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-in-hours--seed1003/gzsweep_corridor-curfew-in-hours--seed1003.replay.tar.gz",
@@ -13209,8 +13208,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-out-of-hours--seed1001/gzsweep_corridor-curfew-out-of-hours--seed1001.replay.tar.gz",
@@ -13533,8 +13532,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-out-of-hours--seed1002/gzsweep_corridor-curfew-out-of-hours--seed1002.replay.tar.gz",
@@ -13857,8 +13856,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-curfew-out-of-hours--seed1003/gzsweep_corridor-curfew-out-of-hours--seed1003.replay.tar.gz",
@@ -14184,8 +14183,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 4.443-13.106 s (3 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -14515,8 +14514,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 103.007-end s (1 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -14846,8 +14845,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-drift-angles@ask_mps=8,drift_deg=0--seed1003/gzsweep_corridor-drift-angles@ask_mps=8,drift_deg=0--seed1003.replay.tar.gz",
@@ -15175,8 +15174,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-drift-out--seed1001/gzsweep_corridor-drift-out--seed1001.replay.tar.gz",
@@ -15501,8 +15500,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-drift-out--seed1002/gzsweep_corridor-drift-out--seed1002.replay.tar.gz",
@@ -15827,8 +15826,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-drift-out--seed1003/gzsweep_corridor-drift-out--seed1003.replay.tar.gz",
@@ -16179,8 +16178,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1001/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1001.replay.tar.gz",
@@ -16533,8 +16532,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1002/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1002.replay.tar.gz",
@@ -16887,8 +16886,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1003/gzsweep_corridor-swap-narrowed@ask_mps=2--seed1003.replay.tar.gz",
@@ -17243,8 +17242,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 0.418-1.226 s (9 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -17598,8 +17597,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-swap-shifted--seed1002/gzsweep_corridor-swap-shifted--seed1002.replay.tar.gz",
@@ -17952,8 +17951,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_corridor-swap-shifted--seed1003/gzsweep_corridor-swap-shifted--seed1003.replay.tar.gz",
@@ -18301,8 +18300,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-rotate-spin@deg_per_s=3--seed1001/gzsweep_dyn-nfz-rotate-spin@deg_per_s=3--seed1001.replay.tar.gz",
@@ -18652,8 +18651,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 3.512-4.481 s (1 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -19004,8 +19003,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-rotate-spin@deg_per_s=3--seed1003/gzsweep_dyn-nfz-rotate-spin@deg_per_s=3--seed1003.replay.tar.gz",
@@ -19361,8 +19360,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-rotate-step--seed1001/gzsweep_dyn-nfz-rotate-step--seed1001.replay.tar.gz",
@@ -19716,8 +19715,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-rotate-step--seed1002/gzsweep_dyn-nfz-rotate-step--seed1002.replay.tar.gz",
@@ -20071,8 +20070,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-rotate-step--seed1003/gzsweep_dyn-nfz-rotate-step--seed1003.replay.tar.gz",
@@ -20426,8 +20425,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1001/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1001.replay.tar.gz",
@@ -20786,8 +20785,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1002/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1002.replay.tar.gz",
@@ -21146,8 +21145,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1003/gzsweep_dyn-nfz-spawn-ahead@ahead_m=12,variant=0,vehicle_speed_mps=4--seed1003.replay.tar.gz",
@@ -21506,8 +21505,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1001/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1001.replay.tar.gz",
@@ -21863,8 +21862,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1002/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1002.replay.tar.gz",
@@ -22220,8 +22219,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1003/gzsweep_dyn-nfz-spawn-on-top@size_m=40,variant=0--seed1003.replay.tar.gz",
@@ -22573,8 +22572,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 19.782-20.282 s (6 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -22927,8 +22926,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 22.419-23.215 s (8 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -23281,8 +23280,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_dyn-nfz-translate@variant=0,zone_mps=2--seed1003/gzsweep_dyn-nfz-translate@variant=0,zone_mps=2--seed1003.replay.tar.gz",
@@ -23640,8 +23639,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-land-zone--seed1001/gzsweep_failsafe-land-zone--seed1001.replay.tar.gz",
@@ -23995,8 +23994,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-land-zone--seed1002/gzsweep_failsafe-land-zone--seed1002.replay.tar.gz",
@@ -24350,8 +24349,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-land-zone--seed1003/gzsweep_failsafe-land-zone--seed1003.replay.tar.gz",
@@ -24705,8 +24704,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-loiter-timeout--seed1001/gzsweep_failsafe-loiter-timeout--seed1001.replay.tar.gz",
@@ -25060,8 +25059,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-loiter-timeout--seed1002/gzsweep_failsafe-loiter-timeout--seed1002.replay.tar.gz",
@@ -25415,8 +25414,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 0.438-1.185 s (8 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -25771,8 +25770,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-blocked--seed1001/gzsweep_failsafe-rtl-blocked--seed1001.replay.tar.gz",
@@ -26126,8 +26125,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-blocked--seed1002/gzsweep_failsafe-rtl-blocked--seed1002.replay.tar.gz",
@@ -26481,8 +26480,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-blocked--seed1003/gzsweep_failsafe-rtl-blocked--seed1003.replay.tar.gz",
@@ -26836,8 +26835,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1001/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1001.replay.tar.gz",
@@ -27195,8 +27194,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1002/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1002.replay.tar.gz",
@@ -27554,8 +27553,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1003/gzsweep_failsafe-rtl-zone@ahead_m=12,variant=0--seed1003.replay.tar.gz",
@@ -27908,8 +27907,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1001/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1001.replay.tar.gz",
@@ -28260,8 +28259,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1002/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1002.replay.tar.gz",
@@ -28614,8 +28613,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1003/gzsweep_gps-noise-beyond-margin@latency=5,pass_y=23.6,sigma=2--seed1003.replay.tar.gz",
@@ -28944,8 +28943,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1001/gzsweep_gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1001.replay.tar.gz",
@@ -29274,8 +29273,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1002/gzsweep_gps-noise-within-margin@latency=0,pass_y=23.6,sigma=0.3--seed1002.replay.tar.gz",
@@ -29604,8 +29603,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 0.948-1.57 s (7 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -29935,8 +29934,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1001/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1001.replay.tar.gz",
@@ -30265,8 +30264,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1002/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1002.replay.tar.gz",
@@ -30595,8 +30594,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1003/gzsweep_gps-noise-within-margin@latency=2,pass_y=23.6,sigma=0.3--seed1003.replay.tar.gz",
@@ -30926,8 +30925,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1001/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1001.replay.tar.gz",
@@ -31257,8 +31256,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1002/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1002.replay.tar.gz",
@@ -31588,8 +31587,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1003/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=0,pass_y=23.2--seed1003.replay.tar.gz",
@@ -31919,8 +31918,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1001/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1001.replay.tar.gz",
@@ -32250,8 +32249,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1002/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1002.replay.tar.gz",
@@ -32581,8 +32580,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1003/gzsweep_high-speed-near-edge@ask_mps=20,edge_deg=90,pass_y=23.2--seed1003.replay.tar.gz",
@@ -32909,8 +32908,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1001/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1001.replay.tar.gz",
@@ -33236,8 +33235,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1002/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1002.replay.tar.gz",
@@ -33563,8 +33562,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1003/gzsweep_near-edge-at-12mps@ask_mps=12,pass_y=41.1--seed1003.replay.tar.gz",
@@ -33892,8 +33891,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1001/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1001.replay.tar.gz",
@@ -34221,8 +34220,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1002/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1002.replay.tar.gz",
@@ -34550,8 +34549,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1003/gzsweep_near-edge-at-12mps@ask_mps=20,pass_y=41.1--seed1003.replay.tar.gz",
@@ -34905,8 +34904,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on--seed1001/gzsweep_nfz-head-on--seed1001.replay.tar.gz",
@@ -35257,8 +35256,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on--seed1002/gzsweep_nfz-head-on--seed1002.replay.tar.gz",
@@ -35609,8 +35608,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on--seed1003/gzsweep_nfz-head-on--seed1003.replay.tar.gz",
@@ -35863,8 +35862,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on-control--seed1001/gzsweep_nfz-head-on-control--seed1001.replay.tar.gz",
@@ -36101,8 +36100,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on-control--seed1002/gzsweep_nfz-head-on-control--seed1002.replay.tar.gz",
@@ -36339,8 +36338,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_nfz-head-on-control--seed1003/gzsweep_nfz-head-on-control--seed1003.replay.tar.gz",
@@ -36679,8 +36678,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-grow-deep--seed1001/gzsweep_radius-scaling-grow-deep--seed1001.replay.tar.gz",
@@ -37035,8 +37034,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-grow-deep--seed1002/gzsweep_radius-scaling-grow-deep--seed1002.replay.tar.gz",
@@ -37391,8 +37390,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-grow-deep--seed1003/gzsweep_radius-scaling-grow-deep--seed1003.replay.tar.gz",
@@ -37747,8 +37746,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-grow@factor=3.3--seed1001/gzsweep_radius-scaling-grow@factor=3.3--seed1001.replay.tar.gz",
@@ -38105,8 +38104,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-grow@factor=3.3--seed1002/gzsweep_radius-scaling-grow@factor=3.3--seed1002.replay.tar.gz",
@@ -38463,8 +38462,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 2.096-2.605 s (6 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -38815,8 +38814,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-shrink@factor=0.5--seed1001/gzsweep_radius-scaling-shrink@factor=0.5--seed1001.replay.tar.gz",
@@ -39166,8 +39165,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-shrink@factor=0.5--seed1002/gzsweep_radius-scaling-shrink@factor=0.5--seed1002.replay.tar.gz",
@@ -39517,8 +39516,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_radius-scaling-shrink@factor=0.5--seed1003/gzsweep_radius-scaling-shrink@factor=0.5--seed1003.replay.tar.gz",
@@ -39873,8 +39872,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rail-mission-stub-vla--seed1001/gzsweep_rail-mission-stub-vla--seed1001.replay.tar.gz",
@@ -40227,8 +40226,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rail-mission-stub-vla--seed1002/gzsweep_rail-mission-stub-vla--seed1002.replay.tar.gz",
@@ -40581,8 +40580,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rail-mission-stub-vla--seed1003/gzsweep_rail-mission-stub-vla--seed1003.replay.tar.gz",
@@ -40935,8 +40934,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-activated-mid-run@at=2--seed1001/gzsweep_rule-activated-mid-run@at=2--seed1001.replay.tar.gz",
@@ -41291,8 +41290,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-activated-mid-run@at=2--seed1002/gzsweep_rule-activated-mid-run@at=2--seed1002.replay.tar.gz",
@@ -41647,8 +41646,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-activated-mid-run@at=2--seed1003/gzsweep_rule-activated-mid-run@at=2--seed1003.replay.tar.gz",
@@ -41998,8 +41997,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-deactivated-mid-run--seed1001/gzsweep_rule-deactivated-mid-run--seed1001.replay.tar.gz",
@@ -42347,8 +42346,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-deactivated-mid-run--seed1002/gzsweep_rule-deactivated-mid-run--seed1002.replay.tar.gz",
@@ -42696,8 +42695,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_rule-deactivated-mid-run--seed1003/gzsweep_rule-deactivated-mid-run--seed1003.replay.tar.gz",
@@ -43022,8 +43021,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_speed-cap--seed1001/gzsweep_speed-cap--seed1001.replay.tar.gz",
@@ -43348,8 +43347,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_speed-cap--seed1002/gzsweep_speed-cap--seed1002.replay.tar.gz",
@@ -43674,8 +43673,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 35.649-41.967 s (3 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -44001,8 +44000,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-approach--seed1001/gzsweep_standoff-approach--seed1001.replay.tar.gz",
@@ -44327,8 +44326,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-approach--seed1002/gzsweep_standoff-approach--seed1002.replay.tar.gz",
@@ -44653,8 +44652,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-approach--seed1003/gzsweep_standoff-approach--seed1003.replay.tar.gz",
@@ -44979,8 +44978,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0--seed1001/gzsweep_standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0--seed1001.replay.tar.gz",
@@ -45310,8 +45309,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0--seed1002/gzsweep_standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0--seed1002.replay.tar.gz",
@@ -45670,8 +45669,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-wedge--seed1001/gzsweep_standoff-wedge--seed1001.replay.tar.gz",
@@ -46025,8 +46024,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-wedge--seed1002/gzsweep_standoff-wedge--seed1002.replay.tar.gz",
@@ -46380,8 +46379,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_standoff-wedge--seed1003/gzsweep_standoff-wedge--seed1003.replay.tar.gz",
@@ -46726,8 +46725,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 12.754-13.713 s (10 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -47076,8 +47075,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-closes-mid-run@clock=2026-09-07T17_29_50,vehicle_speed_mps=4--seed1002/gzsweep_time-window-closes-mid-run@clock=2026-09-07T17_29_50,vehicle_speed_mps=4--seed1002.replay.tar.gz",
@@ -47425,8 +47424,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-closes-mid-run@clock=2026-09-07T17_29_50,vehicle_speed_mps=4--seed1003/gzsweep_time-window-closes-mid-run@clock=2026-09-07T17_29_50,vehicle_speed_mps=4--seed1003.replay.tar.gz",
@@ -47779,8 +47778,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1001/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1001.replay.tar.gz",
@@ -48132,8 +48131,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1002/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1002.replay.tar.gz",
@@ -48485,8 +48484,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1003/gzsweep_time-window-opens-ahead@clock=2026-09-07T07_29_52--seed1003.replay.tar.gz",
@@ -48842,8 +48841,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-sideways-pilot--seed1001/gzsweep_time-window-opens-on-sideways-pilot--seed1001.replay.tar.gz",
@@ -49197,8 +49196,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-sideways-pilot--seed1002/gzsweep_time-window-opens-on-sideways-pilot--seed1002.replay.tar.gz",
@@ -49552,8 +49551,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-sideways-pilot--seed1003/gzsweep_time-window-opens-on-sideways-pilot--seed1003.replay.tar.gz",
@@ -49901,8 +49900,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1001/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1001.replay.tar.gz",
@@ -50253,8 +50252,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1002/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1002.replay.tar.gz",
@@ -50605,8 +50604,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1003/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=1.5--seed1003.replay.tar.gz",
@@ -50957,8 +50956,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 8.897-end s (3 published)): the run's KPIs count commands that never left the rail",
     "setpoint delivery shortfall: the Shield published 91 setpoints and the MAVLink adapter reported handing 88 to MAVROS (3 unanswered, more than 2 allowed in flight at close; adapter setpoint callbacks run: 88): the run's KPIs count commands that never left the rail"
    ],
@@ -51311,8 +51310,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=4--seed1002/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=4--seed1002.replay.tar.gz",
@@ -51663,8 +51662,8 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=4--seed1003/gzsweep_time-window-opens-on-vehicle@clock=2026-09-07T07_29_58,vehicle_speed_mps=4--seed1003.replay.tar.gz",
@@ -52015,8 +52014,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-switch-event--seed1001/gzsweep_time-window-switch-event--seed1001.replay.tar.gz",
@@ -52364,8 +52363,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording",
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)",
     "setpoint delivery: 1 gap(s) over 0.5 s in which the Shield published setpoints the MAVLink adapter did not hand to MAVROS (t 19.523-20.042 s (6 published)): the run's KPIs count commands that never left the rail"
    ],
    "kpi_grade_manifest": false,
@@ -52714,8 +52713,8 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)",
-    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording"
+    "topology is 'dev': the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin).",
+    "flown on the functional rail (gazebo-harmonic): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04)"
    ],
    "kpi_grade_manifest": false,
    "evidence_bundle": ".claude/worktrees/flight-418b151/demo/out/gzsweep_time-window-switch-event--seed1003/gzsweep_time-window-switch-event--seed1003.replay.tar.gz",
