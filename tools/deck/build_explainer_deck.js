@@ -1,7 +1,7 @@
 /*
  * The Guardrail explained end to end, with the progress of 9-14 October 2026:
  * the results of 9-13 October and the close approach recorded on 14 October.
- * Audience: the PI and ITRI. nathan-deck design system (tools/deck/nathan_theme.js).
+ * Audience: the grant's stakeholders. nathan-deck design system (tools/deck/nathan_theme.js).
  *
  *   node tools/deck/build_explainer_deck.js                 # the pack, fonts embedded
  *   node tools/deck/build_explainer_deck.js --render        # + every slide as PNG (_build/render/)
@@ -314,7 +314,7 @@ fact("vla_lateral", "unverified", [src("demo/real_vla_demo.py", "LATERAL_SIGN = 
 // in the checkpoint's config.json, outside the repository), so the slide says
 // "a discretised value per dimension" and prints no count.
 
-// The grant's targets (Prof. Lai's pages; the tracked fallbacks restate them).
+// The grant's targets (the grant's pages; the tracked fallbacks restate them).
 fact("t_failsafe", "≥ 0.99", [src(`${GRANT}/02-implementation/stress-testing.md`, "| Fail-safe trigger correctness | ≥ 99% |"), src(PO, (o) => o.wp3_fsm.failsafe_target, 0.99)]);
 fact("t_p0", "0", [src(`${GRANT}/01-context/grant-overview.md`, "**P0 violation escape rate — target 0.**"), src("tools/deck/build_progress_oct_deck.js", "P0 violation escape rate (target 0)")]);
 fact("t_check", "5 ms", [src(`${GRANT}/02-implementation/policy-dsl.md`, "| Monitor query latency at 10 Hz with 50 active rules | ≤ 5 ms"), src(PO, (o) => o.wp3_bench.grant_load.budgets_ms._check, 5)]);
@@ -438,7 +438,7 @@ const V = (id) => { const f = FACTS[id]; if (!f) throw new Error(`unknown fact $
 const fill = (t) => t.replace(/\{(\w+)\}/g, (_, id) => V(id));
 
 /* ---- Wording guard ------------------------------------------------------------ */
-// Hedges and filler the deck never uses (the user's style rule).
+// Hedges and filler the deck never uses (the deck's style rule).
 const HEDGES = ["we believe", "i believe", "we think", "seems", "seem to", "seemingly", "somewhat",
   "hopefully", "we hope", "perhaps", "maybe", "might", "arguably", "probably", "fairly", "quite",
   "rather", "kind of", "sort of", "a bit", "basically", "essentially", "it should be noted",
@@ -1149,14 +1149,14 @@ async function main() {
     }
     source(s, `Source: ${DM}/metrics.json, kpi.json and flight_log.jsonl; video ${DEMO_SHARE_VIDEO}.`);
     H.badge(s, page);
-    s.addNotes("A frame from the 13 October city flight video. The left panel is the drone's camera with the policy indicator ITRI asked for on 30 September: " +
+    s.addNotes("A frame from the 13 October city flight video. The left panel is the drone's camera with the on-screen policy indicator, a 30 September action item: " +
       "the banner names the most important rule event, the panel lists every rule with its live value, and the map shows the zone in red. " +
       `The pilot here is our follow controller, which saw the zone ahead and routed around it; the banner says it is routing around the zone, and the panel marks the zone AVOID. ` +
       `Over the flight the drone spent ${V("demo_nfz_s")} in the zone, the Shield corrected one command, a speed clamp from ${V("demo_clamp")}, and the car stayed within 30 metres on ${V("demo_within30")} of ticks. ` +
       `The policy was loaded from its YAML file for this run. The full video is ${DEMO_SHARE_VIDEO}.`);
   }
 
-  /* 18 ARDUPILOT SHIELD ON / OFF STILLS (optional; the lead adds the images) --------------------------- */
+  /* 18 ARDUPILOT SHIELD ON / OFF STILLS (optional; the images are added by hand) --------------------------- */
   if (optional.onoff) {
     const s = content("Recorded close approach · 14 October", "Same pilot and route: the Shield corrects, the control arm breaks P0");
     WHERE.onoff = page;
@@ -1476,7 +1476,7 @@ function writeReadme(slides, optional, where) {
     "# Share pack: the Guardrail explained end to end (14 Oct 2026)",
     "",
     "Written by `tools/deck/build_explainer_deck.js` on every pack build; do not edit it by hand.",
-    `Audience: the PI and ITRI. Status date on the slides: ${STATUS_DATE}. Each result slide names its date:`,
+    `Audience: the grant's stakeholders. Status date on the slides: ${STATUS_DATE}. Each result slide names its date:`,
     `the results of 9-13 October, and the close approach recorded on 14 October (${slideOf("onoff")}). The deck's`,
     "file name keeps its first date, 13Oct2026. Nothing here is KPI-grade: simulation and desktop results only.",
     "",
@@ -1489,7 +1489,7 @@ function writeReadme(slides, optional, where) {
     `| \`${DECK_NAME}.pdf\` | The same deck as PDF; ${pdfNote}. |`,
     "| `CHEATSHEET-EN.md` | One page: the mental model, ten numbers with sources, lines to say and not to say. |",
     "| `CHEATSHEET-ID.md` | The same page in Indonesian. |",
-    `| \`LIKELY-QUESTIONS.md\` | ${nQ} questions the PI or ITRI may ask, with short model answers in English and Indonesian. |`,
+    `| \`LIKELY-QUESTIONS.md\` | ${nQ} likely questions, with short model answers in English and Indonesian. |`,
     ...figRows,
     "| `_build/facts.json` | Every number on the slides: printed value, source file, and whether it was checked. |",
     "| `_build/slides_text.json` | Every slide's text and notes, as the wording checks read them. |",

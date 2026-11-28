@@ -758,7 +758,7 @@ def update_level_truth(people, subject_class, t: float,
     worked on a pose 100-1000 ms old, and the deadline pacing then fired the
     next tick at once: 411 tick gaps under 20 ms against 422 of 150-300 ms.
     Commands arrived in pairs, and the per-tick slew limit was spent twice in
-    a few milliseconds - part of the pitch jerks the user saw.
+    a few milliseconds - part of the pitch jerks seen in flight.
 
     Nothing reads pedestrian truth unless the subject IS a pedestrian
     (subject_truth_pts, subject_truth_names, _live_sep), so a level crowd is
@@ -3062,7 +3062,7 @@ class FenceGuard:
 # ---------------------------------------------------------------------------
 # MOTION SHAPING (2026-10-19): why the aircraft pitched and rolled in jerks.
 #
-# The user's complaint: when the red car turns or pulls away, the drone
+# The problem: when the red car turns or pulls away, the drone
 # "nose-dives / jerks". Measured on citylife_redcar_nfz_20261013 (flight_log,
 # poses timed at the kinematics read): body tilt follows horizontal
 # acceleration almost exactly (correlation 0.977 with atan(a/g)), pitch reached

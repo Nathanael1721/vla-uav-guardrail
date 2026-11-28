@@ -37,10 +37,8 @@
 # field), so no library, smoke, nightly or broad number moves. Until
 # 2026-11-15 fsm-n-in-t-flicker carried no fail-safe label (the rubric's N1
 # against the grant's G4). Since then it is labelled expected by the rubric's
-# clause E6, "N-in-T persists (the grant's G4)": decided 2026-11-15 by the lab
-# under the PI's instruction of 6 Oct (follow the grant; best practice where
-# it is silent), the PI's confirmation still to be recorded, and AFTER the
-# flown run hs10_003 (docs/RUBRIC-failsafe.md, section 9; the cell's
+# clause E6, "N-in-T persists (the grant's G4)": since 2026-11-15, and AFTER
+# the flown run hs10_003 (docs/RUBRIC-failsafe.md, section 9; the cell's
 # description). The profile is still no KPI set: keep its runs out of a KPI
 # report's campaigns. failsafe-low-battery (2026-11-17) is a library cell that
 # smoke, nightly and broad already list: their headless numbers do not move,

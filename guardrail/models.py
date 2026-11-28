@@ -2094,7 +2094,7 @@ class Policy(BaseModel):
         scope, so only a policy of an earlier era's document has an absent
         one to record), and `repair` is spelt `project_fix`. A
         reference-form bundle ships this record in its manifest
-        (guardrail/bundle.py), so the PI's loader verifies the reference hash
+        (guardrail/bundle.py), so the reference implementation's loader verifies the reference hash
         and this project's loader verifies BOTH that and this project's hash of
         the policy it rebuilds (card WP1-05, deviation 10)."""
         if self.reference_problems():

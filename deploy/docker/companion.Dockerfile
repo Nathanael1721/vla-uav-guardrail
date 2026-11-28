@@ -28,8 +28,8 @@
 # 22.04 host (docs/DESIGN-topologies.md, decision 2, has the full case):
 #   * The grant's Safety Shield page: "Python 3.11+ as a ROS 2 node (rclpy)".
 #     rclpy is built for its distribution's own python3: Jazzy's is 3.12,
-#     Humble's 3.10, below that floor. The PI asked (6 Oct) to conform rather
-#     than ask for waivers. The build refuses a base whose rclpy runs below
+#     Humble's 3.10, below that floor. The image conforms to the grant's
+#     3.11 floor (since 6 Oct). The build refuses a base whose rclpy runs below
 #     3.11 (the check after the venv below), so a Humble base cannot slip in.
 #   * This image uses no GPU: no CUDA, cuDNN, TensorRT or VPI, nothing from
 #     L4T. Only the host's kernel is shared, and an Ubuntu 24.04 user space

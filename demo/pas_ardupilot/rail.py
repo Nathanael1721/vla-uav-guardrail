@@ -631,7 +631,7 @@ def sitl_args(scene: dict, plan: NetworkPlan, param_files=(),
 
 
 def sim_vehicle_equivalent(scene: dict, plan: NetworkPlan, param_file: str) -> str:
-    """The upstream one-liner (IAMAI's ardupilot example, PI's note) for the
+    """The upstream one-liner (IAMAI's ardupilot example) for the
     same launch, for people who already know sim_vehicle.py."""
     return ("sim_vehicle.py -v ArduCopter -f airsim-copter --no-rebuild "
             f"--no-mavproxy --sim-address={plan.sitl_sim_address} "

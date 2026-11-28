@@ -1201,7 +1201,7 @@ def adapter_variant(model_id: Any) -> str | None:
 # --------------------------------------------------------------------------- #
 # Foreign drone VLAs behind the same protocol (2026-10-27)
 # --------------------------------------------------------------------------- #
-# The comparison the user asked for: every downloadable drone VLA flown on our
+# The comparison: every downloadable drone VLA flown on our
 # red-car follow through the same harness, scenario, scoring and Shield as the
 # fine-tuned AeroVLA. demo/vla_server_foreign.py serves each one behind
 # protocol v2: it builds the model's OWN input from the request and converts

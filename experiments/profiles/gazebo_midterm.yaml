@@ -12,7 +12,7 @@
 #   python experiments/sweep_scenarios.py --profile gazebo_midterm
 #   python experiments/sweep_scenarios.py --profile gazebo_midterm --backend sitl
 #
-# Not KPI-grade on Gazebo (functional_only, the lab's choice of 17 Nov).
+# Not KPI-grade on Gazebo (functional_only, since 17 Nov).
 
 profile: gazebo_midterm
 cadence: on demand (ARCH-16, the mid-term demo gate on the functional rail)

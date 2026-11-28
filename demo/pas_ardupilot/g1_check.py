@@ -1,7 +1,7 @@
 """Gate G1, measured: the four closed-loop conditions, written as evidence.
 
 The gate (kuanting-vla-uav-guardrail/docs/04-risks-and-fallbacks/
-fallback-gates.md, owner: PI) passes only if ALL FOUR hold:
+fallback-gates.md) passes only if ALL FOUR hold:
 
   1. AirSim sensor messages (HIL_GPS, HIL_SENSOR) reach AP SITL and AP's EKF
      converges on the AirSim-reported position to within 1 m.

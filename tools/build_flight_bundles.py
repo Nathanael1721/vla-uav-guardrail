@@ -50,10 +50,9 @@ does both in one step, on the machine that holds the CA's key: it certifies
 every key the trust store pins (this machine's and, from its public key
 alone, the AGX Orin's), then builds, signs and verifies the bundles under the
 new identity. On a machine without the CA's key (the Orin), sync the trust
-store and run the tool without the flag. Which authority
-signs the delivered bundles (the lab or ITRI) is a question put to the PI
-(docs/PI-DECISIONS-2026-10-06.md, Q4.8) and not answered; swapping the
-authority changes the trust store, not this tool: `python -m guardrail.bundle
+store and run the tool without the flag. The delivered bundles are signed
+under the Lab CA since 2026-11-27; swapping the authority changes the trust
+store, not this tool: `python -m guardrail.bundle
 register-cert` pins the leaf the other CA issued, and a key certified by two
 authorities is re-signed here with `--authority <name>` (or
 $VLAGUARD_SIGNING_AUTHORITY), never under one picked by file order.
@@ -82,9 +81,8 @@ exists and its manifest has no `changelog_diff`, or a diff against another
 version than that one.
 
 The bundles delivered in bundles/ were built before this and are not rebuilt
-by the change (which authority signs them is the PI's open question above).
-Once it is settled, rebuild them in place, where the signing key is, so each
-is diffed against its predecessor already in bundles/, and check them:
+by the change. A rebuild is made in place, where the signing key is, so each
+is diffed against its predecessor already in bundles/, and checked:
 
     python tools/build_flight_bundles.py
     python tools/build_flight_bundles.py --check

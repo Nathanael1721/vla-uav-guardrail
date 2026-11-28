@@ -653,7 +653,7 @@ def test_loiter_holds_t_recover_and_a_new_onset_restarts_its_clock():
 
 
 def test_n_in_t_for_a_slow_pilot_scales_t_with_its_decision_period():
-    """Decided 2026-11-02 (PI-DECISIONS of 21 Oct #7, option b). A pilot that
+    """Since 2026-11-02 (best practice; option b). A pilot that
     decides every 3 s and re-violates on every decision starts one onset per
     3 s: under the grant's T = 5 s it never has three in T, and stays in
     Brake. FSMConfig.for_decision_period(3.0) gives T = 13.5 s, and the
@@ -2006,7 +2006,7 @@ def test_a_real_shield_decision_maps_onto_the_fsm():
     # A Shield opted into the one-period reading measures the setpoint change
     # over one control period, 0.42 m, under theta: trusted, it stays in
     # Brake (the reading a builder made the default on 2026-10-08, reverted
-    # pending the PI).
+    # the next day: selectable, not the default).
     one = Shield(pol, lookahead_s=3.0, dt=0.5, theta_horizon_s=0.1)
     one.filter(st, Action4D(vx=8.0))
     s1 = one.filter(State(x=0, y=15, up=15), Action4D(vx=3.0))
@@ -2096,7 +2096,7 @@ def test_a_watched_only_cap_is_no_cap_and_a_caller_can_say_it_applied_none():
 
 
 def test_recovery_operators_are_exempt_from_theta_as_in_the_reference():
-    """The PI's reference exempts recovery operators from the magnitude cap
+    """The reference implementation exempts recovery operators from the magnitude cap
     (safety_shield/repair.py: capping them "would re-introduce the 'brake
     while inside = deadlock' failure"). An aircraft 3 m inside the no-fly
     square gets a GeofenceEscape. Before this test, the proxy at h = 1 s

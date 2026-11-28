@@ -16,7 +16,7 @@ The grant states two budgets for the Safety Shield, both at the monitor's 10 Hz:
     active rules <= 5 ms (10% of monitor budget)", and the Safety Shield page
     states the load: "~50 active rules and 50 future-pose checks per tick".
 
-and the PI's reference design says where they are checked: "10 Hz Shield
+and the reference design (kuanting-vla-uav-guardrail) says where they are checked: "10 Hz Shield
 monitor budget will be validated by Orin profiling" (reference
 docs/02-implementation/overview.md). experiments/bench_shield_50rules.py
 already times the Shield on SYNTHETIC samples (a fence grid and random

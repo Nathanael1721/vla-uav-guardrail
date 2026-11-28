@@ -28,8 +28,8 @@
 # guardrail.manifest.is_kpi_grade refuses whatever the manifest reads, and
 # tools/kpi_report.py files it under "gazebo-stress/..." rows, apart from the
 # SITL and hil rails' rows. The rail is the desktop's (`dev` topology).
-# That exclusion is the lab's choice (KPI-grade runs come from hil), not the
-# grant's wording: the grant reports its KPIs from the canonical HIL topology
+# That exclusion holds since 2026-11-17: KPI-grade runs come from hil. The
+# grant reports its KPIs from the canonical HIL topology
 # (Stress Testing, Purpose), but 03-simulation/dual-rail.md also gives the
 # functional rail the "determinism contract for KPI runs" at sim_speedup=1,
 # and the grant's "tracked but not part of the final KPI numbers" covers only

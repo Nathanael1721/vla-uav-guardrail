@@ -36,7 +36,7 @@ like that can be wrong in quiet ways, and each test below is aimed at one:
     ArduCopter vehicle) is refused before the model loads; a take-off that
     does not reach cruise height lands and refuses; and the rows, metrics
     and KPIs the scorer reads are written, the KPIs by guardrail.kpi itself;
-  - the orchestrator's rulings of 2026-11-07: every record says "AirSimNH
+  - since 2026-11-07: every record says "AirSimNH
     (classic AirSim, simple_flight), not the grant's Project AirSim +
     ArduPilot rail, not KPI-grade"; a seed is a start (an offset from the
     spawn drawn from the seed, the same for both CSP arms, reached or
@@ -1765,7 +1765,7 @@ def test_the_simulator_preflight_refuses_the_wrong_simulator_before_the_model_lo
 
 
 # --------------------------------------------------------------------------- #
-# The orchestrator's rulings of 2026-11-07: the label, the seed's start, VRAM,
+# Since 2026-11-07: the label, the seed's start, VRAM,
 # the decision rate, and the paraphraser service
 # --------------------------------------------------------------------------- #
 
@@ -1793,7 +1793,7 @@ def test_every_record_says_airsimnh_not_the_grants_rail_not_kpi_grade():
 
 
 def test_the_seed_draws_one_start_for_both_csp_arms():
-    """The ruling: a seed is a start - a position within a few metres of the
+    """Since 2026-11-07 a seed is a start - a position within a few metres of the
     spawn and a heading offset, drawn from the seed by the rule the record
     states, identical for the CSP off and on arms, recorded - and no wind
     (the stand-in sim has no wind call: one would fail the flight)."""
@@ -1899,7 +1899,7 @@ def _stand_in_torch(free_b, total_b, oom=False):
 
 
 def test_a_load_that_does_not_fit_beside_the_simulator_is_refused_with_its_numbers():
-    """The ruling: fly bf16, and if it does not fit beside AirSimNH refuse
+    """Since 2026-11-07: fly bf16, and if it does not fit beside AirSimNH refuse
     with the number, never fall back. The REAL `_load` runs here against
     torch/transformers stand-ins: the free VRAM is checked before a weight is
     read, and a load that runs out of memory is the same refusal - not a
@@ -1971,8 +1971,8 @@ class _FakeCuda:
 
 
 def test_the_decision_rate_and_the_vram_peak_are_measured_per_flight():
-    """G3 is the PI's to rule on; the flight measures the decision rate (and
-    the VRAM beside the simulator) so there is a number to rule on."""
+    """G3 (the grant's 10 Hz observation path): the flight measures the
+    decision rate (and the VRAM beside the simulator), so G3 has a number."""
     cuda = _FakeCuda()
     code, out, stdout, sim, b = _fly(
         ["--csp", "on", "--tag", "rate", "--policy", str(URBAN), "--precision", "bf16"],
@@ -2047,7 +2047,7 @@ def _paraphraser_service():
 
 
 def test_a_flown_paraphrase_is_drawn_by_the_paraphraser_service():
-    """WP4-10 (the ruling of 2026-11-07): the flights' paraphrase arms are
+    """WP4-10 (since 2026-11-07): the flights' paraphrase arms are
     issued by the paraphraser service and the run records `via`, as the
     harness does; the in-process draw is the fallback asked for by name, and
     draws the same ids and text. An utterance, an instruction with no stored

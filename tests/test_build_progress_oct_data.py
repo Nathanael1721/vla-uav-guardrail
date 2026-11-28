@@ -7,7 +7,7 @@ Run either way:
 
 WHY THIS FILE EXISTS
 
-The deck goes to ITRI with the PI's rule: progress-focused, but every statement
+The deck goes to ITRI under the pack's rule: progress-focused, but every statement
 true and no retracted claim repeated. The builder enforces that with
 `withdrawn_claims` / `check_deck` / `check_cover`, run on the deck's own text
 and on the README cover note before the deck is written, and with `verify`,

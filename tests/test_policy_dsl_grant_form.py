@@ -16,8 +16,8 @@ eleven of twenty-five deliberately broken policies loaded without a word: a
 misspelt ceiling fell back to 1000 m, a bow-tie fence, an infinite speed cap,
 a NaN altitude band, duplicate rule ids, `version: banana`.
 
-The PI's ruling of 2026-10-06 was to conform to the grant rather than ask for
-waivers. So the tests below are mostly the grant's text turned into assertions,
+Since 2026-10-06 the project conforms to the grant's text rather than seeking
+exceptions. So the tests below are mostly the grant's text turned into assertions,
 each paired with the refusal that keeps it honest. "Shown failing on the old
 code" notes refer to the 401305a versions of guardrail/models.py, bundle.py and
 projection.py; the evidence is in the unit report.
@@ -1723,7 +1723,7 @@ def test_a_reference_form_bundle_is_an_exchange_format_not_a_flight_artefact():
 
 
 def test_every_manifest_names_both_hashes_and_both_are_verified():
-    """Deviation 10 (the PI's decision of 6 Oct, conform to the grant): every
+    """Deviation 10 (since 6 Oct, conform to the grant): every
     bundle names its policy under this project's canonical form AND the
     reference implementation's, and the loader checks both. Where the
     reference cannot hold the policy, its entry is null with the reasons -
@@ -1804,7 +1804,7 @@ def test_every_manifest_names_both_hashes_and_both_are_verified():
 
 def test_a_reference_form_bundle_is_verified_by_both_loaders():
     """The grant's demo document, written here in the reference's form: the
-    PI's own loader (its 3.11 env, read-only) reads it and reproduces its
+    reference implementation's own loader (its 3.11 env, read-only) reads it and reproduces its
     `policy_hash`; this loader verifies that hash and this project's hash of
     the source it rebuilds. Without the reference env the local half runs and
     the cross half says SKIP."""

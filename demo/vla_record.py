@@ -13,7 +13,7 @@ The hand-written follow (demo/follow_vlm.py) kept the red car within 30 m on
 0.963 of its ticks (citylife_redcar_nfz_motion2_20261019); AerialVLA's
 follows, on 0.308 (#9) and 0.17 (#10) of theirs (CHANGELOG 2026-10-23: #10
 held 0.926 while it chased, then lost the car when it outran the drone).
-AerialVLA was never trained to pursue. The approved step is behaviour cloning on the
+AerialVLA was never trained to pursue. The next step is behaviour cloning on the
 expert's own flights - and a demonstration is only worth training on if it
 shows the model exactly what the model will see in flight: the front+down
 pair of its own training cameras (VLAFront / VLADown, 256x256, 90 deg,

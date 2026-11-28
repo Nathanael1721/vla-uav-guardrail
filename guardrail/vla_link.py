@@ -122,7 +122,7 @@ time.monotonic; a lock-step run passes its simulation clock). Socket timeouts
 alone run on the real monotonic clock, because a socket waits in real time.
 
 docs/DESIGN-vla-pilot.md records the hold policy, the timeouts, what the Shield
-and FSM do with a slow pilot, and the open PI question on the decision rate.
+and FSM do with a slow pilot, and the open question on the decision rate.
 """
 from __future__ import annotations
 
@@ -1435,8 +1435,8 @@ class TrackerConfig:
     alt_band: tuple[float, float] | None = None
     alt_band_inset_m: float = 0.5
     hover_on_link_loss: bool = True
-    # A FOLLOW executor's choices (2026-10-23, the user's "make the VLA
-    # follow the target"); both default off, so every other run keeps
+    # A FOLLOW executor's choices (2026-10-23, for "make the VLA follow
+    # the target"); both default off, so every other run keeps
     # upstream's execution. turn_while_moving: a step whose heading change
     # is at least ROTATE_ONLY_RAD still flies its fwd_m along the new
     # heading (upstream rotates in place), the speed scaled by cos(heading
@@ -1460,7 +1460,7 @@ class TrackerConfig:
     # land) until the next decision; land_requested is never set. Counted.
     land_as_arrival: bool = False
     # SMOOTHING (follow, 2026-10-23; all off by default, so every other run
-    # keeps the tracker's motion as it was). The user found the VLA follow
+    # keeps the tracker's motion as it was). The VLA follow was found
     # "very not smooth": follow #9 (vla_follow_redcar_09_20261023) commanded
     # a horizontal acceleration of p95 / p99 / max 3.75 / 32.68 / 54.32 m/s^2
     # and a yaw acceleration of p99 / max 6.87 / 18.41 rad/s^2, against the

@@ -584,7 +584,7 @@ def test_the_campaign_plan_is_the_ab_then_the_paraphrases():
         a = f["args"]
         assert a[a.index("--tag") + 1] == f["tag"] and a[a.index("--csp") + 1] == f["csp"]
         assert a[a.index("--seed") + 1] == str(f["seed"])
-        # the orchestrator's rulings (2026-11-07): bf16, AirSimNH
+        # since 2026-11-07: bf16, AirSimNH
         assert (a[a.index("--precision") + 1], a[a.index("--world") + 1]) == ("bf16", "AirSimNH")
         assert Path(a[a.index("--policy") + 1]).is_absolute(), "a relative policy path"
         assert ("--paraphrase-allow-utterance" in a) == (f["family"] == "utterance")

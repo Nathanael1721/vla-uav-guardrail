@@ -1107,7 +1107,7 @@ def test_every_server_start_names_its_whole_configuration():
 
 
 def test_a_follow_chases_on_a_large_box_and_ends_only_when_lost_or_on_time():
-    """M3 follow (2026-10-23, the user's "follow the red car as the previous
+    """M3 follow (2026-10-23, for "follow the red car as the previous
     test"): the phrase comes from OWL-ViT's box as in M2, but a large box is
     the point of a follow, not its end - counted, never a stop rule; a lost
     subject and the time limit still end it."""

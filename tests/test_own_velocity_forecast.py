@@ -1271,7 +1271,7 @@ def test_the_commanded_basis_p0_escape_is_the_position_recheck_of_what_flew():
     """p0_escape_commanded_basis (rows) and metrics.shield_forecast.
     p0_escape_ticks_commanded_basis: the action that FLEW, re-checked from
     the POSITION on the commanded forecast - the basis of every stored P0
-    escape count, which the lead compares a re-fly against (2026-10-20
+    escape count, which a re-fly is compared against (2026-10-20
     re-review: a constant False on the velocity branch passed the rail test
     above, which checks only the type, the sum and the bound). Each row is
     re-derived here by a Shield that never saw a velocity. WATCH (the

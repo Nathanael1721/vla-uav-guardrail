@@ -1,6 +1,6 @@
 # The 2026-09-02 review's question, flown.
 #
-# Prof. Lai's point was fair: BoT-SORT and ByteTrack associate detections across
+# BoT-SORT and ByteTrack associate detections across
 # frames better than we do, so "we track well" is not a claim worth making. But a
 # tracker must be given a BOX and cannot be given a NOUN. It returns an id, never
 # a class.

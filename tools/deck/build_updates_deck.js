@@ -91,7 +91,7 @@ async function main() {
       ["Correct five quoted numbers", "Written", "Delivery pending"],
       ["Gazebo SITL", "Open", "—"],
       ["Real sensor (camera / LiDAR)", "Open", "Now motivated — slide 06"],
-      ["Midterm report · 18 Sept", "Prof. Lai · Guan-Wen", "—"],
+      ["Midterm report · 18 Sept", "Scheduled", "—"],
     ];
     H.table(s, rows, { y: 1.72, rh: 0.4, fontSize: 10.5, colFrac: [0.38, 0.22, 0.40],
       emph: [[1, 1], [2, 1]], align: ["left", "center", "left"] });
