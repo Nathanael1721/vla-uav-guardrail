@@ -4,8 +4,10 @@ topics arrive, and a velocity setpoint sent through /ap/cmd_vel in GUIDED is
 flown. docs/RUNBOOK-ap-dds.md has the commands around it.
 
     1. topics   wait for /ap/time, /ap/pose/filtered, /ap/navsat (4.5:
-                /ap/navsat/navsat0) and /ap/geopose/filtered, then count each
-                for --window s: a rate per topic.
+                /ap/navsat/navsat0) and /ap/geopose/filtered, and /ap/status
+                on Copter-4.7.1 (--require-status, auto from the workspace's
+                ardupilot_msgs), then count each for --window s: a rate per
+                topic.
     2. GUIDED   /ap/mode_switch (ardupilot_msgs/srv/ModeSwitch, mode 4),
     3. arm      then /ap/arm_motors (ardupilot_msgs/srv/ArmMotors); both are
                 retried in one --arm-timeout window while the EKF and pre-arm
@@ -56,6 +58,30 @@ REQUIRED_TOPICS = {
     "geopose": ("/ap/geopose/filtered",),
 }
 OPTIONAL_TOPICS = {"twist": ("/ap/twist/filtered",)}
+# Copter-4.7.1 (stage 2, 2026-11-28): the vehicle's armed / mode / flying
+# state, which the Shield node's --vehicle-io ap_dds reads. 4.5.7 and 4.6
+# have no Status message; the workspace's ardupilot_msgs is built from the
+# same checkout as the firmware (sitl/ap_dds/setup_ap_dds.sh), so a Status
+# type that imports means a firmware that must publish it (status_required).
+STATUS_TOPIC = {"status": ("/ap/status",)}
+
+
+def required_topics(status_required: bool) -> dict:
+    """The topics the check needs: REQUIRED_TOPICS, and /ap/status on a
+    firmware that has it (4.7.1)."""
+    return {**REQUIRED_TOPICS, **(STATUS_TOPIC if status_required else {})}
+
+
+def status_required(choice: str, status_type_imports: bool) -> tuple[bool, str]:
+    """(whether /ap/status is required, why) for --require-status: yes / no
+    as given; auto when the sourced ardupilot_msgs has Status (4.7.1)."""
+    if choice == "yes":
+        return True, "--require-status yes"
+    if choice == "no":
+        return False, "--require-status no"
+    if status_type_imports:
+        return True, "auto: ardupilot_msgs has Status (the 4.7.1 workspace)"
+    return False, "auto: ardupilot_msgs has no Status (4.5 / 4.6 workspace)"
 SRV_ARM = "/ap/arm_motors"
 SRV_MODE = "/ap/mode_switch"
 SRV_TAKEOFF = "/ap/experimental/takeoff"
@@ -216,12 +242,20 @@ def run(args) -> dict:
             rclpy.spin_once(node, timeout_sec=0.05)
 
     # 1. topics
+    try:
+        from ardupilot_msgs.msg import Status  # noqa: F401
+        has_status = True
+    except ImportError:
+        has_status = False
+    need_status, why_status = status_required(args.require_status, has_status)
+    required = required_topics(need_status)
+    report["status_required"] = {"required": need_status, "why": why_status}
     deadline = time.monotonic() + args.discover_s
     resolved = {}
     while time.monotonic() < deadline:
         avail = dict(node.get_topic_names_and_types())
-        resolved = resolve_topics(avail, {**REQUIRED_TOPICS, **OPTIONAL_TOPICS})
-        if all(resolved[k] for k in REQUIRED_TOPICS):
+        resolved = resolve_topics(avail, {**required, **OPTIONAL_TOPICS})
+        if all(resolved[k] for k in required):
             break
         spin_for(0.5)
     report["ap_topics_seen"] = sorted(n for n in dict(node.get_topic_names_and_types())
@@ -242,8 +276,20 @@ def run(args) -> dict:
         if hit:
             node.create_subscription(get_message(hit[1]), hit[0], make_cb(key),
                                      qos_profile_sensor_data)
+    # The first message of every required topic before the counting window:
+    # 4.7.1 publishes /ap/navsat only once the GPS is healthy with a fix, a
+    # few seconds after boot (on 28 Nov the window right after discovery
+    # counted it 0), so the rate is measured once each topic has started.
+    first_deadline = time.monotonic() + args.discover_s
+    while (time.monotonic() < first_deadline
+           and not all(counts.get(k) for k in required if resolved.get(k))):
+        spin_for(0.5)
+    report["first_messages_s"] = round(args.discover_s - max(0.0, first_deadline
+                                                             - time.monotonic()), 1)
+    for k in counts:
+        counts[k] = 0
     spin_for(args.window)
-    req = {k: v for k, v in resolved.items() if k in REQUIRED_TOPICS}
+    req = {k: v for k, v in resolved.items() if k in required}
     report["topics"] = topic_verdict(req, counts, args.window)
     if args.topics_only or not report["topics"]["ok"]:
         report["ok"] = report["topics"]["ok"]
@@ -386,6 +432,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--mavlink", default="tcp:127.0.0.1:5760",
                     help="MAVLink URL for the takeoff on firmware without the DDS "
                          "takeoff service (4.5.7)")
+    ap.add_argument("--require-status", choices=("auto", "yes", "no"), default="auto",
+                    help="require /ap/status among the topics: auto (default) when the "
+                         "sourced ardupilot_msgs has Status (the Copter-4.7.1 workspace)")
     return ap
 
 

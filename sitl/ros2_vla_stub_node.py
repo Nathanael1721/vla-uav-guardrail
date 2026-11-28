@@ -120,6 +120,10 @@ from mavlink_adapter_node import (XYArgumentParser,            # noqa: E402
 
 MODEL_ID = MODEL_IDS["stub_vla"]
 PILOTS = tuple(MODEL_IDS)
+# The pose the pilot law reads (--pose-topic, 2026-11-28): MAVROS's, as
+# every rail before that date; the AP_DDS stage-2 run gives /ap/pose/filtered
+# (ENU about home, the frame its Shield reads).
+POSE_TOPIC = "/mavros/local_position/pose"
 
 
 def parse_floats(text: str | None, counts: tuple[int, ...], what: str
@@ -465,6 +469,11 @@ def make_parser() -> argparse.ArgumentParser:
                          "/vla/prefix_csp (guardrail/csp_topic.py, WP4-19). Default off: "
                          "the CSP taken off with is flown throughout, as before "
                          "2026-11-26")
+    ap.add_argument("--pose-topic", default=POSE_TOPIC, metavar="TOPIC",
+                    help="the ENU PoseStamped the pilot law reads (default "
+                         f"{POSE_TOPIC}); /ap/pose/filtered on the AP_DDS stage-2 run "
+                         "(sitl/ap_dds/run_ap_dds_stage2.sh), whose Shield reads the "
+                         "same topic (2026-11-28)")
     return ap
 
 
@@ -501,7 +510,8 @@ if HAVE_ROS:
             self.state: State | None = None
 
             # mavros publishes sensor topics best-effort; QoS must match.
-            self.create_subscription(PoseStamped, "/mavros/local_position/pose",
+            # (AP_DDS's /ap/pose/filtered too: --pose-topic.)
+            self.create_subscription(PoseStamped, getattr(args, "pose_topic", POSE_TOPIC),
                                      self._on_pose, qos_profile_sensor_data)
             self.pub = self.create_publisher(Float32MultiArray, "/vla/action_4d", 10)
             latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
