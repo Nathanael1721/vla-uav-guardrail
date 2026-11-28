@@ -271,8 +271,8 @@ false`.
 
 (Since 2026-11-15 the cell is labelled: a fail-safe expected, by the rubric's
 new clause E6, "N-in-T persists (the grant's G4)" - hard-violation onsets
-made by the world, recurring at the N-in-T rate through a Loiter. In force
-since 2026-11-15. The label followed the flight hs10_003 of 14 November; the grant's
+made by the world, recurring at the N-in-T rate through a Loiter.
+The label followed the flight hs10_003 of 14 November; the grant's
 text is the basis. docs/RUBRIC-failsafe.md, sections 2 and 9. The profile is
 still `grant_kpi_bearing: false`.)
 
@@ -996,7 +996,8 @@ its KPIs on the hil topology).
    - `--hold-mode LOITER` remains for a flight with a safety pilot on the
      sticks.
    - **N-in-T for a pilot slower than 10 Hz:** `FSMConfig.for_decision_period(p)`
-     sets T = max(T, N x p x 1.5). It is option b of the 21 Oct questions,
+     sets T = max(T, N x p x 1.5). It is the scaled-T option of
+     docs/DESIGN-vla-pilot.md section 8,
      and every 10 Hz pilot keeps exactly the grant's thresholds. Since
      2026-11-17 the ROS 2 node can apply it for a pilot declared slower than
      T / (1.5 x N) (`--decision-period-s`; 1.11 s for the grant's N and T),
