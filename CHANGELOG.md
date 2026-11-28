@@ -16,6 +16,25 @@ shipped change and recorded as one.
 
 ## [Unreleased]
 
+## [0.7.4] — 2026-11-29
+
+Patch release for the 28-29 Nov work: the manifest start frame goes out
+before the arm request, so episode.bag2 can begin with it in every bundle
+(ARCH-22); the camera rail records a rosbag2 with the exact images the VLA
+was sent and the state topics (ARCH-22); the Shield node can run its whole
+vehicle I/O on ArduPilot's AP_DDS interface on a Copter-4.7.1 SITL, opt-in,
+with MAVROS 2 the default and the KPI bridge (ARCH-08); and the code, the
+committed records and the documents state each rule as delivered scope, with
+its date and document. Every dated entry below, back to 0.7.3, ships in it.
+Its own smoke is smREL074.
+
+### 2026-11-29 (code, records and docs: each rule stated as delivered scope) — no Appendix A status changed
+
+- **Code and generators** (tools/kpi_report.py, experiments/sweep_scenarios.py, guardrail/manifest.py, tools/failsafe_rubric.py, tools/vla_backend_table.py, experiments/templates/*.yaml, .github/workflows/*.yml, tracker/assets): the GeoFence backstop rule renders "In force since 2026-11-15 (docs/RUBRIC-failsafe.md sections 1 and 9)" and its rule record carries no `decided` key; the Gazebo and dev-topology reasons say that KPI-grade runs come from hil; the VLA backend table names the default and its date; the scenario templates' open choices cite docs/DESIGN-escalation-fsm.md "Open choices"; the tracker's open items read "Open question".
+- **Committed records** (docs/data/**, deploy/evidence/**): the same sentences in the committed KPI reports, rescore tables and sweep records, patched in place with every number unchanged (each JSON's parsed values compared before and after); records inside signed replay bundles and GitHub API records are left as they are.
+- **Documents** (README.md, RUNBOOK*.md, docs/DESIGN-*.md, docs/RUBRIC-failsafe.md, docs/FINDING-*.md, this CHANGELOG): each rule as delivered scope with its date and document; docs/brief-decision7-guided-hold.md is now docs/EVIDENCE-guided-hold.md ("The FSM's Loiter held in GUIDED (WP3-07, reading (e))").
+- **GitHub's default branch is master since 2026-11-28**, so .github/workflows/nightly.yml runs on its schedule; its first run (46143747489, dispatched) passed the nightly profile and all twelve broad shards.
+
 ### 2026-11-28 (code: ARCH-08 AP_DDS migration stage 2 on SITL) — no Appendix A status changed
 
 - **The Shield node's vehicle I/O on ArduPilot's own DDS interface** (`sitl/ros2_shield_node.py --vehicle-io ap_dds`, new `sitl/ap_dds_vehicle.py`): state from `/ap/status` (armed, mode, flying, failsafes), `/ap/pose/filtered`, `/ap/twist/filtered`, `/ap/navsat`, `/ap/geopose/filtered`, `/ap/gps_global_origin/filtered` and `/ap/battery`; GUIDED, arm and take-off over `/ap/mode_switch`, `/ap/arm_motors` and `/ap/experimental/takeoff`; parameters over `/ap/get_parameters` / `/ap/set_parameters` in requests of at most 8 names; mode requests through `ap_dds_adapter --forward-modes`; no `/mavros` name opened. What reads differently (home-relative pose, a derived home compared with the GCS's HOME_POSITION at AP_DDS's float32 WGS84 resolution, the navsat silence rule, FS_EKF as the only estimator verdict, no battery charge state, 4.7's renamed parameters) is recorded in metrics.json `vehicle_io` and report.md's Vehicle I/O row; the stale-pose hold names the pose topic the I/O reads. `--literal-loiter on` and run-nonce scenarios are refused on it. The default `--vehicle-io mavros` opens the topics, services and QoS of be8f562 in the same order (pinned by tests/test_ap_dds_vehicle_io.py); MAVROS 2 stays the KPI bridge. New `--out-root` writes the run folder elsewhere than demo/out.
