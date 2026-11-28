@@ -1162,6 +1162,9 @@ def adapter_listening(node_names, adapter: str = ADAPTER_NODE_NAME) -> bool:
 # ArduPilot's own DDS interface on a Copter-4.7.1 SITL (sitl/ap_dds_vehicle.py,
 # docs/RUNBOOK-ap-dds.md stage 2), with no /mavros name opened.
 VEHICLE_IOS = ("mavros", "ap_dds")
+# Refused arms on AP_DDS written to events.jsonl with /ap/prearm_check's
+# answer; later ones counted only (metrics.json vehicle_io.arm_refusals).
+ARM_REFUSAL_EVENTS_MAX = 5
 
 
 def vehicle_io_refusal(args, have_ap_dds_msgs: bool) -> str | None:
@@ -4008,12 +4011,17 @@ if HAVE_ROS:
                 return self._call(self.cli_arm, CommandBool.Request(value=True))
             r = self._dds_call(APV.SRV_ARM, self.cli_dds_arm, ArmMotors.Request(arm=True))
             ok = bool(r is not None and r.result)
-            if not ok and self.cli_dds_prearm is not None:
-                pre = self._dds_call(APV.SRV_PREARM, self.cli_dds_prearm, Trigger.Request())
-                self.rec.event("arm_refused", t=None, via=APV.SRV_ARM,
-                               answered=r is not None,
-                               prearm_ok=None if pre is None else bool(pre.success),
-                               prearm_message=None if pre is None else str(pre.message))
+            if not ok:
+                n = self.dds["arm_refusals"] = self.dds.get("arm_refusals", 0) + 1
+                # The first refusals with the autopilot's answer (the
+                # bring-up retries every 2 s while the EKF settles; the
+                # dataflash log has every PreArm message), the rest counted.
+                if n <= ARM_REFUSAL_EVENTS_MAX and self.cli_dds_prearm is not None:
+                    pre = self._dds_call(APV.SRV_PREARM, self.cli_dds_prearm, Trigger.Request())
+                    self.rec.event("arm_refused", t=None, via=APV.SRV_ARM, n=n,
+                                   answered=r is not None,
+                                   prearm_ok=None if pre is None else bool(pre.success),
+                                   prearm_message=None if pre is None else str(pre.message))
             return types.SimpleNamespace(success=ok)
 
         def _vehicle_takeoff(self, alt: float):
@@ -4187,6 +4195,7 @@ if HAVE_ROS:
                 "firmware_ref": APV.AP_DDS_FIRMWARE_REF,
                 "topics": {t: d["n"].get(t, 0) for t in APV.AP_TOPICS},
                 "services": d["calls"],
+                "arm_refusals": d.get("arm_refusals", 0),
                 "pose_frame": "home (/ap/pose/filtered: get_relative_position_NED_home)",
                 "velocity_frame": "earth ENU (/ap/twist/filtered linear)",
                 "connected_source": f"{APV.TOPIC_STATUS} within {APV.STATUS_FRESH_S:g} s",

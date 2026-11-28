@@ -468,6 +468,14 @@ def test_a_refused_arm_asks_the_prearm_check_and_records_why():
     ev = [e for e in RN._events(out) if e["kind"] == "arm_refused"]
     assert ev and ev[0]["prearm_ok"] is False and "Position" in ev[0]["prearm_message"], ev
     assert node.dds["calls"][APV.SRV_ARM] == {"calls": 1, "ok": 1}
+    # The bring-up retries every 2 s while the EKF settles: the first
+    # ARM_REFUSAL_EVENTS_MAX refusals are written with the answer, the rest
+    # counted.
+    for _ in range(9):
+        node._vehicle_arm()
+    ev = [e for e in RN._events(out) if e["kind"] == "arm_refused"]
+    assert len(ev) == N.ARM_REFUSAL_EVENTS_MAX and node.dds["arm_refusals"] == 10, len(ev)
+    assert node.dds["calls"][APV.SRV_PREARM]["calls"] == N.ARM_REFUSAL_EVENTS_MAX
 
 
 def test_an_unrequested_status_mode_change_is_a_takeover_as_on_mavros():
