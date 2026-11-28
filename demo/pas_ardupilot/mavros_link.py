@@ -63,15 +63,43 @@ sends an RC override as its own system id (its `system_id` parameter), and
 ArduPilot takes one only from SYSID_MYGCS: the plan reads both and says
 whether they match.
 
+THE EPISODE IN THE BAG (ARCH-22, 2026-11-28; --bag-observations on). The
+grant's episode bundle holds "episode.bag2/ # rosbag2 capture: sensors,
+actions, MAVLink, mode changes", and its data record's observation is
+"rosbag2 image + state topics". On this rail the camera frames reach the
+node over Project AirSim's own client, not ROS 2, so until this date no bag
+held an image. Two publishers on this link's node give the recorder
+(deploy/docker/entrypoint.sh, role record) what it needs:
+
+  * ObservationPublisher: the exact JPEG bytes each VLA request carried
+    (vla_mission.VLAFrames.commit, the bytes vla_frames/<sha256>.jpg keeps)
+    as sensor_msgs/CompressedImage on /vla/observation/front and
+    /vla/observation/down, and the commit record as std_msgs/String JSON on
+    /vla/observation/meta - published off the 10 Hz loop, on its own thread
+    behind a bounded queue (reliable, volatile, keep_last 30), counted
+    (published, dropped, errors), never raising into the loop;
+  * ManifestFramePublisher: the episode's manifest as a latched frame on
+    /guardrail/manifest (guardrail.manifest manifest_frame), the start frame
+    from bring_up's `on_arm_request` - on the pad, before the first arm
+    request, waiting a bounded time for the recorder and its
+    acknowledgement - and the end frame with manifest.json's six fields.
+
+This node must not share a ROS graph with sitl/ros2_shield_node.py: both
+publish /guardrail/manifest.
+
 rclpy and the message classes are injectable (`rclpy=`, `msgs=`) so the tests
 can drive this module with stand-ins; nothing here is exercised against a live
 MAVROS by the test suite.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import os
+import threading
 import time
+from collections import deque
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -82,11 +110,14 @@ for _p in (ROOT, HERE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-from guardrail.manifest import (collect_host_evidence,               # noqa: E402
+from guardrail.manifest import (ARMING_FIELDS, FRAME_END,           # noqa: E402
+                                FRAME_START, MANIFEST_TOPIC, UNRESOLVED,
+                                arming_manifest_fields,
+                                collect_host_evidence,
                                 decode_custom_version,
-                                describe_autopilot_version,
+                                describe_autopilot_version, manifest_frame,
                                 mavros_location, network_link_evidence,
-                                scan_local_processes)
+                                scan_local_processes, start_manifest_fields)
 from guardrail.models import Action4D, State                         # noqa: E402
 
 from autopilot import (COPTER_MODES, FENCE_PARAMS, RC_OVERRIDE_IGNORE,  # noqa: E402
@@ -138,6 +169,39 @@ DEFAULT_SETPOINT_VIA = "mavros"
 TOPIC_ADAPTER_SETPOINT = "/shield/setpoint"
 ADAPTER_WAIT_S = 10.0
 
+# THE EPISODE IN THE BAG (module docstring; 2026-11-28). The topics the
+# recorder's PAS_BAG_TOPICS name (deploy/docker/entrypoint.sh) and
+# guardrail/episode_bag.py's OBSERVATION_TOPICS.
+TOPIC_OBS_FRONT = "/vla/observation/front"
+TOPIC_OBS_DOWN = "/vla/observation/down"
+TOPIC_OBS_META = "/vla/observation/meta"
+OBSERVATION_TOPICS = (TOPIC_OBS_FRONT, TOPIC_OBS_DOWN, TOPIC_OBS_META)
+# The observations' publishers: reliable, volatile, keep_last OBS_QOS_DEPTH
+# (a recorder that falls behind for 30 requests, about 2.5 s at the 13 Hz
+# the feed asks at, loses the oldest; reliable retransmits the rest). The
+# queue between the loop and the publishing thread holds OBS_QUEUE requests;
+# one more is dropped and counted, never waited for.
+OBS_QOS_DEPTH = 30
+OBS_QUEUE = 64
+# The start frame's waits, on the pad before the first arm request (as the
+# ROS 2 Shield node's: sitl/ros2_shield_node.py MANIFEST_REVISION_WAIT_S,
+# MANIFEST_SUBSCRIBER_WAIT_S, MANIFEST_ACK_WAIT_S).
+MANIFEST_REVISION_WAIT_S = 5.0
+MANIFEST_SUBSCRIBER_WAIT_S = 10.0
+MANIFEST_ACK_WAIT_S = 2.0
+BAG_ENV = ("VLAGUARD_BAG", "BAG")
+
+
+def bag_recording(environ=None) -> bool:
+    """Does the launch record a bag? VLAGUARD_BAG (deploy/orin/
+    run_pas_perception.sh exports it from its BAG), else BAG, equal to "1"."""
+    env = os.environ if environ is None else environ
+    for key in BAG_ENV:
+        value = env.get(key)
+        if value is not None:
+            return str(value).strip() == "1"
+    return False
+
 
 def load_msgs() -> SimpleNamespace:
     """The ROS 2 message and service types this module uses."""
@@ -148,9 +212,11 @@ def load_msgs() -> SimpleNamespace:
     from mavros_msgs.srv import (CommandBool, CommandTOL, SetMode, StreamRate,
                                  VehicleInfoGet, WaypointPull, WaypointPush)
     from rcl_interfaces.srv import GetParameters
-    from rclpy.qos import qos_profile_sensor_data
-    from sensor_msgs.msg import Image, NavSatFix, TimeReference
-    from std_msgs.msg import Float32MultiArray, Float64
+    from rclpy.duration import Duration
+    from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy,
+                           qos_profile_sensor_data)
+    from sensor_msgs.msg import CompressedImage, Image, NavSatFix, TimeReference
+    from std_msgs.msg import Float32MultiArray, Float64, String
     return SimpleNamespace(
         PoseStamped=PoseStamped, TwistStamped=TwistStamped,
         PositionTarget=PositionTarget, RCOut=RCOut,
@@ -161,7 +227,16 @@ def load_msgs() -> SimpleNamespace:
         VehicleInfoGet=VehicleInfoGet, qos_sensor=qos_profile_sensor_data,
         Image=Image, NavSatFix=NavSatFix, Float32MultiArray=Float32MultiArray,
         Float64=Float64, ExtendedState=ExtendedState, StatusText=StatusText,
-        TimeReference=TimeReference)
+        TimeReference=TimeReference, CompressedImage=CompressedImage, String=String,
+        # THE EPISODE IN THE BAG: the observations' QoS and the manifest's
+        # (latched, as sitl/ros2_shield_node.py MANIFEST_QOS)
+        qos_observation=QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=OBS_QOS_DEPTH,
+                                   reliability=ReliabilityPolicy.RELIABLE,
+                                   durability=DurabilityPolicy.VOLATILE),
+        qos_latched=QoSProfile(history=HistoryPolicy.KEEP_LAST, depth=1,
+                               reliability=ReliabilityPolicy.RELIABLE,
+                               durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        duration=lambda s: Duration(seconds=float(s)))
 
 
 def enu_quat_to_ned_yaw(q) -> float:
@@ -520,9 +595,15 @@ class MavrosLink:
         return {**{n: vals.get(n) for n in FENCE_PARAMS},
                 "source": "/mavros/param/get_parameters"}
 
-    def bring_up(self, alt_m: float, timeout: float = 180.0, before_arm=None) -> None:
+    def bring_up(self, alt_m: float, timeout: float = 180.0, before_arm=None,
+                 on_arm_request=None) -> None:
         """As PymavlinkLink.bring_up: `before_arm()` runs once the position is
-        known and before GUIDED is asked for (the GeoFence zones)."""
+        known and before GUIDED is asked for (the GeoFence zones).
+        `on_arm_request()` (2026-11-28) runs once, after GUIDED was accepted
+        and before the first arm request (CommandBool): the episode's
+        manifest start frame goes out there (ManifestFramePublisher.start),
+        so everything the arm causes lies after it in the bag. A failure in
+        it is the caller's to record; it is not flown on."""
         m = self.msgs
         if not self.wait(lambda s: s.connected, timeout=timeout):
             raise RuntimeError("MAVROS never reported a connected FCU")
@@ -544,6 +625,8 @@ class MavrosLink:
                  lambda s: s.snap.mode == "GUIDED"),
                 ("arm", (self.cli_arm, m.CommandBool.Request(value=True)),
                  lambda s: s.snap.armed is True)):
+            if name == "arm" and on_arm_request is not None:
+                on_arm_request()
             deadline = self.clock() + timeout
             while self.clock() < deadline:
                 self._call(*req)
@@ -816,6 +899,346 @@ class MavrosLink:
                 "setpoint_path": self.setpoint_path(),
                 "adapter_check": self.adapter_check,
                 "topology_evidence": dict(self.hil_evidence)}
+
+    # ---- the episode in the bag (module docstring) ------------------------ #
+
+    def observation_publisher(self, **kw) -> "ObservationPublisher":
+        """The VLA requests' observations on this link's node (--bag-observations on)."""
+        return ObservationPublisher(self.node, self.msgs, **kw)
+
+    def manifest_publisher(self, **kw) -> "ManifestFramePublisher":
+        """The episode's manifest frames on this link's node (--bag-observations on)."""
+        return ManifestFramePublisher(self.node, self.msgs, rclpy=self.rclpy,
+                                      clock=self.clock, **kw)
+
+
+def _ros_stamp(t: float | None) -> tuple[int, int]:
+    """A wall time in seconds as builtin_interfaces/Time (sec, nanosec); 0 for None."""
+    if t is None:
+        return 0, 0
+    sec = int(float(t) // 1)
+    nsec = int(round((float(t) - sec) * 1e9))
+    if nsec >= 1_000_000_000:
+        sec, nsec = sec + 1, nsec - 1_000_000_000
+    return sec, nsec
+
+
+class ObservationPublisher:
+    """THE EPISODE IN THE BAG, the observations (module docstring; ARCH-22,
+    2026-11-28). vla_mission.VLAFrames hands each committed request - the
+    warm-up's and the mission's, the requests the VLA server was SENT - to
+    `put` (its `sink`), on the loop thread: the front and down JPEG bytes
+    and the commit record (the line vla_captures.jsonl keeps: seq, both
+    sha256, t_capture, stamp_ns, down_stamp_ns, pose, phrase, hint_kind,
+    warmup). `put` only queues them; a thread of its own publishes
+
+      /vla/observation/front  sensor_msgs/CompressedImage, format "jpeg",
+                              data the exact bytes sent (sha256 =
+                              front_jpg_sha256), header.stamp t_capture,
+                              frame_id the front camera (FrontCamera with
+                              --vla-front-source detector, else VLAFront)
+      /vla/observation/down   the same for the lower tile (VLADown)
+      /vla/observation/meta   std_msgs/String, the commit record as JSON
+
+    reliable, volatile, keep_last OBS_QOS_DEPTH. The loop's 100 ms tick
+    has a thin margin (feed_08: max tick 99.7 ms), so nothing here runs on
+    it: the queue holds `max_queue` requests and one more is dropped and
+    counted. Nothing raises into the loop: a failed publish is counted
+    (`errors`, `last_error`), and publishers the ROS graph refused are
+    recorded (`refused`) with every request counted dropped. `stats()`
+    (metrics.json `observation_topics`) is what the run's checks read:
+    published equal to the VLA frame store's committed count, 0 dropped."""
+
+    def __init__(self, node, msgs, *, front_frame_id: str = "VLAFront",
+                 down_frame_id: str = "VLADown", max_queue: int = OBS_QUEUE, qos=None):
+        self.msgs = msgs
+        self.front_frame_id, self.down_frame_id = str(front_frame_id), str(down_frame_id)
+        self._max = int(max_queue)
+        self._q: deque = deque()
+        self._cv = threading.Condition()
+        self._closed = False
+        self.counts = {"put": 0, "published": 0, "dropped": 0, "errors": 0,
+                       "front": 0, "down": 0, "meta": 0}
+        self.last_error: str | None = None
+        self.refused: str | None = None
+        self.pub_front = self.pub_down = self.pub_meta = None
+        qos = qos if qos is not None else getattr(msgs, "qos_observation", OBS_QOS_DEPTH)
+        try:
+            self.pub_front = node.create_publisher(msgs.CompressedImage, TOPIC_OBS_FRONT, qos)
+            self.pub_down = node.create_publisher(msgs.CompressedImage, TOPIC_OBS_DOWN, qos)
+            self.pub_meta = node.create_publisher(msgs.String, TOPIC_OBS_META, qos)
+        except Exception as exc:                                  # noqa: BLE001
+            self.pub_front = self.pub_down = self.pub_meta = None
+            self.refused = f"{type(exc).__name__}: {exc}"
+        self._t = threading.Thread(target=self._run, name="vla-observation-topics",
+                                   daemon=True)
+        self._t.start()
+
+    def put(self, front: bytes | None, down: bytes | None, rec: dict | None) -> None:
+        """One committed request (VLAFrames' sink), on the loop thread:
+        queued, never waited for, never raising."""
+        try:
+            with self._cv:
+                self.counts["put"] += 1
+                if self._closed or self.refused is not None or len(self._q) >= self._max:
+                    self.counts["dropped"] += 1
+                    return
+                self._q.append((front, down, dict(rec or {})))
+                self._cv.notify_all()
+        except Exception as exc:                                  # noqa: BLE001
+            self.counts["errors"] += 1
+            self.last_error = f"put: {type(exc).__name__}: {exc}"
+
+    def _image(self, data: bytes, frame_id: str, stamp: tuple[int, int]):
+        import array
+        msg = self.msgs.CompressedImage()
+        msg.header.stamp.sec, msg.header.stamp.nanosec = stamp
+        msg.header.frame_id = frame_id
+        msg.format = "jpeg"
+        msg.data = array.array("B", bytes(data))
+        return msg
+
+    def _publish(self, front: bytes | None, down: bytes | None, rec: dict) -> None:
+        stamp = _ros_stamp(rec.get("t_capture"))
+        if front:
+            self.pub_front.publish(self._image(front, self.front_frame_id, stamp))
+            self.counts["front"] += 1
+        if down:
+            self.pub_down.publish(self._image(down, self.down_frame_id, stamp))
+            self.counts["down"] += 1
+        meta = self.msgs.String()
+        meta.data = json.dumps(rec, default=str, separators=(",", ":"))
+        self.pub_meta.publish(meta)
+        self.counts["meta"] += 1
+
+    def _run(self) -> None:
+        while True:
+            with self._cv:
+                while not self._q and not self._closed:
+                    self._cv.wait()
+                if not self._q:
+                    return
+                item = self._q.popleft()
+            try:
+                self._publish(*item)
+                with self._cv:
+                    self.counts["published"] += 1
+            except Exception as exc:                              # noqa: BLE001
+                with self._cv:
+                    self.counts["errors"] += 1
+                    self.last_error = f"{type(exc).__name__}: {exc}"
+
+    def close(self, timeout_s: float = 10.0) -> dict:
+        """No more requests; the queue is published out (at most
+        `timeout_s`). Idempotent; returns stats()."""
+        with self._cv:
+            self._closed = True
+            self._cv.notify_all()
+        self._t.join(timeout=timeout_s)
+        return self.stats()
+
+    def stats(self) -> dict:
+        with self._cv:
+            return {"topics": list(OBSERVATION_TOPICS),
+                    "type": "sensor_msgs/msg/CompressedImage (front, down); "
+                            "std_msgs/msg/String JSON (meta)",
+                    "qos": {"reliability": "reliable", "durability": "volatile",
+                            "history": "keep_last", "depth": OBS_QOS_DEPTH},
+                    "frame_ids": {"front": self.front_frame_id, "down": self.down_frame_id},
+                    "queue": self._max, **dict(self.counts), "pending": len(self._q),
+                    "last_error": self.last_error, "refused": self.refused}
+
+
+class ManifestFramePublisher:
+    """THE EPISODE IN THE BAG, the manifest (module docstring; ARCH-22,
+    2026-11-28): the camera rail's /guardrail/manifest, as the ROS 2
+    Shield node publishes it (sitl/ros2_shield_node.py, THE START FRAME
+    BEFORE THE ARM REQUEST): latched (reliable, transient_local, depth 1)
+    std_msgs/String JSON frames (guardrail.manifest manifest_frame).
+
+      start(identity, sim_speedup)  from MavrosLink.bring_up's
+            on_arm_request, on the pad before the first arm request: the
+            launch's fields (code revision, generation 0's policy hash, the
+            seed; computed on a thread of its own from construction, waited
+            for at most MANIFEST_REVISION_WAIT_S), and the three read then
+            (guardrail.manifest arming_manifest_fields: the VLA's hello
+            identity, the autopilot's SIM_SPEEDUP, the launch's declared
+            VLAGUARD_TOPOLOGY). Where the launch records a bag
+            (bag_recording) it waits at most MANIFEST_SUBSCRIBER_WAIT_S for
+            a subscriber, and once published at most MANIFEST_ACK_WAIT_S for
+            every reliable subscriber's acknowledgement
+            (Publisher.wait_for_all_acked). Once per episode.
+      end(manifest)  the six fields manifest.json is written from.
+
+    `record` (metrics.json `manifest_frames`) says what was published and
+    when, in the Shield node's keys. Never raises: a frame is evidence about
+    the flight, and its failure is recorded, not flown on."""
+
+    def __init__(self, node, msgs, *, policy_hash: str | None, seed: int, episode_id=None,
+                 rclpy=None, clock=time.time, bag: bool | None = None, environ=None,
+                 start_fields=start_manifest_fields):
+        self.node, self.msgs, self.rclpy, self.clock = node, msgs, rclpy, clock
+        self.environ = environ
+        self.bag = bag_recording(environ) if bag is None else bool(bag)
+        self.episode_id = episode_id
+        self.record: dict = {
+            "topic": MANIFEST_TOPIC,
+            "qos": {"reliability": "reliable", "durability": "transient_local", "depth": 1},
+            "refused": None, "bag": self.bag, FRAME_START: None, FRAME_END: None}
+        self.pub = None
+        try:
+            self.pub = node.create_publisher(msgs.String, MANIFEST_TOPIC,
+                                             getattr(msgs, "qos_latched", 1))
+        except Exception as exc:                                  # noqa: BLE001
+            self.record["refused"] = f"{type(exc).__name__}: {exc}"
+        self._lock = threading.Lock()
+        self._started = self._closed = False
+        self._launch = (policy_hash, seed)
+        self._fields: dict | None = None
+        self._fields_why: str | None = None
+        self._thread = threading.Thread(target=self._compute, args=(start_fields,),
+                                        name="manifest-start-fields", daemon=True)
+        self._thread.start()
+
+    def _compute(self, start_fields) -> None:
+        try:
+            self._fields = start_fields(*self._launch)
+        except Exception as exc:                                  # noqa: BLE001
+            self._fields_why = f"{type(exc).__name__}: {exc}"
+
+    def _wait_subscriber(self) -> dict:
+        out: dict = {"bag": self.bag, "wait_s": None, "waited_s": 0.0, "subscribers": None}
+        try:
+            count = (lambda: int(self.node.count_subscribers(MANIFEST_TOPIC)))
+            out["subscribers"] = count()
+            if not self.bag or self.pub is None:
+                return out
+            out["wait_s"] = MANIFEST_SUBSCRIBER_WAIT_S
+            t0 = self.clock()
+            while out["subscribers"] < 1 and self.clock() - t0 < MANIFEST_SUBSCRIBER_WAIT_S:
+                if self.rclpy is not None:
+                    self.rclpy.spin_once(self.node, timeout_sec=0.1)
+                else:
+                    time.sleep(0.1)
+                out["subscribers"] = count()
+            out["waited_s"] = round(self.clock() - t0, 3)
+        except Exception as exc:                                  # noqa: BLE001
+            out["why"] = f"{type(exc).__name__}: {exc}"
+        return out
+
+    def _wait_acked(self) -> dict:
+        out: dict = {"acked": None, "ack_wait_s": MANIFEST_ACK_WAIT_S, "ack_why": None}
+        wait = getattr(self.pub, "wait_for_all_acked", None)
+        if not callable(wait):
+            out["ack_why"] = ("this rclpy's Publisher has no wait_for_all_acked: published, "
+                              "not confirmed received")
+            return out
+        try:
+            mk = getattr(self.msgs, "duration", None)
+            out["acked"] = bool(wait(mk(MANIFEST_ACK_WAIT_S) if callable(mk)
+                                     else MANIFEST_ACK_WAIT_S))
+            if not out["acked"]:
+                out["ack_why"] = (f"not every subscriber acknowledged the frame within "
+                                  f"{MANIFEST_ACK_WAIT_S:g} s; the arm was asked for all "
+                                  f"the same")
+        except Exception as exc:                                  # noqa: BLE001
+            out["ack_why"] = f"wait_for_all_acked failed: {type(exc).__name__}: {exc}"
+        return out
+
+    def _publish(self, phase: str, fields: dict, *, declared=None, not_known=None,
+                 extra: dict | None = None) -> dict:
+        rec: dict = {"published": False}
+        if phase == FRAME_START:
+            rec.update({"at": "arm_request", **(extra or {})})
+        with self._lock:
+            if phase == FRAME_START and self._closed:
+                rec["why"] = ("the episode ended before the start frame was asked for; not "
+                              "published over the end frame")
+                self.record[phase] = rec
+                return rec
+            try:
+                frame = manifest_frame(phase, fields, episode_id=self.episode_id,
+                                       declared=declared, not_known=not_known)
+                rec["fields"] = list(frame["manifest"])
+                if frame.get("declared"):
+                    rec["declared"] = list(frame["declared"])
+                if frame.get("not_known_yet"):
+                    rec["not_known_yet"] = list(frame["not_known_yet"])
+                if self.pub is None:
+                    rec["why"] = "no publisher: " + str(self.record["refused"])
+                else:
+                    msg = self.msgs.String()
+                    msg.data = json.dumps(frame)
+                    self.pub.publish(msg)
+                    rec["published"] = True
+                    rec["wall_time"] = round(time.time(), 3)
+                    rec["sha256"] = hashlib.sha256(msg.data.encode("utf-8")).hexdigest()
+            except Exception as exc:                              # noqa: BLE001
+                rec["why"] = f"{type(exc).__name__}: {exc}"
+            if phase == FRAME_END:
+                self._closed = True
+            self.record[phase] = rec
+        return rec
+
+    def start(self, identity: tuple | None, sim_speedup=None, not_ready: str | None = None
+              ) -> dict | None:
+        """The start frame, once, on the pad before the first arm request
+        (MavrosLink.bring_up's on_arm_request). `identity`: (model_id,
+        reported digest) of the pilot that will fly (the VLA's hello), or
+        None. Returns its record; never raises."""
+        try:
+            if self._started:
+                return self.record[FRAME_START]
+            self._started = True
+            request_wall_time = round(time.time(), 3)
+            waited = self._wait_subscriber()
+            self._thread.join(timeout=MANIFEST_REVISION_WAIT_S)
+            launch, why = self._fields, self._fields_why
+            launch_not_known: dict = {}
+            if launch is None:
+                policy_hash, seed = self._launch
+                launch = {"policy_hash": policy_hash or UNRESOLVED, "random_seed": int(seed)}
+                launch_not_known["code_revision"] = (
+                    f"the code revision could not be computed: {why}" if why else
+                    f"git had not reported the code revision {MANIFEST_REVISION_WAIT_S:g} s "
+                    f"before the arm request; the end frame carries it")
+            try:
+                late, declared, not_known = arming_manifest_fields(
+                    identity, sim_speedup, self.environ, not_ready=not_ready)
+            except Exception as exc:                              # noqa: BLE001
+                late, declared = {}, {}
+                not_known = {k: f"{type(exc).__name__}: {exc}" for k in ARMING_FIELDS}
+            rec = self._publish(FRAME_START, {**launch, **late}, declared=declared,
+                                not_known={**not_known, **launch_not_known},
+                                extra={"arm_request_wall_time": request_wall_time,
+                                       "subscribers": waited.get("subscribers"),
+                                       "subscriber_wait": waited})
+            if rec.get("published"):
+                rec.update(self._wait_acked())
+            return rec
+        except Exception as exc:                                  # noqa: BLE001
+            self.record[FRAME_START] = {"published": False, "at": "arm_request",
+                                        "why": f"{type(exc).__name__}: {exc}"}
+            return self.record[FRAME_START]
+
+    def end(self, manifest: dict) -> dict:
+        """The end frame: the six fields manifest.json is written from.
+        Returns its record; never raises."""
+        try:
+            return self._publish(FRAME_END, dict(manifest))
+        except Exception as exc:                                  # noqa: BLE001
+            self.record[FRAME_END] = {"published": False, "why": f"{type(exc).__name__}: {exc}"}
+            return self.record[FRAME_END]
+
+    def summary(self) -> dict:
+        """metrics.json `manifest_frames`: the record, and why there is no
+        start frame where there is none."""
+        out = json.loads(json.dumps(self.record, default=str))
+        if out[FRAME_START] is None:
+            out[FRAME_START] = {"published": False, "at": "arm_request",
+                                "why": "the aircraft was never asked to arm: the start frame "
+                                       "is published before the arm request"}
+        return out
 
 
 class Ros2ImageSource:

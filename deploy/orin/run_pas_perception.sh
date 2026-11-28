@@ -153,8 +153,24 @@
 #               none). The node runs natively, outside compose, so this script
 #               is what hands it on; the run's policy_source records it
 #               (require_chain)
+#   BAG         1 = the run's rosbag2 (2026-11-28, ARCH-22): before the node,
+#               the recorder starts in the companion image (compose service
+#               `bag`, entrypoint.sh role record: PAS_BAG_TOPICS into
+#               demo/out/<TAG>/bag, MCAP), the node publishes the VLA's
+#               observations and the manifest frames (--bag-observations on;
+#               the start frame waits for the recorder before the arm), and
+#               after the node the recorder is stopped (docker stop: rosbag2
+#               closes the bag on SIGTERM) and the replay bundle re-packed
+#               with the closed bag/ (python -m guardrail.replay pack). A
+#               Ctrl+C lets the node land and end, then stops the recorder
+#               and re-packs. 0 = none of it: the node is exec'd, as every
+#               flight before this date. Default: the caller's VLAGUARD_BAG,
+#               else hil.env's (1)
+# The node is handed the launch's declarations its manifest start frame
+# reads: VLAGUARD_TOPOLOGY (hil.env's, hil) and VLAGUARD_BAG (BAG).
 # VLAGUARD_DRY_RUN=1 prints the graph's values (ENV:) and the command (EXEC:)
-# and starts nothing (tests/test_deploy_configs.py).
+# - with BAG=1 also the recorder's start (BAG:), its stop (STOP:) and the
+# re-pack (THEN:) - and starts nothing (tests/test_deploy_configs.py).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 HIL_ENV="$ROOT/deploy/topologies/hil.env"
@@ -178,6 +194,8 @@ for a in "$@"; do
       die 64 "$a: ArduPilot SITL runs on the desktop in hil (run_pas_ardupilot.ps1 -Step sitl -Orin), after its scene" ;;
     --lin*|--scene*|--sim*|--cam*)
       die 64 "$a: the hil topology fixes it here (--link mavros --scene-mode attach --sim-host <hil.env DESKTOP_IP>)" ;;
+    --bag*)
+      die 64 "$a: BAG=1 or BAG=0 sets it here, with the recorder it needs" ;;
   esac
 done
 
@@ -260,6 +278,17 @@ if [ -z "${VLAGUARD_REQUIRE_CHAIN:-}" ]; then
 fi
 export ROS_DOMAIN_ID RMW_IMPLEMENTATION VLAGUARD_DDS_PEER_A VLAGUARD_DDS_PEER_B
 export MAVROS_FCU_URL CYCLONEDDS_URI VLAGUARD_REQUIRE_CHAIN
+# The run's rosbag2 (header, BAG): BAG, else the caller's VLAGUARD_BAG, else
+# hil.env's. The node reads the topology and BAG the launch declared for its
+# manifest start frame (guardrail/manifest.py arming_manifest_fields).
+BAG="${BAG:-${VLAGUARD_BAG:-$(topo VLAGUARD_BAG)}}"
+case "$BAG" in
+  0|1) ;;
+  *) die 64 "BAG '$BAG' is not 0 or 1" ;;
+esac
+VLAGUARD_TOPOLOGY="$(topo VLAGUARD_TOPOLOGY)"
+VLAGUARD_BAG="$BAG"
+export VLAGUARD_TOPOLOGY VLAGUARD_BAG
 
 args=(demo/pas_ardupilot/perception_node.py
       --link mavros --scene-mode attach --sim-host "$DESKTOP_IP"
@@ -273,6 +302,9 @@ if [ "$FAMILY" = servo ] || [ "$FAMILY" = estimator ]; then
         --g1-verdict "$G1_VERDICT" --tag "$TAG" --max-s "$SECONDS_"
         --pilot servo --mission follow
         ${family_args[@]+"${family_args[@]}"})
+fi
+if [ "$BAG" = "1" ]; then
+  args+=(--bag-observations on)
 fi
 if [ -n "${BUNDLE:-}" ]; then
   args+=(--bundle "$BUNDLE")
@@ -300,15 +332,33 @@ if [ -n "${STRESS:-}" ]; then
 fi
 args+=("$@")
 
+# The recorder (header, BAG): started detached in the companion image as the
+# caller's uid:gid, stopped after the node, then the replay bundle re-packed
+# with the closed bag/.
+BAG_NAME="vlaguard-bag-$TAG"
+bag_cmd=(docker compose --env-file deploy/topologies/hil.env
+         -f deploy/compose/docker-compose.orin.yml run -d --rm --name "$BAG_NAME"
+         bag record --tag "$TAG")
+stop_cmd=(docker stop -t 20 "$BAG_NAME")
+pack_cmd=(python -m guardrail.replay pack "demo/out/$TAG")
+
 cd "$ROOT"
 if [ "$DRY" = "1" ]; then
   for k in ROS_DOMAIN_ID RMW_IMPLEMENTATION VLAGUARD_DDS_PEER_A VLAGUARD_DDS_PEER_B \
-           MAVROS_FCU_URL CYCLONEDDS_URI VLAGUARD_REQUIRE_CHAIN; do
+           MAVROS_FCU_URL CYCLONEDDS_URI VLAGUARD_REQUIRE_CHAIN VLAGUARD_TOPOLOGY \
+           VLAGUARD_BAG; do
     printf 'ENV: %s=%s\n' "$k" "${!k}"
   done
+  if [ "$BAG" = "1" ]; then
+    printf 'BAG:'; printf ' %q' "${bag_cmd[@]}"; printf '\n'
+  fi
   printf 'EXEC: python'
   printf ' %q' "${args[@]}"
   printf '\n'
+  if [ "$BAG" = "1" ]; then
+    printf 'STOP:'; printf ' %q' "${stop_cmd[@]}"; printf '\n'
+    printf 'THEN:'; printf ' %q' "${pack_cmd[@]}"; printf '\n'
+  fi
   exit 0
 fi
 
@@ -370,5 +420,42 @@ echo "==> ROS_DOMAIN_ID=$ROS_DOMAIN_ID RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION pe
      "$VLAGUARD_DDS_PEER_A $VLAGUARD_DDS_PEER_B; MAVROS fcu_url $MAVROS_FCU_URL;" \
      "VLAGUARD_REQUIRE_CHAIN=$VLAGUARD_REQUIRE_CHAIN"
 rm -f "demo/out/$TAG/metrics.json"
+if [ "$BAG" != "1" ]; then
+  echo "==> python ${args[*]}"
+  exec python "${args[@]}"
+fi
+
+# BAG=1: the recorder around the node (header, BAG).
+command -v docker >/dev/null 2>&1 \
+  || die 2 "BAG=1 needs docker: the recorder runs in the companion image (compose service bag); BAG=0 flies without a bag"
+echo "==> disk where the bag goes (a 420 s follow records about 0.6-0.7 GB):"
+mkdir -p "demo/out/$TAG"
+df -h "demo/out/$TAG" | tail -n 1
+VLAGUARD_UID="$(id -u)"
+VLAGUARD_GID="$(id -g)"
+export VLAGUARD_UID VLAGUARD_GID
+bag_up=0
+stop_bag() {
+  [ "$bag_up" = "1" ] || return 0
+  bag_up=0
+  echo "==> stopping the recorder $BAG_NAME (rosbag2 closes demo/out/$TAG/bag on SIGTERM)"
+  "${stop_cmd[@]}" >/dev/null || echo "*** ${stop_cmd[*]} failed: stop it by hand, then ${pack_cmd[*]}" >&2
+}
+# Any way out stops the recorder; a Ctrl+C reaches the node (it lands and
+# ends) and this script then goes on to stop the recorder and re-pack.
+trap stop_bag EXIT
+trap 'echo "==> interrupted: the node lands and ends, then the recorder stops"' INT TERM
+echo "==> recorder: ${bag_cmd[*]}"
+"${bag_cmd[@]}" >/dev/null \
+  || die 2 "the recorder did not start (${bag_cmd[*]}); BAG=0 flies without a bag"
+bag_up=1
+sleep 3
 echo "==> python ${args[*]}"
-exec python "${args[@]}"
+set +e
+python "${args[@]}"
+rc=$?
+set -e
+stop_bag
+echo "==> ${pack_cmd[*]}"
+"${pack_cmd[@]}" || echo "*** [replay] re-pack FAILED (see above): the bundle lacks the bag" >&2
+exit "$rc"

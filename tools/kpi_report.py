@@ -1557,6 +1557,7 @@ def load_campaign(path: str | Path) -> dict:
                 "missed_triggers", "triggered_by")},
             # Internal (keys of tuples; not written to the report).
             "_episodes": episodes}
+    out["episode_bag"] = campaign_episode_bags(sw.parent, accepted)
     if arms.get("prefix_consumer"):
         # A campaign flown by a pilot that consumes the CSP (2026-11-16,
         # `_scope.arms.prefix_consumer`): only such a campaign carries this
@@ -1565,6 +1566,60 @@ def load_campaign(path: str | Path) -> dict:
                                   "prefix_off_episodes": arms.get("prefix_off_episodes"),
                                   "aa_episodes": arms.get("prefix_aa_episodes")}
     return out
+
+
+def campaign_episode_bags(folder: Path, accepted: dict) -> dict:
+    """THE GRANT'S "FIRST FRAME OF EVERY ROSBAG", COUNTED (2026-11-28,
+    ARCH-22): over the episode bundles beside a campaign's sweep.json
+    (`episode-*/kpi.json`, experiments/sweep_scenarios.py
+    write_rail_episode_bundle) of the flights it accepted, how many have an
+    episode.bag2/ that begins with the manifest start frame
+    (`rail_bundle.episode_bag.trim.trimmed`, guardrail/episode_bag.py), and
+    each that does not, with the trim's reason; a bundle with no bag is
+    counted apart. {"bundles", "with_bag", "begins_with_start_frame",
+    "not_trimmed": [{"bundle", "tag", "why"}], "no_bag": [...],
+    "not_accepted_bundles"}."""
+    out = {"source": "kpi.json rail_bundle.episode_bag.trim of the episode-* bundles "
+                     "beside the summary", "bundles": 0, "with_bag": 0,
+           "begins_with_start_frame": 0, "not_trimmed": [], "no_bag": [],
+           "not_accepted_bundles": 0}
+    for kp in sorted(Path(folder).glob("episode-*/kpi.json")):
+        doc = _read_json(kp)
+        rb = doc.get("rail_bundle") if isinstance(doc.get("rail_bundle"), dict) else None
+        if rb is None:
+            continue                       # a headless bundle: no rosbag2 at all
+        tag = rb.get("tag") or Path(str(rb.get("run") or "")).name
+        if accepted and tag not in accepted:
+            out["not_accepted_bundles"] += 1
+            continue
+        out["bundles"] += 1
+        bag = rb.get("episode_bag")
+        if not isinstance(bag, dict):
+            out["no_bag"].append({"bundle": kp.parent.name, "tag": tag})
+            continue
+        out["with_bag"] += 1
+        trim = bag.get("trim") if isinstance(bag.get("trim"), dict) else {}
+        if trim.get("trimmed") is True:
+            out["begins_with_start_frame"] += 1
+        else:
+            out["not_trimmed"].append({"bundle": kp.parent.name, "tag": tag,
+                                       "why": trim.get("why") or "no trim record (a bundle "
+                                                                 "written before 2026-11-28)"})
+    return out
+
+
+def _render_episode_bags(eb: dict | None, label: str = "") -> list[str]:
+    """The campaign section's line for campaign_episode_bags."""
+    if not eb or not eb.get("bundles"):
+        return []
+    L = [f"- {label}episode.bag2 begins with the start frame "
+         f"{eb['begins_with_start_frame']}/{eb['with_bag']} (of {eb['bundles']} accepted "
+         f"flight(s)' bundles; {len(eb['no_bag'])} without a bag; {eb['source']})"]
+    for x in eb["not_trimmed"]:
+        L.append(f"  - `{x['bundle']}`: not trimmed: {x['why']}")
+    for x in eb["no_bag"]:
+        L.append(f"  - `{x['bundle']}`: no episode.bag2/")
+    return L
 
 
 def campaign_episode_key(r: dict) -> tuple:
@@ -3866,6 +3921,11 @@ def _render_campaign(c: dict | None, episodes: list[dict]) -> list[str]:
            f"manifest says:")]
     for e in na:
         L.append(f"  - `{e['id']}`: {(e.get('kpi_grade_reasons') or ['?'])[-1]}")
+    # The grant's "first frame of every rosbag" (2026-11-28; campaign_episode_bags)
+    L += _render_episode_bags(c.get("episode_bag"),
+                              f"`{c['campaign']}`: " if c.get("supplements") else "")
+    for s in c.get("supplements") or []:
+        L += _render_episode_bags(s.get("episode_bag"), f"`{s['campaign']}`: ")
     if fa.get("labelled") is not None:
         L.append(f"- The {'main ' if ch else ''}campaign's own fail-safe figure, on the "
                  f"labels it flew with: "

@@ -1453,9 +1453,17 @@ def build_manifest(policy_hash: str, model_id: str, seed: int,
 # with manifest.json field by field.
 #
 # THE START FRAME AT ARMING (2026-11-28). Until this date the start frame
-# went out when the node started, with three fields. It now goes out when
-# the autopilot accepts the arm - the episode's start - with all six
-# whenever they can be had then (arming_manifest_fields): vla_model_hash from
+# went out when the node started, with three fields. It now goes out at the
+# episode's start, the arm, with all six whenever they can be had then
+# (arming_manifest_fields). Release 0.7.3 published it once the autopilot
+# had accepted the arm; on 3 of the 52 bags of its smoke (smREL073) the
+# pilot's 10 Hz /vla/action_4d landed in the 3-7 ms between the autopilot's
+# arm ACK and the frame, and episode.bag2/ was not trimmed. Since then
+# (THE START FRAME BEFORE THE ARM REQUEST, sitl/ros2_shield_node.py
+# start_frame_at_arm_request; demo/pas_ardupilot/perception_node.py on the
+# camera rail) it goes out on the pad right before the first arm request,
+# acknowledged by the recorder where a bag is recorded, so everything the
+# arm causes lies after it. The fields: vla_model_hash from
 # the /vla/identity received before arming, computed as the end frame
 # computes it (none from one saying the VLA is not ready); sim_speedup as
 # the autopilot answered at take-off (before arming), else as the launch
@@ -1492,7 +1500,8 @@ FRAME_PHASES = (FRAME_START, FRAME_END)
 # loaded (generation 0: manifest.json names the LAST generation, the same
 # one only when nothing was hot-applied) and the seed.
 START_FIELDS = ("code_revision", "policy_hash", "random_seed")
-# The other three, read at arming (THE START FRAME AT ARMING, 2026-11-28).
+# The other three, read at arming (THE START FRAME AT ARMING, 2026-11-28):
+# since THE START FRAME BEFORE THE ARM REQUEST, at the arm request.
 ARMING_FIELDS = ("vla_model_hash", "sim_speedup", "topology")
 # Why one of them is still not known at arming (`not_known_yet`), unless the
 # caller says more (sitl/bag_custom_data.py says when each is known of the

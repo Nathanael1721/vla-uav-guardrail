@@ -28,6 +28,10 @@ What is pinned here:
     as the node itself would compute it) are read back from metadata.yaml
     and compared with manifest.json and generation 0 of the policy; a bag
     recorded without them reads `absent`, which is said and is no difference.
+  * (2026-11-28) a camera-rail bag (/vla/observation/*, no /vla/action_4d)
+    is replayed for its observations - every request of vla_captures.jsonl
+    with its record and both images, bit for bit - and its manifest frames;
+    a missing or altered image is a difference.
 
 The bag is a stand-in for `read_streams` in most tests, so they run without
 `rosbags`. The round trip through a real rosbag2 written and read with
@@ -1647,8 +1651,10 @@ def test_a_start_frame_alone_is_compared_and_the_end_frame_said_absent():
 
 
 def test_a_start_frame_at_arming_is_compared_with_the_end_frame():
-    """THE START FRAME AT ARMING (2026-11-28): a start frame with all six,
-    the topology the launch's word (`declared`), is compared field by field
+    """THE START FRAME AT ARMING (2026-11-28; published before the arm request
+    since THE START FRAME BEFORE THE ARM REQUEST, the same frame): a start
+    frame with all six, the topology the launch's word (`declared`), is
+    compared field by field
     with manifest.json as before and with the end frame (`start_vs_end`,
     policy_hash left out: generation 0 against the last). A field the two
     frames disagree on - the launch declared hil, the evidence said dev - is
@@ -1751,6 +1757,216 @@ def test_manifest_frames_round_trip_through_a_real_rosbag2():
     assert fr["start_frame"]["after_bag_start_s"] == 0.0
     rc, text = _main(run)
     assert rc == 0 and "manifest_in_bag: 1 identical" in text, text
+
+
+# --------------------------------------------------------------------------- #
+# THE CAMERA RAIL (2026-11-28; ARCH-22): a perception-rail bag holds the
+# VLA's observations and no /vla/action_4d. Each fails on be8f562: such a
+# bag was not replayable ("no action").
+# --------------------------------------------------------------------------- #
+
+def _camera_run(root: Path, name: str, *, alter: int | None = None,
+                drop_meta: int | None = None, n: int = 5, frames: bool = True) -> Path:
+    """A camera-rail run folder: its bag/ as deploy/docker/entrypoint.sh's
+    record role records it (a real rosbag2 written with `rosbags`): the
+    manifest's start frame before the arm, `n` requests' observations
+    (two warm-up ones before the frame), the end frame; vla_captures.jsonl,
+    manifest.json and a flight log beside. `alter`: the k-th front image's
+    bytes are not the ones recorded; `drop_meta`: the k-th record is missing;
+    `frames` False: no manifest frame in the bag."""
+    import hashlib
+    import numpy as np
+    from guardrail.manifest import manifest_frame
+    from rosbags.rosbag2 import Writer
+    from rosbags.typesys import Stores, get_typestore, get_types_from_msg
+    store = get_typestore(getattr(Stores, "ROS2_JAZZY", None) or Stores.LATEST)
+    for nm, text in R.FALLBACK_MSGS.items():
+        store.register(get_types_from_msg(text, nm))
+    T = store.types
+    run = root / name
+    run.mkdir(parents=True)
+    man = _manifest()
+    caps, msgs = [], []
+    for k in range(n):
+        ts = T0 + (k - 2) * TICK
+        front = b"\xff\xd8front-%d" % k + bytes(range(100)) + b"\xff\xd9"
+        down = b"\xff\xd8down-%d\xff\xd9" % k
+        rec = {"seq": k + 1, "t_capture": ts / 1e9, "warmup": k < 2,
+               "front_jpg_sha256": hashlib.sha256(front).hexdigest(),
+               "down_jpg_sha256": hashlib.sha256(down).hexdigest()}
+        caps.append(rec)
+        sent = front + b"!" if alter == k else front
+        msgs += [(R.OBS_FRONT_TOPIC, ts, sent), (R.OBS_DOWN_TOPIC, ts + 1, down)]
+        if drop_meta != k:
+            msgs.append((R.OBS_META_TOPIC, ts + 2, json.dumps(rec)))
+    start = dict(man, policy_hash=G0)
+    msgs += [(R.MANIFEST_FRAME_TOPIC, T0 - TICK // 2,
+              json.dumps(manifest_frame("start", start, T0))),
+             (R.MANIFEST_FRAME_TOPIC, T0 + 20 * TICK, json.dumps(manifest_frame("end", man, T0))),
+             (R.PAS_SAFE_TOPIC, T0 + TICK, [1.0, 0.0, 0.0, 0.0]),
+             (R.STATE_TOPIC, T0 + 3, "GUIDED")]
+    if not frames:
+        msgs = [m for m in msgs if m[0] != R.MANIFEST_FRAME_TOPIC]
+    with Writer(run / "bag", version=9) as w:
+        conns = {}
+
+        def conn(topic, typ):
+            if topic not in conns:
+                conns[topic] = w.add_connection(topic, typ, typestore=store)
+            return conns[topic]
+        for topic, ts, v in sorted(msgs, key=lambda m: m[1]):
+            hdr = T["std_msgs/msg/Header"](stamp=T["builtin_interfaces/msg/Time"](
+                sec=ts // 10 ** 9, nanosec=ts % 10 ** 9), frame_id="FrontCamera")
+            if topic in (R.OBS_FRONT_TOPIC, R.OBS_DOWN_TOPIC):
+                typ = "sensor_msgs/msg/CompressedImage"
+                msg = T[typ](header=hdr, format="jpeg",
+                             data=np.frombuffer(v, dtype=np.uint8).copy())
+            elif topic == R.PAS_SAFE_TOPIC:
+                typ = "std_msgs/msg/Float32MultiArray"
+                msg = T[typ](layout=T["std_msgs/msg/MultiArrayLayout"](dim=[], data_offset=0),
+                             data=np.array(v, dtype=np.float32))
+            elif topic == R.STATE_TOPIC:
+                typ = "mavros_msgs/msg/State"
+                msg = T[typ](header=hdr, connected=True, armed=True, guided=True,
+                             manual_input=False, mode=v, system_status=4)
+            else:
+                typ = "std_msgs/msg/String"
+                msg = T[typ](data=v)
+            w.write(conn(topic, typ), ts, store.serialize_cdr(msg, typ))
+    (run / "vla_captures.jsonl").write_text("".join(json.dumps(c) + "\n" for c in caps),
+                                            encoding="utf-8")
+    (run / "manifest.json").write_text(json.dumps(man), encoding="utf-8")
+    (run / "flight_log.jsonl").write_text("".join(
+        json.dumps({"tick": i, "t": i * 0.1, "flown": i != 2, "setpoint":
+                    "none" if i == 2 else "pass"}) + "\n" for i in range(4)), encoding="utf-8")
+    return run
+
+
+def test_a_camera_rail_bag_is_replayed_for_its_observations_and_manifest_frames():
+    """THE CAMERA RAIL: a bag with /vla/observation/* and no /vla/action_4d is
+    replayed in mode camera_rail - every request of vla_captures.jsonl (the
+    warm-up's included) has its record and both images in the bag, bit for
+    bit, and the manifest frames are compared as on the ROS 2 rail: the
+    verdict is identical; the tick rebuild is said not run, and the
+    setpoints are reported beside the log's count. The summary counts the
+    observation layer; guardrail.replay's --from-bag lines say it."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    root = _tmp("rfb_cam_")
+    run = _camera_run(root, "pas_cam_001")
+    rec, ticks = R.replay_path(run)
+    assert rec["mode"] == "camera_rail" and ticks is None, rec
+    obs = rec["observation"]
+    assert obs["verdict"] == "identical" and obs["matched"] == obs["requests"] == 5, obs
+    assert (obs["missing"], obs["altered"], obs["extra"]) == (0, 0, 0), obs
+    assert obs["front_images"] == obs["down_images"] == obs["records_in_bag"] == 5, obs
+    assert obs["against"] == "vla_captures.jsonl", obs
+    assert rec["manifest_in_bag"]["verdict"] == "identical", rec["manifest_in_bag"]
+    assert rec["verdict"] == "identical" and rec["first_difference"] is None, rec
+    assert any("tick rebuild" in x for x in rec["limits"]), rec["limits"]
+    ex = rec["executed"]
+    assert ex["log_rows_that_flew_a_setpoint"] == 3 and \
+        ex["action_record_copies"][R.PAS_SAFE_TOPIC] == 1, ex
+    summary = R.summarise([rec], "cmd", 0.0)
+    assert summary["layers"]["observation"] == {"identical": 1}, summary["layers"]
+    assert summary["per_run"][0]["mode"] == "camera_rail"
+    from guardrail.replay import verify_from_bag
+    same, lines = verify_from_bag(run)
+    assert same is True and any("observations identical: 5 of 5" in x for x in lines), lines
+    rc, text = _main(run)
+    assert rc == 0 and "observation: 1 identical" in text, text
+
+
+def test_a_missing_or_altered_observation_is_a_difference():
+    """An image whose bytes are not the ones the run recorded sent (its
+    digest is no request's) and a request with no record in the bag each
+    make the observation layer, and the run, `differs`, naming the request;
+    with no vla_captures.jsonl beside the bag the layer is not compared and
+    the run is `incomplete`, never identical."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    root = _tmp("rfb_cam_bad_")
+    rec, _ = R.replay_path(_camera_run(root, "altered", alter=3))
+    obs = rec["observation"]
+    assert rec["verdict"] == "differs" and obs["verdict"] == "differs", obs
+    assert obs["missing"] == 1 and obs["extra"] == 1 and obs["matched"] == 4, obs
+    assert rec["first_difference"]["layer"] == "observation" and \
+        rec["first_difference"]["field"] == "seq 4", rec["first_difference"]
+    rec, _ = R.replay_path(_camera_run(root, "dropped", drop_meta=1))
+    obs = rec["observation"]
+    assert rec["verdict"] == "differs" and obs["missing"] == 1, obs
+    assert rec["first_difference"]["bag"] == "no record with this seq", rec["first_difference"]
+    run = _camera_run(root, "no_caps")
+    (run / "vla_captures.jsonl").unlink()
+    rec, _ = R.replay_path(run)
+    assert rec["observation"]["verdict"] == "not_compared" and rec["verdict"] == "incomplete"
+    # the record altered against the run's: the record's own digest differs
+    run = _camera_run(root, "meta_altered")
+    caps = [json.loads(x) for x in (run / "vla_captures.jsonl").read_text().splitlines()]
+    caps[0]["front_jpg_sha256"] = "0" * 64
+    (run / "vla_captures.jsonl").write_text("".join(json.dumps(c) + "\n" for c in caps),
+                                            encoding="utf-8")
+    rec, _ = R.replay_path(run)
+    assert rec["observation"]["altered"] == 1 and rec["verdict"] == "differs", rec["observation"]
+
+
+def test_a_camera_rail_bag_without_its_manifest_frames_is_not_identical():
+    """The perception node publishes both manifest frames whenever it
+    publishes observations (--bag-observations on): a camera-rail bag whose
+    observations all match but which holds no manifest frame is
+    `incomplete`, never identical (THE CAMERA RAIL's verdict). Fails on
+    9dae6dd: it read identical."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    rec, _ = R.replay_path(_camera_run(_tmp("rfb_cam_noframes_"), "no_frames", frames=False))
+    assert rec["observation"]["verdict"] == "identical", rec["observation"]
+    assert rec["manifest_in_bag"]["verdict"] == "absent", rec["manifest_in_bag"]
+    assert rec["verdict"] == "incomplete", rec["verdict"]
+
+
+def test_an_episode_bag2_without_the_warm_up_observations_is_identical():
+    """The episode bundle's episode.bag2/ begins at the start frame
+    (guardrail/episode_bag.py), which goes out after the warm-up: the
+    warm-up's observations, sent disarmed before it, are left out with the
+    bring-up. Replayed against the vla_captures.jsonl the bundle carries
+    (tools/pas_episode_bundle.py), they are counted left_out_by_the_trim and
+    said, not missing; a mission request missing there is still a
+    difference. Fails on 9dae6dd: the two warm-up requests read missing."""
+    if not R.X.have_rosbags():
+        print(f"      SKIP: rosbags is not installed ({R.X.ROSBAGS_INSTALL_HINT})")
+        return SKIP
+    from guardrail.episode_bag import trim_episode_bag
+    root = _tmp("rfb_cam_trim_")
+    for name, drop in (("whole", None), ("lost", 3)):
+        run = _camera_run(root, name, drop_meta=drop)
+        ep = root / f"episode-{name}"
+        ep.mkdir()
+        trim = trim_episode_bag(run / "bag", ep / "episode.bag2")
+        assert trim["trimmed"] is True and trim["dropped_before_start"] == 6, trim
+        for f in ("vla_captures.jsonl", "manifest.json"):
+            (ep / f).write_bytes((run / f).read_bytes())
+        rec, _ = R.replay_path(ep)
+        obs = rec["observation"]
+        assert obs["trimmed_bag"] is True and obs["left_out_by_the_trim"] == 2, obs
+        if drop is None:
+            assert obs["verdict"] == "identical" and obs["matched"] == 3 and \
+                obs["missing"] == 0, obs
+            assert rec["verdict"] == "identical", rec["verdict"]
+            assert any("2 warm-up request(s)" in x for x in rec["limits"]), rec["limits"]
+            assert "vla_captures.jsonl (the requests sent, compared with the bag's " \
+                "observations)" in rec["not_from_the_bag"], rec["not_from_the_bag"]
+        else:
+            assert obs["verdict"] == "differs" and obs["missing"] == 1, obs
+            assert rec["first_difference"]["field"] == "seq 4", rec["first_difference"]
+    # the run's own bag/ is not trimmed: a warm-up observation missing there
+    # is missing
+    rec, _ = R.replay_path(_camera_run(root, "untrimmed", drop_meta=0))
+    obs = rec["observation"]
+    assert obs["trimmed_bag"] is False and obs["left_out_by_the_trim"] == 0 and \
+        obs["missing"] == 1, obs
 
 
 if __name__ == "__main__":

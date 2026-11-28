@@ -385,6 +385,11 @@ fi
 # topology is decided from the evidence, its sim_speedup read from the autopilot.
 export VLAGUARD_TOPOLOGY="${VLAGUARD_TOPOLOGY:-dev}"
 export VLAGUARD_SIM_SPEEDUP="$SPEEDUP"
+# Whether this launch records the bag (BAG, 1 unless set): the Shield node's
+# start frame then waits for the recorder on /guardrail/manifest and for its
+# acknowledgement before the first arm request (2026-11-28;
+# sitl/ros2_shield_node.py, THE START FRAME BEFORE THE ARM REQUEST).
+export VLAGUARD_BAG="${BAG:-1}"
 case "$PHYSICS" in
   sitl) ;;
   gazebo)

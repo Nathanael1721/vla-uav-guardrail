@@ -242,6 +242,53 @@ def test_the_campaign_gives_the_runs_and_demotes_what_it_did_not_accept():
         shutil.rmtree(root, ignore_errors=True)
 
 
+def test_the_report_counts_the_bundles_whose_bag_begins_with_the_start_frame():
+    """ARCH-22 (2026-11-28): the grant's "first frame of every rosbag",
+    counted over the episode bundles beside the summary
+    (`episode-*/kpi.json` rail_bundle.episode_bag.trim) of the flights the
+    campaign accepted: release 0.7.3's smoke read 49/52, which no line of
+    the report said. A bundle not trimmed is named with the trim's reason,
+    one with no bag counted apart, a flight not accepted and a headless
+    bundle left out; the Campaign section says it, and its JSON carries
+    it. Fails on be8f562: no such count."""
+    root = W._tmp("kr_bags_")
+    try:
+        store = root / "hil_smoke"
+        store.mkdir()
+        summ = _campaign(root, store)
+
+        def bundle(name, tag, bag):
+            d = summ / f"episode-2026-11-28T00-00-00Z--{name}--seed1001"
+            d.mkdir()
+            doc = {"kpi": {}, "rail_bundle": {"backend": "hil", "tag": tag,
+                                              "episode_bag": bag}}
+            (d / "kpi.json").write_text(json.dumps(doc), encoding="utf-8")
+        why = ("the start frame lies after 1 message(s) of the episode (1 on "
+               "/vla/action_4d), which trimming would leave out")
+        bundle("a", "cx_001_a", {"how": "trimmed", "trim": {"trimmed": True}})
+        bundle("b", "cx_002_b", {"how": "hard links", "trim": {"trimmed": False,
+                                                                "why": why}})
+        bundle("ctrl", "cx_003_ctrl", None)
+        bundle("d", "cx_004_d", {"trim": {"trimmed": True}})          # not accepted
+        h = summ / "episode-headless"
+        h.mkdir()
+        (h / "kpi.json").write_text(json.dumps({"kpi": {}}), encoding="utf-8")
+        eb = KR.load_campaign(summ)["episode_bag"]
+        assert (eb["bundles"], eb["with_bag"], eb["begins_with_start_frame"]) == (3, 2, 1), eb
+        assert eb["not_accepted_bundles"] == 1 and [x["tag"] for x in eb["no_bag"]] == \
+            ["cx_003_ctrl"], eb
+        assert eb["not_trimmed"] == [{"bundle": "episode-2026-11-28T00-00-00Z--b--seed1001",
+                                      "tag": "cx_002_b", "why": why}], eb
+        lines = KR._render_episode_bags(eb)
+        assert lines[0].startswith("- episode.bag2 begins with the start frame 1/2 (of 3 "
+                                   "accepted flight(s)' bundles; 1 without a bag"), lines
+        assert any("not trimmed: the start frame lies after" in x for x in lines), lines
+        md = "\n".join(KR._render_campaign(KR.load_campaign(summ), []))
+        assert "episode.bag2 begins with the start frame 1/2" in md, md
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def test_a_store_that_moved_is_found_beside_the_summary():
     root = W._tmp("kr_moved_")
     try:

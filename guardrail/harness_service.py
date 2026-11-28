@@ -1504,6 +1504,89 @@ def write_policy_bundle(ep_dir: str | Path, source: str | Path, start_policy,
     return index
 
 
+def write_run_episode_bundle(ep_dir: str | Path, run_dir: str | Path, kpi_doc: dict, *,
+                             policy_source: str | Path, events: list[dict],
+                             generations: list[dict], held: dict, events_note: str,
+                             rail_bundle: dict, extras: dict | None = None) -> dict:
+    """The grant's six bundle names (Stress Testing, "Episode bundle") from a
+    flown run folder `run_dir`, in `ep_dir`, with no scenario spec: the core
+    the stress sweep's rail campaigns (experiments/sweep_scenarios.
+    write_rail_episode_bundle, which builds `events` and `generations` from
+    its spec) and the camera rail's bundle (tools/pas_episode_bundle.py,
+    2026-11-28) share. Nothing in the run folder is changed; a file the run
+    lacks is said in bundle_files, never made up.
+
+      manifest.json         the run's own, byte for byte; kpi_grade by
+                            guardrail.manifest.is_kpi_grade on it and the
+                            run's metrics.json;
+      policy_bundle.tar.gz  `policy_source` and every generation's IR in
+                            `held` checked against `generations`
+                            (write_policy_bundle);
+      episode.bag2/ and shield_audit.jsonl  rail_bag_and_audit (the bag
+                            trimmed to begin at its manifest start frame,
+                            else aliased; the audit a hard link where the
+                            volume allows);
+      harness_events.jsonl  `events`, each one JSON line (`events_note`
+                            says where they came from);
+      kpi.json              `kpi_doc` with kpi_grade, kpi_grade_reasons,
+                            bundle_files and rail_bundle (`rail_bundle`'s
+                            keys, then the bag's record under
+                            `episode_bag` and the replay inputs).
+
+    Beside them the replay inputs (bundle_replay_inputs). `extras` (a dict)
+    goes to manifest_extras.json. Returns bundle_files."""
+    import shutil
+    from guardrail.manifest import is_kpi_grade
+    run_dir, ep_dir = Path(run_dir), Path(ep_dir)
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    files: dict[str, str] = {}
+
+    def read(name):
+        try:
+            doc = json.loads((run_dir / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        return doc if isinstance(doc, dict) else None
+
+    manifest, metrics = read("manifest.json"), read("metrics.json")
+    if manifest is not None:
+        shutil.copyfile(run_dir / "manifest.json", ep_dir / "manifest.json")
+        files["manifest.json"] = "written: the mission's own manifest.json, byte for byte"
+        try:
+            grade, why_not = is_kpi_grade(manifest, metrics or {})
+        except Exception as err:                                 # noqa: BLE001
+            grade, why_not = False, [f"is_kpi_grade could not read the manifest: "
+                                     f"{type(err).__name__}: {err}"]
+    else:
+        files["manifest.json"] = (f"not written: the run folder {run_dir.name} has no "
+                                  f"readable manifest.json, and none is made up")
+        grade, why_not = False, [f"the run folder {run_dir.name} has no manifest.json"]
+
+    pb = write_policy_bundle(ep_dir, policy_source, None, None, generations, held=held)
+    files[POLICY_BUNDLE_FILE] = ("written, complete" if pb["complete"]
+                                 else f"written, incomplete: {pb['missing']}")
+    got, bag_info = rail_bag_and_audit(run_dir, ep_dir, link_audit=True)
+    files.update(got)
+    with open(ep_dir / "harness_events.jsonl", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("".join(json.dumps(_json_safe(e)) + "\n" for e in events))
+    files["harness_events.jsonl"] = "written: " + events_note
+    replay_files = bundle_replay_inputs(run_dir, ep_dir)
+    files["kpi.json"] = "written"
+    if extras:
+        with open(ep_dir / "manifest_extras.json", "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(_json_safe(extras), indent=2) + "\n")
+    doc = _json_safe({**kpi_doc, "kpi_grade": bool(grade), "kpi_grade_reasons": why_not,
+                      "bundle_files": files,
+                      "rail_bundle": {**rail_bundle,
+                                      "episode_bag": bag_info,
+                                      "replay_files": replay_files,
+                                      "flight_log.jsonl": "not copied: it is in the run's "
+                                                          "signed replay bundle"}})
+    with open(ep_dir / "kpi.json", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(doc, indent=2, allow_nan=False) + "\n")
+    return files
+
+
 class Harness:
     """Episodes armed, fed events and flown; no gRPC in here (the servicer
     below is a translation of this onto the stubs, and tests drive both)."""

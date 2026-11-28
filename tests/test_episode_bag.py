@@ -20,6 +20,11 @@ recordings with `rosbags` and check that:
   * rail_bag_and_audit (the Harness's rail session and the sweep's rail
     campaigns) writes the trimmed bag as episode.bag2/, falls back to the
     alias of bag/ as before when it cannot trim, and says which;
+  * (2026-11-28) a start frame published before the arm request keeps
+    everything the arm causes, while the smREL073 shape (ACK, action,
+    frame) still refuses; the camera rail's recording (observations as
+    sensor_msgs/CompressedImage, /pas/* actions) is trimmed with its
+    warm-up observations left out, and an action before the frame refuses;
   * with EPISODE_BAG_REAL=<a run's bag/ directory> (read only: copied to a
     temporary folder first), the same on a flown recording.
 
@@ -470,6 +475,169 @@ def test_the_arm_is_the_autopilots_accepted_ack_not_the_later_armed_state():
     res, _ = trim("refused_no_state", _with_link(no_state, [(SOURCE, T0 + 350 * MS, _ack(4))]))
     assert res["trimmed"] is False and "1 on /vla/action_4d" in res["why"] \
         and "no arm could be read" in res["why"], res
+
+
+ARM_CMD = (76, struct.pack("<7fHBBB", 1, 0, 0, 0, 0, 0, 0, 400, 1, 1, 0))     # COMMAND_LONG
+
+
+def test_a_start_frame_before_the_arm_request_keeps_everything_the_arm_causes():
+    """THE START FRAME BEFORE THE ARM REQUEST (2026-11-28). On smREL073 the
+    frame went out 3.3 to 7.4 ms after the autopilot's accepted arm ACK, and
+    on 3 of 52 bags (004, 013, 045) a 10 Hz /vla/action_4d landed in that
+    gap: the trim refused, as its rule says. Since then the node publishes
+    the frame before the arm request; the ARM command, the ACK, the armed
+    state and the take-off all lie after it. With no change to the rule
+    the recording is trimmed: an action between the frame and the ACK is
+    kept, every message before the frame is the recording's from before
+    the episode (the same 4 left out as in the main test). The smREL073
+    shape - ACK, action, frame - still refuses: the strictness is
+    unchanged."""
+    if not _have_rosbags():
+        print("      SKIP: rosbags is not installed")
+        return SKIP
+    from guardrail.episode_bag import trim_episode_bag
+    root = _tmp("epbag_armreq_")
+
+    def trim(name, msgs):
+        src = root / name / "bag"
+        src.parent.mkdir()
+        _write(src, msgs, mavlink=(SOURCE, SINK))
+        (root / name / "ep").mkdir()
+        dst = root / name / "ep" / "episode.bag2"
+        return trim_episode_bag(src, dst), dst
+
+    # the frame at START; the arm command +20 ms, action 1 at +100 ms, the
+    # accepted ACK +150 ms, the take-off +160 ms, the armed state +300 ms
+    res, dst = trim("arm_request", _with_link(_recording(), [
+        (SINK, START + 20 * MS, ARM_CMD), (SOURCE, START + 150 * MS, _ack(0)),
+        (SINK, START + 160 * MS, TAKEOFF)]))
+    assert res["trimmed"] is True, res
+    got = _read(dst)
+    assert got[0][0] == "/guardrail/manifest" and got[0][1] == START, got[:2]
+    kept = [(t, ts) for t, ts, _ in got]
+    for m in ((SINK, START + 20 * MS), ("/vla/action_4d", START + 100 * MS),
+              (SOURCE, START + 150 * MS), (SINK, START + 160 * MS)):
+        assert m in kept, (m, kept)
+    assert res["dropped_before_start"] == 4, res
+    # the smREL073 shape: the ACK (+250 ms), action 0 (+300 ms), the frame
+    res, dst = trim("smREL073", _with_link(_recording(), [
+        (SINK, T0 + 240 * MS, ARM_CMD), (SOURCE, T0 + 250 * MS, _ack(0)),
+        (SINK, START + 5 * MS, TAKEOFF)]))
+    assert res["trimmed"] is False and "the start frame lies after 1 message(s) of the " \
+        "episode (1 on /vla/action_4d)" in res["why"], res
+    assert list(dst.parent.iterdir()) == []
+
+
+CAMERA_TYPES = {"/mavros/state": (STATE_TYPE, True),
+                "/guardrail/manifest": ("std_msgs/msg/String", True),
+                "/vla/observation/front": ("sensor_msgs/msg/CompressedImage", False),
+                "/vla/observation/down": ("sensor_msgs/msg/CompressedImage", False),
+                "/vla/observation/meta": ("std_msgs/msg/String", False),
+                "/pas/safe_action_4d": ("std_msgs/msg/Float32MultiArray", False),
+                "/pas/raw_action_4d": ("std_msgs/msg/Float32MultiArray", False),
+                SOURCE: (MAVLINK_TYPE, False)}
+
+
+def _write_camera(bag: Path, msgs) -> None:
+    """A camera-rail recording (deploy/docker/entrypoint.sh, role record):
+    `msgs` (topic, receive time, value) - JPEG bytes on the observation
+    topics, text on the String ones, a 4-list on /pas/*, the state text as
+    in _write, (msgid, payload) on the raw link."""
+    import numpy as np
+    from rosbags.rosbag2 import StoragePlugin, Writer
+    store = _store()
+    T = store.types
+    with Writer(bag, version=9, storage_plugin=StoragePlugin.MCAP) as w:
+        conns = {t: w.add_connection(t, typ, typestore=store, offered_qos_profiles=_qos(l))
+                 for t, (typ, l) in CAMERA_TYPES.items()}
+        for topic, ts, v in msgs:
+            header = T["std_msgs/msg/Header"](
+                stamp=T["builtin_interfaces/msg/Time"](sec=ts // 10**9, nanosec=ts % 10**9),
+                frame_id="FrontCamera")
+            typ = CAMERA_TYPES[topic][0]
+            if typ == STATE_TYPE:
+                msg = T[typ](header=header, connected=True,
+                             armed="armed" in v.replace("disarmed", ""), guided=True,
+                             manual_input=False, mode=v, system_status=3)
+            elif typ == MAVLINK_TYPE:
+                msg = _mavlink(store, header, *v)
+            elif typ.endswith("CompressedImage"):
+                msg = T[typ](header=header, format="jpeg",
+                             data=np.frombuffer(v, dtype=np.uint8).copy())
+            elif typ.endswith("Float32MultiArray"):
+                layout = T["std_msgs/msg/MultiArrayLayout"](dim=[], data_offset=0)
+                msg = T[typ](layout=layout, data=np.array(v, dtype=np.float32))
+            else:
+                msg = T[typ](data=v)
+            w.write(conns[topic], ts, store.serialize_cdr(msg, typ))
+
+
+def _camera_recording(extra=()):
+    """The camera rail: two warm-up observations disarmed before the start
+    frame, the frame before the arm request, the ACK and armed state after
+    it, then the mission's observations and actions."""
+    jpg = b"\xff\xd8\xff\xe0" + bytes(range(64)) + b"\xff\xd9"
+    msgs = [("/mavros/state", T0, "state disarmed"),
+            ("/vla/observation/front", T0 + 100 * MS, jpg),
+            ("/vla/observation/down", T0 + 100 * MS + 1, jpg[:20]),
+            ("/vla/observation/meta", T0 + 100 * MS + 2, '{"seq": 0, "warmup": true}'),
+            ("/guardrail/manifest", START, json.dumps(manifest_frame("start", MAN, 9))),
+            (SOURCE, START + 30 * MS, _ack(0)),
+            ("/mavros/state", START + 200 * MS, "state armed"),
+            ("/vla/observation/front", START + 900 * MS, jpg + b"1"),
+            ("/vla/observation/meta", START + 900 * MS + 1, '{"seq": 3}'),
+            ("/pas/raw_action_4d", START + 950 * MS, [1.0, 0.0, 0.0, 0.0]),
+            ("/pas/safe_action_4d", START + 950 * MS + 1, [1.0, 0.0, 0.0, 0.0]),
+            ("/guardrail/manifest", END, json.dumps(manifest_frame("end", MAN, 9)))]
+    return sorted(msgs + list(extra), key=lambda m: m[1])
+
+
+def test_the_camera_rails_recording_is_trimmed_with_its_observations():
+    """THE CAMERA RAIL (2026-11-28): the perception node's warm-up
+    observations go out disarmed before the arm (bring-up, left out); the
+    observations after the frame are kept with their CompressedImage
+    connections and message definitions as recorded; its record copies of
+    the actions (/pas/*) are the episode's, so one before the start frame
+    refuses the trim. Fails on be8f562: /pas/safe_action_4d before the
+    frame was dropped without notice."""
+    if not _have_rosbags():
+        print("      SKIP: rosbags is not installed")
+        return SKIP
+    from guardrail.episode_bag import (EPISODE_TOPICS, FROM_NODE_START_TOPICS,
+                                       OBSERVATION_TOPICS, trim_episode_bag)
+    from rosbags.rosbag2 import Reader
+    assert {"/pas/safe_action_4d", "/pas/raw_action_4d", "/mavros/rc/override"} <= \
+        set(EPISODE_TOPICS)
+    assert set(OBSERVATION_TOPICS) <= set(FROM_NODE_START_TOPICS)
+    root = _tmp("epbag_cam_")
+    src = root / "ok" / "bag"
+    src.parent.mkdir()
+    _write_camera(src, _camera_recording())
+    res = trim_episode_bag(src, root / "ok" / "episode.bag2")
+    assert res["trimmed"] is True, res
+    got = _read(root / "ok" / "episode.bag2")
+    assert got[0][0] == "/guardrail/manifest" and got[0][1] == START
+    # left out: the three warm-up observation messages (the older state is
+    # carried, the only one before the frame)
+    assert res["dropped_before_start"] == 3, res
+    assert [c["topic"] for c in res["carried"]] == ["/mavros/state"], res
+    src_msgs = _read(src)
+    assert [m for m in got if m[0].startswith("/vla/observation/")] == \
+        [m for m in src_msgs if m[0].startswith("/vla/observation/") and m[1] > START]
+    with Reader(root / "ok" / "episode.bag2") as r, Reader(src) as s:
+        mine = {c.topic: (c.msgtype, c.msgdef.data, c.digest) for c in r.connections}
+        theirs = {c.topic: (c.msgtype, c.msgdef.data, c.digest) for c in s.connections}
+    assert mine == theirs and mine["/vla/observation/front"][0] == \
+        "sensor_msgs/msg/CompressedImage", mine
+    # a record copy of an action before the start frame refuses the trim
+    src = root / "late" / "bag"
+    src.parent.mkdir()
+    _write_camera(src, _camera_recording([("/pas/safe_action_4d", T0 + 350 * MS,
+                                            [0.0, 0.0, 0.0, 0.0])]))
+    (root / "late" / "ep").mkdir()
+    res = trim_episode_bag(src, root / "late" / "ep" / "episode.bag2")
+    assert res["trimmed"] is False and "1 on /pas/safe_action_4d" in res["why"], res
+    assert list((root / "late" / "ep").iterdir()) == []
 
 
 def test_a_flown_recording_is_trimmed_to_its_start_frame():

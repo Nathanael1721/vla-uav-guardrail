@@ -53,6 +53,20 @@ WHAT EACH FIELD IS, WRITER BY WRITER (the part a reader must not assume)
                      MAVROS reported nearest the tick (`state`,
                      /mavros/local_position/pose). Without either reader that
                      lookup prints SKIP and is left out.
+                     THE IMAGE (2026-11-28, ARCH-22; the camera rail's bag,
+                     deploy/docker/entrypoint.sh role record): on a row whose
+                     `vla_seq` names a request the run recorded
+                     (vla_captures.jsonl / vla_steps.jsonl: its front and
+                     down JPEG digests) and whose image is in the bag
+                     (/vla/observation/front and /down, the exact bytes sent,
+                     read with `rosbags`), `image` and `image_down`: the
+                     topic, the image's sha256, its log time, format, frame
+                     id and size - still a reference: the bytes stay in the
+                     bag. `--embed-images` adds them to steps.parquet as the
+                     binary column `observation_front_jpeg` (and
+                     `observation_down_jpeg`), never to the JSONL; each is
+                     read back and checked against its sha256. The KPI rail
+                     has no image: its pilot sees none.
   policy_state       the row's own `policy_hash` / `generation` (every rail
                      since 2026-10-06), else the audit record joined to the
                      tick (below), else (headless) the generation in force
@@ -372,6 +386,11 @@ class Episode:
     signature: dict | None = None
     notes: list[str] = field(default_factory=list)
     audit_join: dict | None = None              # join_audit's account, once built
+    # THE IMAGE (2026-11-28): seq -> the request's front and down digests
+    # (vla_captures.jsonl, else vla_steps.jsonl), and whether the bag's
+    # image bytes are kept for --embed-images.
+    vla_requests: dict = field(default_factory=dict)
+    embed_images: bool = False
 
 
 def _rel(p: Path) -> str:
@@ -523,6 +542,15 @@ BAG_AGREE_SHARE = 0.5
 BAG_POSE_WITHIN_S = 0.5     # the observation's pose: the nearest message within this
 
 
+OBS_FRONT_TOPIC = "/vla/observation/front"
+OBS_DOWN_TOPIC = "/vla/observation/down"
+OBS_IMAGE_TOPICS = (OBS_FRONT_TOPIC, OBS_DOWN_TOPIC)
+# The run's records of the requests its VLA was sent (THE IMAGE): the
+# captures (the warm-up's included) first, else the steps.
+VLA_REQUEST_FILES = ("vla_captures.jsonl", "vla_steps.jsonl")
+EMBED_COLUMNS = {"image": "observation_front_jpeg", "image_down": "observation_down_jpeg"}
+
+
 @dataclass
 class BagData:
     """What the exporter reads from a rosbag2 with `rosbags`."""
@@ -530,6 +558,9 @@ class BagData:
     times: dict = field(default_factory=dict)        # topic -> sorted log times (ns)
     setpoints: list = field(default_factory=list)    # (log ns, PositionTarget fields)
     poses: list = field(default_factory=list)        # (log ns, {x, y, up, yaw_deg})
+    # THE IMAGE (2026-11-28): sha256 -> {topic, log_time_ns, format,
+    # frame_id, bytes (the size); `data`, the bytes, only when kept}
+    images: dict = field(default_factory=dict)
 
 
 def have_rosbags() -> bool:
@@ -569,10 +600,11 @@ def _deserialize(reader, raw: bytes, msgtype: str):
         return reader.deserialize(raw, msgtype)
 
 
-def read_bag(bag_dir: Path) -> BagData | None:
+def read_bag(bag_dir: Path, keep_images: bool = False) -> BagData | None:
     """Every topic's log times, the setpoints sent to MAVROS and the poses it
     reported, read with `rosbags`; None when it is not installed. A bag it
-    cannot read raises."""
+    cannot read raises. The camera rail's images (/vla/observation/front,
+    /down) by their sha256 (THE IMAGE), their bytes only with `keep_images`."""
     try:
         from rosbags.highlevel import AnyReader
     except ImportError:
@@ -608,6 +640,15 @@ def read_bag(bag_dir: Path) -> BagData | None:
                 data.poses.append((int(ts), {
                     "x": float(p.y), "y": float(p.x), "up": float(p.z),
                     "yaw_deg": heading_deg_from_enu_quaternion(q.x, q.y, q.z, q.w)}))
+            elif conn.topic in OBS_IMAGE_TOPICS:
+                m = _deserialize(reader, raw, conn.msgtype)
+                blob = bytes(m.data)
+                img = {"topic": conn.topic, "log_time_ns": int(ts), "format": str(m.format),
+                       "frame_id": str(m.header.frame_id), "bytes": len(blob)}
+                if keep_images:
+                    img["data"] = blob
+                # the first message of these bytes: a re-sent frame is one image
+                data.images.setdefault(hashlib.sha256(blob).hexdigest(), img)
     for v in data.times.values():
         v.sort()
     data.setpoints.sort(key=lambda x: x[0])
@@ -618,7 +659,8 @@ def read_bag(bag_dir: Path) -> BagData | None:
 def _read_bag_into(ep: "Episode", bag_dir: Path) -> None:
     """ep.bag_data (and the topics' message times) from `bag_dir`, or why not."""
     try:
-        ep.bag_data = read_bag(bag_dir)
+        ep.bag_data = (read_bag(bag_dir, keep_images=True) if ep.embed_images
+                       else read_bag(bag_dir))
     except Exception as e:                                       # noqa: BLE001
         ep.bag_data = None
         ep.bag_error = f"the bag could not be read with rosbags: {type(e).__name__}: {e}"
@@ -808,7 +850,7 @@ def _executed_from_bag(act: dict, j: dict | None, why_not: str | None) -> dict:
     return act
 
 
-def load_replay(path: Path, trust_store=None) -> Episode:
+def load_replay(path: Path, trust_store=None, embed_images: bool = False) -> Episode:
     from guardrail.replay import BAG_DIR, EPISODE, read_replay
     try:
         got = read_replay(path, trust_store)
@@ -818,7 +860,8 @@ def load_replay(path: Path, trust_store=None) -> Episode:
     extra: dict[str, bytes] = {}
     with tarfile.open(path, "r:gz") as tar:
         for name in declared:
-            if name == EPISODE + "adapter_log.jsonl" or name.startswith(EPISODE + BAG_DIR + "/"):
+            if (name in (EPISODE + "adapter_log.jsonl", EPISODE + "vla_captures.jsonl")
+                    or name.startswith(EPISODE + BAG_DIR + "/")):
                 data = tar.extractfile(name).read()
                 if hashlib.sha256(data).hexdigest() != declared[name]:
                     raise ExportError(f"{path}: {name} does not match its digest")
@@ -827,8 +870,9 @@ def load_replay(path: Path, trust_store=None) -> Episode:
                  kind="replay", rows=got["rows"], audit=[_audit_v4(a) for a in got["audit"]],
                  events=got["events"], manifest=got["manifest"] or {},
                  kpi_doc=got["kpi"] or {}, metrics=got["metrics"] or {},
-                 signature=got["signature"])
+                 signature=got["signature"], embed_images=embed_images)
     ep.adapter = _jsonl(extra.get(EPISODE + "adapter_log.jsonl"))
+    ep.vla_requests = _vla_requests(_jsonl(extra.get(EPISODE + "vla_captures.jsonl")))
     pols = dict(got["generation_policies"]) or {0: got["policy"]}
     ep.priorities = _priorities_from_generations(pols)
     ep.priorities.update({k: v for k, v in K.rule_priorities(got["policy"]).items()
@@ -870,7 +914,13 @@ def _resolve_policy_by_hash(manifest: dict):
         return None, None
 
 
-def load_dir(run: Path) -> Episode:
+def _vla_requests(records: list[dict]) -> dict:
+    """seq -> {front, down} digests of the requests a run recorded (THE IMAGE)."""
+    return {r["seq"]: {"front": r.get("front_jpg_sha256"), "down": r.get("down_jpg_sha256")}
+            for r in records if isinstance(r.get("seq"), int) and r.get("front_jpg_sha256")}
+
+
+def load_dir(run: Path, embed_images: bool = False) -> Episode:
     if not run.is_dir():
         raise ExportError(f"{run}: not a folder")
     manifest = _json(run / "manifest.json")
@@ -879,7 +929,11 @@ def load_dir(run: Path) -> Episode:
         isinstance(doc.get("kpi"), dict) and bool(doc.get("template")))
     ep = Episode(key=run.name, source=_rel(run), kind="headless" if headless else "run",
                  manifest=manifest, extras=_json(run / "manifest_extras.json"),
-                 kpi_doc=doc, metrics=_json(run / "metrics.json"))
+                 kpi_doc=doc, metrics=_json(run / "metrics.json"), embed_images=embed_images)
+    for name in VLA_REQUEST_FILES:
+        if (run / name).is_file():
+            ep.vla_requests = _vla_requests(_jsonl((run / name).read_bytes()))
+            break
     log = run / "flight_log.jsonl"
     if log.is_file():
         ep.rows = _jsonl(log.read_bytes())
@@ -945,11 +999,11 @@ def load_dir(run: Path) -> Episode:
     return ep
 
 
-def load_episode(path: str | Path, trust_store=None) -> Episode:
+def load_episode(path: str | Path, trust_store=None, embed_images: bool = False) -> Episode:
     p = Path(path)
     if p.is_file() and p.name.endswith(".tar.gz"):
-        return load_replay(p, trust_store)
-    return load_dir(p)
+        return load_replay(p, trust_store, embed_images=embed_images)
+    return load_dir(p, embed_images=embed_images)
 
 
 # --------------------------------------------------------------------------- #
@@ -1059,7 +1113,43 @@ def _observation(ep: Episode, i: int, row: dict, start_ns: int | None,
                     pose = next(p for ts, p in poses if ts == k)
                     b["state"] = {**pose, "topic": POSE_TOPIC, "log_time_ns": k}
         obs["bag"] = b
+    obs.update(observation_images(ep, row))
     return obs
+
+
+def observation_images(ep: Episode, row: dict) -> dict:
+    """THE IMAGE (module docstring): {"image": ..., "image_down": ...} for a
+    row whose vla_seq names a recorded request whose image is in the bag -
+    a reference (topic, sha256, log time, format, frame id, size), never
+    the bytes; {} otherwise."""
+    seq = row.get("vla_seq")
+    req = ep.vla_requests.get(seq) if isinstance(seq, int) else None
+    images = ep.bag_data.images if ep.bag_data is not None else {}
+    if req is None or not images:
+        return {}
+    out = {}
+    for key, which in (("image", "front"), ("image_down", "down")):
+        img = images.get(req.get(which))
+        if img is not None:
+            out[key] = {"topic": img["topic"], "sha256": req[which], "vla_seq": seq,
+                        "log_time_ns": img["log_time_ns"], "format": img["format"],
+                        "frame_id": img["frame_id"], "bytes": img["bytes"],
+                        "ref": f"{(ep.bag or {}).get('where')}#{img['topic']}"
+                               f"@{img['log_time_ns']}"}
+    return out
+
+
+def embedded_images(ep: Episode, steps: list[dict]) -> dict[str, list]:
+    """--embed-images: {column: one value per step} - the bytes of each
+    step's observation.image / image_down from the bag (None where it has
+    none), for steps.parquet's binary columns (EMBED_COLUMNS)."""
+    images = ep.bag_data.images if ep.bag_data is not None else {}
+    cols: dict[str, list] = {c: [] for c in EMBED_COLUMNS.values()}
+    for st in steps:
+        for key, col in EMBED_COLUMNS.items():
+            ref = (st.get("observation") or {}).get(key)
+            cols[col].append((images.get(ref["sha256"]) or {}).get("data") if ref else None)
+    return cols
 
 
 # Splitting an appended audit log into flights (module docstring): a jump in
@@ -1443,6 +1533,15 @@ def write_jsonl(path: Path, records: list[dict]) -> None:
 # that does not say what the JSONL says is deleted and the export fails (exit
 # 2), never published.
 #
+# THE EMBEDDED IMAGES (--embed-images, 2026-11-28; ARCH-22). The one place a
+# step carries bytes: steps.parquet gains the binary columns
+# `observation_front_jpeg` and `observation_down_jpeg` (EMBED_COLUMNS), each
+# row the JPEG its observation.image / image_down names (null where it names
+# none), named in the metadata `vlaguard.binary_columns`. The JSONL never
+# carries them, so `read_parquet` leaves them out by default and the
+# read-back compares the rest with the JSONL as before; each binary value is
+# then read back on its own and its sha256 compared with its reference's.
+#
 # WHAT THE READ-BACK COMPARES (review of the T1d branch, 2026-10-20). Its
 # first version took the column list from the file it had just read
 # (`back[0]`) and the values from json_safe(record). So a file that had lost
@@ -1458,6 +1557,7 @@ def write_jsonl(path: Path, records: list[dict]) -> None:
 PARQUET_INSTALL_HINT = ("pip install pyarrow (or `pip install .[export]`); it is an "
                         "optional dependency, the JSONL never needs it")
 _PQ_JSON_COLUMNS = b"vlaguard.json_columns"
+_PQ_BINARY_COLUMNS = b"vlaguard.binary_columns"
 _PQ_SCHEMA = b"vlaguard.schema"
 _INT64 = (-(2 ** 63), 2 ** 63 - 1)
 
@@ -1499,8 +1599,10 @@ def _utf8(s: str) -> bool:
     return True
 
 
-def parquet_table(records: list[dict]):
-    """The pyarrow Table for `records` (schema above)."""
+def parquet_table(records: list[dict], binary: dict[str, list] | None = None):
+    """The pyarrow Table for `records` (schema above); `binary` {column:
+    one bytes-or-None per record} appended as binary columns (THE EMBEDDED
+    IMAGES)."""
     import pyarrow as pa
     names: list[str] = []
     seen: set = set()
@@ -1529,16 +1631,32 @@ def parquet_table(records: list[dict]):
             arrays.append(pa.array([None if v is None else
                                     json.dumps(json_safe(v), allow_nan=False)
                                     for v in vals], pa.string()))
+    bin_cols = []
+    for k, vals in (binary or {}).items():
+        if k in seen:
+            raise ExportError(f"binary column {k} is a key of the records too")
+        if len(vals) != len(records):
+            raise ExportError(f"binary column {k}: {len(vals)} values for {len(records)} rows")
+        bin_cols.append(k)
+        names.append(k)
+        arrays.append(pa.array([None if v is None else bytes(v) for v in vals], pa.binary()))
     table = pa.Table.from_arrays(arrays, names=names)
-    return table.replace_schema_metadata({
-        _PQ_SCHEMA: SCHEMA.encode(), _PQ_JSON_COLUMNS: json.dumps(json_cols).encode()})
+    meta = {_PQ_SCHEMA: SCHEMA.encode(), _PQ_JSON_COLUMNS: json.dumps(json_cols).encode()}
+    if bin_cols:
+        meta[_PQ_BINARY_COLUMNS] = json.dumps(bin_cols).encode()
+    return table.replace_schema_metadata(meta)
 
 
-def read_parquet(path: Path) -> list[dict]:
-    """Records from a file write_parquet wrote, equal to the JSONL's."""
+def read_parquet(path: Path, binary: bool = False) -> list[dict]:
+    """Records from a file write_parquet wrote, equal to the JSONL's; the
+    embedded images' binary columns (THE EMBEDDED IMAGES) only with
+    `binary`."""
     import pyarrow.parquet as pq
     table = pq.read_table(path)
     meta = table.schema.metadata or {}
+    bin_cols = set(json.loads(meta.get(_PQ_BINARY_COLUMNS, b"[]")))
+    if bin_cols and not binary:
+        table = table.select([c for c in table.column_names if c not in bin_cols])
     if _PQ_JSON_COLUMNS not in meta:
         raise ExportError(f"{path}: no {_PQ_JSON_COLUMNS.decode()} in its metadata; "
                           f"not written by this exporter (or by its first version, "
@@ -1546,7 +1664,8 @@ def read_parquet(path: Path) -> list[dict]:
     json_cols = set(json.loads(meta[_PQ_JSON_COLUMNS]))
     out = []
     for row in table.to_pylist():
-        out.append({k: (json.loads(v) if k in json_cols and v is not None else json_safe(v))
+        out.append({k: (v if k in bin_cols else
+                        json.loads(v) if k in json_cols and v is not None else json_safe(v))
                     for k, v in row.items()})
     return out
 
@@ -1569,7 +1688,8 @@ def _as_jsonl(records: list[dict]) -> list[dict]:
     return [json.loads(json.dumps(json_safe(r), allow_nan=False)) for r in records]
 
 
-def write_parquet(path: Path, records: list[dict]) -> bool:
+def write_parquet(path: Path, records: list[dict], binary: dict[str, list] | None = None
+                  ) -> bool:
     """Parquet beside the JSONL (schema above). False when pyarrow is not
     installed; ExportError (and no file) when the file it wrote does not read
     back as the JSONL's records - every row, every key of every record as a
@@ -1579,9 +1699,11 @@ def write_parquet(path: Path, records: list[dict]) -> bool:
         return False
     import pyarrow.parquet as pq
     try:
-        pq.write_table(parquet_table(records), path)
+        pq.write_table(parquet_table(records, binary) if binary else parquet_table(records),
+                       path)
         back = read_parquet(path)
         lines = _as_jsonl(records)
+        bin_bad = _binary_differs(path, records, binary)
     except BaseException:
         path.unlink(missing_ok=True)
         raise
@@ -1600,11 +1722,34 @@ def write_parquet(path: Path, records: list[dict]) -> bool:
         why.append(f"extra column(s) {extra}")
     if bad is not None:
         why.append(f"first difference at row {bad}")
+    if bin_bad:
+        why.append(bin_bad)
     if why:
         path.unlink(missing_ok=True)
         raise ExportError(f"{path.name} did not read back as the JSONL's records "
                           f"({'; '.join(why)}); deleted, not published")
     return True
+
+
+def _binary_differs(path: Path, records: list[dict], binary: dict[str, list] | None
+                    ) -> str | None:
+    """THE EMBEDDED IMAGES' read-back: each binary column as written, and each
+    value's sha256 equal to its step's reference (EMBED_COLUMNS); None when
+    all agree, else what differs."""
+    if not binary:
+        return None
+    back = read_parquet(path, binary=True)
+    by_col = {col: key for key, col in EMBED_COLUMNS.items()}
+    for col, vals in binary.items():
+        got = [r.get(col) for r in back]
+        if got != [None if v is None else bytes(v) for v in vals]:
+            return f"binary column {col} did not read back as written"
+        key = by_col.get(col)
+        for i, (rec, v) in enumerate(zip(records, got)):
+            ref = ((rec.get("observation") or {}).get(key) or {}) if key else {}
+            if v is not None and hashlib.sha256(v).hexdigest() != ref.get("sha256"):
+                return f"binary column {col} row {i}: its bytes are not the image named"
+    return None
 
 
 def expand(inputs: list[str]) -> list[str]:
@@ -1622,13 +1767,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--format", choices=("both", "jsonl", "parquet"), default="both")
     ap.add_argument("--trust-store", default=None,
                     help="trust store for replay-bundle signatures (default: guardrail.bundle's)")
+    ap.add_argument("--embed-images", action="store_true",
+                    help="(2026-11-28) also put each step's observation images, the JPEG "
+                         "bytes the camera rail's bag holds, in steps.parquet as the binary "
+                         "columns observation_front_jpeg / observation_down_jpeg (never in "
+                         "the JSONL; needs Parquet)")
     args = ap.parse_args(argv)
+    if args.embed_images and args.format == "jsonl":
+        ap.error("--embed-images writes binary Parquet columns; --format jsonl writes none")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     steps_all, eps_all, failed = [], [], 0
+    blobs_all: dict[str, list] = {c: [] for c in EMBED_COLUMNS.values()}
     for inp in expand(args.inputs):
         try:
-            ep = load_episode(inp, args.trust_store)
+            ep = load_episode(inp, args.trust_store, embed_images=args.embed_images)
         except ExportError as e:
             print(f"cannot read {inp}: {e}", file=sys.stderr)
             failed += 1
@@ -1636,6 +1789,12 @@ def main(argv: list[str] | None = None) -> int:
         steps, episode = export(ep)
         steps_all += steps
         eps_all.append(episode)
+        if args.embed_images:
+            for col, vals in embedded_images(ep, steps).items():
+                blobs_all[col] += vals
+        n_img = sum(1 for st in steps if (st.get("observation") or {}).get("image"))
+        if n_img:
+            print(f"  observation.image from the bag on {n_img} of {len(steps)} steps")
         print(f"{ep.source}: {ep.kind}, {len(steps)} steps, outcome {episode['outcome']}"
               + (f" ({'; '.join(ep.notes)})" if ep.notes else ""))
         if ep.bag and ep.bag_messages is None:
@@ -1672,7 +1831,8 @@ def main(argv: list[str] | None = None) -> int:
                 return 3
         else:
             try:
-                write_parquet(out / "steps.parquet", steps_all)
+                write_parquet(out / "steps.parquet", steps_all,
+                              blobs_all if args.embed_images else None)
                 write_parquet(out / "episodes.parquet", eps_all)
             except Exception as e:                               # noqa: BLE001
                 # Neither file, so no half export reads as a whole one. Any

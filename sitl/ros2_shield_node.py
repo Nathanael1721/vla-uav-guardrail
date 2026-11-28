@@ -58,14 +58,17 @@ WHAT EVERY RUN RECORDS (WP2-11, WP2-15, WP1-24, WP4-13, WP4-20, WP3-11, WP3-17)
                     and again at its end with all six, the dict
                     manifest.json is written from (guardrail.manifest
                     manifest_frame). Since 2026-11-28 the start frame goes out
-                    when the autopilot accepts the arm (THE START FRAME AT
-                    ARMING), with the code revision, generation 0's policy
-                    hash, the seed, vla_model_hash from the /vla/identity
-                    received before arming, sim_speedup as the autopilot
-                    answered at take-off and the topology the launch
-                    declared (VLAGUARD_TOPOLOGY), a declaration named under
-                    the frame's `declared`; until then it went out at the
-                    node's start with the first three. metrics.json
+                    before the first arm request (THE START FRAME BEFORE THE
+                    ARM REQUEST), acknowledged by the recorder where the
+                    launch records a bag (VLAGUARD_BAG=1), with the code
+                    revision, generation 0's policy hash, the seed,
+                    vla_model_hash from the /vla/identity received before
+                    arming, sim_speedup as the autopilot answered at
+                    take-off and the topology the launch declared
+                    (VLAGUARD_TOPOLOGY), a declaration named under the
+                    frame's `declared`. Release 0.7.3 published it once the
+                    autopilot had accepted the arm, releases 0.7.0 to 0.7.2
+                    at the node's start with the first three. metrics.json
                     `manifest_frames` says what was published and when.
   /shield/csp       (2026-11-26, WP4-19; --csp-topic on only) each
                     generation's policy and CSP, latched (reliable,
@@ -584,6 +587,7 @@ import functools
 import gc
 import json
 import math
+import os
 import random
 import struct
 import sys
@@ -2869,18 +2873,52 @@ except ImportError:
 # that wait.
 SIM_SPEEDUP_GRACE_S = 5.0
 
-# How long the end of an episode waits for the manifest's start frame
-# (ARCH-22, 2026-11-21): its git status is computed on its own thread from
-# the node's start, and on any flown episode it finished long before.
-MANIFEST_START_WAIT_S = 30.0
-
-# How long the start frame, published at arming, waits for that git status
-# (review of 346713b, 2026-11-28). Past it the frame goes out with the
-# policy hash and the seed, code_revision named under `not_known_yet` (the
-# end frame carries it): a frame held back would lie after the episode's
-# own messages, and the bundle's episode.bag2/ begins at it
-# (guardrail/episode_bag.py, which then does not trim).
+# How long the start frame, published before the arm request, waits for the
+# launch's git status (review of 346713b, 2026-11-28). It is computed on its
+# own thread from the node's start; on any flown episode it finished long
+# before. Past this bound the frame goes out with the policy hash and the
+# seed, code_revision named under `not_known_yet` (the end frame carries
+# it). The wait is on the pad, disarmed, before the arm is asked for
+# (THE START FRAME BEFORE THE ARM REQUEST, 2026-11-28): nothing of the
+# episode exists yet that the frame could lie after.
 MANIFEST_REVISION_WAIT_S = 5.0
+
+# THE START FRAME BEFORE THE ARM REQUEST (ARCH-22, 2026-11-28). Where the
+# launch records a bag (bag_recording: VLAGUARD_BAG, else BAG, is "1"), the
+# start frame waits at most MANIFEST_SUBSCRIBER_WAIT_S for a subscriber on
+# /guardrail/manifest (the recorder), so the latched sample is not handed to
+# a recorder that discovers the topic late, with a late receive time. Once
+# published it waits at most MANIFEST_ACK_WAIT_S for every reliable
+# subscriber to acknowledge it (rclpy Publisher.wait_for_all_acked): the
+# recorder has then received it before the arm command exists. Both waits
+# are on the pad, disarmed; past either the frame goes out (or is left
+# published) all the same and the record says so.
+MANIFEST_SUBSCRIBER_WAIT_S = 10.0
+MANIFEST_ACK_WAIT_S = 2.0
+BAG_ENV = ("VLAGUARD_BAG", "BAG")
+
+
+def bag_recording(environ=None) -> bool:
+    """Does the launch record a bag? VLAGUARD_BAG (deploy/topologies/<name>.env
+    through compose; sitl/run_ros2_demo.sh exports it from its BAG), else
+    BAG, equal to "1". Unset: no bag is assumed, and the start frame does
+    not wait for a recorder."""
+    env = os.environ if environ is None else environ
+    for key in BAG_ENV:
+        value = env.get(key)
+        if value is not None:
+            return str(value).strip() == "1"
+    return False
+
+
+def ros_duration(seconds: float):
+    """rclpy's Duration of `seconds`, for Publisher.wait_for_all_acked; a
+    stand-in ROS stack without rclpy.duration gets the float."""
+    try:
+        from rclpy.duration import Duration
+    except Exception:                                            # noqa: BLE001
+        return float(seconds)
+    return Duration(seconds=float(seconds))
 
 
 def fence_read_done(vals: dict, fence_complete_for_s: float,
@@ -3457,14 +3495,15 @@ if HAVE_ROS:
             self.pub_intercept = self.create_publisher(String, "/shield/intercept", 10)
             # THE MANIFEST AS A FRAME OF THE BAG (ARCH-22, 2026-11-21;
             # guardrail.manifest): latched on /guardrail/manifest, the start
-            # frame at arming (THE START FRAME AT ARMING, 2026-11-28:
-            # start_frame_at_arm), all six at the end (_report). The start
-            # frame's code_revision runs git, whose status took over 20 s on
-            # a slow tree, so it is computed on its own thread from here. The
-            # frame is published once the arm is accepted, by bring_up itself
-            # before it asks for the take-off (git long finished), or, while
-            # git still runs, on another thread: bring-up and the climb never
-            # wait for git. A publisher SROS 2
+            # frame before the arm request (THE START FRAME BEFORE THE ARM
+            # REQUEST, 2026-11-28: start_frame_at_arm_request), all six at
+            # the end (_report). The start frame's code_revision runs git,
+            # whose status took over 20 s on a slow tree, so it is computed
+            # on its own thread from here; bring_up publishes the frame on
+            # its own thread before its first arm request, waiting on the
+            # pad at most MANIFEST_REVISION_WAIT_S for git, and for the
+            # recorder's acknowledgement where a bag is recorded, so
+            # everything the arm causes lies after it. A publisher SROS 2
             # refuses (a keystore made before sitl/sros2_policy.xml granted
             # the topic) is recorded and the node flies without it.
             self.manifest_frames: dict = {
@@ -3493,10 +3532,9 @@ if HAVE_ROS:
                 target=self._compute_start_fields, name="manifest-start-fields",
                 args=self._start_launch, daemon=True)
             self._manifest_start.start()
-            # start_frame_at_arm has run (the arm was accepted), and the
-            # thread that publishes the start frame where git still ran then.
+            # start_frame_at_arm_request has run (the arm was about to be
+            # asked for): once per episode, however many arm requests follow.
             self._manifest_armed = False
-            self._manifest_arm: threading.Thread | None = None
             # GENERATION N'S CSP AT THE PILOT (--csp-topic on, 2026-11-26,
             # WP4-19; guardrail/csp_topic.py): each generation's policy and
             # CSP on /shield/csp, latched, published by the episode record's
@@ -3611,62 +3649,144 @@ if HAVE_ROS:
             except Exception as e:                               # noqa: BLE001
                 self._start_fields_why = f"{type(e).__name__}: {e}"
 
-        def start_frame_at_arm(self) -> None:
-            """THE START FRAME AT ARMING (ARCH-22, 2026-11-28;
-            guardrail.manifest): called once the autopilot accepted the arm,
-            the episode's start. What arming knows is taken here - the
-            /vla/identity received so far, THE TAKE-OFF WAIT's SIM_SPEEDUP.
-            Where the launch's fields are ready (_compute_start_fields: git
-            finished, the usual case) the frame is computed and published
-            here, on the caller's thread - no git, no weights read - so it
-            goes out before bring_up asks for the take-off (review of
-            4edd3f7: from a thread of its own it lost that race by a few ms,
-            and guardrail/episode_bag.py's trim then dropped the take-off
-            command). While git still runs, on its own thread, which waits
-            for it at most MANIFEST_REVISION_WAIT_S. An identity that says
-            the VLA is not ready (pilot_from_identity drops its digest)
-            gives no vla_model_hash: named under `not_known_yet`. Once per
-            episode. Never raises and never waits for git: a failure is
-            recorded under metrics.json `manifest_frames`, not flown on."""
+        def start_frame_at_arm_request(self) -> None:
+            """THE START FRAME BEFORE THE ARM REQUEST (ARCH-22, 2026-11-28;
+            guardrail.manifest): called once by bring_up, on the pad, right
+            before its first arm request - the episode's start. Until this
+            date the frame went out once the autopilot had accepted the arm
+            (start_frame_at_arm), 3.3 to 7.4 ms after the autopilot's
+            accepted COMMAND_ACK on the 52 bags of smREL073; the pilot's
+            10 Hz /vla/action_4d landed in that gap on 3 of them, and
+            guardrail/episode_bag.py's trim refused those (a message of the
+            episode before the start frame). Now, on this thread:
+
+              1. the launch's fields (_compute_start_fields: git) are waited
+                 for at most MANIFEST_REVISION_WAIT_S;
+              2. where the launch records a bag (bag_recording), a
+                 subscriber on MANIFEST_TOPIC - the recorder - is waited
+                 for at most MANIFEST_SUBSCRIBER_WAIT_S;
+              3. the frame is published, then every reliable subscriber's
+                 acknowledgement waited for at most MANIFEST_ACK_WAIT_S
+                 (Publisher.wait_for_all_acked; an rclpy without it is
+                 recorded, and the frame stays published).
+
+            What arming will know is taken here - the /vla/identity received
+            so far (the VLA's ready wait is before GUIDED), THE TAKE-OFF
+            WAIT's SIM_SPEEDUP. Everything the arm causes - the arm command,
+            the autopilot's ACK and armed state, the take-off, the pilot's
+            actions from then on - lies after the frame in the recording.
+            Once per episode: an arm refused and asked again is the same
+            episode's request, one frame; bring_up's arm requests and the
+            accepted one are counted under the frame's record
+            (`arm_attempts`, `arm_accepted_wall_time`, _note_arm_answer).
+            An identity that says the VLA is not ready (pilot_from_identity
+            drops its digest) gives no vla_model_hash: named under
+            `not_known_yet`. Never raises: a failure is recorded under
+            metrics.json `manifest_frames`, not flown on."""
             try:
                 if self._manifest_armed:
                     return
                 self._manifest_armed = True
+                request_wall_time = round(time.time(), 3)
                 identity = not_ready = None
                 if isinstance(self.vla_identity, dict):
                     model_id, pilot, digest = pilot_from_identity(self.vla_identity)
                     identity = (model_id, digest)
                     not_ready = (pilot or {}).get("not_ready_because")
                 speedup = (self.takeoff_speedup or {}).get("sim_speedup")
-                args = (identity, speedup, round(time.time(), 3), not_ready)
-                if not self._manifest_start.is_alive():
-                    self._publish_start_frame(*args)
-                    return
-                self._manifest_arm = threading.Thread(
-                    target=self._publish_start_frame, name="manifest-start-frame",
-                    args=args, daemon=True)
-                self._manifest_arm.start()
+                waited = self._wait_manifest_subscriber()
+                self._publish_start_frame(identity, speedup, request_wall_time, not_ready,
+                                          subscriber_wait=waited)
+                rec = self.manifest_frames.get(FRAME_START)
+                if isinstance(rec, dict) and rec.get("published"):
+                    rec.update(self._wait_manifest_acked())
             except Exception as e:                               # noqa: BLE001
                 self.manifest_frames[FRAME_START] = {
-                    "published": False, "at": "arming", "why": f"{type(e).__name__}: {e}"}
+                    "published": False, "at": "arm_request",
+                    "why": f"{type(e).__name__}: {e}"}
+
+        def _wait_manifest_subscriber(self) -> dict:
+            """Step 2 of start_frame_at_arm_request: where the launch records
+            a bag, wait at most MANIFEST_SUBSCRIBER_WAIT_S, spinning, for a
+            subscriber on MANIFEST_TOPIC. {"bag", "wait_s", "waited_s",
+            "subscribers"}; never raises."""
+            out: dict = {"bag": bag_recording(), "wait_s": None, "waited_s": 0.0,
+                         "subscribers": None}
+            try:
+                count = (lambda: int(self.count_subscribers(MANIFEST_TOPIC)))
+                out["subscribers"] = count()
+                if not out["bag"] or self.pub_manifest is None:
+                    return out
+                out["wait_s"] = MANIFEST_SUBSCRIBER_WAIT_S
+                t0 = time.time()
+                while out["subscribers"] < 1 and time.time() - t0 < MANIFEST_SUBSCRIBER_WAIT_S:
+                    rclpy.spin_once(self, timeout_sec=0.1)
+                    out["subscribers"] = count()
+                out["waited_s"] = round(time.time() - t0, 3)
+            except Exception as e:                               # noqa: BLE001
+                out["why"] = f"{type(e).__name__}: {e}"
+            return out
+
+        def _wait_manifest_acked(self) -> dict:
+            """Step 3 of start_frame_at_arm_request, after the publish: every
+            reliable subscriber's acknowledgement of the frame, waited for at
+            most MANIFEST_ACK_WAIT_S. {"acked": True / False / None,
+            "ack_wait_s", "ack_why"}: None where this rclpy has no
+            Publisher.wait_for_all_acked, or it failed. Never raises."""
+            out: dict = {"acked": None, "ack_wait_s": MANIFEST_ACK_WAIT_S, "ack_why": None}
+            wait = getattr(self.pub_manifest, "wait_for_all_acked", None)
+            if not callable(wait):
+                out["ack_why"] = ("this rclpy's Publisher has no wait_for_all_acked: "
+                                  "published, not confirmed received")
+                return out
+            try:
+                out["acked"] = bool(wait(ros_duration(MANIFEST_ACK_WAIT_S)))
+                if not out["acked"]:
+                    out["ack_why"] = (f"not every subscriber acknowledged the frame within "
+                                      f"{MANIFEST_ACK_WAIT_S:g} s; the arm was asked for "
+                                      f"all the same")
+            except Exception as e:                               # noqa: BLE001
+                out["ack_why"] = f"wait_for_all_acked failed: {type(e).__name__}: {e}"
+            return out
+
+        def _note_arm_answer(self, res) -> None:
+            """One arm request bring_up made through _call, and its answer:
+            counted under the start frame's record (`arm_attempts`), and the
+            first accepted one's wall time (`arm_accepted_wall_time`). Never
+            raises."""
+            try:
+                self._arm_attempts = getattr(self, "_arm_attempts", 0) + 1
+                accepted = bool(res is not None and getattr(res, "success", False))
+                if accepted and getattr(self, "_arm_accepted_wall_time", None) is None:
+                    self._arm_accepted_wall_time = round(time.time(), 3)
+                rec = self.manifest_frames.get(FRAME_START)
+                if isinstance(rec, dict):
+                    rec["arm_attempts"] = self._arm_attempts
+                    rec["arm_accepted_wall_time"] = getattr(
+                        self, "_arm_accepted_wall_time", None)
+            except Exception:                                    # noqa: BLE001
+                pass
 
         def _publish_start_frame(self, identity, takeoff_speedup,
-                                 armed_wall_time: float, not_ready=None) -> None:
-            """The start frame, from start_frame_at_arm (on its caller's
-            thread, or on its own while git still runs): the
-            launch's fields, and vla_model_hash, sim_speedup and topology as
-            arming knew them (guardrail.manifest.arming_manifest_fields: the
-            launch's VLAGUARD_TOPOLOGY, and its VLAGUARD_SIM_SPEEDUP where the
+                                 request_wall_time: float, not_ready=None, *,
+                                 subscriber_wait: dict | None = None) -> None:
+            """The start frame, from start_frame_at_arm_request (on bring_up's
+            thread): the launch's fields, and vla_model_hash, sim_speedup and
+            topology as the arm request knew them
+            (guardrail.manifest.arming_manifest_fields: the launch's
+            VLAGUARD_TOPOLOGY, and its VLAGUARD_SIM_SPEEDUP where the
             autopilot gave no SIM_SPEEDUP, named under the frame's
             `declared`; nothing from an identity not ready). The launch's
             fields are waited for at most MANIFEST_REVISION_WAIT_S (review of
             346713b): a code revision git has not reported by then, or that
             failed, is named under `not_known_yet`, beside the policy hash
-            and the seed, so the frame never lies after the episode's own
-            messages."""
+            and the seed."""
             self._manifest_start.join(timeout=MANIFEST_REVISION_WAIT_S)
             launch, why = self._start_fields, self._start_fields_why
             launch_not_known: dict = {}
+            extra = {"arm_request_wall_time": request_wall_time,
+                     "subscribers": (subscriber_wait or {}).get("subscribers"),
+                     "subscriber_wait": subscriber_wait}
             if launch is None:
                 try:
                     policy_hash, seed = self._start_launch
@@ -3674,13 +3794,13 @@ if HAVE_ROS:
                 except Exception as e:                           # noqa: BLE001
                     with self._manifest_lock:
                         self.manifest_frames[FRAME_START] = {
-                            "published": False, "at": "arming",
+                            "published": False, "at": "arm_request", **extra,
                             "why": f"{why or 'no launch fields'}; {type(e).__name__}: {e}"}
                     return
                 launch_not_known["code_revision"] = (
                     f"the code revision could not be computed: {why}" if why else
                     f"git had not reported the code revision {MANIFEST_REVISION_WAIT_S:g} s "
-                    f"after arming; the end frame carries it")
+                    f"before the arm request; the end frame carries it")
             try:
                 late, declared, not_known = arming_manifest_fields(identity, takeoff_speedup,
                                                                    not_ready=not_ready)
@@ -3690,19 +3810,21 @@ if HAVE_ROS:
             self._publish_manifest_frame(FRAME_START, {**launch, **late},
                                          declared=declared,
                                          not_known={**not_known, **launch_not_known},
-                                         armed_wall_time=armed_wall_time)
+                                         start_record=extra)
 
         def _publish_manifest_frame(self, phase: str, fields: dict, *,
                                     declared: dict | None = None,
                                     not_known: dict | None = None,
-                                    armed_wall_time: float | None = None) -> None:
+                                    start_record: dict | None = None) -> None:
             """Publish one frame (guardrail.manifest.manifest_frame) and record
             it under metrics.json `manifest_frames`. Never raises: the frame
             is evidence about the flight, and its failure is recorded, not
-            flown on (2026-11-21)."""
+            flown on (2026-11-21). A start frame's record says it went out
+            at the arm request (`at`), when, and what the subscriber wait
+            found (`start_record`)."""
             rec: dict = {"published": False}
             if phase == FRAME_START:
-                rec.update({"at": "arming", "armed_wall_time": armed_wall_time})
+                rec.update({"at": "arm_request", **(start_record or {})})
             with self._manifest_lock:
                 if phase == FRAME_START and self._manifest_closed:
                     rec["why"] = ("the episode ended before the start frame was "
@@ -4298,11 +4420,21 @@ if HAVE_ROS:
             return chk
 
         def _call(self, client, req, timeout: float = 5.0):
+            # An arm request (CommandBool true on /mavros/cmd/arming) and its
+            # answer are counted under the start frame's record, published
+            # before the first one (_note_arm_answer, 2026-11-28).
+            arm = (client is getattr(self, "cli_arm", None)
+                   and getattr(req, "value", None) is True)
             if not client.wait_for_service(timeout_sec=timeout):
+                if arm:
+                    self._note_arm_answer(None)
                 return None
             fut = client.call_async(req)
             rclpy.spin_until_future_complete(self, fut, timeout_sec=timeout)
-            return fut.result()
+            res = fut.result()
+            if arm:
+                self._note_arm_answer(res)
+            return res
 
         # The MAVROS chain's evidence: the readers are sitl/mavros_evidence.py's,
         # shared with the mission-style node; these wrappers hand them this
@@ -4645,16 +4777,17 @@ if HAVE_ROS:
                 time.sleep(1)
             log.info("GUIDED requested")
 
+            # The episode starts here: its manifest start frame goes out
+            # before the first arm request, acknowledged by the recorder
+            # where a bag is recorded, so everything the arm causes lies
+            # after it (THE START FRAME BEFORE THE ARM REQUEST).
+            self.start_frame_at_arm_request()
             attempts = 0
             while time.time() < t_end:
                 attempts += 1
                 r = self._call(self.cli_arm, CommandBool.Request(value=True))
                 if r and r.success:
                     log.info("armed")
-                    # The episode starts here: its manifest start frame goes
-                    # out now, before the take-off is asked for (THE START
-                    # FRAME AT ARMING; on its own thread while git still runs).
-                    self.start_frame_at_arm()
                     break
                 time.sleep(2)
                 rclpy.spin_once(self, timeout_sec=0.1)
@@ -6514,20 +6647,16 @@ if HAVE_ROS:
             metrics["topology"] = manifest["topology"]
             # The end frame (THE MANIFEST AS A FRAME OF THE BAG, 2026-11-21):
             # all six fields, this dict, the one manifest.json is written from
-            # below. The start frame goes first: its thread (from arming,
-            # where git still ran) is waited for, at most MANIFEST_START_WAIT_S
-            # (it is long done after any flight). An episode that never armed
-            # has no start frame.
-            if self._manifest_arm is not None:
-                self._manifest_arm.join(timeout=MANIFEST_START_WAIT_S)
+            # below. The start frame went out before the arm request, on
+            # bring_up's thread (THE START FRAME BEFORE THE ARM REQUEST). An
+            # episode that never asked for the arm has no start frame.
             self._publish_manifest_frame(FRAME_END, manifest)
             if self.manifest_frames[FRAME_START] is None:
                 self.manifest_frames[FRAME_START] = {
-                    "published": False, "at": "arming",
-                    "why": ("the aircraft was never armed: the start frame is published "
-                            "at arming" if not self._manifest_armed else
-                            f"its code revision was still being computed "
-                            f"{MANIFEST_START_WAIT_S:g} s after the episode ended")}
+                    "published": False, "at": "arm_request",
+                    "why": ("the aircraft was never asked to arm: the start frame is "
+                            "published before the arm request" if not self._manifest_armed
+                            else "the start frame was not recorded")}
             metrics["manifest_frames"] = json.loads(json.dumps(self.manifest_frames))
             if self.ground is not None:
                 # The ground the Shield converted MSL rules over (--ground,

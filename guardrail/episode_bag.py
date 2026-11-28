@@ -7,7 +7,8 @@ rosbag". The rails' recorder starts before the Guardrail nodes and records
 MAVROS from its own start (sitl/run_ros2_demo.sh, deploy/docker/
 entrypoint.sh), so in the run's bag/ MAVROS messages come before the Shield
 node's start frame on /guardrail/manifest (smREL072_001: 24 messages over
-4.0 s; since 2026-11-28 the start frame goes out at arming, later still).
+4.0 s; since 2026-11-28 the start frame goes out at the arm request, later
+still).
 bag/ stays as recorded - the replay pack, the exporters and
 tools/replay_from_bag.py read it - and the bundle's episode.bag2/ is written
 from it here (trim_episode_bag):
@@ -39,31 +40,61 @@ list (sitl/run_ros2_demo.sh, deploy/docker/entrypoint.sh):
   * EPISODE_TOPICS, published only within the episode - the Shield's
     outputs and the setpoints sent on to the autopilot, from the mission on
     (smREL072_001/027/047, wgs01_001, x11r1125_001: none before the arm,
-    the first 12 s or more after it): any one before the start frame;
+    the first 12 s or more after it); on the camera rail the perception
+    node's record copies of its pilot's and its Shield's actions
+    (/pas/raw_action_4d, /pas/safe_action_4d) and the LOITER hold's
+    throttle override, published from mission ticks only
+    (demo/pas_ardupilot/mavros_link.py send, override_throttle): any one
+    before the start frame;
   * FROM_NODE_START_TOPICS, published from their node's own start, before
     the arm as well - the pilot's actions, the adapter's record of what it
     sent, the raw MAVLink sent to the autopilot (the same five recordings:
-    27 to 58 actions and 4 to 8 adapter records before the arm): one that
+    27 to 58 actions and 4 to 8 adapter records before the arm); on the
+    camera rail the observations the VLA was sent (/vla/observation/front,
+    /down, /meta), whose warm-up requests go out disarmed before the arm
+    (demo/pas_ardupilot/perception_node.py, the warm-up gate): one that
     lies at or after the arm (below); where the recording shows no arm it
     can read, any one before the start frame.
 
 THE ARM (review of 4edd3f7, 2026-11-28) is the autopilot's accepted
 COMMAND_ACK for the arm command (ACK_TOPIC: MAVLink COMMAND_ACK, command
-MAV_CMD_COMPONENT_ARM_DISARM, result ACCEPTED), the moment the Shield node
-learns the arm was accepted and publishes the start frame: the last such
-ack at or before both the first /mavros/state saying armed and the start
-frame (the same command answers a disarm), else that armed state; with no
-armed state, the first such ack at or before the start frame. MAVROS's
-armed state comes with the autopilot's next heartbeat,
+MAV_CMD_COMPONENT_ARM_DISARM, result ACCEPTED): the last such ack at or
+before both the first /mavros/state saying armed and the start frame (the
+same command answers a disarm), else that armed state; with no armed
+state, the first such ack at or before the start frame. MAVROS's armed
+state comes with the autopilot's next heartbeat,
 after the ack on EVERY flight, not only before a late start frame: 1.6 to
 392 ms on nine flown hil bags (smREL072_001/003/010/020/027/047, wgs01_001,
 x11r1125_001, pdyn1126_001), where the take-off command went out on
 /uas1/mavlink_sink 7.5 to 15 ms after the ack. Read from the armed state
 alone, a message in that lag before the start frame was taken for bring-up
-and dropped without notice; read from the ack, it refuses the trim. The
-node publishes the start frame on the thread that then asks for the
-take-off (sitl/ros2_shield_node.py start_frame_at_arm, git long finished),
-so the take-off command lies after it.
+and dropped without notice; read from the ack, it refuses the trim.
+
+THE START FRAME BEFORE THE ARM REQUEST (2026-11-28). Release 0.7.3's node
+published the start frame once the arm was accepted, 3.3 to 7.4 ms after
+the ack on the 52 bags of smREL073, and on 3 of them (004, 013, 045) one
+10 Hz /vla/action_4d landed in between: the rule above refused the trim,
+as it must. Since then the start frame goes out on the pad before the first
+arm request, acknowledged by the recorder where a bag is recorded
+(sitl/ros2_shield_node.py start_frame_at_arm_request; on the camera rail
+demo/pas_ardupilot/perception_node.py through MavrosLink.bring_up's
+on_arm_request). The ack and the first armed state then lie after the start
+frame, so the arm read is that armed state: every FROM_NODE_START_TOPICS
+message before the frame is the nodes' bring-up, and everything the arm
+causes - the arm command, the ack, the take-off, the actions from then on -
+is kept. The rule is unchanged and stays the backstop: a recording where a
+message of the episode lies before the start frame is still not trimmed.
+An arm refused after the frame leaves a start frame with no arm; such an
+episode has no armed state and its trim refuses with "no arm could be
+read" where a message of the episode lies before the frame.
+
+THE CAMERA RAIL (2026-11-28). The Project AirSim + ArduPilot rail's bag
+(deploy/docker/entrypoint.sh, role record; PAS_BAG_TOPICS) holds the
+perception node's /guardrail/manifest frames, the observations its VLA was
+sent as sensor_msgs/CompressedImage (/vla/observation/front, /down) with
+their commit records (/vla/observation/meta), its actions on /pas/*, the
+setpoints and MAVROS's sensor, mode and raw MAVLink topics. The same
+trim applies; tools/pas_episode_bundle.py writes that rail's bundle.
 
 WHAT DIFFERS FROM bag/. A message's count in episode.bag2/ is not its count
 in the recording, by the messages left out (the node's `action_seq` counts
@@ -101,10 +132,16 @@ HOW = "trimmed to begin at the manifest start frame (guardrail/episode_bag.py)"
 # The episode's messages (module docstring, NO MESSAGE OF THE EPISODE IS
 # LEFT OUT), non-latched topics of the recorders' list. /shield/mission is
 # latched (carried); MAVROS's telemetry and the raw link from the autopilot
-# are not the episode's.
+# are not the episode's. The camera rail's (2026-11-28): its record copies
+# of the actions and the throttle override are the episode's; the
+# observations the VLA was sent start with the warm-up, before the arm.
 EPISODE_TOPICS = ("/shield/setpoint", "/shield/intercept", "/shield/mode_request",
-                  "/mavros/setpoint_raw/local", "/shield/mission_update")
-FROM_NODE_START_TOPICS = ("/vla/action_4d", "/mavlink_adapter/sent", "/uas1/mavlink_sink")
+                  "/mavros/setpoint_raw/local", "/shield/mission_update",
+                  "/pas/safe_action_4d", "/pas/raw_action_4d", "/mavros/rc/override")
+OBSERVATION_TOPICS = ("/vla/observation/front", "/vla/observation/down",
+                      "/vla/observation/meta")
+FROM_NODE_START_TOPICS = ("/vla/action_4d", "/mavlink_adapter/sent",
+                          "/uas1/mavlink_sink") + OBSERVATION_TOPICS
 STATE_TOPIC = "/mavros/state"
 # The autopilot's answer to the arm (module docstring, THE ARM): the raw
 # link from the autopilot, a COMMAND_ACK for MAV_CMD_COMPONENT_ARM_DISARM
