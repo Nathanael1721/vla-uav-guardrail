@@ -46,14 +46,18 @@
 # desktop at release 0.7.2 (docs/data/broad_REL072/README.md), more than one
 # GitHub-hosted job may run (6 h). The `broad` job splits it into 12 shards
 # (`--shard I/12`, about 1,250 episodes and 41 min each on the desktop),
-# each writing only its checkpoints (`--resume broad/ck`, episodes/<id>.json
+# each writing only its checkpoints (`--resume <runner.temp>/broad/ck`, episodes/<id>.json
 # plus checkpoint.json, the sweep's identity) with `--no-bundles` (14,950
 # bundles would not fit a runner's disk), uploaded as `broad-ck-<shard>`.
 # `broad-merge` downloads the twelve into one folder and runs `--merge-only`
 # with the shards' options (checkpoint.json pins them, `--no-bundles` and
 # `--runs` among them), which refuses while any episode has no checkpoint or
 # a checkpoint of another configuration, then keeps sweep.json
-# and kpi_report.md as `broad-<run number>`. Headless, so never KPI-grade:
+# and kpi_report.md as `broad-<run number>`. All of it lives under
+# runner.temp, outside the checkout: checkpoints downloaded into the tree are
+# an untracked folder, which reads as code_revision "-dirty", and the merge
+# refused the shards' checkpoints as another sweep's (run 46143747489,
+# 2026-11-28, the first run from the default branch). Headless, so never KPI-grade:
 # the grant keeps the broad sweep out of the final KPI numbers. Like the
 # nightly job, it fires only from the default branch.
 
@@ -116,7 +120,7 @@ jobs:
       - name: Broad sweep shard (stress harness, headless)
         run: >
           python experiments/sweep_scenarios.py --profile broad
-          --shard ${{ matrix.shard }}/12 --resume broad/ck --runs broad/runs
+          --shard ${{ matrix.shard }}/12 --resume ${{ runner.temp }}/broad/ck --runs ${{ runner.temp }}/broad/runs
           --no-bundles
 
       - name: Keep the shard's checkpoints
@@ -124,7 +128,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: broad-ck-${{ matrix.shard }}
-          path: broad/ck/
+          path: ${{ runner.temp }}/broad/ck/
           retention-days: 7
           if-no-files-found: warn
 
@@ -147,14 +151,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: broad-ck-*
-          path: broad/ck/
+          path: ${{ runner.temp }}/broad/ck/
           merge-multiple: true
 
       - name: Merge the broad sweep (refused while an episode is missing)
         run: >
           python experiments/sweep_scenarios.py --profile broad
-          --resume broad/ck --merge-only --runs broad/runs --no-bundles
-          --out broad/sweep.json
+          --resume ${{ runner.temp }}/broad/ck --merge-only --runs ${{ runner.temp }}/broad/runs --no-bundles
+          --out ${{ runner.temp }}/broad/sweep.json
 
       - name: Keep the broad sweep's results and KPI report
         if: always()
@@ -162,7 +166,7 @@ jobs:
         with:
           name: broad-${{ github.run_number }}
           path: |
-            broad/sweep.json
-            broad/runs/kpi_report.md
+            ${{ runner.temp }}/broad/sweep.json
+            ${{ runner.temp }}/broad/runs/kpi_report.md
           retention-days: 30
           if-no-files-found: warn

@@ -83,23 +83,28 @@ def test_the_broad_sweep_runs_nightly_in_shards_that_one_merge_completes():
     n = int(m.group(1))
     assert sorted(shards) == list(range(1, n + 1)), (shards, n)
     assert jobs["broad"]["strategy"].get("fail-fast") is False, "one shard's failure must not cancel the rest"
-    opts = ("--profile broad", "--resume broad/ck", "--runs broad/runs", "--no-bundles")
+    # Outside the checkout (runner.temp): the merge job downloads the
+    # checkpoints before it starts, and an untracked folder in the tree reads
+    # as code_revision "-dirty", which the merge refuses as another sweep's
+    # checkpoints (nightly run 46143747489, 2026-11-28).
+    T = "${{ runner.temp }}/broad"
+    opts = ("--profile broad", f"--resume {T}/ck", f"--runs {T}/runs", "--no-bundles")
     for o in opts:
         assert o in run, (o, run)
     up = next(s for s in jobs["broad"]["steps"] if "upload-artifact" in str(s.get("uses", "")))
-    assert up.get("if") == "always()" and up["with"]["path"] == "broad/ck/", up
+    assert up.get("if") == "always()" and up["with"]["path"] == f"{T}/ck/", up
     assert up["with"]["name"].startswith("broad-ck-") and "matrix.shard" in up["with"]["name"], up
     merge = jobs["broad-merge"]
     assert merge.get("needs") == "broad" and merge.get("if") == "always()", merge
     dl = next(s for s in merge["steps"] if "download-artifact" in str(s.get("uses", "")))
-    assert dl["with"]["pattern"] == "broad-ck-*" and dl["with"]["path"] == "broad/ck/", dl
+    assert dl["with"]["pattern"] == "broad-ck-*" and dl["with"]["path"] == f"{T}/ck/", dl
     assert dl["with"].get("merge-multiple") is True, "the shards' checkpoints into ONE folder"
     mrun = next(s["run"] for s in merge["steps"] if "sweep_scenarios.py" in str(s.get("run", "")))
     assert "--merge-only" in mrun and "--shard" not in mrun, mrun
     for o in opts:
         assert o in mrun, (o, mrun)
     keep = next(s for s in merge["steps"] if "upload-artifact" in str(s.get("uses", "")))
-    assert keep.get("if") == "always()" and "broad/sweep.json" in keep["with"]["path"], keep
+    assert keep.get("if") == "always()" and f"{T}/sweep.json" in keep["with"]["path"], keep
     prof = (ROOT / "experiments" / "profiles" / "broad.yaml").read_text(encoding="utf-8")
     assert re.search(r"(?m)^seeds:\s*\[1001, 1002, 1003, 1004, 1005\]", prof), "the grant's 5 seeds"
 
