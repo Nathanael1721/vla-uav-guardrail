@@ -728,7 +728,7 @@ Gate: **met**.
 - The campaign's own fail-safe figure, on the labels it flew with: 586/649 = 0.903 (54 false, 9 missed); 18 of its fail-safes triggered by the autopilot's GeoFence backstop.
 
 ```
-python experiments/sweep_scenarios.py --profile nightly --backend hil --hil-config <home>/AppData/Local/Temp/claude/5bd7027074b20450/b55be76a-a840-4098-ad3f-198de66a78a2/scratchpad/hil_rig.json --hil-campaign ntFIN5 --out demo/out/hil_ntFIN5/sweep.json --runs demo/out/hil_ntFIN5 --hil-controls
+python experiments/sweep_scenarios.py --profile nightly --backend hil --hil-config <scratchpad>/hil_rig.json --hil-campaign ntFIN5 --out demo/out/hil_ntFIN5/sweep.json --runs demo/out/hil_ntFIN5 --hil-controls
 ```
 
 ### Stack revisions by campaign
