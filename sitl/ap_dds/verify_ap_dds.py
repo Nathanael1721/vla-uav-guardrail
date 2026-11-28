@@ -276,6 +276,18 @@ def run(args) -> dict:
         if hit:
             node.create_subscription(get_message(hit[1]), hit[0], make_cb(key),
                                      qos_profile_sensor_data)
+    # The first message of every required topic before the counting window:
+    # 4.7.1 publishes /ap/navsat only once the GPS is healthy with a fix, a
+    # few seconds after boot (on 28 Nov the window right after discovery
+    # counted it 0), so the rate is measured once each topic has started.
+    first_deadline = time.monotonic() + args.discover_s
+    while (time.monotonic() < first_deadline
+           and not all(counts.get(k) for k in required if resolved.get(k))):
+        spin_for(0.5)
+    report["first_messages_s"] = round(args.discover_s - max(0.0, first_deadline
+                                                             - time.monotonic()), 1)
+    for k in counts:
+        counts[k] = 0
     spin_for(args.window)
     req = {k: v for k, v in resolved.items() if k in required}
     report["topics"] = topic_verdict(req, counts, args.window)
