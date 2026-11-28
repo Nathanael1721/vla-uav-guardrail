@@ -847,9 +847,16 @@ def test_a_camera_rail_step_names_its_observation_image_in_the_bag():
     assert by[4]["observation"]["image"]["sha256"] == caps[2]["front_jpg_sha256"]
     assert by[4]["observation"]["image_down"]["sha256"] == caps[2]["down_jpg_sha256"]
     assert "image" not in by[6]["observation"], by[6]["observation"]
-    if not X.have_pyarrow():
-        print("      (parquet part SKIP: pyarrow is not installed)")
-        return None
+    if X.have_pyarrow():
+        _check_embedded_images(run, root, jpg, down)
+    else:
+        print("      (the --embed-images part is not run: pyarrow is not installed)")
+
+
+def _check_embedded_images(run: Path, root: Path, jpg: dict, down: dict) -> None:
+    """--embed-images on the camera-rail run of the test above: the bytes in
+    steps.parquet's binary columns, never in the JSONL; refused with
+    --format jsonl."""
     out = root / "export"
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
