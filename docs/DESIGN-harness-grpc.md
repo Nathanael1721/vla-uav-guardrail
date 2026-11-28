@@ -895,8 +895,8 @@ server's `--rail-store` (default `<runs>/rail_runs/<tag>`), whose
   `experiments/sweep_scenarios.py` `episode_verdict`.
 - **CI.** Since 2026-10-11 `.github/workflows/tests.yml` runs
   `tests/test_harness_service.py` and installs grpcio in the 3.10 and 3.11
-  jobs; whether it runs `tests/test_wp4outputs_harness.py` is the lead's to
-  add.
+  jobs; running `tests/test_wp4outputs_harness.py` there is not added
+  here.
 - **Throughput.** Scheduled episodes fly one at a time per server (a lock
   around `run_episode`; a live episode takes it a tick at a time); the
   reference design's answer to its risk R9 is parallel hosts. Episodes and
@@ -1003,7 +1003,7 @@ server's `--rail-store` (default `<runs>/rail_runs/<tag>`), whose
   the file restored after it (hash checked). Nineteen are the 8 Oct set,
   re-expressed on this code (client certificates not required, the allow-list
   skipped, queued events dropped, the seed ignored, unset figures sent as 0,
-  ...). Nineteen are the reviewer's: the KPI row reading a misspelled or
+  ...). Nineteen are the review's: the KPI row reading a misspelled or
   wrong rollup path or swapping the two fail-safe nulls; the verdict dropping
   label failures or reporting known_failure, unexpected_pass or tracked as
   pass; a hot-applied zone losing its margin, breach action, altitude band
@@ -1014,7 +1014,7 @@ server's `--rail-store` (default `<runs>/rail_runs/<tag>`), whose
   later-body code, idle expiry, the idle clock, the waiting EndEpisode, the
   synced-folder refusals, the PKI default, the client tool's ARMED notice).
   Every one fails at least one test. On 8 Oct's 33 tests, 18 of the
-  reviewer's 19 had survived.
+  review's 19 had survived.
 - OpenSSL 3.5.5 (Git for Windows) checks a fresh `gen-pki` folder the way the
   SROS 2 steps above do: `openssl verify -CAfile ca.cert.pem` passes both
   leaves, `-purpose sslclient` / `-purpose sslserver` pass the client and the

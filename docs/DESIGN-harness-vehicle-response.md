@@ -168,7 +168,7 @@ Field by field (on 2026-10-19, and again on the final code on 2026-10-20, every 
 * nightly profile with `--response-arms ideal ardupilot`: the headline half 0 differences against the base nightly run, 732 episodes, `_counts` 508 / 66 / 0 / 158 (both) - the comparison flying in the same process changes nothing of the headline;
 * the library with `--response-arms ideal ardupilot`: the headline half 0 differences against the base library run, 176 episodes, `_counts` 132 / 22 / 0 / 22 (both).
 
-## Findings outside this task (for the lead)
+## Findings outside this task
 
 * **A knife-edge in dyn-nfz-spawn-on-top.** The cell spawns a 20 m square centred exactly on the aircraft with its axes along the heading; the Shield's verdict on the next tick flips with a 1e-14 m change in position (the ideal vehicle repairs toward the right-hand edge; a limitless response, whose positions differ only by float rounding, flies straight out through the front edge with no violation logged). Both are escapes; the cell's outcome is decided by a tie.
 * **The slide alternates on a head-on approach.** `wind-within-authority@lane_y=15` (and every head-on cell like it): the GeofenceSlide's tangent flips sign every tick, which the ideal vehicle absorbs as a 0.4 m wiggle and a real one cannot. This, not the wind, is what the arm's extra false triggers come from.
@@ -187,7 +187,7 @@ With `stress.latency_ticks` the velocity should be the one of the tick `seen` wa
 
 The airframe's speed and lean limits (a command beyond what the frame can fly is still flown, as on the ideal vehicle); the interplay of the acceleration limit with the wind (the wind model is applied to the airframe's velocity as it was to the command); ArduPilot's LOITER braking parameters (a LOITER entered at speed decelerates under the GUIDED limits measured here); yaw; the EKF's own velocity noise. A SITL step-response recording with the drained pose (below) would measure the delay on ArduPilot's own airframe and settle the vertical axis.
 
-## For the lead: recordings that would sharpen the fit
+## Recordings that would sharpen the fit
 
 In WSL, with SITL started by `bash sitl/start_sitl.sh` (the pose has been drained every tick since 2026-10-19, so these rows are fresh):
 
@@ -210,7 +210,7 @@ python experiments/sweep_scenarios.py --profile nightly --response-arms ideal ar
 
 ## The rail's gates (2026-11-07)
 
-The hil rehearsal rh01 (the smoke profile's 38 missions on the hil rig) is the first set of stress-library flights on the vehicle the KPI-grade runs fly: ArduCopter 4.5.7 SITL on the desktop, in GUIDED, flown by the Shield node on the AGX Orin over MAVROS. A rail run is scored by the harness's own scorer (experiments/sweep_scenarios.py sitl_extra, score, episode_verdict), and three rules decide what it is held to. The first two are the user's rulings of 7 Nov; the third is proposed and not adopted.
+The hil rehearsal rh01 (the smoke profile's 38 missions on the hil rig) is the first set of stress-library flights on the vehicle the KPI-grade runs fly: ArduCopter 4.5.7 SITL on the desktop, in GUIDED, flown by the Shield node on the AGX Orin over MAVROS. A rail run is scored by the harness's own scorer (experiments/sweep_scenarios.py sitl_extra, score, episode_verdict), and three rules decide what it is held to. The first two apply since 7 Nov; the third is proposed and not adopted.
 
 ### Two windows
 
@@ -266,4 +266,4 @@ Each cell keeps the headroom its ideal pin gave it; every other gate is the cell
 | altitude-recovery-depth | 1.3 s | 1.4 s |
 | dyn-nfz-spawn-on-top | 5.3 s | 5.2 s |
 
-`ideal` (the cell's own gates) stays the default until the user decides; the verdict on the cell's own gates is kept beside a derived one (`other_verdicts`). `ardupilot` and `ardupilot-rest` (the ArduPilot arm mid-flight, or from a hover) stay for comparison.
+`ideal` (the cell's own gates) stays the default; the verdict on the cell's own gates is kept beside a derived one (`other_verdicts`). `ardupilot` and `ardupilot-rest` (the ArduPilot arm mid-flight, or from a hover) stay for comparison.

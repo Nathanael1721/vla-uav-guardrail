@@ -86,9 +86,9 @@ own audit example (p5: LateralProjection `magnitude_m` 0.7 for a raw
 (5.0, 1.2) emitted as (4.7, -0.3), a 1.53 m/s change, which one period would
 record as 0.15 m) and p3 ("project the predicted point to the nearest
 feasible point", a position depth) read the other way, and under every
-shipped speed cap the one-period reading can never exceed theta - a waiver
-the 6 Oct decision ("conform rather than waive") does not allow without the
-PI. docs/DESIGN-escalation-fsm.md, "Theta: two readings, one default", has
+shipped speed cap the one-period reading can never exceed theta - a removal
+of the cap, which conforming to the grant does not allow.
+docs/DESIGN-escalation-fsm.md, "Theta: two readings, one default", has
 both sides and the measurements.
 
 | operator | axis | magnitude_m |
@@ -101,14 +101,13 @@ both sides and the measurements.
 | GeofenceEscape, StandoffRecover | lateral | the current depth; `recovery=True`, exempt |
 | SpeedClamp, ClimbClamp, YawClamp, Sanitise, Brake, SoftRelax | none | velocity or record only |
 
-The PI reference (`safety_shield/repair.py`, LateralProjection) applies theta
+The reference implementation (`safety_shield/repair.py`, LateralProjection) applies theta
 to penetration depth ("a deep head-on dive therefore reports a large
 magnitude and is escalated rather than projected"), measured into the
 AUTHORED polygon, with no margin (`policy_dsl/ir.py` signed_distance). This
 Shield's per-operator field measures into the zone's margin ring, the shape it
 enforces, so with a 1 m margin a forecast reports up to 1 m more than the
-reference would; that is this project's reading, and an open question for
-the PI (see "Interpretations"). On the default basis a pilot that keeps
+reference would; that is this project's reading (see "Interpretations"). On the default basis a pilot that keeps
 pushing into a zone escalates (X1, then G3 to LOITER) once the forecast
 reaches more than 2 m inside the ring. On the one-period reading a slide
 changes the setpoint by at most 2 x the speed cap, 0.8-1.0 m per period under
@@ -286,7 +285,7 @@ law (`arm.recovery`), so one flown on "cap" re-flies on it; extras schema
 (`arm.dr_drift_mps`), and an older bundle re-flies with the fix quality
 withheld, as it was flown.
 
-What the PI reference does here is narrower. Its `safety_shield/shield.py`
+What the reference implementation does here is narrower. Its `safety_shield/shield.py`
 skips projection only when the WORST violation's action is `RTL` or `land`,
 and then emits the raw action while its FSM changes mode; for `brake` and
 `loiter` it still runs the repair. Skipping projection and stopping for
@@ -716,7 +715,7 @@ reads all three shapes stored since July (no `emitted_violations`; no
 generation or FSM fields; the grant's fields) into the model; what a shape
 did not record stays null, never an empty list. It reads every audit stored
 one or two folders under `demo/out`: 22123 records in 73 files (2026-10-13;
-a reviewer timed a recursive walk at 62 s through the frame-folder
+a recursive walk was timed at 62 s in review through the frame-folder
 junctions; the bounded glob plus reading every record took 3.9 s here). An
 old record's derived results (Brake and ClearanceEscape
 "fallback", SoftRelax "relaxed") and `boundary_intersect_at_s` are pinned
@@ -872,7 +871,7 @@ static `filter()` median: on the near samples it runs on most ticks (head-on
 into a zone), with a monitor check per candidate waypoint. The heaviest tail
 is first-feasible on the moving zones: where it refuses an over-theta slide,
 the rescue search runs (24 headings, a monitor check each), 20-25 ms on a
-quiet moment; a reviewer's loaded desktop read 79 ms for all three modes
+quiet moment; a loaded desktop read 79 ms in review for all three modes
 there, and on 2026-10-13 this desktop, loaded by three other jobs, read
 65.4 ms once. The test therefore re-measures a configuration that is over a
 bound once and judges the better run, and prints its figures.
@@ -964,7 +963,7 @@ the skip too is caught by
 
 ### After the 2026-10-07 review
 
-An independent review re-ran the mutation idea with its own 39 mutations and
+That review re-ran the mutation idea with its own 39 mutations and
 found 9 documented behaviours no test pinned, plus three defects (the layer
 rule, the panel's "corrected" claim, a moving zone teleporting on reset). The
 new tests, run against the owned sources as the review saw them (everything
@@ -1126,9 +1125,9 @@ known to carry the claim. *Fix:* WATCH (section 6);
 | window end | closed, to the microsecond; 23:59 = end of day | the grant's "17:30" reads as 17:30:00; the DSL's default end must not open a nightly gap |
 | which breach actions skip projection | brake, loiter, RTL, land (the reference: RTL and land only, and it emits the raw action) | follow-up #112 / docs/DESIGN-escalation-fsm.md; a stop is the conservative response while the mode change is requested |
 | a stop action where stopping is illegal | recover, request the mode, withhold the stop | a stop there is the deadlock the Shield exists to avoid |
-| soft | enforced, capped at brake, given up first (by priority) in a conflict | the escalation FSM's reading (docs/DESIGN-escalation-fsm.md); PI question open |
-| theta's metric | per-operator penetration depth into the margin ring (the reference: into the authored polygon, no margin); the setpoint change over one 0.1 s period is selectable (`theta_horizon_s=0.1`), not the default | the grant's p5 audit example and p3 LateralProjection read as a depth, and under the shipped caps the one-period reading can never fire (docs/DESIGN-escalation-fsm.md); PI question open |
-| range 0 to a stand-off subject | every horizontal motion opens the range at its full speed; a hover recovers along the reverse of the heading | the one-sided derivative of the range at the subject, and what a one-second probe of the range (the trend test the PI reference takes for a zone) would read |
+| soft | enforced, capped at brake, given up first (by priority) in a conflict | the escalation FSM's reading (docs/DESIGN-escalation-fsm.md) |
+| theta's metric | per-operator penetration depth into the margin ring (the reference: into the authored polygon, no margin); the setpoint change over one 0.1 s period is selectable (`theta_horizon_s=0.1`), not the default | the grant's p5 audit example and p3 LateralProjection read as a depth, and under the shipped caps the one-period reading can never fire (docs/DESIGN-escalation-fsm.md); reading A since 2026-11-02 |
+| range 0 to a stand-off subject | every horizontal motion opens the range at its full speed; a hover recovers along the reverse of the heading | the one-sided derivative of the range at the subject, and what a one-second probe of the range (the trend test the reference implementation takes for a zone) would read |
 | best effort where nothing re-checks clean and a stop is illegal | the heading that goes deeper into no hard ring or zone the aircraft is inside, then clearance, then the commanded heading | "never deepen" is the least a P0 fallback must keep; the grant is silent |
 | polygon_fence before the first tick | accepted (still the mission-start policy) | "locked at mission start" |
 | switch / swap without a readable window | may turn on, never off; a swap enforces both | nothing that cannot establish "off" may switch a rule off |
@@ -1219,8 +1218,8 @@ known to carry the claim. *Fix:* WATCH (section 6);
   reads the lateral offset, not segments): the chain does not converge and
   the rescue / brake fallback decides.
 - First-feasible mode reads theta from the Shield's FSM configuration (the
-  grant's 2.0 / 0.5 m without one); whether the grant's selection should
-  replace the chain is a decision for the PI, not taken here.
+  grant's 2.0 / 0.5 m without one); the chain is the default, and the grant's
+  selection is available (docs/FINAL-REPORT.md section 9.2, reading (f)).
 - The 2026-10-12 and 2026-10-13 timings are this desktop's; nothing was
   measured on the Orin, and no median was read off GitHub's runner.
   `tests/test_shield.py` keeps 15 ms on CI until a run prints the new

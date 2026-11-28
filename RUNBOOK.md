@@ -157,6 +157,6 @@ python tests\test_shield.py
 
 ## Which rail to demo when
 
-- **Show Prof. Lai team live:** Rail 1 (AirSim) — visible 3D drone.
+- **Show live:** Rail 1 (AirSim) — visible 3D drone.
 - **Prove "real autopilot":** Rail 3 (ROS 2) — the grant's ROS 2 / MAVROS 2 stack on one desktop (the *dev* topology), one command.
 - **Quick smoke test after code change:** unit tests, then Rail 2.

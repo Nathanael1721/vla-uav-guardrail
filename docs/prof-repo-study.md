@@ -1,4 +1,4 @@
-# Study — Prof. Lai's reference repo `kuanting-vla-uav-guardrail/`
+# Study — the reference repo `kuanting-vla-uav-guardrail/`
 Studied 2026-07-12, corrected 2026-10-06. This is the AUTHORITATIVE
 implementation of the grant. Our own code (`guardrail/`, `training/`, `demo/`,
 `sitl/`) was built independently and converged on most of the same design. This
@@ -39,7 +39,7 @@ Layout:
 - WP2 (prefix-compiler) + WP4 (stress-harness) = Phase 2/3, not yet built
 
 ## Independent convergence (we found the same things)
-| Insight | Prof repo | Our code |
+| Insight | Reference repo | Our code |
 |---|---|---|
 | 4-D action, single body→NED boundary | `vlaguard_common.frames` (body frame, as the grant locks) | **Not converged.** Our `Action4D` is world frame (`guardrail/models.py:41-43`: vx North, vy East). `guardrail/frames.py` converts exactly to and from body frame, but only the tests call it (tracker card ARCH-04). |
 | policy_hash reproducibility | signed tar.gz bundle | `Policy.policy_hash` |
@@ -53,18 +53,18 @@ Layout:
 **Two implementations, same architecture, mostly the same hard-won bug fixes —
 strong mutual validation, except for the action frame above.**
 
-## Where OURS goes beyond the reference (net-new, not in prof repo)
+## Where OURS goes beyond the reference (net-new, not in the reference repo)
 - **WP2 Prefix/Constraint Compiler**: `guardrail/compiler.py` builds a
   constraint summary pack (CSP) from the policy and the mission and renders a
   prompt from it. It also parses a command into a mission, which is not part of
   the WP2 spec. The grant's WP2 is policy bundle + mission context → CSP
   injected into the VLA prompt (Prefix Compiler p.1). Against that, ours was
   partial at the 5 Oct audit: no filter / risk-grade / truncate / token-budget
-  pipeline, no CSP schema, and no flown VLA had read it. The prof repo lists
+  pipeline, no CSP schema, and no flown VLA had read it. The reference repo lists
   WP2 as Phase 2 (unbuilt).
 - **A learned flight policy (not WP4)**: our `training/` auto-research loop,
   gate metrics, and `models/vla_policy_v2.pt/.onnx`. It is an advanced stub for
-  the switchable slot. The prof repo has no learned model at all (stub only).
+  the switchable slot. The reference repo has no learned model at all (stub only).
   WP4's outputs are a scenario library, KPI rollups and a replay harness
   (Stress Testing p.6-7). Our WP4 work started later (September): a headless
   13-scenario regression sweep and replay bundles, which is not the grant's
@@ -76,7 +76,7 @@ strong mutual validation, except for the action frame above.**
   kept run.
 
 ## Where the REFERENCE is stronger / more canonical (adopt from it)
-- **Coordinate frame**: prof uses true WGS84 lat/lon + a projection layer; ours uses local meters. Theirs is grant-canonical (the DSL spec says WGS84).
+- **Coordinate frame**: the reference uses true WGS84 lat/lon + a projection layer; ours uses local meters. Theirs is grant-canonical (the DSL spec says WGS84).
 - **Action frame**: theirs is body frame, as the grant locks (Architecture constraints p.2); ours is world frame.
 - **Packaging discipline**: uv workspace, separate installable packages, mypy strict, MkDocs design site. Ours is a flat script tree.
 - **Signed bundle as tar.gz** (policy_id/hash/generation/changelog/signature). In July ours hashed in memory only. Since September `guardrail/bundle.py` writes the same tar.gz container layout. The rule fields inside and the hash length (ours is cut to 16 hex digits) still differ, so neither repo can load the other's bundle (tracker card WP1-05).
@@ -84,7 +84,7 @@ strong mutual validation, except for the action frame above.**
 - **FSM** matches the spec's names exactly (Normal/Brake/RTL/Land).
 
 ## Recommended action
-Treat the prof repo as the trunk. Our net-new pieces (Compiler, scenario sweep,
+Treat the reference repo as the trunk. Our net-new pieces (Compiler, scenario sweep,
 trained model, REST API, the MAVROS 2 rail) are candidate CONTRIBUTIONS to fold
 in. First align them to its contracts: the WGS84 frame and the Action4D frame.
 Their `vz` is up-positive like ours, but their vx/vy are body frame and ours are

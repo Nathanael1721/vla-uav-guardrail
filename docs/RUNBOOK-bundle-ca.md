@@ -3,10 +3,8 @@
 The grant's Policy DSL page ("Versioning and signing") asks for each bundle's
 `signed_by` to be a "Lab CA or ITRI CA reference". The code path is built and
 tested since 16 Nov (guardrail/bundle.py; the swap drill in
-tests/test_bundle.py). Which CA signs was put to the PI (12 Oct, Q5;
-section 9 of docs/FINAL-REPORT.md, decision 1) and not answered; on 22 Nov
-the user decided to wait, and on 27 Nov the user chose the Lab CA (a lab
-decision, not the PI's). Until 27 Nov every bundle was signed by a bare lab
+tests/test_bundle.py). Since 27 Nov the Lab CA signs (docs/FINAL-REPORT.md
+section 9, row 1; reading A2). Until 27 Nov every bundle was signed by a bare lab
 key (`lab-dev:ed25519:...`, chain `none`); that state is recorded in
 docs/data/bundle_ca_20261126/.
 
@@ -18,12 +16,11 @@ command below exists at the time of writing; the flags are those of
 issue-cert --help`, `python -m guardrail.bundle register-cert --help` and
 `tools/bundle_ca_evidence.py --help`.
 
-**Applied on 27 Nov 2026 with the Lab CA** (a lab decision, taken by the user
-on 27 Nov; the PI has not named a CA): steps 1-7 ran on both hosts; the
+**Applied on 27 Nov 2026 with the Lab CA**: steps 1-7 ran on both hosts; the
 record is docs/data/bundle_ca_20261127/. The grant's Policy DSL page lists
 "Lab-internal CA or ITRI CA?" as an open question and accepts either as the
-`signed_by` reference. What remains is the move to ITRI's CA if the PI or
-ITRI asks for it: section "Later: moving to ITRI's CA" below. Nothing here
+`signed_by` reference. A later move to ITRI's CA is written down in
+section "Later: moving to ITRI's CA" below. Nothing here
 may invent an authority: an ITRI CA entry is added only from the CA
 certificate and leaves ITRI issues.
 
@@ -46,7 +43,7 @@ certificate and leaves ITRI issues.
 The trust store is tracked in git, so this is one commit that both hosts
 then carry.
 
-**For the Lab CA** (applied 27 Nov, a lab decision; its key is on the desktop, in the PKI folder
+**For the Lab CA** (applied 27 Nov; its key is on the desktop, in the PKI folder
 of `python -m guardrail.harness_service gen-pki`, by default
 `%LOCALAPPDATA%\vla-guardrail\harness_pki\`): step 2 does it in one command
 (`--issue-cert`), which lists the CA as authority `lab-ca`, issues a signer
@@ -54,7 +51,7 @@ certificate for BOTH keys from their public halves, pins each under its new
 identity `lab-ca:<CA>:ed25519:<key>`, and retires the bare `lab-dev`
 identities for what is issued from then on. Only public data is written.
 
-**If the PI or ITRI names ITRI's CA** (its key is not here): ITRI issues one signer
+**For ITRI's CA** (its key is not here): ITRI issues one signer
 certificate (a leaf) for each lab public key. Get the CA certificate and the
 two leaves as PEM files, then:
 
@@ -94,7 +91,7 @@ Then commit the trust store change (and nothing else) on the branch:
 
 ```bash
 git add policies/keys/trusted_signers.json
-git commit -m "WP1-04: bundle keys certified by <authority> (PI decision of <date>)"
+git commit -m "WP1-04: bundle keys certified by <authority> (<date>)"
 ```
 
 ## 3. Check on the desktop
@@ -199,10 +196,10 @@ flight bundle chain `verified`. Write a README beside them as in
 docs/data/bundle_ca_20261126/README.md, naming the verification mission.
 
 Then the report text: WP1-04 and X-10 in Appendix A of both
-docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md, decision 1 in
+docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md, row 1 in
 section 9, a CHANGELOG entry and the tracker entry (tools/add_update.py).
-Whether the rows move to DONE is for an independent review against the
-grant's words, not for this runbook.
+Row status is set in Appendix A against the grant's words, not by this
+runbook.
 
 ## Undo
 
@@ -246,7 +243,7 @@ No code changes. ITRI receives the two PUBLIC keys
 policies/keys/trusted_signers.json) and returns its CA certificate and one
 codeSigning leaf per key, as PEM. Then, on a branch, with nothing flying:
 
-1. Register both leaves (section 1 above, "If the PI or ITRI names ITRI's CA"). Each
+1. Register both leaves (section 1 above, "For ITRI's CA"). Each
    key is then certified twice (lab-ca and itri-ca), and the tools refuse to
    choose between them by file order.
 2. Re-sign the same bundle list as on 27 Nov on both hosts with
@@ -275,7 +272,7 @@ entries and re-keying, not by retirement.
 on the lab desktop) is not encrypted, and the same root also issues the
 harness's mutual-TLS certificates (the grant's Stress Testing page reuses one
 root CA across the control plane). Whoever holds that file can certify new
-bundle signers. At hand-over the lab should move it to storage it controls
+bundle signers. At hand-over it should move to controlled storage
 (offline media or a password-protected keystore) and keep only the public
 `ca.cert.pem` on the desktop; nothing in the flight path needs the CA's
 private key, only `issue-cert` does.

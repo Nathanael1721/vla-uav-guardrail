@@ -6,7 +6,7 @@
 harness's lab root CA; `SROS2=1 bash sitl/run_ros2_demo.sh` runs every ROS 2 process
 of the rail in its own enclave under `ROS_SECURITY_STRATEGY=Enforce`;
 `tools/sros2_check.sh` proves it is enforced (6/6 on 2026-10-19, below). **Not yet
-flown:** no SITL flight has run with `SROS2=1` (the lead flies; command at the end).
+flown:** no SITL flight has run with `SROS2=1` (command at the end).
 The default, `SROS2=0`, changes nothing.
 **Card:** X-15 (docs/DESIGN-harness-grpc.md, whose "SROS 2 is not enabled" status
 line was brought up to date on 2026-10-20 after the branch review).
@@ -218,7 +218,7 @@ Experiments behind the design (same keystore, Enforce):
 | c | `ros2 launch` with `ROS_SECURITY_ENCLAVE_OVERRIDE=/guardrail/launch`, no `enclave_root:=` | all three start as `/guardrail/launch` (one shared identity) |
 | d | security off, no `enclave_root:=` (the rail as before) | all three start, no enclave |
 
-## How to fly it (the lead)
+## How to fly it
 
 On the desktop, once: the lab PKI (Windows, `vla-drone` env, outside any synced folder),
 then the keystore and the check in WSL:

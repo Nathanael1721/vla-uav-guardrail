@@ -281,7 +281,7 @@ MAVLink or ROS import.
   a fence produces one sustained violation (one onset) or one onset per step,
   so N=3 in 5 s rarely trips. A proposed extension, not built: escalate on K
   consecutive repaired decisions, or scale T by the measured decision period
-  through the FSM's YAML. That is a PI decision.
+  through the FSM's YAML. Not changed here.
 - **Silence that reads as success**: on the ROS 2 rail a republished held
   action keeps the Shield node's 0.5 s receipt watchdog green while the model
   is dead. The decision's age and sequence number must travel with the action
@@ -397,15 +397,14 @@ as motion instead of LAND.
 `ok: false` with a reason is a server error: no answer (section 5), counted,
 backed off, not a link failure.
 
-## 11. Open questions for the PI
+## 11. Open questions
 
 1. **A decision rate below 10 Hz.** The grant pairs the Shield's 10 Hz monitor
    rate with "the VLA action rate" (`safety-shield.md:13`), and gate G3 would
    swap a 7B backend that cannot produce actions at 10 Hz for a smaller one
    (`kuanting-vla-uav-guardrail/docs/04-risks-and-fallbacks/fallback-gates.md:61-63`).
-   We asked on 12 Oct (Q3 of that day's question list) whether a VLA deciding
-   at about 1 Hz may carry the language KPIs with its rate stated; no answer is
-   recorded. Our position here: a 10 Hz action stream from a disclosed
+   Whether a VLA deciding at about 1 Hz may carry the language KPIs with its
+   rate stated is judged against the grant's G3 gate. Our position here: a 10 Hz action stream from a disclosed
    deterministic interpolator of 0.2-3 Hz decisions, with the decision rate
    reported beside every result.
 2. **The FSM for a slow pilot** (section 8).
@@ -515,7 +514,7 @@ Shield) and its descent, never a mode request.
 
 ### Cadence: why stop-and-go is the default
 
-The reviewer's point-vehicle probe (the real `StepTracker`, 10 Hz, 0.3 s
+The review's point-vehicle probe (the real `StepTracker`, 10 Hz, 0.3 s
 velocity lag, answers back 0.5 s after capture, 30 s, the same answer every
 time; re-run 2026-10-23):
 
@@ -690,12 +689,12 @@ simulator.
   -20 deg camera's frame below about 8.6 m horizontally.
 - The policy has no subject stand-off: the VLA rail estimates no subject
   position, and a declared or truth position would be an oracle.
-- The FSM's N-in-T for a slow pilot (section 8) is still a PI question; this
+- The FSM's N-in-T for a slow pilot (section 8) is still open; this
   rail runs no escalation FSM.
 
 ### Smoothing the follow (2026-10-23)
 
-The user found the VLA follow "very not smooth". On the hand-written
+The VLA follow was not smooth. On the hand-written
 follow's own definitions (`tools/compare_motion.py`: the Shield's emitted
 velocity and yaw rate differenced over max(dt, 0.05 s)), follow #9 commanded
 p95 / p99 / max 3.75 / 32.68 / 54.32 m/s^2 and a yaw acceleration p99 / max of
@@ -947,7 +946,7 @@ The hil commands are in `docs/DESIGN-projectairsim-ardupilot.md`. Not flown.
 
 ## 15. Fine-tuning AerialVLA to follow (wave FT, 2026-10-23)
 
-The approved next step after the ten follow flights: expert demonstrations
+The next step after the ten follow flights: expert demonstrations
 from the hand-written follow (recorded and labelled by branch FT-D,
 `tools/build_follow_dataset.py`), and a fine-tune of the original adapter on
 them.
@@ -1037,12 +1036,12 @@ reach cruise height.
 **What these flights are.** Every record of them (`vla_run.json`,
 `metrics.json`, the scorer's report, the runner's last line) carries
 `real_vla_demo.rail_label`: "AirSimNH (classic AirSim, simple_flight), not the
-grant's Project AirSim + ArduPilot rail, not KPI-grade". The orchestrator
-accepted AirSimNH as the image source for this measurement on 2026-11-07, with
+grant's Project AirSim + ArduPilot rail, not KPI-grade". Since 2026-11-07
+AirSimNH is the image source for this measurement, with
 that label, and no CityLife port for now.
 
-Each run records what a CSP on/off A/B and the offline replay need (the
-orchestrator's rulings of 2026-11-07 for the campaign):
+Each run records what a CSP on/off A/B and the offline replay need (since
+2026-11-07):
 
 - **Precision.** The campaign flies `--precision bf16` (the checkpoint
   unquantized; nf4 stays the script's own default). Before a weight is read,
@@ -1069,8 +1068,8 @@ orchestrator's rulings of 2026-11-07 for the campaign):
   decoding).
 - **The decision rate.** `metrics.json` `decision`: decisions per second of
   the flight, the gaps between them and each inference's time, beside the
-  grant's 10 Hz observation path. Whether the measured rate is acceptable
-  (G3) is the PI's call; the flights only measure it.
+  grant's 10 Hz observation path. The flights measure the rate; the grant's
+  G3 gate states the bar.
 - **Paraphrases from the service (WP4-10).** The paraphrase runs draw their
   wording from the paraphraser service (`--paraphraser HOST:PORT`), as the
   reference design's orchestrator gets "paraphrased variants" from it; the

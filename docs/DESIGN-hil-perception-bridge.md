@@ -46,8 +46,8 @@ and that decision has to be made deliberately, in the open, not by loosening a
 guard until the run passes.
 
 **This is the single most important thing in this document.** The engineering is
-tractable; the honesty question is the one that needs a considered answer, and
-probably the PI's agreement.
+tractable; the honesty question is the one that needs a considered answer,
+recorded in the open.
 
 ## Two ways to satisfy it, and what each really claims
 
@@ -58,7 +58,7 @@ grade-eligible for perception KPIs while remaining ineligible for flight-dynamic
 ones.
 
 Honest, and it does not touch the existing refusal. The cost is that the grant
-names a canonical topology and this is not it, so it needs the PI's agreement
+names a canonical topology and this is not it, so it needs a recorded reading
 that perception evidence on this rail counts.
 
 **B — sensor injection, so it genuinely is the canonical rail.** Feed AirSim's
@@ -72,8 +72,8 @@ different stack. It is also markedly more work, and it puts ArduPilot's EKF in
 the loop with synthetic sensors, which is its own tuning problem.
 
 **Leaning:** A first, because it is deliverable and honest, with B as the
-follow-on if the funder wants the stronger claim. But this is a decision to put
-to Prof. Lai, not one to take quietly in a commit.
+follow-on if the stronger claim is needed. Either is a recorded design choice,
+not one to take quietly in a commit.
 
 ## What the plumbing needs, in either case
 
@@ -122,7 +122,7 @@ and EKF tuning, with wider error bars.
 
 **Not startable before 18 September**, and not worth starting in the fortnight
 after the demo either if the topology decision is still open — the code would be
-written against a gate nobody has agreed on.
+written against an open gate.
 
 ## What to say if asked at the meeting
 

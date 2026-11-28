@@ -60,7 +60,7 @@ per forecast sample — an epsilon, not a rate — so a 2 cm/s creep past a buil
 counts as escaping.
 
 **`min(2.0, cap)` in `GeofenceEscape` stays.** It is not an oversight:
-Prof Lai's reference implementation carries `escape_speed_mps: float = 2.0` as a
+The reference implementation carries `escape_speed_mps: float = 2.0` as a
 config default with `recovery = True` and a written rationale, and
 `docs/prof-repo-study.md` records this repo adopting it deliberately. It became
 a floor, not a ceiling.

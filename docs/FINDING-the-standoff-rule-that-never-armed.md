@@ -9,7 +9,7 @@ still not demonstrated.**
 >
 > After the class-canonicalisation fix and the stand-off set-point fix, the
 > flight `retarget_fixed` fired `standoff-pedestrian` **six times**, and that
-> was reported — to the PI, verbally — as the demonstration this document says
+> was reported as the demonstration this document says
 > is missing. **It was not.** Scored against the ground truth in the same
 > flight log:
 >
@@ -40,7 +40,7 @@ still not demonstrated.**
 
 ## What happened
 
-The plan was to fly the answer to Prof. Lai's question: one flight, one policy,
+The plan was to fly the 10 m person stand-off: one flight, one policy,
 the subject re-labelled part-way through, and the enforced stand-off moving from
 5 m to 10 m because only the *word* changed.
 

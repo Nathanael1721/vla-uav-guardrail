@@ -4,9 +4,9 @@
 **Status:** **flown on this desktop on 2026-10-08.** Gate G1 passed (3 of 3 runs, `demo/out/g1_20261008_223259`), and a 120 s red-car follow flew through the Shield and the escalation FSM on this rail (`demo/out/pas_ap_20261008_224440`) and showed three defects that were open when it flew. The follow commanded ArduPilot over pymavlink, so it is none of the grant's topologies; the MAVROS 2 paths (`dev` in WSL, `hil` on the Orin) have not been run. Numbers, the fixes the runs needed, and the defects are in "Measured 2026-10-08" below.
 **Cards:** ARCH-15 (bridge, gate G1), ARCH-02 (ArduPilot is the camera rail's autopilot), ARCH-18 (perception-rail integration), WP4-16 (city flights on ArduPilot), ARCH-20 (plumbing for a real VLA on ArduPilot), ARCH-25 (a camera on the ArduPilot rail).
 **Code:** `demo/pas_ardupilot/`, `scripts/run_pas_ardupilot.ps1`, `tests/test_pas_ardupilot.py`.
-**Supersedes** the bridge premise of [DESIGN-hil-perception-bridge.md](DESIGN-hil-perception-bridge.md) (2026-09-07), whose options A and B assumed that a `HIL_GPS` / `HIL_SENSOR` bridge would have to be written. See "The PI's question" below.
+**Supersedes** the bridge premise of [DESIGN-hil-perception-bridge.md](DESIGN-hil-perception-bridge.md) (2026-09-07), whose options A and B assumed that a `HIL_GPS` / `HIL_SENSOR` bridge would have to be written. See "Can Project AirSim be connected to ArduPilot and Mission Planner?" below.
 
-## The PI's question, answered
+## Can Project AirSim be connected to ArduPilot and Mission Planner?
 
 > Can Project AirSim be connected to ArduPilot and to Mission Planner?
 
@@ -93,7 +93,7 @@ The WSL address changes on every WSL restart. So the robot config in `demo/pas_a
 
 ## Where this rail differs from the grant's wording, and why
 
-The PI asked to conform rather than ask for waivers. Two numbers and one placement on this rail differ from the grant's Architecture constraints text, so they are recorded here rather than left implicit.
+The project conforms to the grant rather than deviating. Two numbers and one placement on this rail differ from the grant's Architecture constraints text, so they are recorded here rather than left implicit.
 
 | Grant text | This rail | Why |
 |---|---|---|

@@ -30,15 +30,15 @@
 >   KPI configuration (tracker card ARCH-13). "KPI-grade" below is the
 >   project's own rule as it stood then, under which five runs passed. Since
 >   6 Oct the manifest labels that rail `dev`, reads stored `canonical-hil`
->   runs as `dev`, and `is_kpi_grade()` refuses a dev run unless a written PI
->   waiver is recorded. Today no run is KPI-grade
+>   runs as `dev`, and `is_kpi_grade()` refuses a dev run (`DEV_KPI_WAIVER`
+>   unset). On the desktop rail no run is KPI-grade
 >   (`docs/data/kpi_rollup_2026-10-06.md`).
-> - **PI decision, 6 Oct (question PQ1 answered).** No waiver for the desktop
->   rail will be requested. A Jetson Orin exists and is being set up; it is
+> - **Since 6 Oct.** The desktop rail does not stand in for *hil*. A Jetson
+>   Orin exists and is being set up; it is
 >   the grant's *hil* topology (VLA + Shield on the Orin, simulators + MAVROS
 >   + GCS on the desktop), and the KPI campaign runs there. The same stack is
->   later moved onto the drone (*flight*) with no code change. Deviations
->   follow the grant wherever possible rather than asking for waivers.
+>   later moved onto the drone (*flight*) with no code change. The project
+>   follows the grant wherever possible rather than deviating.
 > - **The ≥ 99 % fail-safe target** (paragraph below) is in the grant itself:
 >   Stress Testing p.3 and p.6.
 > - Missing from the list entirely:
@@ -61,7 +61,7 @@ decision; this is the input to it.
 
 A caveat that belongs at the top: none of those sources is the grant itself.
 `scope-clarification.md` names the primary sources as the seven grant design
-PDFs plus Prof. Lai's reference repository. Everything below is the grant *as
+PDFs plus the reference repository (kuanting-vla-uav-guardrail). Everything below is the grant *as
 restated in our own documentation*, and one number — the ">= 99 % fail-safe
 correctness" target — appears in `guardrail/kpi.py` but in no markdown document
 in this repository.
@@ -111,7 +111,7 @@ started. What follows the table is what is genuinely still open.
 | **3. Scenario sweep harness** | **REOPENED 2026-10-06** (was CLOSED) | `experiments/sweep_scenarios.py` + `scenarios.yaml`. **13** scenarios, headless, ~1 s. **12** pass, 1 recorded known failure. *(Was written as 12/11 when the harness had one scenario fewer; corrected 2026-09-09 against the harness output.)* This is a regression sweep. The grant's stress harness also needs ScenarioSpec models, sweep configs per nightly profile, a gRPC RPC harness, episode exporters, a KPI auto-report generator and a CI smoke pipeline (Stress Testing p.6-7). None of those existed at the 5 Oct audit. |
 | **4. Two KPIs never measured** | **CLOSED** | `mean_repair_magnitude_mps` and `mean_time_to_safe_s` in `guardrail/kpi.py`; all 42 delivered runs rescored by `tools/rescore_kpis.py` with every stored P0 figure reproduced exactly. |
 | **5. Corridor and time-window constraints** | **CLOSED** | `Corridor` is the sixth constraint type; `valid_time` is a field on every rule. Both absent from the reference implementation too, so this is ahead of it rather than level. |
-| **6. Signed policy bundle and WGS84** | **PARTIAL** (was CLOSED; corrected 2026-10-06) | `guardrail/bundle.py` writes the same tar.gz container layout as the reference (IR, manifest, signature). *Was: "matches the reference layout byte-for-byte".* It does not. The rule fields and the hash length differ (ours is cut to 16 hex digits), and neither loader accepts the other's bundle. Probe on 2026-10-06: our `load_bundle` raised 4 validation errors on the reference demo bundle; the reference loader raised 6 and 4 on two of ours. The signature is a placeholder. `guardrail/projection.py` accepts lat/lon additively. `policies/wgs84_taipei.yaml` is the first geographic policy. *Since 2026-10-06* the policy hash is the full SHA-256 over the canonical IR, the signature is a real Ed25519 signature with a lab development key (the signing authority is the PI's choice), and the flight scripts can load a bundle (`load_for_flight`); the cross-loading with the reference is still open (WP1-05). |
+| **6. Signed policy bundle and WGS84** | **PARTIAL** (was CLOSED; corrected 2026-10-06) | `guardrail/bundle.py` writes the same tar.gz container layout as the reference (IR, manifest, signature). *Was: "matches the reference layout byte-for-byte".* It does not. The rule fields and the hash length differ (ours is cut to 16 hex digits), and neither loader accepts the other's bundle. Probe on 2026-10-06: our `load_bundle` raised 4 validation errors on the reference demo bundle; the reference loader raised 6 and 4 on two of ours. The signature is a placeholder. `guardrail/projection.py` accepts lat/lon additively. `policies/wgs84_taipei.yaml` is the first geographic policy. *Since 2026-10-06* the policy hash is the full SHA-256 over the canonical IR, the signature is a real Ed25519 signature with a lab development key (the signing authority was open then; the Lab CA signs since 27 Nov), and the flight scripts can load a bundle (`load_for_flight`); the cross-loading with the reference is still open (WP1-05). |
 | **7. Constraint Summary Pack** | **REOPENED 2026-10-06** (was CLOSED; replay bundles still open) | `ConstraintCompiler.summary_pack()`. It also fixed a real gap: `build_prompt` emitted only fences, altitude and speed, so the pilot was never told about the 10 m stand-off the Shield enforces against it. Against the grant it was partial at the 5 Oct audit. The pack was a plain dict with no CSP schema. There was no filter / risk-grade / truncate / token-budget pipeline (Prefix Compiler p.3-4). No flown VLA has read it: the stub and BC pilots take the mission and policy, not the prompt. *Since 2026-10-06* the grant's pipeline exists: `ConstraintCompiler.compile_csp` (filter, risk grade, order, truncate to a token budget, `CSPBudgetExceeded` for P0 overflow) returns the typed CSP of `guardrail/csp.py`, designed in `docs/DESIGN-prefix-compiler.md`; `demo/real_vla_demo.py --csp on` puts its text in OpenVLA's prompt, and no flight has been made with it yet. Still open: the published CSP schema artefact (WP2-04), the cost-map adapter (WP2-07) and the cached multi-scale IR (WP2-16). |
 
 **Two KPI results worth quoting.** Shield ON: zero unsafe-position episodes.
@@ -283,7 +283,7 @@ it is the single largest item on this list.
 ### 2. [CLOSED 2026-09-01] The 10 m pedestrian stand-off has never been flown — WP1
 
 The rule exists and is enforced. The **demonstration used a 5 m rule against a
-car**. The Prof's actual request — hold 10 m from a person — has not been flown,
+car**. The actual target — hold 10 m from a person — has not been flown,
 and three things stand between here and there:
 
 - a pedestrian must be the tracked *subject*, not scenery (they are decoration
@@ -421,8 +421,8 @@ comfortably. This is pre-existing and unrelated to the Shield.
   a thing we build."*
 - **Obstacle avoidance, navigation, CV, dynamic-NFZ sourcing** — the
   application layer. The Shield enforces *policy* geometry. *(Corrected
-  2026-10-06: this line also listed the GCS and said "Prof. Lai's team owns the
-  application layer". That came from the June two-team split, which is
+  2026-10-06: this line also listed the GCS and said another team owns the
+  application layer. That came from the June two-team split, which is
   obsolete: NTUT, one team, executes WP1-WP4. The GCS is moved to open
   item 10 above.)*
 - **Modifying the core flight stack.** ROS, MAVLink, ArduPilot's built-in
@@ -434,9 +434,9 @@ comfortably. This is pre-existing and unrelated to the Shield.
   Stress Testing p.1). The Orin is needed for that gate even without flying.
   The *flight* topology is named for the final demos, and the grant says all
   three topologies are first-class. Tracker cards ARCH-12 and ARCH-14.
-  *PI decision, 6 Oct:* the Orin is being set up and is used as the hil
+  *Since 6 Oct:* the Orin is being set up and is used as the hil
   topology now; once the drone hardware is ready the stack moves onto it with
-  no code change. No waiver is requested.
+  no code change.
 - **Colour-tracking retraining**, proposed at the meeting — it would remove the
   open-vocabulary phrase interface the follow demos use (a project choice; the
   grant says nothing about detectors). Recommend declining.

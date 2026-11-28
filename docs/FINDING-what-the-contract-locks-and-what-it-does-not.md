@@ -44,8 +44,8 @@ time to safe**. The last two have still never been measured, which
 path. The desktop ArduPilot SITL + MAVROS 2 rail this project runs is the
 grant's **dev** topology. Reported KPI figures come from Stress Testing runs in
 the **hil** topology, with the VLA and the Shield on a Jetson Orin
-(Architecture constraints p.4; Stress Testing p.1); on 6 Oct the PI decided
-that the Orin is set up for that, rather than the desktop rail waived in.
+(Architecture constraints p.4; Stress Testing p.1); since 6 Oct the Orin is
+set up for that, and the desktop rail does not stand in.
 *(Corrected 2026-10-06: this paragraph said the desktop rail already produced
 KPI-grade numbers, so nothing needed to change. Withdrawn, CHANGELOG.md.)*
 

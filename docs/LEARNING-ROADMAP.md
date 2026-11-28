@@ -88,7 +88,7 @@ belajar *saat dibutuhkan* oleh tahap yang sedang dikerjakan.
 - [x] **MAVROS 2**: `ros2 run mavros mavros_node -p fcu_url:=tcp://127.0.0.1:5760`
 - [x] Guardrail = **ROS 2 node**: `sitl/ros2_shield_node.py` (sub `/vla/action_4d` + pose ENU, pub Twist setpoint_velocity; bring-up via services set_mode/arming/takeoff/set_stream_rate) + `ros2_vla_stub_node.py` (VLA slot = node terpisah, swappable). Hasil: OFF 3.7s FAIL / ON 0s PASS / dynamic 0s PASS — identik dgn 2 rail lain. `run_ros2_demo.sh` = orkestrator.
 - [x] **Gazebo Harmonic 8.14** + `ardupilot_gazebo` plugin (built dari source; butuh libopencv-dev): `sitl/setup_gazebo.sh` + `run_gazebo_demo.sh`. Headless server (`gz sim -s -r iris_runway.sdf`) + SITL `--model JSON`. Hasil: OFF 3.8s FAIL / ON 0s PASS / dynamic 0s PASS. **FASE 4 SELESAI PENUH.**
-- [ ] Klarifikasi varian "AirSim" ke Prof. Lai (original 1.8.1 dipakai sekarang / Colosseum / Project AirSim)
+- [ ] Klarifikasi varian "AirSim" (original 1.8.1 dipakai sekarang / Colosseum / Project AirSim)
 
 > Gotcha SITL yang ditemukan: (1) SITL exit saat stdin EOF → `tail -f /dev/null |` menahan stdin;
 > (2) tanpa GCS tidak ada stream → wajib `request_data_stream_send`; (3) arm/takeoff bisa ditolak
@@ -115,7 +115,7 @@ belajar *saat dibutuhkan* oleh tahap yang sedang dikerjakan.
 
 - [ ] **≤30 Jun**: flowchart + dokumen perencanaan untuk dibagikan ke tim (bisa saya bantu)
 - [ ] **≤30 Jun**: Architecture Diagram v2 (tandai bagian baru vs. dimodifikasi)
-- [ ] **≤3 Jul**: jadwalkan konsultasi teknis dgn Prof. Dai & Prof. Lai
+- [ ] **≤3 Jul**: jadwalkan konsultasi teknis
 - [ ] **≤5 Jul**: definisikan interface ke Computer Vision & Dynamic No-Fly-Zone (format, frekuensi, sinkronisasi)
 - [ ] **≤12 Jul**: prototipe Verification System (= hasil Fase 3) + demo blok/validasi
 - [ ] Draft laporan awal (untuk demo mid-year)
@@ -128,7 +128,7 @@ belajar *saat dibutuhkan* oleh tahap yang sedang dikerjakan.
 1. Fase 0 (setup) → 2. Python + Pydantic + YAML (Fase 2) → 3. Inti Guardrail Python murni (Fase 3).
 **Itu cukup untuk prototipe 12 Juli & demo mid-year.** Sisanya (ROS/SITL/Gazebo/AirSim) adalah Q3+.
 
-## Catatan keputusan terbuka (klarifikasi ke Prof. Lai)
+## Catatan pertanyaan terbuka
 - "AirSim" yang dimaksud: AirSim asli (sudah tak di-maintain), Project AirSim (komersial), atau fork Colosseum?
 - Spesifikasi PC lab (ada GPU NVIDIA?) — menentukan kelayakan AirSim/Unreal.
 - Apakah tim Anda juga menjalankan VLA-nya, atau ada tim VLA terpisah?

@@ -54,8 +54,8 @@ isolation, proven 5× if we count this). Estimated effort: one working session.
 
 ## ArduPilot, Project AirSim and Mission Planner
 
-*Added 2026-10-06, answering the PI's question "can Project AirSim be connected to
-Mission Planner?". Written from the Project AirSim repository on this machine
+*Added 2026-10-06, answering whether Project AirSim can be connected to
+Mission Planner. Written from the Project AirSim repository on this machine
 (`D:\ProjectAirSim\repo`); this chain has not been run here yet.*
 
 **Short answer: yes, through ArduPilot.** Mission Planner never talks to Project
@@ -92,7 +92,7 @@ desktop in every topology because Unreal needs the discrete GPU.
 | `project-airsim-quad.param` | ArduCopter gains for this airframe; its header gives the launch line `sim_vehicle.py -v ArduCopter -f airsim-copter --add-param-file=<this file>` |
 | `ardupilot_quadrotor.py` | connects, loads the scene, subscribes to the cameras; ArduPilot (Iris, FRAME_CLASS 1, FRAME_TYPE 1) flies it |
 
-**Bring-up, in outline.** This section is the short answer for the PI. The
+**Bring-up, in outline.** This section is the short answer. The
 runnable version is `scripts/run_pas_ardupilot.ps1` (`-Step check`, then
 `-Step g1` or `-Step scene` + `-Step sitl`). Its design, the address table and
 the gate that proves the loop closes (G1) are in
@@ -120,7 +120,7 @@ this desktop.
    config per run.
 4. Fan MAVLink out with mavlink-router: one endpoint for MAVROS 2 (the Shield
    node), one UDP endpoint for Mission Planner on Windows (14550, at the
-   gateway address), and a TCP server for Windows clients (5790). The PI's
+   gateway address), and a TCP server for Windows clients (5790). The
    reference compose file does the same with
    `mavlink-routerd -e mavros:14555 -e host.docker.internal:14556`.
 5. In Mission Planner, connect UDP 14550. If Windows Firewall drops the UDP

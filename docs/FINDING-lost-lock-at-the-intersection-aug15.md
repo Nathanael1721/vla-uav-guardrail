@@ -201,7 +201,7 @@ C:\Users\natha\.conda\envs\vla-real\python.exe experiments\check_target_occlusio
 ## 6. The blank simulator window, which I twice said was fixed and was not
 
 Separate fault, same day, worth recording because the wrong diagnosis was
-asserted to the user twice.
+asserted twice.
 
 **Symptom:** "hanya keluar window berukuran kecil dan tidak menampilkan
 simulasi" - the simulator opens a small window showing near-white, no scene.
@@ -237,5 +237,5 @@ watching. Exposed as `--view-switch`, default 1.
 
 **The lesson, which cost two wrong claims:** a fault that only manifests under
 load cannot be cleared by observing the system at rest. The verification has to
-reproduce the user's conditions, not merely the user's component.
+reproduce the reported conditions, not merely the reported component.
 

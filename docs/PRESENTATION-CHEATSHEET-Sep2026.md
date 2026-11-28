@@ -63,8 +63,8 @@ Dua trajectory plot — visual paling kuat di deck. `"Same mission. Shield off g
 ### 10. What the Camera Rail Shows
 Fokus ke baris pertama saja kalau waktu sempit: instance lock **7.1 → 1.9 px** (lebih baik dari null 4.9 px). Baris terakhir penting untuk kejujuran: **1 dari 34** penerbangan kamera memenuhi kedua rate gate (loop ≥9.5 Hz, detector ≥4.0 Hz).
 
-### 11. Class-Conditional Safety — INI JAWABAN UNTUK PERTANYAAN PROF. LAI
-Ini slide yang menjawab langsung tantangan Prof. Lai 2 September ("BoT-SORT/YOLO sudah bisa tracking, apa bedanya pakai ViT?").
+### 11. Class-Conditional Safety — JAWABAN UNTUK PERTANYAAN BoT-SORT vs ViT
+Ini slide yang menjawab langsung pertanyaan 2 September ("BoT-SORT/YOLO sudah bisa tracking, apa bedanya pakai ViT?").
 `"A conventional tracker returns an ID, never a class. It can't tell the Shield which rule to apply. Here, changing one phrase mid-flight — 'a yellow car' to 'a person' — changes the class, and the enforced stand-off ring moves from 5 to 10 meters automatically. Same aircraft, same policy, same hash."`
 Kalau ditanya lebih lanjut soal ini, itu **pertanyaan yang paling penting untuk dijawab dengan tenang** — jangan terburu ke slide berikutnya.
 
@@ -74,7 +74,7 @@ Angka cepat: **460/460** tes cepat, **17/17** coverage, **27** dokumen temuan, *
 ### 13. Honest Limits — JANGAN DILOMPATI, INI YANG MEMBANGUN KREDIBILITAS
 6 kartu keterbatasan. Yang paling substansial untuk diucapkan lisan (jangan cuma dibaca dari slide):
 `"498 of 516 close-range ticks were people outside the camera's view — bystanders the current rule doesn't protect. And the pedestrian detector still doesn't beat a centre-constant null on that phase."`
-Ini kejujuran yang dihargai reviewer akademik — jangan buru-buru lewat.
+Ini kejujuran yang penting secara akademik — jangan buru-buru lewat.
 
 ### 14. Timeline
 Sekadar orientasi visual Juni→September. Tidak perlu dibaca semua titik, cukup: `"From a working prototype in July to a KPI-grade contractual gate by late August."`

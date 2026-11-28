@@ -39,7 +39,7 @@ stories:
 **`v7` is not the baseline, despite the perfect hit rate.** Its query was "a
 white car" against a city that is 8.5% white, and it called the target ABSENT on
 83% of ticks. The 1.000 is the detector reliably finding *pale buildings*. That
-run is the regression the user reported after the meeting, not the standard to
+run is the regression reported after the meeting, not the standard to
 beat.
 
 The honest baseline is **`v8`/`v9`** — the orange buggy, which is what was

@@ -2,7 +2,7 @@
 
 **Period:** since the 16 September lab seminar.
 **Project:** ITRI subcontract "Semantic-Spatial Translation and Safety-Constrained VLA for ArduPilot UAVs".
-**Scope of this note:** the functional (Project AirSim) rail. None of the results below are KPI-grade. Our KPI runs so far are on the grant's dev topology (one desktop: ArduPilot SITL + MAVROS 2), last scored on 1 September. Since 6 October our own tooling no longer counts those runs as KPI-grade without a written waiver from the PI. There are no hil runs yet: the grant takes reported KPIs only from Stress Testing runs in the hil topology, with the VLA and the Shield on a Jetson Orin.
+**Scope of this note:** the functional (Project AirSim) rail. None of the results below are KPI-grade. Our KPI runs so far are on the grant's dev topology (one desktop: ArduPilot SITL + MAVROS 2), last scored on 1 September. Since 6 October our own tooling no longer counts those runs as KPI-grade. There are no hil runs yet: the grant takes reported KPIs only from Stress Testing runs in the hil topology, with the VLA and the Shield on a Jetson Orin.
 
 **Corrected 6 October 2026** after the 5 October contract audit. The 3 October version called the desktop rail "canonical-hil", said the core was "intact" with "five acceptance KPIs measured", and said Gazebo had "no artefacts". Those lines are reworded here. The same corrections to the 14 September report and the 16 September deck are listed in the correction note of 6 October (`CORRECTION-2026-10-06-mid-evaluation-and-deck`).
 

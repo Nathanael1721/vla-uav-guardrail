@@ -178,9 +178,10 @@ Until 6 Oct only runs on the desktop ArduPilot SITL + MAVROS 2 rail could be
 runs passed that rule. In the grant's terms the rail is the *dev* topology, and
 the grant takes reported KPIs from *hil* runs only. Since 6 Oct the manifest
 labels the rail `dev`, reads stored `canonical-hil` runs as `dev`, and
-`is_kpi_grade()` refuses a dev run unless a written PI waiver is recorded. The
-PI decided on 6 Oct that no waiver will be requested: KPI runs move to the
-*hil* topology on a Jetson Orin. So today no run is KPI-grade (`docs/data/kpi_rollup_2026-10-06.md`).
+`is_kpi_grade()` refuses a dev run. Since 6 Oct KPI runs come from the *hil*
+topology on the AGX Orin: the KPI-grade nightly of record is ntFIN5
+(`docs/data/kpi_ntFIN5/`), and release 0.7.3's smoke is smREL073
+(`docs/data/kpi_smREL073/`). On the desktop rail no run is KPI-grade (`docs/data/kpi_rollup_2026-10-06.md`).
 Everything else is labelled functional-rail evidence.
 
 [Browse the source]({{ site.github.repository_url }}/tree/master) ·

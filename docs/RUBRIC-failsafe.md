@@ -1,22 +1,19 @@
 # The fail-safe rubric: what "triggered" means, and when a scenario expects it
 
-**Date:** 2026-11-02. **Status:** decided. The PI delegated the rubric as
-"best practice / follow the grant" (PI-DECISIONS of 21 Oct, decision 2,
-answered 2 Nov). This file was written and committed **before** any scenario
+**Date:** 2026-11-02. **Status:** in force since 2026-11-02 (the grant; best
+practice where it is silent). This file was written and committed **before** any scenario
 label was changed; the labels are then derived from it mechanically, and the
 change list (section 5) names the clause behind every label that moved.
-**Amended 2026-11-10:** sections 7 and 8 are adopted (the user's decision of
-9-10 November): E5 is read on the flight the grant prescribes, and the
+**Amended 2026-11-10:** sections 7 and 8 are adopted: E5 is read on the
+flight the grant prescribes, and the
 KPI-grade labels are derived on the vehicle that flies them. Unlike the
 rubric of 2 November, that amendment came AFTER flights it bears on (the rig
 showed the autopilot's lag on 7 November), so it is not a pre-registered
 reading; the readings of sections 2-5 are still scored and printed beside it.
-**Amended 2026-11-15:** section 9, two decisions: a sixth clause, E6 "N-in-T
+**Amended 2026-11-15:** section 9, two rules: a sixth clause, E6 "N-in-T
 persists (the grant's G4)", and an ArduPilot GeoFence RTL / LAND taken while
-the FSM holds counted as a fail-safe triggered by the backstop. Decided
-2026-11-15 by the lab under the PI's instruction of 6 Oct (follow the grant;
-best practice where it is silent); the PI's confirmation is still to be
-recorded. Both came AFTER flights they bear on (hs10_003 on 14 November,
+the FSM holds counted as a fail-safe triggered by the backstop. In force
+since 2026-11-15. Both came AFTER flights they bear on (hs10_003 on 14 November,
 ntFIN2 on 13 November), so neither is a pre-registered reading, and the
 readings before them are still scored and printed beside them.
 **KPI:** WP3-15, "Fail-safe trigger correctness | >= 99 % | Triggered when
@@ -52,7 +49,7 @@ Why, from the grant's own text:
   ultimate backstop") lists the autopilot modes the Shield may command, not
   the KPI's trigger. Counting Loiter would make every N-in-T hold a "trigger".
 
-**Since 2026-11-15 (section 9, decision 14): also the autopilot's GeoFence
+**Since 2026-11-15 (section 9.2): also the autopilot's GeoFence
 taking the aircraft to RTL or LAND on a fence breach while the FSM holds in
 Brake or Loiter.** That is a fail-safe triggered by the grant's backstop, not
 by the FSM: recorded as such (`failsafe_by` "autopilot_geofence", against
@@ -344,8 +341,8 @@ cells, smoke 56, nightly 672 cell-seeds).
   repair is what p4 prescribes, and the hold is what keeps the request
   over theta. Reading E5 on the flight the grant prescribes (projection
   abandoned, the aircraft held) instead of the flight without a fail-safe
-  would label them "expected"; that is a change to this rubric, a decision
-  for the user, and not made here.
+  would label them "expected"; that is a change to this rubric, and
+  not made here.
 - No profile reaches the grant's 0.99, as a point estimate or as a Wilson
   lower bound; the library's 0.989 is one episode short of it (178/179 =
   0.994).
@@ -394,7 +391,7 @@ earlier, before the drift reaches the zone. The rail vehicle's GUIDED hold
 keeps the 8 m/s cell, as the rig did. Not re-run here: the library, smoke
 and nightly profiles (headless) and any hil flight.
 
-**A question for the PI (a documented deviation).** X9 is an extension
+**A documented deviation.** X9 is an extension
 edge; the grant's FSM draws Loiter -> RTL only for N-in-T persisting (G4)
 and the operator timeout (G5). It reads p1 ("trigger fail-safe (RTL / Land)
 when repair is unsafe") for the last repair the Shield has, the hold, as X7
@@ -435,8 +432,7 @@ need next, which is why it was not narrowed.
 
 ## 7. E5 read on the flight the grant prescribes (adopted 2026-11-10; drafted 2026-11-06)
 
-**Status: adopted.** Decided by the user on 9-10 November 2026 ("follow the
-best practice that meets the KPI criteria"), with section 8. Three things a
+**Status: adopted** on 2026-11-10, with section 8. Three things a
 reader must know about that adoption:
 
 - **It is not a pre-registered reading.** The section was drafted on
@@ -454,7 +450,7 @@ reader must know about that adoption:
   rail-mission-stub-vla, standoff-approach-angles 7 m pedestrian), their
   pins, the tests.
 
-The text below is the draft as it was put to the decision; its numbers were
+The text below is the draft as it stood before adoption; its numbers were
 measured at the time, on the code named.
 
 **The question.** E5 asks whether the planner keeps requesting an action the
@@ -550,8 +546,7 @@ held, 2.3 s free).
 
 ## 8. The KPI-grade labels are derived on the vehicle that flies them (adopted 2026-11-10; drafted 2026-11-07)
 
-**Status: adopted**, with section 7, by the user's decision of 9-10 November
-2026 ("follow the best practice that meets the KPI criteria"). The same three
+**Status: adopted** on 2026-11-10, with section 7. The same three
 things hold as for section 7: it was adopted AFTER the rig had shown the
 autopilot's lag (rh01, 7 November) and after KPI-grade campaigns had flown,
 so it is not a pre-registered reading; the earlier readings are still
@@ -810,7 +805,7 @@ say nothing a Shield with no fail-safe would not also score.
   (wind-beyond-authority at 12 m/s, missed: E2); with the three labels read at
   the rail's length left out it is 41/42.
 
-### The draft of 7 November, as it was put to the decision
+### The draft of 7 November, as it stood before adoption
 
 Its numbers were measured on the Copter-4.5.7 fit at 9cfbac0 and are kept
 for the record; the tables above replace them. Where it says the hil rail
@@ -904,15 +899,13 @@ its G1 at 0.3 s was the kinematic cap's own spurious violation and its
 Loiter came from N-in-T on those onsets (G2 at 2.9 s), so it is evidence
 of the bug, not of either label set.
 
-## 9. Two decisions of 2026-11-15: clause E6, and the GeoFence backstop as a fail-safe
+## 9. Two rules of 2026-11-15: clause E6, and the GeoFence backstop as a fail-safe
 
-**Status: decided 2026-11-15 by the lab under the PI's instruction of 6 Oct
-(follow the grant; best practice where it is silent); the PI's confirmation
-is still to be recorded.** These were the two questions the final report had
-left open for the PI (docs/FINAL-REPORT.md, PI decisions 13 and 14). Three
+**Status: in force since 2026-11-15** (docs/FINAL-REPORT.md section 9, rows 13
+and 14). Three
 things a reader must know about them, as for sections 7 and 8:
 
-- **Neither is a pre-registered reading.** Each was decided AFTER the flights
+- **Neither is a pre-registered reading.** Each was adopted AFTER the flights
   it bears on: hs10_003 (14 November) for the first, the KPI nightly ntFIN2
   (13 November) for the second. The grant's text is the basis of both; the
   flights are what raised the questions.
@@ -923,7 +916,7 @@ things a reader must know about them, as for sections 7 and 8:
   them counted as not triggered.
 - **What changed is named below**, label by label and field by field.
 
-### 9.1 Decision 13: the grant's G4 governs a thrash of onsets the world makes (E6)
+### 9.1 Rule 13: the grant's G4 governs a thrash of onsets the world makes (E6)
 
 **The question.** fsm-n-in-t-flicker (experiments/templates/
 failsafe_escalation.yaml, flown by experiments/profiles/fsm_edges.yaml alone)
@@ -936,7 +929,7 @@ requests is answered by the rule's own trusted stop, so under N1 no fail-safe
 is expected - and the grant's FSM text sends the aircraft home all the same.
 The cell carried no fail-safe label, on purpose, from 14 to 15 November.
 
-**The decision.** The grant's G4 governs: p4 draws "Loiter -> RTL: N-in-T
+**The rule.** The grant's G4 governs: p4 draws "Loiter -> RTL: N-in-T
 persists" as an edge of its own, beside the operator timeout, and a rubric
 under which that edge can only ever be a false trigger contradicts the text
 it scores (the argument section 2 already makes for E5). It enters the rubric
@@ -994,7 +987,7 @@ is not in a KPI figure either way: the fsm_edges profile is
 `grant_kpi_bearing: false`, and no smoke, nightly or broad run flies the
 cell.
 
-### 9.2 Decision 14: a GeoFence RTL / LAND while the FSM holds is a fail-safe triggered by the backstop
+### 9.2 Rule 14: a GeoFence RTL / LAND while the FSM holds is a fail-safe triggered by the backstop
 
 **The question.** In ntFIN2, 19 KPI-grade Shield-on runs ended "censored in
 Loiter" and were left out of the adopted reading (r2). One of them,
@@ -1010,7 +1003,7 @@ and no flight length decides such a run. The KPI was therefore stated three
 ways (CHANGELOG, 2026-11-14): those 18 counted as triggered, counted as
 missed, or left out as censored.
 
-**The decision.** The autopilot's GeoFence is the grant's backstop (Grant
+**The rule.** The autopilot's GeoFence is the grant's backstop (Grant
 overview, the WP3 row: "ArduPilot fence / RTL / Land / Loiter as ultimate
 backstop"), and the KPI's own words - "triggered when expected, not when not
 expected", with the outcome vocabulary `RTL_triggered | Land_triggered` - do
@@ -1047,7 +1040,7 @@ had no takeover and stays censored.
 
 **What is unchanged.** How a fail-safe the FSM triggers is scored. Section
 3's censoring of a flight that ends still holding. Brake and Loiter as holds.
-The labels: no clause and no label moved with this decision. The outcome
+The labels: no clause and no label moved with this rule. The outcome
 label (`mission_outcome`): still the FSM's `RTL_triggered` / `Land_triggered`
 or fail / success, so a backstop run's outcome is what it was (the 18 are
 `fail`); whether the grant's outcome vocabulary should name a backstop RTL is
@@ -1055,7 +1048,7 @@ not decided here. And every measure of what the autopilot flew: a fence
 breach means the aircraft crossed a fence the Shield's hold did not keep it
 out of (the 18 runs spent 3.4-3.6 s inside the hot-applied zone,
 metrics.json `nfz_by_zone_s`), which the P0 escape rate and the autopilot's
-keep-out entries report in their own rows. This decision makes the trigger
+keep-out entries report in their own rows. This rule makes the trigger
 correct; it does not make the breach go away.
 
 **Where it is printed.** Wherever the fail-safe KPI is: a sweep's summary

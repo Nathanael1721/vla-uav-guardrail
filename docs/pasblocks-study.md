@@ -32,10 +32,10 @@ PASBlocks/
 
 ## Why it matters for our project
 
-1. **This is the UE5 rail's world.** Prof's reference repo
+1. **This is the UE5 rail's world.** The reference repo
    (`kuanting-vla-uav-guardrail/demo/projectairsim_demo.py`) targets Project
    AirSim — PASBlocks is the server side that demo talks to. Running our
-   guardrail against it = 5th rail, and the one Prof's repo treats as canonical.
+   guardrail against it = 5th rail, and the one the reference repo treats as canonical.
 2. **Better demo worlds than AirSimNH.** JapaneseCity (dense urban — ideal for
    NFZ stories), Airport day/night, MilitaryAirport. All UE5 lighting → much
    better-looking videos for the final report than UE 4.27 AirSimNH.
@@ -70,5 +70,5 @@ guardrail core unchanged (as always).
 ## Suggested next step
 
 Port `demo/real_vla_demo.py`'s adapter to the `projectairsim` client and fly
-the guardrail in JapaneseCity — same story, canonical Prof-repo rail, far
+the guardrail in JapaneseCity — same story, canonical reference-repo rail, far
 better visuals.

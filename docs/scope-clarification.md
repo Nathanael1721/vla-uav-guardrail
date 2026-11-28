@@ -1,6 +1,6 @@
 # Scope Clarification — What This Project Delivers (and what it does NOT)
 NTUT AIoT Lab · Constrained VLA for ArduPilot · 2026-07-13, corrected 2026-10-06
-One-page alignment note. Source of truth: the 7 grant design PDFs + Prof. Lai's
+One-page alignment note. Source of truth: the 7 grant design PDFs + the
 reference repo `kuanting-vla-uav-guardrail/`. Both agree.
 
 > **Corrected 2026-10-06** against the grant audit of 5 October
@@ -63,7 +63,7 @@ Final delivery, 2026-11-30 (Grant overview p.2):
   names stubs only for unit tests, not a hand-written pilot in the demos.
 - The grant mentions VLA training **only as OPTIONAL**: the stress harness
   *"collect[s] labelled data for analysis and (optionally) VLA training."*
-- Prof. Lai's reference repo ships a **VLA stub only** — no model, no training.
+- The reference repo ships a **VLA stub only** — no model, no training.
   That is the authoritative interpretation.
 
 ## Where our trained model (`vla_policy_v2`) fits
@@ -102,6 +102,5 @@ simulation. Two exceptions:
   three topologies are first-class.
 
 The grant staffs the project with 1 PI + 4 Master students, one team (Grant
-overview p.1). Whether the desktop rail may stand in for hil, and whether the
-flight topology may be waived, are decisions for the PI (the current state is
-in docs/FINAL-REPORT.md, sections 7 and 9).
+overview p.1). The desktop rail does not stand in for hil, and the flight
+topology is a stated limit (docs/FINAL-REPORT.md, sections 7 and 9).

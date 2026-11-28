@@ -24,8 +24,8 @@ failed the same four ways. Meanwhile 11 of 25 deliberately broken policies in
 fell back to 1000 m, a bow-tie fence, an infinite speed cap and `version:
 banana`.
 
-The PI's ruling of 2026-10-06: follow the grant; conform rather than ask for
-waivers. Where the grant is silent, the reference implementation
+Since 2026-10-06 the project follows the grant and conforms rather than
+deviates. Where the grant is silent, the reference implementation
 (`kuanting-vla-uav-guardrail/`) is the detailed specification.
 
 ## Decisions
@@ -379,7 +379,7 @@ that resolves to no policy, so the flight loaders (`load_bundle`,
 flight's bundle source record carries both `declared_policy_hash` (the
 manifest's) and `loaded_policy_hash`.
 
-**Since 2026-10-08 (PI deviation 10) every manifest carries both hashes**,
+**Since 2026-10-08 (deviation 10) every manifest carries both hashes**,
 `hashes: {sha256-canonical-v3: ..., reference-policy-dsl-0.1: ...}`, and
 `check_bundle` verifies both (`bundle._verify_both_hashes`). The reference's
 entry is null, with `reference_problems`, where its Phase-1 DSL cannot hold
@@ -437,8 +437,8 @@ policies (each holds its altitude envelope; corridor_survey has none: a
 corridor, a scheduled metre fence and kinematic caps), 0 complete; with `--origin` and
 `--conservative`, 1 to 6 rules each. The reference implementation's own
 `ingest_file`, in its own 3.11 environment (read-only), computes the same
-hash for 63 of 63 projection documents (both modes). PI acceptance of this
-contract is the open question (12 Oct Q8).
+hash for 63 of 63 projection documents (both modes). This contract is
+reading (d) (docs/FINAL-REPORT.md section 9.2; WP1-05 DONE).
 
 What still differs, precisely:
 
@@ -451,7 +451,7 @@ What still differs, precisely:
    every manifest written here records both hashes and `check_bundle`
    verifies both. The reference's entry is null for all 29 shipped policies,
    which its Phase-1 DSL cannot represent, so its loader can cross-verify
-   only documents inside that DSL (3/3 of the PI's own).
+   only documents inside that DSL (3/3 of the reference implementation's own).
 2. **Rule types.** The reference implements polygon_fence and
    altitude_envelope only, and has no `valid_time` field. Its loader refuses
    the grant's worked example (the corridor) and keeps a document with a

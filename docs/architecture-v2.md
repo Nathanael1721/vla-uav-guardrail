@@ -1,13 +1,13 @@
 # Architecture v2 — Planning Document
 **Constraint-Aware VLA Guardrail for ArduPilot UAVs**
 NTUT AIoT Lab · Guardrail work package · 2026-07-03
-Diagram: [`architecture-v2.svg`](architecture-v2.svg) (color-coded: teal = new/ours, blue = Prof. Lai team, gray = existing untouched, dashed gold = interface to define)
+Diagram: [`architecture-v2.svg`](architecture-v2.svg) (color-coded: teal = new/ours, blue = application layer (the June split), gray = existing untouched, dashed gold = interface to define)
 
 > **Superseded (corrected 2026-10-06).** Kept as the July record. Two things
 > in it no longer hold. **Team:** the June two-team split is obsolete; one team
 > (ours, NTUT) executes WP1-WP4, so the ground station (Mission Planner via
 > mavlink-router, parallel to MAVROS) is ours to build (tracker card ARCH-10),
-> not Prof. Lai's team's. **Prefix Compiler:** in the grant, WP2 turns the
+> not another team's. **Prefix Compiler:** in the grant, WP2 turns the
 > policy bundle and mission context into a Constraint Summary Pack (CSP) for the
 > VLA prompt; parsing operator text into a mission is not part of WP2. The CSP
 > is generated and saved (`ConstraintCompiler.compile_csp`); no flown VLA has
@@ -18,7 +18,7 @@ Diagram: [`architecture-v2.svg`](architecture-v2.svg) (color-coded: teal = new/o
 ## 1. Scope recap (from 2026-06-23 kickoff)
 
 Our team builds the **Guardrail framework** that keeps an AI pilot (LLM/VLM/VLA)
-inside safety and regulatory limits. Prof. Lai's team owns the application layer:
+inside safety and regulatory limits. The application layer (outside the Guardrail) covers:
 flight, navigation, physical obstacle avoidance, GCS, computer vision, object
 tracking, dynamic no-fly-zone sourcing.
 
@@ -73,12 +73,12 @@ Design findings worth sharing (found by testing, not on paper):
    zone edge.
 3. **Guardrail ≠ obstacle avoidance.** The shield enforces *policy* geometry
    only; the drone once parked itself against a physical block that no rule
-   covered. Physical avoidance stays with Prof. Lai's navigation stack — the
+   covered. Physical avoidance stays with the application layer's navigation stack — the
    split from the kickoff is correct and now demonstrated.
 
 ## 4. Interface proposal — CV & Dynamic NFZ (action item, due 5 Jul)
 
-What we need from Prof. Lai's systems, as **events**, so the Guardrail can act on them:
+What we need from the application layer's systems, as **events**, so the Guardrail can act on them:
 
 ```yaml
 # dynamic NFZ event (GCS/NFZ service -> Guardrail hot-apply endpoint)
@@ -100,7 +100,7 @@ position: {x: 27, y: 10}
 radius_m: 15
 ```
 
-Proposed parameters (to confirm together):
+Proposed parameters (open in July):
 - **Format:** YAML or JSON, same schema (we validate with Pydantic either way).
 - **Update rate:** NFZ events ≤1 Hz (they are rare); detections up to ~5 Hz, we
   debounce before deriving policy changes.
@@ -118,7 +118,7 @@ coordinate frame do you use (we currently use local meters, WGS84 planned).
 
 | When | What |
 |---|---|
-| now → mid-Jul | Interface agreement (this doc §4) + technical consultation w/ Prof. Dai & Prof. Lai (flight-stack "modifiable points", new components around VLA) |
+| now → mid-Jul | Interface agreement (this doc §4) + technical consultation (flight-stack "modifiable points", new components around VLA) |
 | Jul–Aug | Fase 4: ArduPilot SITL + MAVROS 2 replaces the AirSim velocity adapter; Shield becomes a ROS 2 node (same code, thin wrapper) |
 | Aug–Sep | Real VLA backend into the swappable slot; scenario library growth (time windows, corridor constraints) |
 | H2 | Photoreal virtual-terrain demo (mountain scenario), per kickoff plan |

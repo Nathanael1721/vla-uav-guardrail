@@ -1824,7 +1824,7 @@ not kept", has the measurements.
   first version read it that way, `test_a_map_that_answers_ok_and_reasons_
   is_read_by_its_ok`).
 
-## Questions for the PI
+## Open questions
 
 1. A hold moved to a legal point is flown by the autopilot (GUIDED position
    target, then the hold mode). Is a GUIDED transit acceptable inside the

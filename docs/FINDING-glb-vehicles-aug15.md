@@ -167,7 +167,7 @@ word does the work.
 
 ## 7. A guard against the mistake that started this
 
-The regression the user reported — "detection worse than before the meeting" —
+The reported regression — "detection worse than before the meeting" —
 was mine: I switched the target to `SKM_SportsCar` for its better noun score,
 `M_Orange` renders **white** on that mesh, and the query still said "orange".
 Nothing failed and nothing warned.

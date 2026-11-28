@@ -24,7 +24,7 @@ remove / archived).
 | `docs/` | Reports, architecture, checkpoint, cheatsheet, **v1 deck** `VLA-Guardrail-FineTuned-Jul2026.pptx` |
 | `run_japanesecity.bat`, `demo_japanesecity.ps1`, `demo_real_vla.ps1`, `demo_compare_guardrail.ps1` | One-click runners |
 | `TUTORIAL-ONECLICK.md`, `TUTORIAL-REAL-VLA.md`, `TUTORIAL-COMPARISON.md` | Current tutorials |
-| `*.pdf` (7 grant PDFs) | Prof's grant design docs (reference) |
+| `*.pdf` (7 grant PDFs) | the grant design docs (reference) |
 | `meeting notes/` | Meeting notes (one English .md each) |
 
 ## SUPERSEDED — older version, kept (do not delete)
@@ -45,7 +45,7 @@ remove / archived).
 | `dataset/` | ~1 GB | training images/samples |
 | `demo/out/` | large | flight outputs (trajectory PNG, frames, audit, `citymap/*.npz`) |
 | `source/` | ~152 MB | cloned reference repos (uav-vla, AeroVLA, …) |
-| `kuanting-vla-uav-guardrail/` | ~265 MB | Prof's repo clone (separate git) |
+| `kuanting-vla-uav-guardrail/` | ~265 MB | the reference repo clone (separate git) |
 | `models/*.pt/.onnx` | ~12 MB | trained weights — reference by path, don't commit |
 | external: `D:\models\*`, `D:\AirSim\*`, `D:\ProjectAirSim\*` | 10s of GB | model weights + sim binaries |
 
@@ -59,7 +59,7 @@ remove / archived).
 
 ---
 
-## What gets uploaded to the Prof repo (small, code + key docs only)
+## What gets uploaded to the reference repo (small, code + key docs only)
 
 `guardrail/`, `training/*.py` + logs + report, `demo/*.py` + runner `.ps1`,
 `policies/*.yaml`, `docs/*.md` + `VLA-Guardrail-FineTuned-Jul2026.pptx` +

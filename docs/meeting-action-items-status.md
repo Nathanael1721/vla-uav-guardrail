@@ -6,7 +6,7 @@ Evidence = concrete files/commands in this repo, verifiable now.
 | WP | Grant role | Owner | Status |
 |---|---|---|---|
 | WP1 | Policy DSL / IR | team | done (mini) — `guardrail/models.py`, `policies/*.yaml` |
-| WP2 | Prefix/Constraint Compiler | team | done (mini) — `guardrail/compiler.py` (prof repo: still Phase 2) |
+| WP2 | Prefix/Constraint Compiler | team | done (mini) — `guardrail/compiler.py` (reference repo: still Phase 2) |
 | WP3 | Safety Shield | team | done — `guardrail/shield.py`, 16 tests, 4 sim rails |
 | WP4 | Stress testing / data | team | done + beyond — `training/` auto-research, trained model |
 
@@ -16,8 +16,8 @@ Evidence = concrete files/commands in this repo, verifiable now.
 |---|---|---|---|---|
 | 1 | Unify meeting audio / translation | 06-27 | N/A (logistics) | — |
 | 2 | Share planning docs + flowchart (VLA→ArduPilot route, Guardrail logic) | 06-30 | ✅ DONE | `docs/architecture-v2.svg`, `docs/architecture-v2.md` |
-| 3 | Schedule tech consult w/ Prof. Dai & Lai | 07-03 | ⚠️ AGENDA READY (scheduling = user's) | `docs/agenda-technical-discussion.md` §6 |
-| 4 | Define interface w/ Computer Vision + Dynamic NFZ (format, freq, sync) | 07-05 | ✅ PROPOSED (needs their sign-off) | `docs/architecture-v2.md` §4 (YAML `nfz_update` / `detection` schemas) |
+| 3 | Schedule tech consult | 07-03 | ⚠️ AGENDA READY | `docs/agenda-technical-discussion.md` §6 |
+| 4 | Define interface w/ Computer Vision + Dynamic NFZ (format, freq, sync) | 07-05 | ✅ PROPOSED | `docs/architecture-v2.md` §4 (YAML `nfz_update` / `detection` schemas) |
 | 5 | Finish Verification System prototype; demo validation + block | 07-12 | ✅ DONE (early) | `demo/run_demo.py`, `tests/test_shield.py` (16/16), `demo/out/shield_off` vs `shield_on` |
 | 6a | Architecture Diagram v2 (new vs modified) | ongoing | ✅ DONE | `docs/architecture-v2.svg` (color-coded) |
 | 6b | Draft initial report | ongoing | ✅ DONE | `docs/initial-report-draft.md` |
@@ -39,5 +39,5 @@ Evidence = concrete files/commands in this repo, verifiable now.
 | 1 | Wobble root cause unknown | ✅ SOLVED + FIXED | `docs/finding-wobble-root-cause.md` (tug-of-war; rate limiter 4.8→0.5 m/s) |
 | 2 | 2-D→3-D tech choice undecided | ⬜ OPEN | design decision pending |
 
-## Score: 11 of 15 substantive items DONE, 2 proposed/awaiting sign-off,
-## 2 blocked on the other team or a pending design decision. On/ahead of schedule.
+## Score: 11 of 15 substantive items DONE, 2 proposed,
+## 2 blocked on an open interface or design choice. On/ahead of schedule.

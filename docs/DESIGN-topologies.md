@@ -68,9 +68,9 @@ Why the VLA is not inside the companion image:
 ### 2. ROS 2 Jazzy inside the containers, on JetPack 6.2's Ubuntu 22.04
 
 The grant leaves the ROS 2 distribution open ("Humble (LTS, AI Wings parity),
-Iron, or Jazzy?", Safety Shield p.7). The PI's answer of 6 Oct was to choose
+Iron, or Jazzy?", Safety Shield p.7). The rule since 6 Oct is to choose
 by what the Orin's JetPack supports, keep the code distribution-agnostic, and
-conform to the grant rather than ask for waivers. JetPack 6.2 is Ubuntu 22.04,
+conform to the grant rather than deviate from it. JetPack 6.2 is Ubuntu 22.04,
 so the question became concrete:
 
 | | ROS 2 Humble, native on the host | ROS 2 Jazzy in an Ubuntu 24.04 container (chosen) |
@@ -85,7 +85,7 @@ so the question became concrete:
 
 Jazzy is chosen. The deciding reason is the grant's Python floor: rclpy is
 built for its distribution's own `python3`, so a Humble Shield node runs on
-3.10, a deviation the PI asked us not to request. The companion image needs
+3.10, a deviation the project does not take. The companion image needs
 no GPU (MAVROS, the Shield, mavlink-router and rosbag2 are CPU only), so the
 container's Ubuntu does not have to match L4T: an Ubuntu 24.04 user space runs
 on L4T's 5.15 kernel, and jetson-containers (the Jetson AI Lab container
@@ -111,8 +111,8 @@ nodes are plain rclpy, and the guardrail package also imports on Python 3.10
 - The build checks the grant's floor: with ROS sourced, the Shield node's
   interpreter (`/opt/venv/bin/python`) must import rclpy on Python 3.11 or
   newer, or the build stops with the reason. A Humble base therefore cannot
-  produce an image; switching to Humble would take the PI's written acceptance
-  of a 3.10 Shield and an edit of that check, nothing else.
+  produce an image; switching to Humble would be a recorded deviation from the
+  grant's 3.11+ (a 3.10 Shield) and an edit of that check, nothing else.
 - On the Orin the companion services run with `runtime: runc`
   (`deploy/compose/docker-compose.orin.yml`), so a Docker daemon whose default
   runtime is `nvidia` (jetson-containers' recommended set-up) does not mount
@@ -402,7 +402,7 @@ The base chosen carries the desktop's torch / torchvision pair (vla-real:
 torch 2.6.0, torchvision 0.21.0), so the R1 table compares one framework
 version across the desktop and Orin columns, and Python 3.12, so the
 guardrail code in this image (the backend table, the CSP compiler) runs on
-the grant's 3.11+. The PI's plan of 6 Oct named exactly this: "VLA runtime in
+the grant's 3.11+. The 6 Oct plan named exactly this: "VLA runtime in
 a 3.11 container on the Orin". Its CUDA 12.8 is newer than JetPack 6.2's 12.6;
 it runs on the r36.4 driver through the forward-compatibility libraries the
 image carries, which is the one assumption of this choice not yet seen on the
@@ -590,7 +590,7 @@ needed there. It stays for 16 GB GPUs.
 - `deploy/orin/first_boot_check.sh` (`deploy/evidence/hil/first_boot_check.txt`):
   7 PASS, a WARN for the missing meta-package, and a FAIL for Docker: the
   daemon refuses the board's user, who is not in the `docker` group. Adding
-  it is the board owner's decision (that group is root-equivalent); the
+  it needs the board's administrator (that group is root-equivalent); the
   companion containers need it, the native VLA path does not.
 - `deploy/orin/vla_bf16_check.py` at 81793ff
   (`deploy/evidence/hil/vla_bf16_check.json`): OpenVLA-7B loaded in bf16 in
