@@ -14,7 +14,7 @@ PathRepair was redesigned so it no longer escalates by itself:
 
 1. **Magnitude on theta's decided basis (reading A).** `magnitude_m` is a
    forecast depth in metres, as for every projection operator
-   (docs/DESIGN-escalation-fsm.md decision 1, 2026-11-02;
+   (docs/DESIGN-escalation-fsm.md, reading A since 2026-11-02;
    `fsm.DEFAULT_THETA_HORIZON_S = None`): the depth the raw forecast reached
    into the ring the detour avoids, or, if larger, the summed magnitudes of
    the projections it supersedes (`PathRepair.depth_magnitude`). Theta

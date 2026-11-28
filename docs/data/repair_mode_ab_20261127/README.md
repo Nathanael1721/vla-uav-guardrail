@@ -89,6 +89,7 @@ The rest differ in repair count only. Per-episode values are in
   at all. It also misses the two RTLs that the corridor drift-out cells are
   labelled to expect.
 - This is the ungated mode measured once on the headless harness. It is
-  evidence for the PI's question on the deviation (chain as default, the
-  grant's selection available but off). It is not a case for changing the
+  evidence for the documented deviation, reading (f) of docs/FINAL-REPORT.md
+  section 9.2 (chain as default, the grant's selection available but off).
+  It is not a case for changing the
   default. No rail flight has been flown on first_feasible.

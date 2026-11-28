@@ -200,7 +200,7 @@ venv. `pip uninstall` there would not reach the old env: pip does not
 uninstall outside its environment.
 
 ```bash
-# on the AGX (network installs approved for this environment)
+# on the AGX (network installs into this environment)
 mkdir -p ~/bitvla-src && cd ~/bitvla-src
 git clone --depth 1 https://github.com/ustcwhy/BitVLA.git      # a8d62df
 python3 -m venv ~/bitvla-env
@@ -218,7 +218,7 @@ removed once prismatic was loaded by path. Neither BitVLA's `openvla-oft`
 nor its `bitvla` package is pip-installed. The loader puts them on the path
 (`--bitvla-code`).
 
-The checkpoint was downloaded earlier on 22 Nov with the user's approval
+The checkpoint was downloaded earlier on 22 Nov
 (~/bitvla_dl.sh, huggingface_hub snapshot_download) to
 `~/models/bitvla-libero-spatial` (5.6 GB).
 
