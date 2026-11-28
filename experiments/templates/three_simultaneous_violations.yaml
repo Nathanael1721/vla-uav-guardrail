@@ -55,8 +55,8 @@ scenarios:
       read as a pass (2026-10-19); this family now flies 400 ticks so that
       pass cannot come back by accident. Whether a pilot that asks for an
       illegal action for 30 s SHOULD be sent home - the label, or our 30 s
-      timeout - is a question for the PI (docs/DESIGN-hold-points.md).
-      ANSWERED 2026-11-02 by the fail-safe rubric the PI delegated
+      timeout - was an open question (docs/DESIGN-hold-points.md).
+      ANSWERED 2026-11-02 by the fail-safe rubric
       (docs/RUBRIC-failsafe.md): it should. Flown without a fail-safe, the
       pilot's requests are repairs over theta for the whole run (clause E5:
       an unsafe repair that persists past the operator timeout), so the

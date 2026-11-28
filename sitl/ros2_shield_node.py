@@ -112,8 +112,8 @@ guardrail.fsm.EscalationFSM (docs/DESIGN-escalation-fsm.md, "Integration").
 Its mode requests go to the adapter on /shield/mode_request. Theta is applied
 to the Shield's per-operator Repair.magnitude_m (the default basis,
 guardrail.fsm.DEFAULT_THETA_HORIZON_S); `--theta-horizon-s 0.1` selects the
-one-period reading (the setpoint change over one 0.1 s control period, a PI
-question, docs/DESIGN-escalation-fsm.md). The source is recorded in
+one-period reading (the setpoint change over one 0.1 s control period, an
+open choice, docs/DESIGN-escalation-fsm.md). The source is recorded in
 metrics.json as `fsm.theta_basis`. Flown with magnitude_m on
 2026-10-07, the default mission left Normal at the first tick (a forecast
 penetration of 8.1 m against theta 2.0 m), and ArduCopter's LOITER, with no
@@ -1935,8 +1935,8 @@ def theta_basis(horizon_s: float | None) -> dict:
         return {"source": "per-operator magnitude_m", "horizon_s": None}
     one = abs(horizon_s - THETA_HORIZON_S) < 1e-9
     return {"source": ("setpoint change |dv| over one control period, the one-period "
-                       "reading (guardrail.fsm.THETA_HORIZON_S; selectable, pending "
-                       "the PI)" if one else
+                       "reading (guardrail.fsm.THETA_HORIZON_S; selectable, not the "
+                       "default)" if one else
                        "velocity proxy |dv| * h (guardrail.fsm.magnitude_from_actions)"),
             "horizon_s": horizon_s,
             "note": ("under a 4-5 m/s / 2 m/s envelope a clamped command changes by "
@@ -6902,7 +6902,7 @@ def make_parser() -> argparse.ArgumentParser:
                          "DEFAULT_THETA_HORIZON_S: per-operator magnitude_m, the "
                          "forecast depth), 'none' (the same, explicitly), or seconds "
                          "(0.1 = the one-period reading: the setpoint change over one "
-                         "control period; pending the PI)")
+                         "control period; selectable, not the default)")
     ap.add_argument("--hold-mode", choices=list(HOLD_MODES), default=DEFAULT_HOLD_MODE,
                     help="ArduCopter mode the FSM's Loiter is flown as when no adapter "
                          "is subscribed (the adapter's own --hold-mode otherwise)")

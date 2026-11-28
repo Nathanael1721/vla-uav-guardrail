@@ -614,7 +614,7 @@
     return `<div class="kcard v-${c.status}-l" draggable="true" data-id="${esc(c.id)}">
       <div class="meta"><span class="id">${esc(c.id)}</span>${pill(c.status)}<span class="icons">${(c.media || []).length ? "🖼" : ""}${st.note ? " 📝" : ""}</span></div>
       <div class="t">${esc(x.title || c.id)}</div>
-      <div class="meta"><span class="chip">${esc(t("area_" + c.area))}</span><span class="chip ${c.priority}">${esc(t("prio_" + c.priority))}</span>${c.needs_pi ? `<span class="chip pi">PI</span>` : ""}<span class="chip">${esc(t("effort_" + (c.effort || "unknown")))}</span></div></div>`;
+      <div class="meta"><span class="chip">${esc(t("area_" + c.area))}</span><span class="chip ${c.priority}">${esc(t("prio_" + c.priority))}</span>${c.needs_pi ? `<span class="chip pi">${esc(t("needs_pi"))}</span>` : ""}<span class="chip">${esc(t("effort_" + (c.effort || "unknown")))}</span></div></div>`;
   }
   function renderBoard() {
     const vis = visibleCards();

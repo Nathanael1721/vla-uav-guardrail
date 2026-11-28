@@ -644,7 +644,7 @@ def test_an_edited_manifest_breaks_the_signature():
     signer, trust = _test_key()
     p = write_bundle(load_policy(DEMO), _tmp(), signer=signer, issued_at=ISSUED)
     man = json.loads(_members(p)[MANIFEST_NAME])
-    man["changelog"] = "approved by ITRI"
+    man["changelog"] = "edited after signing"
     bad = _repack(p, _tmp("edited.tar.gz"),
                   {MANIFEST_NAME: json.dumps(man, indent=2, sort_keys=True).encode()})
     try:
@@ -772,7 +772,7 @@ def test_without_cryptography_a_signature_is_still_checked():
     signer, trust = _test_key()
     p = write_bundle(load_policy(DEMO), _tmp(), signer=signer, issued_at=ISSUED)
     man = json.loads(_members(p)[MANIFEST_NAME])
-    man["changelog"] = "approved by ITRI"
+    man["changelog"] = "edited after signing"
     edited = _repack(p, _tmp("edited.tar.gz"),
                      {MANIFEST_NAME: json.dumps(man, indent=2, sort_keys=True).encode()})
     with _no_crypto():
@@ -1090,7 +1090,7 @@ def test_the_manifest_carries_the_five_grant_fields_with_a_ca_reference():
     # ...and all of it is under the signature, checked through the chain.
     chk = check_bundle(p, trust)
     assert (chk.signature, chk.chain) == (B.SIG_VERIFIED, B.CHAIN_VERIFIED), chk.detail
-    for field, value in (("changelog", "approved by ITRI"), ("issued_at", "2026-01-01T00:00:00Z")):
+    for field, value in (("changelog", "edited after signing"), ("issued_at", "2026-01-01T00:00:00Z")):
         edited = dict(man, **{field: value})
         _corrupt(lambda: check_bundle(_repack(p, _tmp("e.tar.gz"), {
             MANIFEST_NAME: json.dumps(edited, indent=2, sort_keys=True).encode()}), trust),

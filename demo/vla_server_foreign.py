@@ -1891,7 +1891,7 @@ def build_family(args, weights: Path):
     if missing:
         raise OSError(f"weights not obtained: {missing} not in {weights} (the {args.model} "
                       f"download: {UPSTREAM[args.model]['model'] or 'none published'}; "
-                      f"downloading it needs the user's approval)")
+                      f"downloading it is a separate, explicit step)")
     if args.model == "cognitivedrone":
         key, stats = load_action_stats(weights / "dataset_statistics.json", args.unnorm_key,
                                        dims=COGNITIVEDRONE_DIMS)

@@ -178,7 +178,7 @@ CLAIMS: list[tuple[str, str, str]] = [
     ("ARCH-13", r"manifest labels that rail `canonical-hil`|Its runs are this project's KPI-grade evidence|"
                 r"Five KPI-grade runs exist", "2026-10-06: canonical-hil label as KPI-grade evidence"),
     ("ARCH-12", r"count as KPI figures only under a written waiver|only under a PI waiver",
-     "2026-10-06 PI decision: no dev waiver; KPI runs move to hil on a Jetson Orin"),
+     "2026-10-06: dev runs are not KPI-grade; KPI runs move to hil on a Jetson Orin"),
     ("WP2-par", r"parse_command reads 6/8|6/8 as the same mission",
      "2026-10-06: the parser preview's 6/8 (the altitude fallback is fixed; 8/8)"),
     # Corrected in the chase study itself on 2026-08-20 (_inference_breakdown:
@@ -501,7 +501,7 @@ FROZEN_GLOBS = {
     "docs/MIDTERM-REPORT-Aug2026.md": "delivered 25 Aug; withdrawn claims listed in CHANGELOG.md "
                                       "(2026-10-06 and 2026-10-07 Retracted) and in the report's "
                                       "dated note",
-    "docs/CORRECTIONS-2026-09-02.md": "memo already given to the PI",
+    "docs/CORRECTIONS-2026-09-02.md": "memo delivered 2026-09-02",
     "docs/AUDIT-KONTRAK-2026-10-05.md": "the audit quotes every claim it checked",
     "docs/WORKLOG.md": "chronological log",
     "docs/FINDING-*.md": "finding documents narrate the claim they disprove",
@@ -561,7 +561,7 @@ def default_targets(root: Path) -> list[Path]:
 
     CHANGELOG.md is not here yet, though run() reads only its preamble
     (PREAMBLE_ONLY): its line 10-11 still says the retracted thing, and this
-    review may not edit the CHANGELOG (the lead writes it). Add it once that
+    review may not edit the CHANGELOG. Add it once that
     sentence is reworded."""
     out = [root / "README.md"]
     out += sorted((root / "docs").rglob("*.md"))
