@@ -1,0 +1,18 @@
+{
+  "case": "S2-00",
+  "tag": "ap_dds_s2_00_20261129",
+  "shield": "on",
+  "target": "--target=-30,30",
+  "bundle": "<repo>/bundles/fase3-sim-demo-v0.1.4.tar.gz",
+  "max_s": 150,
+  "started_utc": "2026-11-28T22:22:48Z",
+  "autopilot": "ArduCopter V4.7.1 (dbe79216)",
+  "ap_dds_dir": "<user>/ardupilot-dds-471",
+  "router": "mavlink-routerd",
+  "gcs_exit": 0,
+  "shield_exit": 0,
+  "mavros_observer": true,
+  "ros_domain_id": 42,
+  "written_on": "<user>/ap-dds-stage2",
+  "dataflash_log": "00000001.BIN"
+}

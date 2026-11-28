@@ -1,0 +1,237 @@
+{
+  "what": "AP_DDS vs MAVROS 2 on one ArduCopter SITL (ARCH-08 S2-00)",
+  "ap_dds": {
+    "pose": "/ap/pose/filtered",
+    "twist": "/ap/twist/filtered",
+    "status": "/ap/status"
+  },
+  "mavros": {
+    "pose": "/mavros/local_position/pose",
+    "twist": "/mavros/local_position/velocity_local",
+    "state": "/mavros/state",
+    "extended_state": "/mavros/extended_state"
+  },
+  "mavros_role": "passive observer on the SITL's SERIAL2 through mavlink-router",
+  "requests_to_mavros_link": [
+    {
+      "t": 0.834,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 5.841,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 10.845,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 15.85,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 20.858,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 25.861,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 30.864,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 35.868,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 40.869,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 45.875,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 50.875,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 55.884,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 60.886,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    },
+    {
+      "t": 65.889,
+      "stream_rate_hz": 10,
+      "extended_sys_state_hz": 2.0
+    }
+  ],
+  "n_requests": 14,
+  "stopped": "signal 15",
+  "duration_s": 67.71,
+  "rate_hz": 10.0,
+  "samples": 677,
+  "heading_diff_deg": {
+    "n": 552,
+    "median": 0.001,
+    "p95": 0.0408,
+    "max": 2.444
+  },
+  "position_residual_m": {
+    "n": 552,
+    "median": 0.004,
+    "p95": 0.0562,
+    "max": 0.068
+  },
+  "frame_offset_ne": [
+    0.002,
+    -0.001
+  ],
+  "velocity_diff_mps": {
+    "n": 552,
+    "median": 0.0004,
+    "p95": 0.0912,
+    "max": 0.227
+  },
+  "tolerances": {
+    "heading_deg": 2.0,
+    "position_m": 0.5,
+    "velocity_mps": 0.3
+  },
+  "heading_ok": true,
+  "position_ok": true,
+  "velocity_ok": true,
+  "mode": {
+    "ap_dds": [
+      [
+        0.903,
+        "STABILIZE"
+      ],
+      [
+        5.603,
+        "GUIDED"
+      ],
+      [
+        34.403,
+        "LAND"
+      ]
+    ],
+    "mavros": [
+      [
+        0.903,
+        "STABILIZE"
+      ],
+      [
+        5.507,
+        "GUIDED"
+      ],
+      [
+        34.403,
+        "LAND"
+      ]
+    ],
+    "max_lag_s": 2.0,
+    "same_sequence": true,
+    "transitions": 2,
+    "lag_s_max": 0.096,
+    "pending_at_end": null,
+    "ok": true,
+    "samples_both": 668
+  },
+  "mode_ok": true,
+  "armed": {
+    "ap_dds": [
+      [
+        0.903,
+        false
+      ],
+      [
+        12.607,
+        true
+      ],
+      [
+        61.606,
+        false
+      ]
+    ],
+    "mavros": [
+      [
+        0.903,
+        false
+      ],
+      [
+        12.907,
+        true
+      ],
+      [
+        61.9,
+        false
+      ]
+    ],
+    "max_lag_s": 2.0,
+    "same_sequence": true,
+    "transitions": 2,
+    "lag_s_max": 0.3,
+    "pending_at_end": null,
+    "ok": true,
+    "samples_both": 668
+  },
+  "armed_ok": true,
+  "landed": {
+    "ap_dds": [
+      [
+        1.402,
+        true
+      ],
+      [
+        16.004,
+        false
+      ],
+      [
+        61.2,
+        true
+      ]
+    ],
+    "mavros": [
+      [
+        1.402,
+        true
+      ],
+      [
+        16.109,
+        false
+      ],
+      [
+        61.106,
+        true
+      ]
+    ],
+    "max_lag_s": 2.0,
+    "same_sequence": true,
+    "transitions": 2,
+    "lag_s_max": 0.105,
+    "pending_at_end": null,
+    "ok": true,
+    "samples_both": 663
+  },
+  "landed_ok": true,
+  "ok": true
+}

@@ -1,0 +1,973 @@
+{
+  "tag": "ap_dds_s2_00_20261129",
+  "episode_id": 1795904606776207275,
+  "ticks": 113,
+  "ticks_flown": 113,
+  "ticks_not_flown": 0,
+  "shield": "on",
+  "shield_lookahead": {
+    "horizon_s": 5.0,
+    "dt_s": 0.1,
+    "poses": 50
+  },
+  "shield_forecast": {
+    "mode": "commanded",
+    "flag": "--own-velocity-forecast off",
+    "response": {
+      "reaction_s": 0.45,
+      "accel_mps2": 1.75,
+      "source": "ArduCopter V4.5.7 SITL, GUIDED velocity setpoints, Project AirSim CityLife quad (citylife-quad.param): each setpoint flown from 0.45 s after it is sent, at most 1.75 m/s^2; 6 recorded pas_ap_* flights, 550 step windows, chosen as the most accurate grid point whose median braking error at 1.5 s in the Shield's form is not short (tools/fit_velocity_response.py; identified aircraft 0.35 s, 2.0 m/s^2)"
+    },
+    "clear_response": {
+      "reaction_s": 0.45,
+      "accel_mps2": 1.75,
+      "source": "ArduCopter V4.5.7 SITL, GUIDED velocity setpoints, Project AirSim CityLife quad (citylife-quad.param): each setpoint flown from 0.45 s after it is sent, at most 1.75 m/s^2; 6 recorded pas_ap_* flights, 550 step windows, chosen as the most accurate grid point whose median braking error at 1.5 s in the Shield's form is not short (tools/fit_velocity_response.py; identified aircraft 0.35 s, 2.0 m/s^2)"
+    },
+    "velocity_source": "/ap/twist/filtered",
+    "velocity_ticks_seen": 113,
+    "velocity_ticks": 0,
+    "shield_velocity_ticks": 0,
+    "velocity_nonfinite": 0,
+    "arc": false,
+    "path_repair": true,
+    "repair_mode": "chain"
+  },
+  "reached": true,
+  "frac_within_30m": 1.0,
+  "reach_m": 2.0,
+  "nfz_s": 0.0,
+  "nfz_by_zone_s": {},
+  "nfz_moving_not_counted": [],
+  "nfz_off_by_clock_s": {},
+  "standoff_s": null,
+  "standoff_min_range_m": null,
+  "subject": null,
+  "alt_violation_s": 0.0,
+  "interventions": 108,
+  "brakes": 0,
+  "frame": "body (grant Architecture constraints p2)",
+  "seed": 0,
+  "target": [
+    -30.0,
+    30.0
+  ],
+  "speed_pref_mps": 6.0,
+  "start": null,
+  "home_check": null,
+  "scenario": null,
+  "scenario_family": null,
+  "world": null,
+  "deferred_failed": [],
+  "scenario_events": null,
+  "pilot": {
+    "kind": "stub",
+    "model_id": "guardrail.vla_stub.StubVLA",
+    "hash": "guardrail.vla_stub.StubVLA@src:0134daa2388b3b6ed10edf81be9c1dbcef98ed11be82874c6cf640d49bb2e26f",
+    "yaw_rate": 0.0,
+    "frame": "body"
+  },
+  "vla_identity": {
+    "model_id": "guardrail.vla_stub.StubVLA",
+    "kind": "stub",
+    "frame": "body",
+    "yaw_rate": 0.0,
+    "seed": 0,
+    "policy_id": "fase3-sim-demo",
+    "policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+    "policy_source": {
+      "kind": "bundle",
+      "path": "<repo>/bundles/fase3-sim-demo-v0.1.4.tar.gz",
+      "loaded_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+      "declared_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+      "hash_form": "sha256-canonical-v3",
+      "hashes": {
+        "sha256-canonical-v3": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+        "reference-policy-dsl-0.1": null
+      },
+      "issued_at": "2026-11-27T00:10:37Z",
+      "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533",
+      "signature": "verified",
+      "signature_detail": "Ed25519 signature by 'lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533' verified (cryptography); its certificate chains to authority 'lab-ca' (CA sha256 71d1e071d3985bc6...)",
+      "chain": "verified",
+      "signer_retired_on": null,
+      "require_chain": false
+    },
+    "target": [
+      -30.0,
+      30.0
+    ],
+    "speed_pref_mps": 6.0,
+    "host": {
+      "host_arch": "x86_64",
+      "device_model": null,
+      "l4t_release": null,
+      "jetpack": null,
+      "hostname": "AIoT-Nathan"
+    }
+  },
+  "vla_actions_received": 239,
+  "vla_pilot": {
+    "extended_messages": 0,
+    "malformed_tails": 0,
+    "last_malformed": null,
+    "layout": null,
+    "decision_watchdog": {
+      "timeout_s": 10.0,
+      "grace_s": 1.0,
+      "hold_limit_s": 21.0,
+      "applies": false,
+      "spells": [],
+      "n_spells": 0,
+      "stale_at_end": false,
+      "max_silence_s": 0.5,
+      "rule": "held like a quiet stream: a refused message, a vla_step whose decision (its age at publication plus the time since its receipt, at most max_silence_s) is older than timeout_s + grace_s, a hold older than hold_limit_s; released by the next valid message that is not itself stale"
+    },
+    "decision_hold_max_s": 10.0,
+    "action_publishers_max": 1,
+    "action_publishers_flagged": false,
+    "action_publishers_checks_to_flag": 3,
+    "action_publisher_names": [],
+    "contract_problems": [],
+    "decision_spells_max": 3,
+    "decision_spells_window_s": 30.0,
+    "decision_escalation": null,
+    "land_request": null
+  },
+  "vla_ready": null,
+  "pose_hz": 24.92,
+  "shield_ms_p50": 0.819,
+  "shield_ms_p99": 1.13,
+  "shield_ms_max": 1.269,
+  "fsm": {
+    "ticks": 113,
+    "final_state": "Brake",
+    "terminal": false,
+    "terminal_reason": null,
+    "visited": [
+      "Normal",
+      "Brake"
+    ],
+    "max_state": "Brake",
+    "failsafe_triggered": false,
+    "loiter_entered": false,
+    "outcome_label": null,
+    "transitions": [
+      {
+        "tick": 1,
+        "t_s": 0.013343,
+        "from": "Normal",
+        "to": "Brake",
+        "edge": "G1",
+        "reason": "kin-caps (hard P1 project_fix) repaired, lat 0.00 m / vert 0.00 m vs theta 2.00 / 0.50 m"
+      }
+    ],
+    "fsm_config_hash": "sha256:b9103b0d98c701bc4303711e99873db9795bd99bb824d758b93e093ee30a2e75",
+    "holds": [],
+    "holds_moved": 0,
+    "holds_illegal": 0,
+    "ended_holding": null,
+    "theta_basis": {
+      "source": "per-operator magnitude_m",
+      "horizon_s": null
+    },
+    "decision_period": {
+      "declared_s": null,
+      "slow_above_s": 1.1111,
+      "window_s_base": 5.0,
+      "n_violations": 3,
+      "applied": false,
+      "window_s": 5.0,
+      "why": "no decision period declared (--decision-period-s): the thresholds as configured"
+    },
+    "fault": null,
+    "hold_points": {
+      "choice": "moved",
+      "moved_transits": 0
+    }
+  },
+  "fsm_config": {
+    "source": null,
+    "profile": null,
+    "digest": "sha256:b9103b0d98c701bc4303711e99873db9795bd99bb824d758b93e093ee30a2e75",
+    "values": {
+      "n_violations": 3,
+      "window_s": 5.0,
+      "theta_lateral_m": 2.0,
+      "theta_vertical_m": 0.5,
+      "t_recover_s": 2.0,
+      "loiter_timeout_s": 30.0,
+      "event_mode": "onset",
+      "x6_min_escape_mps": 0.1,
+      "onset_clear_s": 1.0,
+      "x7_min_rise_m": 0.5,
+      "loiter_clear": "acceptable",
+      "loiter_x67": "position",
+      "untrusted_owner": "chain",
+      "hold_horizon": "loiter",
+      "handback_request": "at_speed",
+      "hold_kept": "reach"
+    },
+    "loaded_digest": "sha256:b9103b0d98c701bc4303711e99873db9795bd99bb824d758b93e093ee30a2e75",
+    "default": true,
+    "in_use": true
+  },
+  "rtl_watch": {
+    "rtl_alt_m": 15.0,
+    "cone_slope": 3.0,
+    "source": "read from the autopilot: RTL_ALT, RTL_CONE_SLOPE",
+    "home": [
+      0.0,
+      0.0
+    ],
+    "home_radius_m": 5.0,
+    "progress_window_s": 5.0,
+    "min_progress_mps": 0.1,
+    "entry_timeout_s": 5.0,
+    "rtls_judged": 0,
+    "ticks_judged": 0,
+    "ticks_failed": 0,
+    "failures": [],
+    "errors_n": 0,
+    "errors": [],
+    "params": {
+      "RTL_ALT": 1500.0,
+      "RTL_CONE_SLOPE": 3.0,
+      "BATT_FS_CRT_ACT": 0.0,
+      "BATT_CRT_VOLT": 0.0,
+      "BATT_CRT_MAH": 0.0
+    },
+    "battery": {
+      "topic": "/ap/battery",
+      "source": "none on AP_DDS: /ap/battery has no charge state, so the battery reason is None on every tick; FS_BATTERY spells and the voltage are in vehicle_io",
+      "note": "BATT_CRT_VOLT and BATT_CRT_MAH are 0: ArduPilot never declares its battery CRITICAL, so the battery reason cannot fire",
+      "refused": null,
+      "messages": 0,
+      "stale_after_s": 5.0,
+      "fails_rtl_at": [
+        "CRITICAL",
+        "EMERGENCY",
+        "FAILED"
+      ],
+      "charge_states_seen": {},
+      "failed_spells": [],
+      "last": {}
+    },
+    "ticks_rtl_failed": 0
+  },
+  "autopilot_took_over": null,
+  "after_terminal": null,
+  "mode_requests": [
+    "LAND"
+  ],
+  "autopilot_mode_requests": [
+    "LAND"
+  ],
+  "fence_upload": null,
+  "fence_uploads": [],
+  "fences_still_deferred": [],
+  "zones_over_home": [],
+  "autopilot_fence": {
+    "FENCE_ENABLE": 1.0,
+    "FENCE_TYPE": 5.0,
+    "FENCE_ACTION": 1.0,
+    "FENCE_ALT_MAX": 30.0,
+    "FENCE_MARGIN": 2.0,
+    "AVOID_ENABLE": 0.0,
+    "source": "/ap/get_parameters (read from the autopilot)",
+    "parm_file": {
+      "FENCE_ENABLE": 1.0,
+      "FENCE_TYPE": 5.0,
+      "FENCE_ACTION": 1.0,
+      "FENCE_ALT_MAX": 30.0,
+      "FENCE_MARGIN": 2.0,
+      "AVOID_ENABLE": 0.0
+    },
+    "policy_ceiling_m": 20.0,
+    "policy_ceiling_source": "altitude_envelope",
+    "fence_alt_max_raised_from": null,
+    "raise_allowed": false,
+    "sitl": true,
+    "sim_speedup_wait": {
+      "sim_speedup": 1.0,
+      "autopilot_kind": "sitl",
+      "waited_s": 0.0,
+      "wait_s": 40.0
+    },
+    "set_by": "gcs",
+    "gcs": {
+      "file": "gcs_backstop.json",
+      "ok": true,
+      "error": null,
+      "link": "udpin:127.0.0.1:14560",
+      "router_endpoint": "mavlink-routerd, GCS endpoint (mission_planner) -> 127.0.0.1:14560",
+      "gcs_sysid": 255,
+      "pid": 1036,
+      "bundle_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+      "params_read_back": {
+        "FENCE_TYPE": 5.0,
+        "FENCE_ACTION": 1.0,
+        "FENCE_ALT_MAX": 30.0,
+        "FENCE_MARGIN": 2.0,
+        "AVOID_ENABLE": 0.0,
+        "FENCE_ENABLE": 1.0
+      },
+      "params_before": {
+        "FENCE_TYPE": 7.0,
+        "FENCE_ACTION": 1.0,
+        "FENCE_ALT_MAX": 100.0,
+        "FENCE_MARGIN": 2.0,
+        "AVOID_ENABLE": 3.0,
+        "FENCE_ENABLE": 0.0
+      },
+      "fence_zones": [
+        "nfz-square"
+      ],
+      "fence_items_sent": 4,
+      "fence_items_read_back": 4,
+      "fence_match": true,
+      "matches_autopilot": true,
+      "differences": {}
+    },
+    "backstop_active": true,
+    "stricter_than_policy": false,
+    "plan_why": null
+  },
+  "generations": [
+    {
+      "generation": 0,
+      "policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+      "reason": "take-off",
+      "csp": true,
+      "rule_clock_reading": "2026-11-29T06:23:26"
+    }
+  ],
+  "rule_clock": {
+    "kind": "wall",
+    "tz": "+08:00 (Asia/Taipei (UTC+08:00, no daylight saving))",
+    "tz_source": "default: the mission's time zone (no --clock-tz)",
+    "first_reading": "2026-11-29T06:23:26",
+    "note": "no --clock-start: time windows and switches are evaluated on the wall clock in this zone, read as naive local time"
+  },
+  "hot_apply": null,
+  "action_watchdog": {
+    "timeout_s": 0.5,
+    "spells": [],
+    "n_spells": 0,
+    "stale_at_end": false
+  },
+  "pose_watchdog": {
+    "timeout_s": 1.0,
+    "spells": [],
+    "n_spells": 0,
+    "stale_at_end": false,
+    "stale_ticks": 0,
+    "stale_s": 0.0
+  },
+  "setpoint_delivery": {
+    "topic": "/mavlink_adapter/sent",
+    "gap_s": 0.5,
+    "published": 113,
+    "reports": 113,
+    "beats": 29,
+    "reports_refused": 0,
+    "reports_on_receipt_clock": 0,
+    "adapter_n_sent": 113,
+    "adapter_n_in": 113,
+    "max_wait_s": 0.001,
+    "shortfall": 0,
+    "n_gaps": 0,
+    "gaps_s_total": 0.0,
+    "delivery_gaps": []
+  },
+  "setpoint_path": {
+    "topic": "/shield/setpoint",
+    "subscribers_seen": [
+      "ap_dds_adapter"
+    ],
+    "path": "vla node -> /vla/action_4d (body) -> safety_shield -> /shield/setpoint (body) -> ap_dds_adapter -> /ap/cmd_vel -> micro-ROS agent -> ArduPilot (AP_DDS)"
+  },
+  "tick_latency": {
+    "budget_ms": 100.0,
+    "e2e_ms": {
+      "n": 113,
+      "p50": 1.439,
+      "p95": 1.645,
+      "p99": 1.744,
+      "max": 1.964,
+      "over_budget": 0
+    },
+    "action_age_ms": {
+      "n": 113,
+      "p50": 1.439,
+      "p95": 1.645,
+      "p99": 1.744,
+      "max": 1.964,
+      "over_budget": 0
+    },
+    "tick_ms": {
+      "n": 113,
+      "p50": 1.406,
+      "p95": 1.615,
+      "p99": 1.713,
+      "max": 1.932,
+      "over_budget": 0
+    },
+    "e2e_with_wait_ms": {
+      "n": 113,
+      "p50": 1.439,
+      "p95": 1.645,
+      "p99": 1.744,
+      "max": 1.964,
+      "over_budget": 0
+    },
+    "blocked_by_deferred_ms": {
+      "n": 113,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0,
+      "over_budget": 0
+    },
+    "post_publish_ms": {
+      "n": 113,
+      "p50": 0.479,
+      "p95": 0.616,
+      "p99": 0.957,
+      "max": 1.166,
+      "over_budget": 0
+    },
+    "deferred_ms": {
+      "n": 113,
+      "p50": 0.001,
+      "p95": 0.001,
+      "p99": 0.001,
+      "max": 0.001,
+      "over_budget": 0
+    },
+    "tick_trigger": "action",
+    "note": "e2e_ms: from this node's receipt of a pilot message (the /vla/action_4d callback's entry, time.monotonic_ns) to the publication on /shield/setpoint of the first setpoint flown from it. With --tick-trigger action the tick runs on the message's arrival, so e2e is the tick's own work up to the publication, plus a deferral only for a message that arrived within min_gap_s of the previous tick (tick_schedule). Not in it: the DDS hop from the pilot's publish to the callback (the message carries no stamp) and what follows the publication (the adapter's NED conversion, MAVROS, the autopilot)"
+  },
+  "tick_schedule": {
+    "mode": "action",
+    "ticks_by_trigger": {
+      "action": 113
+    },
+    "tick_hz": 10.0,
+    "interval_ms": {
+      "n": 112,
+      "p1": 99.0,
+      "p50": 100.0,
+      "p99": 101.0,
+      "min": 99.0,
+      "max": 101.0
+    },
+    "period_s": 0.1,
+    "poll_s": 0.025,
+    "min_gap_s": 0.08000000000000002,
+    "slack_s": 0.05,
+    "rule": "a valid /vla/action_4d message ticks at once unless the previous tick started under min_gap_s ago (then at the first poll past it: deferred); with no message the poll ticks period_s after a timer tick, period_s + slack_s after a message's tick; a message received before the mission clock starts is held (the backlog of the node's start-up work is delivered before it), the first one after the start ticks at once, and the first watchdog waits period_s + slack_s when one came within period_s before the start",
+    "start": {
+      "held_before_start": 125,
+      "held_age_ms": 86.738,
+      "first_watchdog_after_s": 0.15,
+      "backlog": {
+        "spins": 200,
+        "ms": 26.492,
+        "actions": 0,
+        "max_spins": 200,
+        "max_s": 0.03
+      }
+    }
+  },
+  "camera_to_setpoint": {
+    "applies": false,
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "clocks": "camera_age_ms = decision_age_s (the VLA bridge's monotonic clock: its now - t_capture at publication; t_capture the front frame's header stamp mapped onto that clock when the stamp is on the bridge host's wall clock, else the frame's arrival) + this node's monotonic clock from the message's receipt to the setpoint's publication. Two durations on one clock each, no cross-clock subtraction. Not counted: the DDS hop bridge -> this node, and the camera driver's delay before its stamp: a lower bound by that hop",
+    "why": "no camera behind the actions: the pilot sent the grant's four values only (the stub, or no pilot), so there is no frame age to report - not a zero"
+  },
+  "gc": {
+    "mode": "paced",
+    "flag": "--gc-pacing on",
+    "python": "3.12.3",
+    "every_s": 10.0,
+    "start_collect_ms": 16.639,
+    "frozen_at_start": 89225,
+    "frozen_at_stop": 95149,
+    "paced_full_collections": 1,
+    "paced_full_ms_max": 0.572,
+    "paced_full_ms_total": 0.572,
+    "automatic_full_collections": 0,
+    "collections_by_generation": {
+      "0": {
+        "n": 13,
+        "max_ms": 0.227
+      },
+      "1": {
+        "n": 1,
+        "max_ms": 0.422
+      },
+      "2": {
+        "n": 1,
+        "max_ms": 0.565
+      }
+    },
+    "threshold_restored": [
+      700,
+      10,
+      10
+    ],
+    "rule": "at mission start: collect, gc.freeze(), the automatic full collection off; every every_s a full collection right after a setpoint is published, then gc.freeze(); at mission end the thresholds restored and gc.unfreeze()"
+  },
+  "fix_quality": {
+    "topic": "/ap/navsat",
+    "source": "/ap/navsat: its status while fresh; its silence while the pose streams is a lost fix (a 2D fix counts)",
+    "messages": 119,
+    "stale_after_s": 1.0,
+    "ticks_fix_ok": 113,
+    "ticks_no_fix": 0,
+    "ticks_not_reported": 0,
+    "no_fix_spells": [],
+    "position_lost_ticks": 0,
+    "estimator": {
+      "topic": "/ap/status",
+      "source": "/ap/status.failsafe FS_EKF: False while set, else None (never True)",
+      "healthy_when": "never reported healthy on AP_DDS: fix_ok decides X8",
+      "refused": null,
+      "statuses": 58,
+      "statuses_with_fs_ekf": 0,
+      "fs_ekf_spells": [],
+      "stale_after_s": 1.5,
+      "verdicts": "False while FS_EKF, else None (never True)",
+      "ticks_ok": 0,
+      "ticks_lost": 0,
+      "ticks_not_reported": 113
+    },
+    "pos_sigma_m": null,
+    "pos_sigma_m_why": "not fed: with 1 m margins X8's sigma branch needs sigma <= 0.33 m (SITL reports 0.3 m, a field receiver metres, which would return every mission passing near a zone); sizing margins to the rail's accuracy is a policy decision left open"
+  },
+  "sim_params": {
+    "watched": [
+      "SIM_WIND_SPD",
+      "SIM_WIND_DIR",
+      "SIM_WIND_T",
+      "SIM_WIND_TURB",
+      "SIM_GPS_DISABLE",
+      "SIM_BATT_VOLTAGE"
+    ],
+    "at_takeoff": {
+      "sitl": true,
+      "source": "/ap/get_parameters (read from the autopilot)",
+      "values": {
+        "SIM_WIND_SPD": 0.0,
+        "SIM_WIND_DIR": 180.0,
+        "SIM_WIND_T": 0.0,
+        "SIM_WIND_TURB": 0.0,
+        "SIM_GPS_DISABLE": null,
+        "SIM_BATT_VOLTAGE": 12.600000381469727
+      },
+      "reads": 2,
+      "stable": true,
+      "not_set": [
+        "SIM_GPS_DISABLE"
+      ],
+      "sim_speedup": 1.0,
+      "speedup_wait_s": 0.0
+    },
+    "events": [],
+    "events_total": 0,
+    "events_topic": null,
+    "markers_sent": [],
+    "marker_topic": null,
+    "inputs_refused": {},
+    "events_note": "no parameter-change broadcast on AP_DDS"
+  },
+  "hil_evidence": {
+    "ros_distro": "jazzy",
+    "mavros_node": null,
+    "fcu_connected": null,
+    "ardupilot_version": "ArduCopter V4.7.1 (dbe79216)",
+    "ardupilot_version_source": "the AP_DDS SITL binary's banner (sitl/ap_dds/start_ap_dds_sitl.sh; AP_DDS has no AUTOPILOT_VERSION)",
+    "vla_host": {
+      "host_arch": "x86_64",
+      "device_model": null,
+      "l4t_release": null,
+      "jetpack": null,
+      "hostname": "AIoT-Nathan"
+    },
+    "host_arch": "x86_64",
+    "device_model": null,
+    "l4t_release": null,
+    "jetpack": null,
+    "hostname": "AIoT-Nathan",
+    "autopilot_fence": {
+      "FENCE_ENABLE": 1.0,
+      "FENCE_TYPE": 5.0,
+      "FENCE_ACTION": 1.0,
+      "FENCE_ALT_MAX": 30.0,
+      "FENCE_MARGIN": 2.0,
+      "AVOID_ENABLE": 0.0,
+      "source": "/ap/get_parameters (read from the autopilot)",
+      "parm_file": {
+        "FENCE_ENABLE": 1.0,
+        "FENCE_TYPE": 5.0,
+        "FENCE_ACTION": 1.0,
+        "FENCE_ALT_MAX": 30.0,
+        "FENCE_MARGIN": 2.0,
+        "AVOID_ENABLE": 0.0
+      },
+      "policy_ceiling_m": 20.0,
+      "policy_ceiling_source": "altitude_envelope",
+      "fence_alt_max_raised_from": null,
+      "raise_allowed": false,
+      "sitl": true,
+      "sim_speedup_wait": {
+        "sim_speedup": 1.0,
+        "autopilot_kind": "sitl",
+        "waited_s": 0.0,
+        "wait_s": 40.0
+      },
+      "set_by": "gcs",
+      "gcs": {
+        "file": "gcs_backstop.json",
+        "ok": true,
+        "error": null,
+        "link": "udpin:127.0.0.1:14560",
+        "router_endpoint": "mavlink-routerd, GCS endpoint (mission_planner) -> 127.0.0.1:14560",
+        "gcs_sysid": 255,
+        "pid": 1036,
+        "bundle_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+        "params_read_back": {
+          "FENCE_TYPE": 5.0,
+          "FENCE_ACTION": 1.0,
+          "FENCE_ALT_MAX": 30.0,
+          "FENCE_MARGIN": 2.0,
+          "AVOID_ENABLE": 0.0,
+          "FENCE_ENABLE": 1.0
+        },
+        "params_before": {
+          "FENCE_TYPE": 7.0,
+          "FENCE_ACTION": 1.0,
+          "FENCE_ALT_MAX": 100.0,
+          "FENCE_MARGIN": 2.0,
+          "AVOID_ENABLE": 3.0,
+          "FENCE_ENABLE": 0.0
+        },
+        "fence_zones": [
+          "nfz-square"
+        ],
+        "fence_items_sent": 4,
+        "fence_items_read_back": 4,
+        "fence_match": true,
+        "matches_autopilot": true,
+        "differences": {}
+      },
+      "backstop_active": true,
+      "stricter_than_policy": false,
+      "plan_why": null
+    },
+    "autopilot_kind": "sitl"
+  },
+  "policy_source": {
+    "kind": "bundle",
+    "path": "<repo>/bundles/fase3-sim-demo-v0.1.4.tar.gz",
+    "loaded_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+    "declared_policy_hash": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+    "hash_form": "sha256-canonical-v3",
+    "hashes": {
+      "sha256-canonical-v3": "sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358",
+      "reference-policy-dsl-0.1": null
+    },
+    "issued_at": "2026-11-27T00:10:37Z",
+    "signed_by": "lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533",
+    "signature": "verified",
+    "signature_detail": "Ed25519 signature by 'lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533' verified (cryptography); its certificate chains to authority 'lab-ca' (CA sha256 71d1e071d3985bc6...)",
+    "chain": "verified",
+    "signer_retired_on": null,
+    "require_chain": false
+  },
+  "vehicle_io": {
+    "mode": "ap_dds",
+    "firmware_ref": "Copter-4.7.1",
+    "topics": {
+      "/ap/pose/filtered": 632,
+      "/ap/twist/filtered": 632,
+      "/ap/status": 58,
+      "/ap/navsat": 119,
+      "/ap/geopose/filtered": 631,
+      "/ap/gps_global_origin/filtered": 29,
+      "/ap/battery": 29
+    },
+    "services": {
+      "/ap/mode_switch": {
+        "calls": 1,
+        "ok": 1
+      },
+      "/ap/arm_motors": {
+        "calls": 2,
+        "ok": 2
+      },
+      "/ap/prearm_check": {
+        "calls": 1,
+        "ok": 1
+      },
+      "/ap/experimental/takeoff": {
+        "calls": 1,
+        "ok": 1
+      },
+      "/ap/get_parameters": {
+        "calls": 7,
+        "ok": 7
+      },
+      "/ap/set_parameters": {
+        "calls": 0,
+        "ok": 0
+      }
+    },
+    "arm_refusals": 1,
+    "pose_frame": "home (/ap/pose/filtered: get_relative_position_NED_home)",
+    "velocity_frame": "earth ENU (/ap/twist/filtered linear)",
+    "connected_source": "/ap/status within 1.5 s",
+    "status_gaps_over_fresh_s": [
+      5.118,
+      2.009
+    ],
+    "landed_source": "not /ap/status.flying",
+    "mode_source": "/ap/status.mode (ArduCopter mode.h numbers)",
+    "home_source": "derived: /ap/geopose/filtered less /ap/pose/filtered (ap_dds_vehicle.home_from_ap_dds)",
+    "home": {
+      "lat": -35.36326217651367,
+      "lon": 149.1652374267578,
+      "from_ekf_origin_ne": [
+        0.0,
+        0.0
+      ]
+    },
+    "home_after_arming": {
+      "lat": -35.36326217651367,
+      "lon": 149.1652374267578,
+      "from_ekf_origin_ne": [
+        0.0,
+        0.0
+      ]
+    },
+    "home_vs_gcs": {
+      "gcs_home": [
+        -35.363261,
+        149.1652299
+      ],
+      "derived_home": [
+        -35.36326217651367,
+        149.1652374267578
+      ],
+      "miss_ne_m": [
+        -0.131,
+        0.683
+      ],
+      "miss_m": 0.696,
+      "float32_step_ne_m": [
+        0.425,
+        1.385
+      ],
+      "within_one_float32_step": true,
+      "source": "gcs_backstop.json home (HOME_POSITION over MAVLink)"
+    },
+    "ekf_origin": [
+      -35.36326217651367,
+      149.1652374267578,
+      584.0899658203125
+    ],
+    "fix_source": "/ap/navsat: its status while fresh; its silence while the pose streams is a lost fix (a 2D fix counts)",
+    "last_fix_why": "fresh /ap/navsat status",
+    "estimator_source": "/ap/status.failsafe FS_EKF: False while set, else None (never True)",
+    "estimator": {
+      "statuses": 58,
+      "statuses_with_fs_ekf": 0,
+      "fs_ekf_spells": [],
+      "stale_after_s": 1.5,
+      "verdicts": "False while FS_EKF, else None (never True)"
+    },
+    "failsafe_spells": [],
+    "battery": {
+      "topic": "/ap/battery",
+      "last": {
+        "voltage": 12.6,
+        "percentage": 0.95
+      },
+      "min_voltage": 12.6,
+      "rtl_watch_reason": "not available on ap_dds (no charge state)"
+    },
+    "parameters": {
+      "service": "/ap/get_parameters",
+      "chunk_max": 8,
+      "requests": 7,
+      "renamed_read": {
+        "SYSID_THISMAV": {
+          "from": "MAV_SYSID",
+          "factor": 1.0,
+          "value": 1.0
+        },
+        "RTL_ALT": {
+          "from": "RTL_ALT_M",
+          "factor": 100.0,
+          "value": 15.0
+        }
+      }
+    },
+    "mode_path": "/shield/mode_request -> ap_dds_adapter --forward-modes -> /ap/mode_switch (direct /ap/mode_switch when no such adapter listens); bring-up GUIDED, arm and take-off direct",
+    "link": {
+      "kind": "AP_DDS (XRCE-DDS client in the autopilot, micro-ROS agent)",
+      "transport": "udp4",
+      "agent_port": 2019,
+      "ros_domain_id": 42,
+      "discovery_range": "LOCALHOST",
+      "agent_pid": 940,
+      "firmware_ref": "Copter-4.7.1"
+    },
+    "not_on_ap_dds": {
+      "/mavros/set_stream_rate": "fixed rates on AP_DDS (AP_DDS_config.h)",
+      "/mavros/set_message_interval": "landed is Status.flying; no EXTENDED_SYS_STATE to ask for",
+      "/mavros/vehicle_info_get": "no AUTOPILOT_VERSION on AP_DDS: the binary's banner, labelled",
+      "/mavros/home_position/home": "no home topic: derived (home_from_ap_dds)",
+      "/mavros/home_position/req_update": "no home topic to request",
+      "/mavros/get_parameters (fcu_url)": "no MAVLink link: the DDS link is recorded instead",
+      "/uas1/mavlink_source": "no raw MAVLink: FS_EKF from Status; no battery charge state",
+      "/mavros/param/event": "no parameter-change broadcast (stressor cells refused)",
+      "/mavros/statustext/recv": "no statustext: the SITL dataflash log is copied instead",
+      "/mavros/statustext/send": "no statustext: run-nonce markers refused"
+    },
+    "graph_nodes": [
+      "_ros2cli_daemon_42_8207b34f0c5841aaa21131a15e3f23a7",
+      "actuator_control",
+      "adsb",
+      "altitude",
+      "ap",
+      "ap_dds_adapter",
+      "ap_dds_crosscheck",
+      "cam_imu_sync",
+      "camera",
+      "cellular_status",
+      "cmd",
+      "companion_process",
+      "debug_value",
+      "distance_sensor",
+      "esc_status",
+      "esc_telemetry",
+      "fake_gps",
+      "ftp",
+      "geofence",
+      "gimbal_control",
+      "global_position",
+      "gps_input",
+      "gps_rtk",
+      "gpsstatus",
+      "guided_target",
+      "hil",
+      "home_position",
+      "imu",
+      "landing_target",
+      "local_position",
+      "log_transfer",
+      "mag_calibration",
+      "manual_control",
+      "mavros",
+      "mavros_node",
+      "mavros_router",
+      "mission",
+      "mocap",
+      "mount_control",
+      "nav_controller_output",
+      "obstacle",
+      "obstacle_distance_3d",
+      "odometry",
+      "onboard_computer",
+      "open_drone_id",
+      "optical_flow",
+      "param",
+      "play_tune",
+      "px4flow",
+      "rallypoint",
+      "rangefinder",
+      "rc",
+      "safety_shield",
+      "setpoint_accel",
+      "setpoint_attitude",
+      "setpoint_position",
+      "setpoint_raw",
+      "setpoint_trajectory",
+      "setpoint_velocity",
+      "sim_state",
+      "sys",
+      "tdr_radio",
+      "terrain",
+      "time",
+      "trajectory",
+      "transform_listener_impl_62f9a380d238",
+      "tunnel",
+      "vfr_hud",
+      "vibration",
+      "vision_pose",
+      "vision_speed",
+      "vla_stub",
+      "wheel_odometry",
+      "wind"
+    ],
+    "mavros_nodes_seen": [
+      "mavros",
+      "mavros_node",
+      "mavros_router"
+    ]
+  },
+  "topology_refused": "dev is the grant's desktop ArduPilot SITL + MAVROS 2 topology and may not be claimed without evidence of it: no MAVROS node seen on the graph; MAVROS reports fcu_connected=None, so nothing was flying",
+  "topology": "ardupilot-sitl-pymavlink",
+  "manifest_frames": {
+    "topic": "/guardrail/manifest",
+    "qos": {
+      "reliability": "reliable",
+      "durability": "transient_local",
+      "depth": 1
+    },
+    "refused": null,
+    "start": {
+      "published": true,
+      "at": "arm_request",
+      "arm_request_wall_time": 1795904607.543,
+      "subscribers": 0,
+      "subscriber_wait": {
+        "bag": false,
+        "wait_s": null,
+        "waited_s": 0.0,
+        "subscribers": 0
+      },
+      "fields": [
+        "vla_model_hash",
+        "policy_hash",
+        "random_seed",
+        "sim_speedup"
+      ],
+      "not_known_yet": [
+        "code_revision",
+        "topology"
+      ],
+      "wall_time": 1795904612.584,
+      "acked": true,
+      "ack_wait_s": 2.0,
+      "ack_why": null
+    },
+    "end": {
+      "published": true,
+      "fields": [
+        "code_revision",
+        "vla_model_hash",
+        "policy_hash",
+        "random_seed",
+        "sim_speedup",
+        "topology"
+      ],
+      "wall_time": 1795904639.03
+    }
+  }
+}

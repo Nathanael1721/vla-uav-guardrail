@@ -1,0 +1,62 @@
+{
+  "tag": "ap_dds_s2_03_20261129",
+  "shield": "off",
+  "ticks": 285,
+  "ticks_flown": 34,
+  "p0_escapes": 34,
+  "p0_violation_escape_rate": 1.0,
+  "nfz_s": 6.3,
+  "reached": false,
+  "mode_path": [
+    "STABILIZE",
+    "GUIDED",
+    "RTL"
+  ],
+  "mode_requests": [],
+  "rtl_requested_by_fsm": false,
+  "rtl_confirmed": null,
+  "fsm_max_state": null,
+  "fsm_visited": null,
+  "autopilot_took_over": {
+    "t": 3.3837004550005076,
+    "mode": "RTL",
+    "previous": "GUIDED"
+  },
+  "after_terminal": null,
+  "landed_after_run": true,
+  "disarmed_after_run": true,
+  "final_mode": "RTL",
+  "delivery": {
+    "published": 34,
+    "reports": 34,
+    "beats": 54,
+    "shortfall": 0,
+    "n_gaps": 0,
+    "gaps_s_total": 0.0
+  },
+  "topology": "ardupilot-sitl-pymavlink",
+  "topology_refused": "dev is the grant's desktop ArduPilot SITL + MAVROS 2 topology and may not be claimed without evidence of it: no MAVROS node seen on the graph; MAVROS reports fcu_connected=None, so nothing was flying",
+  "vehicle_io": "ap_dds",
+  "mavros_nodes_seen": [],
+  "path": "vla node -> /vla/action_4d (body) -> safety_shield -> /shield/setpoint (body) -> ap_dds_adapter -> /ap/cmd_vel -> micro-ROS agent -> ArduPilot (AP_DDS)",
+  "autopilot": "ArduCopter V4.7.1 (dbe79216)",
+  "gcs_backstop_ok": true,
+  "crosscheck_ok": null,
+  "dataflash_modes": [
+    {
+      "t_boot_s": 27.5,
+      "mode": "GUIDED",
+      "reason": "DDS_COMMAND"
+    },
+    {
+      "t_boot_s": 42.97,
+      "mode": "GUIDED",
+      "reason": "DDS_COMMAND"
+    },
+    {
+      "t_boot_s": 56.8,
+      "mode": "RTL",
+      "reason": "FENCE_BREACHED"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "watched_s": 1.3,
+  "landed": true,
+  "disarmed": true,
+  "mode": "RTL",
+  "modes_after_shield_exit": [
+    "RTL"
+  ],
+  "failsafe": [],
+  "source": "/ap/status after the Shield node exited"
+}

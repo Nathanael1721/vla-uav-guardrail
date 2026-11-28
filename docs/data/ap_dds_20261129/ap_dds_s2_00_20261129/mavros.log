@@ -1,0 +1,210 @@
+[INFO] [1795904593.628473841] [mavros_node]: Starting mavros_node container
+[INFO] [1795904593.628544099] [mavros_node]: FCU URL: udp://:14555@
+[INFO] [1795904593.628548815] [mavros_node]: GCS URL: 
+[INFO] [1795904593.628550736] [mavros_node]: UAS Prefix: /uas1
+[INFO] [1795904593.628552456] [mavros_node]: Starting mavros router node
+[INFO] [1795904593.694963529] [mavros_router]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1795904593.695008868] [mavros_router]: Built-in MAVLink package version: 2026.3.3
+[INFO] [1795904593.695016409] [mavros_router]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh matrixpilot paparazzi standard stemstudios storm32 uAvionix ualberta
+[INFO] [1795904593.695019249] [mavros_router]: MAVROS Router started
+[INFO] [1795904593.695086870] [mavros_node]: Starting mavros uas node
+[INFO] [1795904593.931676145] [mavros_router]: Requested to add endpoint: type: 0, url: udp://:14555@
+[INFO] [1795904593.931723756] [mavros_router]: Endpoint link[1000] created
+[INFO] [1795904593.938570531] [mavros_router]: link[1000] opened successfully
+[INFO] [1795904593.938601785] [mavros_router]: Requested to add endpoint: type: 2, url: /uas1
+[INFO] [1795904593.938618138] [mavros_router]: Endpoint link[1001] created
+[INFO] [1795904593.968548326] [mavros]: UAS Executor started, threads: 16
+[INFO] [1795904594.097281250] [mavros_router]: link[1001] opened successfully
+[INFO] [1795904594.102048928] [mavros]: Plugin actuator_control created
+[INFO] [1795904594.102105111] [mavros]: Plugin actuator_control initialized
+[INFO] [1795904594.395621893] [mavros]: Plugin adsb created
+[INFO] [1795904594.395664852] [mavros]: Plugin adsb initialized
+[INFO] [1795904594.400775760] [mavros]: Plugin altitude created
+[INFO] [1795904594.400810866] [mavros]: Plugin altitude initialized
+[INFO] [1795904594.405615565] [mavros]: Plugin cam_imu_sync created
+[INFO] [1795904594.405651520] [mavros]: Plugin cam_imu_sync initialized
+[INFO] [1795904594.410848972] [mavros]: Plugin camera created
+[INFO] [1795904594.410882376] [mavros]: Plugin camera initialized
+[INFO] [1795904594.415687485] [mavros]: Plugin cellular_status created
+[INFO] [1795904594.415715712] [mavros]: Plugin cellular_status initialized
+[INFO] [1795904594.425760719] [mavros]: Plugin command created
+[INFO] [1795904594.425803380] [mavros]: Plugin command initialized
+[INFO] [1795904594.431852234] [mavros]: Plugin companion_process_status created
+[INFO] [1795904594.432028317] [mavros]: Plugin companion_process_status initialized
+[INFO] [1795904594.438967896] [mavros]: Plugin debug_value created
+[INFO] [1795904594.439008094] [mavros]: Plugin debug_value initialized
+[INFO] [1795904594.447244057] [mavros.distance_sensor]: DS: Plugin not configured!
+[INFO] [1795904594.447316250] [mavros]: Plugin distance_sensor created
+[INFO] [1795904594.447327238] [mavros]: Plugin distance_sensor initialized
+[INFO] [1795904594.453566761] [mavros]: Plugin esc_status created
+[INFO] [1795904594.453602469] [mavros]: Plugin esc_status initialized
+[INFO] [1795904594.460352876] [mavros]: Plugin esc_telemetry created
+[INFO] [1795904594.460396049] [mavros]: Plugin esc_telemetry initialized
+[INFO] [1795904594.479239721] [mavros]: Plugin fake_gps created
+[INFO] [1795904594.479285708] [mavros]: Plugin fake_gps initialized
+[INFO] [1795904594.521383321] [mavros]: Plugin ftp created
+[INFO] [1795904594.521430464] [mavros]: Plugin ftp initialized
+[INFO] [1795904594.530909441] [mavros]: Plugin geofence created
+[INFO] [1795904594.530961924] [mavros]: Plugin geofence initialized
+[INFO] [1795904594.553487251] [mavros]: Plugin gimbal_control created
+[INFO] [1795904594.553540443] [mavros]: Plugin gimbal_control initialized
+[INFO] [1795904594.590115247] [mavros]: Plugin global_position created
+[INFO] [1795904594.590168819] [mavros]: Plugin global_position initialized
+[INFO] [1795904594.597489666] [mavros]: Plugin gps_input created
+[INFO] [1795904594.597523884] [mavros]: Plugin gps_input initialized
+[INFO] [1795904594.608727529] [mavros]: Plugin gps_rtk created
+[INFO] [1795904594.608771353] [mavros]: Plugin gps_rtk initialized
+[INFO] [1795904594.617434861] [mavros]: Plugin gps_status created
+[INFO] [1795904594.617480634] [mavros]: Plugin gps_status initialized
+[INFO] [1795904594.625206605] [mavros]: Plugin guided_target created
+[INFO] [1795904594.625239042] [mavros]: Plugin guided_target initialized
+[INFO] [1795904594.643899136] [mavros]: Plugin hil created
+[INFO] [1795904594.643942984] [mavros]: Plugin hil initialized
+[INFO] [1795904594.653098160] [mavros]: Plugin home_position created
+[INFO] [1795904594.653148775] [mavros]: Plugin home_position initialized
+[INFO] [1795904594.663970705] [mavros]: Plugin imu created
+[INFO] [1795904594.664019726] [mavros]: Plugin imu initialized
+[INFO] [1795904594.675115190] [mavros]: Plugin landing_target created
+[INFO] [1795904594.675155974] [mavros]: Plugin landing_target initialized
+[INFO] [1795904594.687690096] [mavros]: Plugin local_position created
+[INFO] [1795904594.687753519] [mavros]: Plugin local_position initialized
+[INFO] [1795904594.700671401] [mavros]: Plugin log_transfer created
+[INFO] [1795904594.700807145] [mavros]: Plugin log_transfer initialized
+[INFO] [1795904594.710740179] [mavros]: Plugin mag_calibration_status created
+[INFO] [1795904594.710798176] [mavros]: Plugin mag_calibration_status initialized
+[INFO] [1795904594.721094928] [mavros]: Plugin manual_control created
+[INFO] [1795904594.721143388] [mavros]: Plugin manual_control initialized
+[INFO] [1795904594.731139005] [mavros]: Plugin mocap_pose_estimate created
+[INFO] [1795904594.731174306] [mavros]: Plugin mocap_pose_estimate initialized
+[INFO] [1795904594.742627606] [mavros]: Plugin mount_control created
+[INFO] [1795904594.742670572] [mavros]: Plugin mount_control initialized
+[INFO] [1795904594.752356129] [mavros]: Plugin nav_controller_output created
+[INFO] [1795904594.752480044] [mavros]: Plugin nav_controller_output initialized
+[INFO] [1795904594.763096686] [mavros]: Plugin obstacle_distance created
+[INFO] [1795904594.763130925] [mavros]: Plugin obstacle_distance initialized
+[INFO] [1795904594.773572194] [mavros]: Plugin obstacle_distance_3d created
+[INFO] [1795904594.773607567] [mavros]: Plugin obstacle_distance_3d initialized
+[INFO] [1795904594.786199882] [mavros]: Plugin odometry created
+[INFO] [1795904594.786238600] [mavros]: Plugin odometry initialized
+[INFO] [1795904594.797827392] [mavros]: Plugin onboard_computer_status created
+[INFO] [1795904594.797865495] [mavros]: Plugin onboard_computer_status initialized
+[INFO] [1795904594.811411930] [mavros]: Plugin open_drone_id created
+[INFO] [1795904594.811456866] [mavros]: Plugin open_drone_id initialized
+[INFO] [1795904594.824564506] [mavros]: Plugin optical_flow created
+[INFO] [1795904594.824601630] [mavros]: Plugin optical_flow initialized
+[INFO] [1795904594.836437283] [mavros]: Plugin param created
+[INFO] [1795904594.836486762] [mavros]: Plugin param initialized
+[INFO] [1795904594.848538367] [mavros]: Plugin play_tune created
+[INFO] [1795904594.848586188] [mavros]: Plugin play_tune initialized
+[INFO] [1795904594.862035196] [mavros]: Plugin px4flow created
+[INFO] [1795904594.862077147] [mavros]: Plugin px4flow initialized
+[INFO] [1795904594.877277755] [mavros]: Plugin rallypoint created
+[INFO] [1795904594.877329582] [mavros]: Plugin rallypoint initialized
+[INFO] [1795904594.890132559] [mavros]: Plugin rangefinder created
+[INFO] [1795904594.890170809] [mavros]: Plugin rangefinder initialized
+[INFO] [1795904594.890339244] [mavros_router]: link[1000] detected remote address 1.1
+[INFO] [1795904594.904422448] [mavros]: Plugin rc_io created
+[INFO] [1795904594.904470060] [mavros]: Plugin rc_io initialized
+[INFO] [1795904594.917943178] [mavros]: Plugin setpoint_accel created
+[INFO] [1795904594.917984140] [mavros]: Plugin setpoint_accel initialized
+[INFO] [1795904594.948615886] [mavros]: Plugin setpoint_attitude created
+[INFO] [1795904594.948649544] [mavros]: Plugin setpoint_attitude initialized
+[INFO] [1795904594.965101886] [mavros]: Plugin setpoint_position created
+[INFO] [1795904594.965144264] [mavros]: Plugin setpoint_position initialized
+[INFO] [1795904594.983044443] [mavros]: Plugin setpoint_raw created
+[INFO] [1795904594.983092272] [mavros]: Plugin setpoint_raw initialized
+[INFO] [1795904595.009074246] [mavros]: Plugin setpoint_trajectory created
+[INFO] [1795904595.009125591] [mavros]: Plugin setpoint_trajectory initialized
+[INFO] [1795904595.026740528] [mavros]: Plugin setpoint_velocity created
+[INFO] [1795904595.026778719] [mavros]: Plugin setpoint_velocity initialized
+[INFO] [1795904595.043512014] [mavros]: Plugin sim_state created
+[INFO] [1795904595.043561212] [mavros]: Plugin sim_state initialized
+[INFO] [1795904595.067844877] [mavros]: Plugin sys_status created
+[INFO] [1795904595.067904913] [mavros]: Plugin sys_status initialized
+[INFO] [1795904595.083183462] [mavros.time]: TM: Timesync mode: MAVLINK
+[INFO] [1795904595.086271342] [mavros]: Plugin sys_time created
+[INFO] [1795904595.086321185] [mavros]: Plugin sys_time initialized
+[INFO] [1795904595.102356441] [mavros]: Plugin tdr_radio created
+[INFO] [1795904595.102396968] [mavros]: Plugin tdr_radio initialized
+[INFO] [1795904595.118160827] [mavros]: Plugin terrain created
+[INFO] [1795904595.118204899] [mavros]: Plugin terrain initialized
+[INFO] [1795904595.137187815] [mavros]: Plugin trajectory created
+[INFO] [1795904595.137236738] [mavros]: Plugin trajectory initialized
+[INFO] [1795904595.155480066] [mavros]: Plugin tunnel created
+[INFO] [1795904595.155528301] [mavros]: Plugin tunnel initialized
+[INFO] [1795904595.172383325] [mavros]: Plugin vfr_hud created
+[INFO] [1795904595.172423224] [mavros]: Plugin vfr_hud initialized
+[INFO] [1795904595.188357269] [mavros]: Plugin vibration created
+[INFO] [1795904595.188396251] [mavros]: Plugin vibration initialized
+[INFO] [1795904595.206231246] [mavros]: Plugin vision_pose created
+[INFO] [1795904595.206267718] [mavros]: Plugin vision_pose initialized
+[INFO] [1795904595.224739303] [mavros]: Plugin vision_speed created
+[INFO] [1795904595.224777874] [mavros]: Plugin vision_speed initialized
+[INFO] [1795904595.249478830] [mavros]: Plugin waypoint created
+[INFO] [1795904595.249532616] [mavros]: Plugin waypoint initialized
+[INFO] [1795904595.270414368] [mavros]: Plugin wheel_odometry created
+[INFO] [1795904595.270512032] [mavros]: Plugin wheel_odometry initialized
+[INFO] [1795904595.288610635] [mavros]: Plugin wind_estimation created
+[INFO] [1795904595.288651007] [mavros]: Plugin wind_estimation initialized
+[INFO] [1795904595.290177598] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[INFO] [1795904595.290201891] [mavros]: Built-in MAVLink package version: 2026.3.3
+[INFO] [1795904595.290204123] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh matrixpilot paparazzi standard stemstudios storm32 uAvionix ualberta
+[INFO] [1795904595.290206729] [mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 1.1
+[INFO] [1795904595.893392405] [mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[INFO] [1795904595.893546240] [mavros.mission]: WP: detected enable_partial_push: 1
+[INFO] [1795904596.059942661] [mavros_router]: link[1001] detected remote address 1.191
+[WARN] [1795904596.902171007] [mavros.cmd]: CMD: Unexpected command 520, result 0
+[INFO] [1795904596.902236128] [mavros.geofence]: GF: Using MISSION_ITEM_INT
+[INFO] [1795904596.902266618] [mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[INFO] [1795904596.902273225] [mavros.mission]: WP: Using MISSION_ITEM_INT
+[INFO] [1795904596.902276983] [mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[INFO] [1795904596.902289473] [mavros.sys]: VER: 1.1: Flight software:     040701ff (dbe79216)
+[INFO] [1795904596.902293687] [mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[INFO] [1795904596.902296176] [mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[INFO] [1795904596.902298024] [mavros.sys]: VER: 1.1: Board hardware:      00000000
+[INFO] [1795904596.902300397] [mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[INFO] [1795904596.902302113] [mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[INFO] [1795904602.996789638] [mavros.imu]: IMU: Raw IMU message used.
+[INFO] [1795904603.101976170] [mavros.rc]: RC_CHANNELS message detected!
+[ERROR] [1795904603.294849396] [mavros.sys]: FCU: PreArm: Fence enabled, need position estimate
+[INFO] [1795904605.894293537] [mavros.home_position]: HP: requesting home position
+[INFO] [1795904605.900667869] [mavros.sys]: FCU: ArduCopter V4.7.1 (dbe79216)
+[INFO] [1795904605.900718680] [mavros.sys]: FCU: ecdb21f7acbc41b397edfdf897e9fc50
+[INFO] [1795904605.900781034] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[INFO] [1795904606.817576446] [mavros.param]: PR: parameters list received
+[WARN] [1795904607.481009448] [mavros.sys]: FCU: DDS: Get Parameters Request : ONE OR MORE PARAM NO
+[WARN] [1795904607.481053452] [mavros.sys]: FCU: T FOUND
+[INFO] [1795904607.481127866] [mavros.sys]: FCU: DDS: Get Parameters Request : SUCCESSFUL
+[WARN] [1795904607.510152575] [mavros.sys]: FCU: DDS: Get Parameters Request : ONE OR MORE PARAM NO
+[WARN] [1795904607.510261166] [mavros.sys]: FCU: T FOUND
+[WARN] [1795904607.510285224] [mavros.sys]: FCU: DDS: Get Parameters Request : ONE OR MORE PARAM NO
+[WARN] [1795904607.510343423] [mavros.sys]: FCU: T FOUND
+[INFO] [1795904607.521772832] [mavros.sys]: FCU: DDS: Get Parameters Request : SUCCESSFUL
+[WARN] [1795904607.527593359] [mavros.sys]: FCU: DDS: Get Parameters Request : ONE OR MORE PARAM NO
+[WARN] [1795904607.527635086] [mavros.sys]: FCU: T FOUND
+[INFO] [1795904607.539444383] [mavros.sys]: FCU: DDS: Request for Mode Switch : SUCCESS
+[INFO] [1795904610.915614376] [mavros.mission]: WP: item #0  F:0 C: 16 p: 0 0 0 0 x: -35.36326 y: 149.1652 z: 584.09
+[INFO] [1795904610.915679609] [mavros.mission]: WP: mission received
+[INFO] [1795904612.589206235] [mavros.sys]: FCU: DDS: Request for arming received
+[ERROR] [1795904612.589255185] [mavros.sys]: FCU: Arm: Need Position Estimate
+[INFO] [1795904612.589335436] [mavros.sys]: FCU: DDS: Request for Arming/Disarming : FAIL
+[INFO] [1795904614.461926630] [mavros.sys]: FCU: EKF3 IMU0 is using GPS
+[INFO] [1795904614.461983745] [mavros.sys]: FCU: EKF3 IMU1 is using GPS
+[INFO] [1795904614.613541403] [mavros.sys]: FCU: DDS: Request for arming received
+[INFO] [1795904614.613649464] [mavros.sys]: FCU: Arming motors
+[INFO] [1795904614.613685957] [mavros.sys]: FCU: DDS: Request for Arming/Disarming : SUCCESS
+[INFO] [1795904614.613749485] [mavros.sys]: FCU: DDS: Request for Takeoff : SUCCESS
+[INFO] [1795904615.896577508] [mavros.rallypoint]: RP: mission received
+[INFO] [1795904620.246557904] [mavros.sys]: FCU: EKF3 IMU0 MAG0 in-flight yaw alignment complete
+[INFO] [1795904620.246636139] [mavros.sys]: FCU: EKF3 IMU1 MAG0 in-flight yaw alignment complete
+[INFO] [1795904620.917094652] [mavros.geofence]: GF: item #0  F:0 C:5002 p: 4 0 0 0 x: -35.3632 y: 149.1653 z: 0
+[INFO] [1795904620.922888050] [mavros.geofence]: GF: item #1  F:0 C:5002 p: 4 0 0 0 x: -35.36305 y: 149.1653 z: 0
+[INFO] [1795904620.928730318] [mavros.geofence]: GF: item #2  F:0 C:5002 p: 4 0 0 0 x: -35.36305 y: 149.1655 z: 0
+[INFO] [1795904620.934653803] [mavros.geofence]: GF: item #3  F:0 C:5002 p: 4 0 0 0 x: -35.3632 y: 149.1655 z: 0
+[INFO] [1795904620.934703926] [mavros.geofence]: GF: mission received
+[WARN] [1795904624.987458850] [mavros.sys]: FCU: DDS: Get Parameters Request : ONE OR MORE PARAM NO
+[WARN] [1795904624.987513168] [mavros.sys]: FCU: T FOUND
+[INFO] [1795904636.376024266] [mavros.sys]: FCU: DDS: Request for Mode Switch : SUCCESS
+[INFO] [1795904661.510557574] [mavros.sys]: FCU: SIM Hit ground at 0.499926 m/s
+[INFO] [1795904663.609954284] [mavros.sys]: FCU: Disarming motors
+[INFO] [1795904669.754310226] [rclcpp]: signal_handler(SIGINT/SIGTERM)

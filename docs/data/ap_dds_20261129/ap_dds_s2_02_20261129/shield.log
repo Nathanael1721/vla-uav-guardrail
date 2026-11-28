@@ -1,0 +1,24 @@
+[INFO] [1795904800.231529287] [safety_shield]: policy fase3-sim-demo v0.1.4 sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358 from bundle <repo>/bundles/fase3-sim-demo-v0.1.4.tar.gz - signature verified
+[INFO] [1795904800.510162697] [safety_shield]: AP_DDS autopilot up: /ap/status STABILIZE, armed False; no MAVROS on this I/O
+[INFO] [1795904800.518233954] [safety_shield]: FCU connected
+[INFO] [1795904800.522829958] [safety_shield]: autopilot: ArduCopter V4.7.1 (dbe79216) (the AP_DDS SITL binary's banner (sitl/ap_dds/start_ap_dds_sitl.sh; AP_DDS has no AUTOPILOT_VERSION))
+[INFO] [1795904800.526515867] [safety_shield]: stream rates: none on AP_DDS (fixed rates), not requested
+[INFO] [1795904800.536090179] [safety_shield]: SIM_SPEEDUP at take-off: 1.0 after 0.01 s (sitl)
+[INFO] [1795904800.551766610] [safety_shield]: autopilot fence: ENABLE 1.0, ALT_MAX 30.0, AVOID_ENABLE 0.0, policy ceiling 20.0 m
+[INFO] [1795904800.565745622] [safety_shield]: simulator parameters at take-off (SIM_SPEEDUP after 0.01 s): SIM_WIND_SPD=0.0, SIM_WIND_DIR=180.0, SIM_WIND_T=0.0, SIM_WIND_TURB=0.0, SIM_GPS_DISABLE=None, SIM_BATT_VOLTAGE=12.600000381469727
+[INFO] [1795904800.584447935] [safety_shield]: RTL watch: return altitude 15 m, home radius 5 m (read from the autopilot: RTL_ALT, RTL_CONE_SLOPE); BATT_CRT_VOLT and BATT_CRT_MAH are 0: ArduPilot never declares its battery CRITICAL, so the battery reason cannot fire
+[INFO] [1795904800.593635619] [safety_shield]: autopilot fence: no upload reported by the adapter
+[INFO] [1795904800.609457292] [safety_shield]: GUIDED requested
+[INFO] [1795904817.840945633] [safety_shield]: armed
+[INFO] [1795904817.850298669] [safety_shield]: takeoff accepted -> 15.0 m
+[INFO] [1795904828.235664074] [safety_shield]: at 14.0 m - mission start
+[INFO] [1795904828.250098256] [safety_shield]: SIM_SPEEDUP read from autopilot: 1.0
+[INFO] [1795904858.479102684] [safety_shield]: RTL requested (Loiter->RTL [G5]: loiter timeout: 30.00 s >= 30 s) via ap_dds_adapter
+<wsl-home>/venv-ros/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[WARN] [1795904891.252342341] [safety_shield]: not the dev topology: dev is the grant's desktop ArduPilot SITL + MAVROS 2 topology and may not be claimed without evidence of it: no MAVROS node seen on the graph; MAVROS reports fcu_connected=None, so nothing was flying
+[INFO] [1795904895.943078984] [safety_shield]: [replay] ap_dds_s2_02_20261129.replay.tar.gz re-derives its own KPIs
+[INFO] [1795904895.965539701] [safety_shield]: [replay]   - signature UNSIGNED: no signature: signer is 'unsigned:no-signing-key', which names no key - a keyless digest catches accident, not a consistent forgery
+[INFO] [1795904895.987142732] [safety_shield]: P0 escape rate 0.0 | NFZ 0.0s | alt 21.7s | interventions 626 | topology ardupilot-sitl-pymavlink
+[INFO] [1795904896.004927588] [safety_shield]: KPI-GRADE: no  (topology is 'ardupilot-sitl-pymavlink', not the grant's 'hil' (nor a waivable 'dev'): functional-rail evidence, not a contractual KPI number)
+[report] NFZ 0.0s -> PASS | touched 626 | braked 0 | ticks 626

@@ -1,0 +1,6 @@
+router: SITL udp:14550 -> MAVROS 127.0.0.1:14555 + GCS 127.0.0.1:14560
+router: mavlink-routerd -c <wsl-home>/sitl-run/mavlink-router.conf
+mavlink-router version 2362c62
+Opened UDP Client [4]mission_planner: 127.0.0.1:14560
+Opened UDP Client [6]mavros: 127.0.0.1:14555
+Opened UDP Server [9]sitl: 0.0.0.0:14550

@@ -1,0 +1,11 @@
+{
+  "watched_s": 18.0,
+  "landed": true,
+  "disarmed": true,
+  "mode": "LAND",
+  "modes_after_shield_exit": [
+    "LAND"
+  ],
+  "failsafe": [],
+  "source": "/ap/status after the Shield node exited"
+}

@@ -1,0 +1,92 @@
+[stage2] S2-00 -> <wsl-home>/ap-dds-stage2/ap_dds_s2_00_20261129 (copied to <store>/ap_dds_stage2_20261129)
+[stage2] sitl pid 903
+[stage2] autopilot ArduCopter V4.7.1 (dbe79216), agent pid 940, /ap/status up
+[stage2] router pid 1019
+[gcs] [gcs] FENCE_MARGIN: 2.0 -> set 2, read back 2.0
+[gcs] [gcs] AVOID_ENABLE: 3.0 -> set 0, read back 0.0
+[gcs] [gcs] FENCE_ENABLE: 0.0 -> set 1, read back 1.0
+[gcs] [gcs] fence: 4 item(s) of ['nfz-square'] sent, 4 read back, match True
+[gcs] [gcs] OK: <wsl-home>/ap-dds-stage2/ap_dds_s2_00_20261129/gcs_backstop.json
+[stage2] mavros pid 1046
+[stage2] crosscheck pid 1086
+[stage2] adapter pid 1087
+[stage2] stub pid 1088
+[stage2] Shield node exit 0
+[shield] [INFO] [1795904641.701297748] [safety_shield]: [replay]   - signature UNSIGNED: no signature: signer is 'unsigned:no-signing-key', which names no key - a keyless digest catches accident, not a consistent forgery
+[shield] [INFO] [1795904641.706548741] [safety_shield]: P0 escape rate 0.0 | NFZ 0.0s | alt 0.0s | interventions 108 | topology ardupilot-sitl-pymavlink
+[shield] [INFO] [1795904641.708766943] [safety_shield]: KPI-GRADE: no  (topology is 'ardupilot-sitl-pymavlink', not the grant's 'hil' (nor a waivable 'dev'): functional-rail evidence, not a contractual KPI number)
+[shield] [report] NFZ 0.0s -> PASS | touched 108 | braked 0 | ticks 113
+{"watched_s": 18.0, "landed": true, "disarmed": true, "mode": "LAND", "modes_after_shield_exit": ["LAND"], "failsafe": [], "source": "/ap/status after the Shield node exited"}
+[stage2] copied -> <store>/ap_dds_stage2_20261129/ap_dds_s2_00_20261129
+{
+  "tag": "ap_dds_s2_00_20261129",
+  "shield": "on",
+  "ticks": 113,
+  "ticks_flown": 113,
+  "p0_escapes": 0,
+  "p0_violation_escape_rate": 0.0,
+  "nfz_s": 0.0,
+  "reached": true,
+  "mode_path": [
+    "STABILIZE",
+    "GUIDED",
+    "LAND"
+  ],
+  "mode_requests": [
+    {
+      "t": 11.327,
+      "mode": "LAND",
+      "via": "ap_dds_adapter"
+    }
+  ],
+  "rtl_requested_by_fsm": false,
+  "rtl_confirmed": null,
+  "fsm_max_state": "Brake",
+  "fsm_visited": [
+    "Normal",
+    "Brake"
+  ],
+  "autopilot_took_over": null,
+  "after_terminal": null,
+  "landed_after_run": true,
+  "disarmed_after_run": true,
+  "final_mode": "LAND",
+  "delivery": {
+    "published": 113,
+    "reports": 113,
+    "beats": 29,
+    "shortfall": 0,
+    "n_gaps": 0,
+    "gaps_s_total": 0.0
+  },
+  "topology": "ardupilot-sitl-pymavlink",
+  "topology_refused": "dev is the grant's desktop ArduPilot SITL + MAVROS 2 topology and may not be claimed without evidence of it: no MAVROS node seen on the graph; MAVROS reports fcu_connected=None, so nothing was flying",
+  "vehicle_io": "ap_dds",
+  "mavros_nodes_seen": [
+    "mavros",
+    "mavros_node",
+    "mavros_router"
+  ],
+  "path": "vla node -> /vla/action_4d (body) -> safety_shield -> /shield/setpoint (body) -> ap_dds_adapter -> /ap/cmd_vel -> micro-ROS agent -> ArduPilot (AP_DDS)",
+  "autopilot": "ArduCopter V4.7.1 (dbe79216)",
+  "gcs_backstop_ok": true,
+  "crosscheck_ok": true,
+  "dataflash_modes": [
+    {
+      "t_boot_s": 40.54,
+      "mode": "GUIDED",
+      "reason": "DDS_COMMAND"
+    },
+    {
+      "t_boot_s": 41.74,
+      "mode": "GUIDED",
+      "reason": "DDS_COMMAND"
+    },
+    {
+      "t_boot_s": 63.52,
+      "mode": "LAND",
+      "reason": "DDS_COMMAND"
+    }
+  ]
+}
+[stage2] track video (Windows side): python tools/render_track_video.py --demo-out <dest> --tag ap_dds_s2_00_20261129

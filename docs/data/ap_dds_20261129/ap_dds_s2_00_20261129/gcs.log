@@ -1,0 +1,9 @@
+[gcs] autopilot heartbeat on udpin:127.0.0.1:14560: {'sysid': 1, 'compid': 1, 'mav_type': 2, 'autopilot': 3, 'mavlink_version': 3, 'system_status': 3}
+[gcs] FENCE_TYPE: 7.0 -> set 5, read back 5.0
+[gcs] FENCE_ACTION: 1.0 -> set 1, read back 1.0
+[gcs] FENCE_ALT_MAX: 100.0 -> set 30, read back 30.0
+[gcs] FENCE_MARGIN: 2.0 -> set 2, read back 2.0
+[gcs] AVOID_ENABLE: 3.0 -> set 0, read back 0.0
+[gcs] FENCE_ENABLE: 0.0 -> set 1, read back 1.0
+[gcs] fence: 4 item(s) of ['nfz-square'] sent, 4 read back, match True
+[gcs] OK: <wsl-home>/ap-dds-stage2/ap_dds_s2_00_20261129/gcs_backstop.json

@@ -1,0 +1,3 @@
+[INFO] [1795904795.938840700] [vla_stub]: VLA stub up: pilot stub_vla (guardrail.vla_stub.StubVLA), policy fase3-sim-demo sha256:b665adbaac29186240d5a74a8fa36a94b69adae2db6035ca69d45c8e93e7f358 (bundle, signature verified); start offset None; publishing body-frame /vla/action_4d, yaw_rate 0.0
+[ERROR] [1795904901.276813421] [vla_stub]: ExternalShutdownException: 
+Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423

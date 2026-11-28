@@ -1,0 +1,6 @@
+/ap/arm_motors [ardupilot_msgs/srv/ArmMotors]
+/ap/experimental/takeoff [ardupilot_msgs/srv/Takeoff]
+/ap/get_parameters [rcl_interfaces/srv/GetParameters]
+/ap/mode_switch [ardupilot_msgs/srv/ModeSwitch]
+/ap/prearm_check [std_srvs/srv/Trigger]
+/ap/set_parameters [rcl_interfaces/srv/SetParameters]

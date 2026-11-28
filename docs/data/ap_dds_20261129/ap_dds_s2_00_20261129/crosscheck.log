@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "samples": 677,
+  "heading_diff_deg": {
+    "n": 552,
+    "median": 0.001,
+    "p95": 0.0408,
+    "max": 2.444
+  },
+  "position_residual_m": {
+    "n": 552,
+    "median": 0.004,
+    "p95": 0.0562,
+    "max": 0.068
+  },
+  "velocity_diff_mps": {
+    "n": 552,
+    "median": 0.0004,
+    "p95": 0.0912,
+    "max": 0.227
+  },
+  "frame_offset_ne": [
+    0.002,
+    -0.001
+  ]
+}
+PASS  -> <wsl-home>/ap-dds-stage2/ap_dds_s2_00_20261129/crosscheck.json
