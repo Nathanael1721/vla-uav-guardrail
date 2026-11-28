@@ -2848,8 +2848,12 @@ def test_the_fence_read_waits_for_sim_speedup_and_a_doomed_takeoff_is_refused():
     src = (SITL / "ros2_shield_node.py").read_text(encoding="utf-8")
     assert "if fence_read_done(vals, time.time() - fence_since," in src
     assert "speedup_polled=polled):" in src
-    arm = src.index("self.cli_arm, CommandBool.Request")
-    assert src.index("raise RuntimeError(refusal)") < arm, "refused before arming"
+    # bring_up arms through _vehicle_arm (2026-11-28, --vehicle-io), whose
+    # MAVROS branch is the CommandBool call bring_up made itself before.
+    assert "return self._call(self.cli_arm, CommandBool.Request(value=True))" in src
+    bring_up = src[src.index("        def bring_up(self) -> None:"):]
+    arm = bring_up.index("r = self._vehicle_arm()")
+    assert bring_up.index("raise RuntimeError(refusal)") < arm, "refused before arming"
 
 
 # --------------------------------------------------------------------------- #
