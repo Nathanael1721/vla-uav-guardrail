@@ -53,6 +53,9 @@ WHAT MEANS SOMETHING ELSE ON AP_DDS (each recorded in metrics.json
     None on this I/O; FS_BATTERY spells and the voltage are recorded.
   * home: no home topic; derived from the vehicle's WGS84 position less its
     home-relative pose (home_from_ap_dds). The pose frame IS home here.
+    AP_DDS fills its WGS84 fields as float32 (about 0.4 m north and 1.4 m
+    east per step at SITL's default home), so the derived home is checked
+    against the GCS's HOME_POSITION (home_vs_gcs).
   * parameters: at most PARAM_CHUNK names per request (more and ArduPilot
     sends no reply at all, AP_DDS_Client.cpp); 4.7 renamed RTL_ALT to
     RTL_ALT_M (metres) and SYSID_THISMAV to MAV_SYSID (PARAM_RENAMES).
@@ -359,6 +362,53 @@ def home_from_ap_dds(geo: tuple[float, float], pose_ne: tuple[float, float],
         off = (round(on, 3), round(oe, 3))
     return {"lat": hlat, "lon": hlon, "from_ekf_origin_ne": off,
             "home_geo": (hlat, hlon, (0.0, 0.0))}
+
+
+def float32_step_deg(x: float) -> float:
+    """The spacing of float32 values at `x` (degrees): AP_DDS fills its WGS84
+    fields as `loc.lat * 1E-7`, a float under ArduPilot's
+    -fsingle-precision-constant (AP_DDS_Client.cpp at Copter-4.7.1), so
+    /ap/geopose/filtered and /ap/gps_global_origin/filtered resolve no finer
+    than this."""
+    x = abs(float(x))
+    if x == 0.0 or not math.isfinite(x):
+        return 0.0
+    _m, e = math.frexp(x)
+    return 2.0 ** (e - 24)
+
+
+def latlon_step_m(lat: float, lon: float) -> tuple[float, float]:
+    """(north, east) metres of one float32 step in latitude and longitude at
+    (lat, lon): about 0.42 m north and 1.38 m east at SITL's default home
+    (-35.36, 149.17)."""
+    p = LocalProjection(float(lat), float(lon))
+    n, _ = p.to_local(float(lat) + float32_step_deg(lat), float(lon))
+    _, e = p.to_local(float(lat), float(lon) + float32_step_deg(lon))
+    return (round(abs(n), 3), round(abs(e), 3))
+
+
+def home_vs_gcs(derived: dict | None, gcs_home: dict | None) -> dict | None:
+    """The home derived on AP_DDS (home_from_ap_dds, metrics.json
+    vehicle_io.home) against the autopilot's HOME_POSITION as the GCS read
+    it over MAVLink (sitl/gcs_backstop.py, gcs_backstop.json `home`, 1e-7
+    degree integers): the miss in metres and the float32 step AP_DDS's WGS84
+    fields carry there (float32_step_deg), which bounds how closely the two
+    can agree. `within_one_float32_step`: each axis of the miss within one
+    step. None when either side is missing."""
+    try:
+        dla, dlo = float(derived["lat"]), float(derived["lon"])
+        gla, glo = float(gcs_home["lat"]), float(gcs_home["lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not (origin_set(dla, dlo) and origin_set(gla, glo)):
+        return None
+    n, e = LocalProjection(gla, glo).to_local(dla, dlo)
+    sn, se = latlon_step_m(gla, glo)
+    return {"gcs_home": [gla, glo], "derived_home": [dla, dlo],
+            "miss_ne_m": [round(n, 3), round(e, 3)], "miss_m": round(math.hypot(n, e), 3),
+            "float32_step_ne_m": [sn, se],
+            "within_one_float32_step": abs(n) <= sn + 1e-3 and abs(e) <= se + 1e-3,
+            "source": "gcs_backstop.json home (HOME_POSITION over MAVLink)"}
 
 
 def chunk_names(names: Iterable[str], n: int = PARAM_CHUNK) -> list[list[str]]:

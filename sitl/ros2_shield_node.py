@@ -3585,6 +3585,11 @@ if HAVE_ROS:
             # (_ap_dds_state_inputs, _ap_dds_services) and no /mavros name.
             self.vehicle_io = getattr(args, "vehicle_io", "mavros")
             self.dds: dict | None = None
+            # The pose topic this I/O reads, named by the stale-pose
+            # watchdog's log lines and hold reason (_watch_pose); MAVROS's
+            # text is unchanged.
+            self.pose_topic = (APV.TOPIC_POSE if self.vehicle_io == "ap_dds"
+                               else "/mavros/local_position/pose")
 
             if self.vehicle_io == "ap_dds":
                 self._ap_dds_state_inputs()
@@ -4190,6 +4195,14 @@ if HAVE_ROS:
                 names = f"not read: {type(e).__name__}: {e}"
             mavros_seen = (None if isinstance(names, str)
                            else sorted(n for n in names if "mavros" in n.lower()))
+            # The autopilot's HOME_POSITION as the GCS read it over MAVLink
+            # (sitl/gcs_backstop.py wrote it into this run folder first).
+            try:
+                gcs_doc = json.loads((self.out / "gcs_backstop.json").read_text(
+                    encoding="utf-8"))
+                gcs_home = gcs_doc.get("home") if isinstance(gcs_doc, dict) else None
+            except (OSError, ValueError):
+                gcs_home = None
             return {
                 "mode": "ap_dds",
                 "firmware_ref": APV.AP_DDS_FIRMWARE_REF,
@@ -4205,6 +4218,7 @@ if HAVE_ROS:
                 "home_source": ("derived: /ap/geopose/filtered less /ap/pose/filtered "
                                 "(ap_dds_vehicle.home_from_ap_dds)"),
                 "home": d["home"], "home_after_arming": d["home_after_arming"],
+                "home_vs_gcs": APV.home_vs_gcs(d["home"], gcs_home),
                 "ekf_origin": d["origin"],
                 "fix_source": (f"{APV.TOPIC_NAVSAT}: its status while fresh; its silence "
                                f"while the pose streams is a lost fix (a 2D fix counts)"),
@@ -5018,7 +5032,8 @@ if HAVE_ROS:
 
         def _set_param(self, name: str, value: float) -> bool:
             """One autopilot parameter through MAVROS 2 (/mavros/param is a
-            node whose parameters are the autopilot's)."""
+            node whose parameters are the autopilot's), or on --vehicle-io
+            ap_dds through /ap/set_parameters (cli_param_set)."""
             p = Parameter(name=name, value=ParameterValue(
                 type=ParameterType.PARAMETER_DOUBLE, double_value=float(value)))
             try:
@@ -5906,7 +5921,7 @@ if HAVE_ROS:
             age = self.pose_watchdog.age(t)
             if edge == "stale":
                 self.get_logger().warn(
-                    f"no /mavros/local_position/pose for {age:.2f} s (timeout "
+                    f"no {self.pose_topic} for {age:.2f} s (timeout "
                     f"{self.pose_watchdog.timeout_s:g} s): holding")
                 self.rec.event("pose_stale", t=now, quiet_s=round(age, 3),
                                timeout_s=self.pose_watchdog.timeout_s)
@@ -5915,15 +5930,15 @@ if HAVE_ROS:
                         stream_id=0, message_rate=10, on_off=True))
                     self._last_rate_req = now
             elif edge == "resumed":
-                self.get_logger().info("/mavros/local_position/pose resumed")
+                self.get_logger().info(f"{self.pose_topic} resumed")
                 held = "pose" in self._holds
                 guided = self._release("pose", "pose stream resumed")
                 self.rec.event("pose_resumed", t=now, held=held,
                                guided_requested=guided)
             onset = False
             if self.pose_watchdog.stale:
-                onset = self._hold("pose", f"pose stream stale: no /mavros/"
-                                   f"local_position/pose for {age:.2f} s")
+                onset = self._hold("pose", f"pose stream stale: no {self.pose_topic} "
+                                   f"for {age:.2f} s")
             return self.pose_watchdog.stale, onset
 
         def _watch_decision(self, now: float) -> tuple[bool, bool]:

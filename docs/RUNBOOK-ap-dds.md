@@ -38,7 +38,7 @@ flight controller's firmware tag, docs/data/fc_bench_20261117/; no
 flight-controller firmware is changed). The fence stays a ground-station job
 over MAVLink, where the grant puts it ("GCS-set AP GeoFence parameters ...
 remain configured as a last-line backstop"). The four cases were
-shakedown-flown once each from the development worktree on 28 Nov (not
+shakedown-flown twice each from the development worktree on 28 Nov (not
 evidence); the evidence flights are flown at the release tag into
 `docs/data/ap_dds_<date>/`. The grant names no KPI for this optional row.
 
@@ -340,7 +340,10 @@ has no AUTOPILOT_VERSION). Its graph: 18 `/ap/*` topics and 6 `/ap/*`
 services (`ros2 topic list -t` / `ros2 service list -t` are written to each
 run folder as `ap_topics_471.txt`, `ap_services_471.txt`).
 `verify_ap_dds.py` requires `/ap/status` when the sourced `ardupilot_msgs`
-has Status (`--require-status auto`).
+has Status (`--require-status auto`), and counts the topic rates only once
+every required topic has sent its first message (4.7.1 publishes
+`/ap/navsat` only with a GPS fix, a few seconds after boot;
+`first_messages_s`).
 
 Fly (one case per call, nothing else flying, no other SITL up; the script
 refuses otherwise):
@@ -376,6 +379,12 @@ never papered over):
 
 - The pose is about home, not the EKF origin; home is derived
   (`/ap/geopose/filtered` less `/ap/pose/filtered`), so `--start` is home.
+  AP_DDS fills its WGS84 fields as float32 (about 0.4 m north and 1.4 m
+  east per step at SITL's default home), so the derived home is compared
+  with the autopilot's HOME_POSITION as the GCS read it over MAVLink
+  (`vehicle_io.home_vs_gcs`: the miss and the float32 step).
+- The stale-pose watchdog's log lines and hold reason name
+  `/ap/pose/filtered`.
 - `connected` is a `/ap/status` within 1.5 s; `landed` is `not flying`.
 - `/ap/navsat` goes silent without a fix: its silence while the pose streams
   is a lost fix (`fix_ok` False); a 2D fix counts as a fix.

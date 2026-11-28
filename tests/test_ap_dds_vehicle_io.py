@@ -17,8 +17,10 @@ KPI bridge and must not change. What is checked here:
     against the adapter's, Status -> armed / mode / landed / connected, the
     FS_EKF estimator (False or None, never True), the failsafe spells, the
     navsat silence rule, home derived from geopose and the home-relative
-    pose (round trip, home_check), parameter chunks of at most 8 and 4.7's
-    renamed parameters, param_value on AP_DDS's INTEGER / DOUBLE / NOT_SET;
+    pose (round trip, home_check) and checked against the GCS's
+    HOME_POSITION at AP_DDS's float32 resolution, parameter chunks of at
+    most 8 and 4.7's renamed parameters, param_value on AP_DDS's INTEGER /
+    DOUBLE / NOT_SET;
   * the node on a stand-in ROS stack in ap_dds mode: bring-up calls
     ModeSwitch(4), ArmMotors(True), Takeoff(alt) in that order and no MAVROS
     service; a refused arm asks /ap/prearm_check and records why; an
@@ -633,6 +635,64 @@ def test_home_is_derived_on_the_pad_and_kept_from_arming():
     _status(N, node, 4, armed=True)
     node._on_ap_geopose(RN._Msg(pose=RN._Msg(position=pos(*veh))))
     assert node.dds["home_after_arming"] is not None and node.home_geo[:2] == (lat, lon)
+
+
+def test_the_derived_home_is_checked_against_the_gcs_home_position():
+    """AP_DDS fills its WGS84 fields as float32 (`loc.lat * 1E-7` under
+    -fsingle-precision-constant): the derived home is compared with the
+    autopilot's HOME_POSITION as the GCS read it over MAVLink
+    (gcs_backstop.json), and the miss judged against one float32 step
+    (shakedown S2-01b, 28 Nov: home -35.363261, 149.1652299 read back as
+    exactly the float32 of each, 0.69 m apart)."""
+    import struct
+    f32 = lambda x: struct.unpack("<f", struct.pack("<f", x))[0]      # noqa: E731
+    gcs = {"lat": -35.363261, "lon": 149.1652299}
+    derived = {"lat": f32(gcs["lat"]), "lon": f32(gcs["lon"])}
+    assert (derived["lat"], derived["lon"]) == (-35.36326217651367, 149.1652374267578)
+    assert APV.float32_step_deg(149.1652299) == 2.0 ** -16
+    assert APV.float32_step_deg(-35.363261) == 2.0 ** -18 and APV.float32_step_deg(0) == 0.0
+    sn, se = APV.latlon_step_m(gcs["lat"], gcs["lon"])
+    assert abs(sn - 0.425) < 0.01 and abs(se - 1.385) < 0.01, (sn, se)
+    v = APV.home_vs_gcs(derived, gcs)
+    assert v["within_one_float32_step"] and 0.6 < v["miss_m"] < 0.8, v
+    off = LocalProjection(gcs["lat"], gcs["lon"]).to_latlon(3.0, 4.0)     # 5 m away
+    far = APV.home_vs_gcs({"lat": off[0], "lon": off[1]}, gcs)
+    assert not far["within_one_float32_step"] and abs(far["miss_m"] - 5.0) < 0.01, far
+    assert APV.home_vs_gcs(None, gcs) is None and APV.home_vs_gcs(derived, None) is None
+    assert APV.home_vs_gcs(derived, {"lat": 0.0, "lon": 0.0}) is None
+    # The node: metrics.json vehicle_io.home_vs_gcs from the run folder's
+    # gcs_backstop.json, None while either side is missing.
+    N, node, clk, out = _build(["--vehicle-io", "ap_dds"])
+    assert node.vehicle_io_record()["home_vs_gcs"] is None
+    node.dds["home"] = {**derived, "from_ekf_origin_ne": None}
+    assert node.vehicle_io_record()["home_vs_gcs"] is None          # no GCS record
+    (out / "gcs_backstop.json").write_text(json.dumps(
+        {"ok": True, "home": {**gcs, "alt_m": 584.09, "local_ne": [0.0, 0.0]}}),
+        encoding="utf-8")
+    hv = node.vehicle_io_record()["home_vs_gcs"]
+    assert hv["within_one_float32_step"] and hv["gcs_home"] == [gcs["lat"], gcs["lon"]], hv
+
+
+def test_a_stale_pose_names_the_pose_topic_its_io_reads():
+    """The stale-pose watchdog's hold reason names the pose topic the node
+    reads: MAVROS's text unchanged, /ap/pose/filtered on AP_DDS (until
+    2026-11-29 it named MAVROS's topic on both)."""
+    for argv, topic in (([], "/mavros/local_position/pose"),
+                        (["--vehicle-io", "ap_dds"], APV.TOPIC_POSE)):
+        N, node, clk, out = _build(argv)
+        assert node.pose_topic == topic
+        node.start_mission()
+        if argv:
+            node.subscribers = ("ap_dds_adapter",)
+            _status(N, node, 4)
+        else:
+            RN._mode(N, node, "GUIDED")
+        node._on_pose(RN._pose_msg(N, node.state))
+        clk.t += 2.0
+        stale, onset = node._watch_pose(node._t())
+        assert stale and onset, (argv, stale, onset)
+        why = [e["why"] for e in RN._events(out) if e["kind"] == "mode_request"]
+        assert why == [f"pose stream stale: no {topic} for 2.00 s"], (argv, why)
 
 
 # --------------------------------------------------------------------------- #
