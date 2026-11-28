@@ -4,8 +4,8 @@
 ARCH-31 (ArduPilot version)
 **Status:** the guardrail package now states Python 3.11+ (`pyproject.toml`).
 The OpenVLA flight environment stays on Python 3.10.20 as a recorded deviation,
-which still needs the PI's written acceptance (`docs/PI-DECISIONS-2026-10-06.md`,
-Q4 item 2). ArduPilot is pinned to `Copter-4.5.7` in `sitl/setup_sitl.sh`, but
+kept: the grant's 3.11+ binds the non-VLA stack (docs/FINAL-REPORT.md
+section 9, row 8). ArduPilot is pinned to `Copter-4.5.7` in `sitl/setup_sitl.sh`, but
 **none of the stored SITL runs flew on that version**, and the WSL tree today
 fails the pin check on one nested submodule (see "ArduPilot pin").
 
@@ -30,7 +30,7 @@ Overview's locked language decision names no version, and it too is scoped to
 the non-VLA stack. The VLA runtime itself (OpenVLA, AerialVLA) is outside both.
 The Shield, compiler, and KPI code are inside them wherever they run.
 
-Where the grant is silent, the PI's reference implementation
+Where the grant is silent, the reference implementation
 (`kuanting-vla-uav-guardrail/`) fills the gap: every package there declares
 `requires-python = ">=3.11"` (`packages/policy-dsl`, `safety-shield`,
 `vlaguard-common`), and the workspace sets ruff `target-version = "py311"` and
@@ -66,7 +66,7 @@ mypy `python_version = "3.11"`. Its `policy_dsl` fails to import on 3.10.20
    from the source tree (sys.path), not from an install, so the 3.11 floor in
    `pyproject.toml` does not block it. That is deliberate, and it is the
    deviation below, not something the floor hides.
-3. **vla-real stays on Python 3.10.20** until the PI rules (next section).
+3. **vla-real stays on Python 3.10.20** (next section).
 4. **ArduPilot is pinned** to `Copter-4.5.7` =
    `2a3dc4b7bf2507120f7378a7b2fde73185e0c325` in `sitl/setup_sitl.sh`.
    `bash sitl/setup_sitl.sh --verify` checks a checkout against the pin and
@@ -123,8 +123,8 @@ perception rail. It does not touch the KPI rail, where the Shield runs on
 
 **Ways to close it:**
 
-- (a) The PI accepts it in writing. This is recommended in
-  `PI-DECISIONS-2026-10-06.md` Q4 item 2.
+- (a) Keep it as a recorded deviation. Closed this way: row 8 of
+  docs/FINAL-REPORT.md section 9.
 - (b) Rebuild `vla-real` on 3.11 and re-fly a reference flight.
 - (c) Move the Shield out of the flight process onto 3.11+, as the ROS 2 rail
   already does.
@@ -377,7 +377,7 @@ The rail uses **Jazzy** on Ubuntu 24.04.4 (`/opt/ros/jazzy`). The grant lists
 the distribution as an open question and names Humble for AI Wings parity. The
 reference implementation uses Humble.
 
-The PI's rule of 6 Oct was to choose by what the Orin's JetPack supports and
+The rule since 6 Oct is to choose by what the Orin's JetPack supports and
 to conform to the grant. For JetPack 6.2 (Ubuntu 22.04) that means **Jazzy in
 an Ubuntu 24.04 container** (`ros:jazzy-ros-base-noble`;
 `docs/DESIGN-topologies.md`, decision 2, 2026-10-08), because Humble's rclpy

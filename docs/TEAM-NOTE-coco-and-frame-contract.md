@@ -73,7 +73,7 @@ Supporting detail: `docs/FINDING-what-drives-aerialvla.md`,
 
 # 2. The frame contract does not match, and it blocks the flight controller
 
-This one needs a decision from Prof. Lai rather than a preference from me, and it
+This one is a design choice rather than a preference, and it
 should be settled **before** anyone connects a real flight controller. A wrong
 frame in the simulator produces an odd-looking plot. A wrong frame on hardware
 flies the aircraft in the wrong direction.
@@ -112,7 +112,8 @@ and that the decision has consequences neither side should make unilaterally.
    every existing flight result would need re-validation.
 3. **Upstream relaxes the invariant** for geometric constraints specifically.
 
-My recommendation is option 1, but the call is Prof. Lai's.
+My recommendation is option 1. (Open when written; the delivered body-frame
+boundary is row 15 of docs/FINAL-REPORT.md section 9.)
 
 ## Carry this into the same conversation
 

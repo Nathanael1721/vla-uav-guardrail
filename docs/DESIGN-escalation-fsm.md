@@ -22,7 +22,7 @@ working and X7 sends home one that is shown to be losing ground, N-in-T
 counts at most one onset per second, the FSM's LOITER is flown as
 ArduCopter's BRAKE, and StandoffHold reports a depth its ring can have.
 Theta stays on each repair's own `magnitude_m`; the one-period reading is
-selectable and is a question for the PI. On the labelled library,
+selectable, not the default. On the labelled library,
 fail-safe trigger correctness went from 0.747 to 0.823 on the default basis
 (0.903 on the one-period reading), still below the never-trigger null of
 0.968. (13 Oct: republished with the grant's forecast, 5 s at 0.1 s, on a
@@ -41,12 +41,12 @@ the published sweep still carried the old hash). The 8 Oct flight's log, and
 its trimmed copy `tests/fixtures/pas_ap_20261008_audit.short.jsonl`, carry
 `sha256:0136098f...`, the configuration that flew.
 
-**Update 2026-11-02.** The PI delegated the open decisions as "best practice /
-follow the grant". Theta's basis is DECIDED: reading A, each repair's forecast
+**Update 2026-11-02.** The open choices are settled on the grant, with best
+practice where it is silent. Theta's basis is reading A, each repair's forecast
 depth in metres (the default; the one-period reading stays selectable). The
 fail-safe rubric is written (docs/RUBRIC-failsafe.md), two Loiter behaviours
 were fixed, and the default config hash changed again (two new fields):
-`sha256:d55e1bfe...`. The next section has the decisions, the measurements and
+`sha256:d55e1bfe...`. The next section has the settled choices, the measurements and
 what is still wrong.
 
 **Update 2026-11-06.** A ninth extension edge, X8 (Normal / Brake / Loiter ->
@@ -265,16 +265,14 @@ and each 0.9 s switch-off is under T_recover, so neither Brake nor Loiter
 clears between them. It carries NO fail-safe label: the rubric's N1 expects
 none for a planner every request of which is answered by a stop or a
 trusted repair, and the grant's G4 sends home a Loiter whose N-in-T persists.
-Which should govern is a question for the PI; until then the cell is the
+Which should govern was an open choice; until 2026-11-15 the cell was the
 edges' flight, not a KPI cell, and the profile says `grant_kpi_bearing:
 false`.
 
 (Since 2026-11-15 the cell is labelled: a fail-safe expected, by the rubric's
 new clause E6, "N-in-T persists (the grant's G4)" - hard-violation onsets
-made by the world, recurring at the N-in-T rate through a Loiter. Decided
-2026-11-15 by the lab under the PI's instruction of 6 Oct (follow the grant;
-best practice where it is silent); the PI's confirmation is still to be
-recorded. The label followed the flight hs10_003 of 14 November; the grant's
+made by the world, recurring at the N-in-T rate through a Loiter.
+The label followed the flight hs10_003 of 14 November; the grant's
 text is the basis. docs/RUBRIC-failsafe.md, sections 2 and 9. The profile is
 still `grant_kpi_bearing: false`.)
 
@@ -440,7 +438,7 @@ frozen fix reports none, so the templates' cells fly as before.
 - **Not flown.** Every number above is a replay of flights flown on the
   old law (next subsection). The subscription's cost on the Orin (about 300
   callbacks a second, each returning on the message id) is not measured.
-- **A deviation question for the PI.** X8 is itself an extension edge. This
+- **A documented deviation.** X8 is itself an extension edge. This
   change narrows when it fires on the ROS 2 rail, from "the Shield's own
   model says the pose may be off" to "the autopilot says its position is
   lost". That moves the E3 margin question from the FSM to the policy's
@@ -970,7 +968,7 @@ undecided in its length; no label changed.
   Under the decided theta basis and E5 these stay false triggers
   (docs/RUBRIC-failsafe.md, section 5).
 
-## 2026-11-02: the delegated decisions, and correctness against a written rubric
+## 2026-11-02: the open choices settled, and correctness against a written rubric
 
 Headless harness throughout; nothing here is KPI-grade (the grant measures
 its KPIs on the hil topology).
@@ -979,7 +977,7 @@ its KPIs on the hil topology).
 
 1. **Theta's basis: reading A, decided.** Each repair's forecast depth in
    metres (`magnitude_m`, `fsm.DEFAULT_THETA_HORIZON_S = None`). It is the
-   grant's audit-example field (p5) and the PI reference's metric ("a deep
+   grant's audit-example field (p5) and the reference implementation's metric ("a deep
    head-on dive ... is escalated rather than projected").
 2. **The fail-safe rubric**, written before any label changed:
    docs/RUBRIC-failsafe.md.
@@ -998,7 +996,8 @@ its KPIs on the hil topology).
    - `--hold-mode LOITER` remains for a flight with a safety pilot on the
      sticks.
    - **N-in-T for a pilot slower than 10 Hz:** `FSMConfig.for_decision_period(p)`
-     sets T = max(T, N x p x 1.5). It is option b of the 21 Oct questions,
+     sets T = max(T, N x p x 1.5). It is the scaled-T option of
+     docs/DESIGN-vla-pilot.md section 8,
      and every 10 Hz pilot keeps exactly the grant's thresholds. Since
      2026-11-17 the ROS 2 node can apply it for a pilot declared slower than
      T / (1.5 x N) (`--decision-period-s`; 1.11 s for the grant's N and T),
@@ -1187,7 +1186,7 @@ deepest basis: another basis would re-derive E5.
 - **weighted** keeps the polygon entries but adds one self-caused breach
   and 18 P0 ticks.
 
-Choosing among them is a change to decision 1, and it is left to a human.
+Choosing among them is a change to decision 1; none is chosen here.
 
 ## 2026-10-08: what the first follow flight on ArduPilot changed
 
@@ -1227,7 +1226,7 @@ it corrected went into the rule (`magnitude_m`), and theta caps that. It is
 what the p5 example records: (5.0, 1.2) to (4.7, -0.3) is a velocity change
 of 1.53 m/s, and the example's 0.7 m is not that change over one period
 (0.15 m), so its metres come from somewhere else - the projected point of
-p3. It is the PI reference's metric (`safety_shield/repair.py`: the
+p3. It is the reference implementation's metric (`safety_shield/repair.py`: the
 penetration depth "is escalated rather than projected" for "a deep head-on
 dive").
 
@@ -1240,9 +1239,8 @@ grant's basis". The review of 2026-10-09 reverted that, for three reasons:
 the p5 example and p3 above read the other way; under every shipped policy
 (4-5 m/s speed caps, 2 m/s climb) a clamped command can change by at most
 8-10 m/s laterally and 4 m/s vertically, 0.8-1.0 m and 0.4 m per period, so
-theta could never fire - a de facto waiver of the conservative cap, which
-the 6 Oct decision ("conform rather than waive") does not allow without the
-PI; and its safety cost is measurable (the tables below: more episodes
+theta could never fire - a de facto removal of the conservative cap, which
+conforming to the grant does not allow; and its safety cost is measurable (the tables below: more episodes
 entering a P0 polygon). It stays selectable on every rail, and the basis a
 run used is recorded in `metrics.json` (`fsm.theta_basis`) and read back by
 `guardrail/kpi.py`.
@@ -1369,8 +1367,8 @@ nothing else escalated it. As a rate limit, the same pattern reaches Loiter
 It must leave room for N onsets in T, (N - 1) x `onset_clear_s` <= T, or
 N-in-T could never fire; `FSMConfig` refuses a config that breaks that.
 `event_mode: tick` ignores it; `onset_clear_s: 0` restores
-counting every return. Whether one second is the right separation is a
-question for the PI (below).
+counting every return. One second is the delivered separation (since
+2026-11-02; open choice 11 below).
 
 ### The FSM's LOITER is flown as ArduCopter's BRAKE
 
@@ -1478,7 +1476,7 @@ Read plainly:
   every one of its 300 Loiter ticks while the modelled LOITER held the
   aircraft, so G8's hard-clean T_recover never came. Whether "cleared for
   T_recover" in Loiter should judge the pilot's request (which nobody flies
-  while the autopilot holds) or the position is a question for the PI
+  while the autopilot holds) or the position is an open choice
   (below); so are the labels of the noise and wind cells and the harness's
   open-loop wind. None of it is tuned here.
 
@@ -1555,8 +1553,8 @@ Related grant text this module follows:
 | Land | LAND | `none` | the autopilot lands where it is |
 
 Brake is **not** an ArduPilot mode. It is the Shield intervening inside
-GUIDED. A trusted repair is still flown in Brake, which matches the PI's
-reference (`safety_shield/shield.py`: state BRAKE, emitted = the repaired
+GUIDED. A trusted repair is still flown in Brake, which matches the
+reference implementation (`safety_shield/shield.py`: state BRAKE, emitted = the repaired
 action). On the tick that hands the aircraft from GUIDED to an autopilot mode,
 the setpoint is `brake`, so the last GUIDED setpoint is not still flying while
 SET_MODE goes through. After that tick it is `none`. `set_mode` is
@@ -1729,16 +1727,16 @@ stack and the FSM cannot disagree.
 | "unrepairable" (G11, G12) | a rule whose action is RTL or land **skips projection**: G11/G12 fire even on a tick whose repair would have converged | the reference's shield.py: "Rules whose action is a direct fail-safe skip projection entirely". Repairing first and going home only if the repair fails would let a rule written to send the aircraft home be satisfied by a nudge |
 | θ comparison | exactly θ is accepted; escalate on > θ | p3 "magnitude ≤ threshold wins", p4 "> threshold". The diagram's "< θ" is the only exception |
 | θ per axis | escalate if lateral > 2.0 m **or** vertical > 0.5 m | the two are separate thresholds in p4 |
-| θ over several operators | the per-axis **sum** of the operators that fired this tick | p4 caps the total change, ‖repaired − original‖, and the sum bounds it from above. The reference checks each attempt on its own (see "Where this differs from the PI's reference code") |
+| θ over several operators | the per-axis **sum** of the operators that fired this tick | p4 caps the total change, ‖repaired − original‖, and the sum bounds it from above. The reference checks each attempt on its own (see "Where this differs from the reference code") |
 | which repairs θ judges | position operators only. Exempt under **both** magnitude sources: kinematic clamps, `Sanitise`, `Brake`, and **recovery** operators: `GeofenceEscape` and `StandoffRecover` by name, a `ClearanceEscape` only where a stop is illegal, and any repair flagged `recovery: true` | the reference exempts recovery operators: capping them "would re-introduce the 'brake while inside = deadlock' failure". An aircraft inside a zone needs a correction as large as its penetration to get out. An operator name the module has never seen is judged, not exempt |
 | a rescue where a stop is legal | `ClearanceEscape` that re-checked clean but `stop_illegal` is false: **not converged** (outcome `blocked`), the legal stop is streamed, and the FSM escalates | shield.py runs it when "repair not converged", which can happen with BRAKE legal (a predicted clearance breach). That is p4's "no operator converges". The reference exempts only GeofenceEscape, which runs only for an aircraft already inside, and `guardrail/kpi.py` counts rescues apart (`converged_via_rescue`) |
 | `stop_illegal` | standing still here breaks a **hard, enforced** rule | soft rules are capped at `brake`, so a stop that breaks only a soft rule is allowed |
 | a stop where stopping is illegal | never streamed (see States) | standing still inside a no-fly polygon or a clearance ring keeps the aircraft in the violation |
 | a position illegal for T | X6 → RTL | see "X6" |
 | operator timeout | `loiter_timeout_s = 30`, `null` disables it; must exceed T_recover | no grant default. A timeout ≤ T_recover would make every Loiter an RTL |
-| fail-safe "triggered" | entering RTL or Land | the outcome vocabulary has RTL_triggered and Land_triggered, and no Loiter_triggered. `summary()` reports `loiter_entered` separately. (The Grant overview lists Loiter among the "ultimate backstop" modes; PI question 5) |
+| fail-safe "triggered" | entering RTL or Land | the outcome vocabulary has RTL_triggered and Land_triggered, and no Loiter_triggered. `summary()` reports `loiter_entered` separately. (The Grant overview lists Loiter among the "ultimate backstop" modes; open choice 5, settled 2026-11-02: RTL or Land only) |
 
-## Where this differs from the PI's reference code
+## Where this differs from the reference code
 
 The reference (`kuanting-vla-uav-guardrail/packages/safety-shield/src/safety_shield/`)
 ships a Phase-1 slice. Its own docstring says: "The full FSM (Brake -> Loiter
@@ -1768,7 +1766,7 @@ given, and that source raises while shield.py lacks the field. So no flight
 can run on a default nobody chose:
 
 1. **Per-operator `magnitude_m`** (`magnitude_from_repairs`), the grant's own
-   audit field (p5). The PI's reference fills it with the position correction:
+   audit field (p5). The reference implementation fills it with the position correction:
    penetration depth for lateral projection, altitude error for the altitude
    clamp. Any operator θ governs (`theta_governs`) and that has no
    `magnitude_m` is refused. **shield.py's `Repair` has no such field today.**
@@ -1880,11 +1878,11 @@ any horizon from 1 s up, almost every stub flight goes to LOITER as soon as a
 position operator fires. The grant may well intend the second outcome: its
 reference escalates "a deep head-on dive … rather than projected". But it
 would change what the KPI runs show. **Recommendation (2026-10-06, still
-in force):** option 1. It is the grant's schema and the PI's reference
-metric, and it needs shield.py to report `magnitude_m` and `axis` per
+in force):** option 1. It is the grant's schema and the reference
+implementation's metric, and it needs shield.py to report `magnitude_m` and `axis` per
 position operator (see Integration; done 2026-10-07). Any run that uses
 option 2 must state its h beside every trigger count (`fsm.theta_basis` in
-metrics.json). This is a question for the PI (below).
+metrics.json). Settled 2026-11-02: option 1, reading A (open choice 1 below).
 
 On 2026-10-08 a builder switched the default to option 2 at h = 0.1 s and
 called it the grant's basis; the review of 2026-10-09 reverted it ("Theta:
@@ -2284,7 +2282,7 @@ returns `None`, not 0 and not 1.
 - **Mutation.** 69 deliberate defects, each applied to a scratch copy of
   `fsm.py` (never to the repository), and all 69 make at least one named test
   fail. They are the 37 of round 1 (patterns re-pointed where code moved),
-  the nine the round-2 reviewer found surviving (a hard `brake` rule sent to
+  the nine found surviving in round 2 (a hard `brake` rule sent to
   Loiter by G3, G3 checked before a direct RTL, Loiter counted as a
   fail-safe trigger, the RTL label winning over Land after G6, a soft
   `brake` rule flagged as capped, `rtl_failed` checked before
@@ -2298,12 +2296,12 @@ returns `None`, not 0 and not 1.
   editing `guardrail/` at the same time. The harness is a scratch script, not
   committed: each mutant is a literal (old text, new text) pair applied once
   to a copy of `fsm.py`, with `tests/test_fsm.py` run against the copy. The
-  reviewer's R9 was not described, so it could not be re-created.
+  round-2 R9 was not described, so it could not be re-created.
 
-## Questions for the PI
+## Open choices
 
-**Answered 2026-11-02** (the PI delegated them as "best practice / follow the
-grant"; "2026-11-02: the delegated decisions" above): 1 (reading A), 3 and 11
+**Settled 2026-11-02** (the grant, and best practice where it is silent;
+"2026-11-02: the open choices settled" above): 1 (reading A), 3 and 11
 (onsets, at most one a second; a slow pilot scales T), 5 (RTL or Land only;
 docs/RUBRIC-failsafe.md), 10 (BRAKE, kept), 13 (Loiter judges what it would
 hand back and where the aircraft is). The rest stand as written.

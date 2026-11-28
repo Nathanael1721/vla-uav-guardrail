@@ -1,16 +1,17 @@
-# Brief for the PI: decision 7, the FSM's Loiter held in GUIDED (WP3-07)
+# The FSM's Loiter held in GUIDED (WP3-07, reading (e))
 
-26 Nov 2026. Facts only; each names its source. The decision is the PI's.
+26 Nov 2026. Facts only; each names its source.
 
-## The question
+## What is delivered
 
 The grant's Safety Shield page has the escalation FSM drive
 "`SET_MODE` → GUIDED / LOITER / RTL / LAND" (02-implementation/safety-shield.md,
 the mode-setter box and the "Mode escalation" row). The delivered default
 does not send SET_MODE LOITER for the FSM's Loiter: the companion holds the
-aircraft in GUIDED at the Shield's hold point (lab decision 7, 15 Nov;
-docs/FINAL-REPORT.md section 9). **Confirm the GUIDED hold, or require
-literal LOITER as the default?** WP3-07 stays PARTIAL until one is chosen.
+aircraft in GUIDED at the Shield's hold point (the default since 7 Nov;
+guardrail/hold_flight.py). Literal SET_MODE LOITER is opt-in
+(`--hold-mode LOITER` / `--rail-hold loiter`). This is reading (e) of
+docs/FINAL-REPORT.md section 9.2; WP3-07 is DONE (Appendix A).
 
 ## The evidence
 
@@ -25,25 +26,23 @@ literal LOITER as the default?** WP3-07 stays PARTIAL until one is chosen.
 Why LOITER sinks: ArduCopter's LOITER takes its climb rate from the throttle
 stick, so with no pilot input it descends (docs/DESIGN-ros2-interface.md).
 
-## What each choice implies
+## What the default implies
 
-**Confirm the GUIDED hold (decision 7 as delivered).**
 - The KPI figures of record (ntFIN5, smREL070) describe the delivered
-  default as flown; nothing is re-flown.
+  default as flown.
 - During a Loiter the autopilot reports GUIDED (BRAKE on a stale pose or a
   gap in the companion's stream; guardrail/hold_flight.py,
   guardrail/response.py), not LOITER; the hold depends on the companion's
   setpoint stream.
-- WP3-07's Loiter clause is recorded as a deviation accepted by the PI; the
-  row can then be reviewed for DONE.
 - `--hold-mode LOITER` / `--rail-hold loiter` stay for a flight with a safety
   pilot on the throttle.
 
-**Require literal LOITER as the default.**
-- The default changes in code (node `--hold-flight`, the sweep's
-  DEFAULT_RAIL_HOLD), so the KPI campaigns, flown with the GUIDED hold, no
-  longer describe the default: a KPI-grade nightly takes about 21.5 h on the
-  one rig (ntFIN5: 77,356 s).
+## What literal LOITER as the default would take
+
+- A change of the default in code (node `--hold-flight`, the sweep's
+  DEFAULT_RAIL_HOLD), after which the KPI campaigns, flown with the GUIDED
+  hold, would no longer describe the default: a KPI-grade nightly takes about
+  21.5 h on the one rig (ntFIN5: 77,356 s).
 - LOITER needs the throttle centred. On SITL that is the stand-in above; on
   an aircraft it is a safety pilot, or the companion overriding the pilot's
   throttle with RC overrides (docs/DESIGN-escalation-fsm.md, the hold

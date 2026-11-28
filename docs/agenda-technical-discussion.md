@@ -1,4 +1,4 @@
-# Agenda — Next Technical Discussion (with team / Prof. Lai)
+# Agenda — Next Technical Discussion (July 2026)
 Prepared 2026-07-07, following the 07-07 demo meeting.
 
 ## 1. VIO / VSLAM integration — **POSTPONED → FUTURE WORK** (decided 2026-07-07)
@@ -6,10 +6,10 @@ Prepared 2026-07-07, following the 07-07 demo meeting.
 > Requires perception hardware and the perception team's stack. Kept here as future work; the adaptive-margin idea
 > below remains the guardrail-side contribution when this resumes.
 
-- Ownership confirmed as perception team (per kickoff split) — we consume, not build.
+- Ownership: the perception side (per the kickoff split) — we consume, not build.
 - Questions to settle:
   - Output format: pose only, detections (class + position + confidence), or occupancy map?
-  - Frequency & latency budget (meeting mentioned 100–1000 ms zone-update rate — confirm)
+  - Frequency & latency budget (meeting mentioned 100–1000 ms zone-update rate — to check)
   - Coordinate frame + datum (we use local meters; WGS84 planned)
   - Drift / uncertainty reporting: does VIO expose pose covariance?
 - **Our proposal to bring:** adaptive safety margin — `margin_m` grows with pose

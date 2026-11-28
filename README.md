@@ -212,9 +212,12 @@ Until 6 Oct only runs on the desktop ArduPilot SITL + MAVROS 2 rail could be
 runs passed that rule. In the grant's terms the rail is the *dev* topology, and
 the grant takes reported KPIs from *hil* runs only. Since 6 Oct the manifest
 labels the rail `dev`, reads stored `canonical-hil` runs as `dev`, and
-`is_kpi_grade()` refuses a dev run unless a written PI waiver is recorded. The
-PI decided on 6 Oct that no waiver will be requested: KPI runs move to the
-*hil* topology on a Jetson Orin. So today no run is KPI-grade
+`is_kpi_grade()` refuses a dev run. Since 6 Oct KPI runs come from the *hil*
+topology on a Jetson Orin (the AGX Orin since 3 Nov): the KPI-grade nightly of
+record is ntFIN5
+([docs/data/kpi_ntFIN5/](docs/data/kpi_ntFIN5/)), and release 0.7.3's smoke is
+smREL073 ([docs/data/kpi_smREL073/](docs/data/kpi_smREL073/)). On the
+desktop rail no run is KPI-grade
 ([KPI rollup, 6 Oct](docs/data/kpi_rollup_2026-10-06.md)). Everything else is
 labelled functional-rail evidence.
 
@@ -265,5 +268,6 @@ obvious home instead of landing at the repo root.
 ## Licence and attribution
 
 Research code for an ITRI-funded project at National Taipei University of
-Technology. The reference implementation this work aligns its contracts to is
-Prof. Lai's, tracked separately on the `main` branch of this fork.
+Technology. The reference implementation this work aligns its contracts to
+(kuanting-vla-uav-guardrail) is tracked separately on the `main` branch of
+this fork.

@@ -111,8 +111,8 @@ read_replay ACCEPTED; index['run'] = a-flight-that-never-happened
 verify_replay -> (True, [])
 ```
 
-**Not fixed, and cannot be** until there is a real key — which is an open
-question for the lab or ITRI, recorded the same way in `guardrail/bundle.py`.
+**Not fixed, and cannot be** until there is a real key — which was an open
+question until the Lab CA (27 Nov), recorded the same way in `guardrail/bundle.py`.
 What is fixed is the claim: the docstring now states the limit plainly, and the
 test asserting the false property has been replaced by
 `test_a_CONSISTENT_forgery_passes_because_the_signature_has_no_key`, which

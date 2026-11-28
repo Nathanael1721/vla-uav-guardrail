@@ -64,8 +64,9 @@ strings, even where the field names agree. An earlier version of the
 `canonical_json` docstring said "both halves of the grant agree on bytes"; that
 was false and is withdrawn. Omitting None is the decision this whole release
 rests on (it is what stops an additive schema change from re-fingerprinting
-every policy), so it is kept and listed as a deviation for the PI to accept,
-next to "policies are stored in local metres plus an origin" (PI question Q4).
+every policy), so it is kept and recorded as a deviation (docs/FINAL-REPORT.md
+section 9.2, reading (d)), next to "policies are stored in local metres plus an
+origin".
 
 Two decisions carry the design:
 
@@ -179,8 +180,8 @@ also records `issued_at`, `hash_scheme` and `ir_schema_version`.
   half is `policies/keys/lab-dev-ed25519.pem`, gitignored (with every other
   private-key spelling under `policies/keys/`). Override with
   `VLAGUARD_SIGNING_KEY` / `VLAGUARD_TRUST_STORE`. *Since 27 Nov 2026* this key
-  and the AGX Orin's are certified by the lab root CA (authority `lab-ca`, a lab
-  decision, not the PI's) and sign as `lab-ca:71d1e071d3985bc6:ed25519:<key>`;
+  and the AGX Orin's are certified by the lab root CA (authority `lab-ca`) and
+  sign as `lab-ca:71d1e071d3985bc6:ed25519:<key>`;
   the bare `lab-dev` identities were retired at 2026-11-27T00:10:37Z and verify
   only what they signed before (docs/RUNBOOK-bundle-ca.md,
   docs/data/bundle_ca_20261127/).
@@ -261,8 +262,8 @@ code called it `canonical-hil` and graded it KPI-grade. Now:
 * every writer emits `dev`; stored `canonical-hil` is *read* as `dev`
   (`normalize_topology`) and never rewritten;
 * `build_manifest` refuses `hil` and `flight` (no rail here runs an Orin);
-* `is_kpi_grade` refuses `dev` unless a written PI waiver is recorded in
-  `guardrail.manifest.DEV_KPI_WAIVER` (question PQ1). Under today's gate the
+* `is_kpi_grade` refuses `dev` unless a recorded dev waiver is set in
+  `guardrail.manifest.DEV_KPI_WAIVER` (it is unset). Under today's gate the
   five stored MAVROS runs are **not** KPI-grade (5 → 0); their stored
   `kpi.json` still says what the gate said at flight time, and
   `tools/build_eval_data.py` now reports both. The WP1 census calls them

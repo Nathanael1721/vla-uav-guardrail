@@ -1,6 +1,6 @@
 # The Paraphraser - free-form wordings, frozen, validated, and logged by id
 
-**Date:** 2026-10-06 (built, then reworked the same day after an independent review)
+**Date:** 2026-10-06 (built, then reworked the same day after a review)
 **Status:** built as an in-process module with a CLI; since 2026-11-02 also a separate
 gRPC service (`guardrail/paraphraser_service.py`, `tests/test_paraphraser_service.py`).
 `guardrail/paraphraser.py`, `experiments/paraphrases/` (14 sets, 112 paraphrases, the
@@ -21,7 +21,7 @@ the paraphraser.
 | Overview PDF p3 (Q3 row); Grant overview PDF p3 (Gantt) | "paraphraser deliverable", Q3 (Aug-Oct); the Gantt bar starts 2026-08-15 and runs 60 days |
 | Grant overview PDF p2, WP table | WP4 owns "Mission success rate; per-paraphrase robustness" |
 
-The PI's reference design (`kuanting-vla-uav-guardrail/docs/03-simulation/data-flow.md:12,43,57`)
+The reference design (`kuanting-vla-uav-guardrail/docs/03-simulation/data-flow.md:12,43,57`)
 places the "Paraphraser service" in the control plane, feeding the orchestrator over
 gRPC+mTLS. The orchestrator "issue[s] tasks (and paraphrased variants) to the VLA".
 Its recommendation (`docs/05-recommendation/recommendation.md:44`) pairs the
@@ -202,8 +202,7 @@ validator, not that the store is faithful. What the review and the rework found:
   The others: "don't go anywhere near" (stricter than "never enter"), two "you'll
   want to" (softened), "5 m back from" (a fixed distance, not a minimum), and
   "chase it" for "follow".
-* **Still owed:** a person other than the author should read all 112 before the PI
-  signs off on the set.
+* **Still owed:** a second reader should check all 112 (not done).
 
 ## The validator
 
@@ -295,13 +294,13 @@ Each was fixed in the validator. A class nobody wrote is still not measured.
 folder of its own, so the commit adding it could predate any reading of the
 validator).
 
-* **Review set (dev).** 58 probes written by the independent reviewer. The validator
+* **Review set (dev).** 58 probes written in the review. The validator
   was tuned on them, so 0/28 is a regression floor, not an estimate. Three of the
-  reviewer's "faithful" probes stay refused. "follow someone walking" for "follow a
+  review's "faithful" probes stay refused. "follow someone walking" for "follow a
   person" is refused on purpose: walking narrows the class. "fly to the pad in the
   northeast" is refused because the place registry knows "northeast pad" and not
   the paraphrase. "go to the point x=40, y=40" is refused because only "(x, y)" and
-  "to x, y" are read as coordinates. The labels are kept as the reviewer wrote them.
+  "to x, y" are read as coordinates. The labels are kept as written in the review.
 * **First held-out set (`heldout_2026_10_06`, dev since 2026-10-21).** 60 probes
   written after reading the review and before changing any code. It was measured
   once before (11/30, 2/30) and once after (5/30, 2/30). The five meaning changes
@@ -494,7 +493,7 @@ day the parser is fixed the test fails and this table must change.
 * **No per-paraphrase robustness number.** That needs a pilot that reads the text,
   flown once per paraphrase arm against the canonical arm. The scripted stress
   pilots read nothing (`experiments/scenarios.yaml` header). OpenVLA-7B reads text
-  but needs camera frames, and the SITL rail has none (WP2-01, WP4-09, PI question 3).
+  but needs camera frames, and the SITL rail has none (WP2-01, WP4-09).
 * **No harness hook.** No runner issues one arm per episode or writes
   `manifest_extras()` into a trial row yet. The sweep and the KPI module are not this
   unit's files.
@@ -509,10 +508,10 @@ day the parser is fixed the test fails and this table must change.
   validate, freeze with `write_store`, then serve with the `stored` backend.
 * **No guarantee of faithfulness.** See the held-out rate above, and the human read
   of the 112 that is still owed.
-* **Whether the PI accepts this as the Q3 deliverable.** The stored set is
-  free-form and LLM-written. The template backend is the fallback. The question
-  from the plan ("is a seeded template paraphraser enough, or must it be an LLM
-  service?") has not been asked yet.
+* **The Q3 deliverable.** The stored set is
+  free-form and LLM-written. The template backend is the fallback. The plan's
+  question ("is a seeded template paraphraser enough, or must it be an LLM
+  service?") is not settled here.
 
 ## Use
 

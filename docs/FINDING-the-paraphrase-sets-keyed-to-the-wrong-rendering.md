@@ -1,7 +1,7 @@
 # The paraphrase sets were keyed to the wrong rendering
 
 **Date:** 2026-10-06
-**Found by:** the independent review of the Paraphraser (`guardrail/paraphraser.py`).
+**Found by:** a review of the Paraphraser (`guardrail/paraphraser.py`).
 **Status:** fixed: the stored sets are keyed to the CSP text the compiler
 actually emits and also matched by rule set; a test checks that every in-scope
 text is served.

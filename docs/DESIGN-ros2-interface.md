@@ -13,7 +13,7 @@ WP2-15, WP2-17, WP4-11, WP4-13, WP4-20
 
 This is the design of the ROS 2 side of the Safety Shield as the grant fixes it,
 and the record of the SITL flights that exercised it. It follows the grant
-wherever the grant speaks, and the PI's reference implementation
+wherever the grant speaks, and the reference implementation
 (`kuanting-vla-uav-guardrail/`) where the grant is silent.
 
 ## The graph
@@ -140,7 +140,7 @@ the mission with no gap over 2 s. On 2026-10-07:
 The listener has to run under an interpreter that Windows Firewall lets
 receive inbound UDP; Mission Planner has an inbound Allow rule on this PC.
 
-**The PI's question - can Project AirSim connect to Mission Planner?** Mission
+**Can Project AirSim connect to Mission Planner?** Mission
 Planner connects to ArduPilot, not to the simulator. Project AirSim (the IAMAI
 fork at `D:/ProjectAirSim/repo`) has a native ArduPilot controller: the robot
 config sets `"controller": {"type": "ardupilot-api", "ardupilot-settings":
@@ -263,7 +263,7 @@ the bundle to say so.
 
 ## Topology from evidence: desktop today, Orin next, drone later
 
-The PI's decision of 2026-10-06: the Jetson Orin is the `hil` machine, and the
+Since 2026-10-06 the Jetson Orin is the `hil` machine, and the
 stack must move onto the drone (`flight`) with no code change. So the Shield
 node gathers the evidence and `guardrail.manifest.detect_topology` picks the
 label; there is no topology flag.
@@ -373,8 +373,8 @@ above. In a short SITL probe with no RC input (2026-10-09, not a stored run),
 BRAKE held 14.97-15.01 m for 19.9 s while LOITER fell from 15 m to the ground
 in 6.7 s. The node's theta now defaults to each repair's own `magnitude_m`
 (`guardrail.fsm.DEFAULT_THETA_HORIZON_S`) rather than picking a source by
-itself; `--theta-horizon-s 0.1` selects the one-period reading, pending the
-PI. Mode requests are recorded in the FSM's words and in ArduCopter's
+itself; `--theta-horizon-s 0.1` selects the one-period reading (selectable, not the
+default). Mode requests are recorded in the FSM's words and in ArduCopter's
 (`mode_requests`, `autopilot_mode_requests`). `docs/DESIGN-escalation-fsm.md`
 has the reasons and the numbers.
 

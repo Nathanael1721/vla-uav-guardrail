@@ -6,7 +6,7 @@
 > - **Topology.** The desktop ArduPilot SITL + MAVROS 2 rail it calls
 >   "canonical" is the grant's **dev** topology. The grant takes reported KPI
 >   figures from Stress Testing runs in the **hil** topology (VLA + Shield on a
->   Jetson Orin); the PI decided on 6 Oct that the KPI campaign runs there.
+>   Jetson Orin); since 6 Oct the KPI campaign runs there.
 >   The lines below are reworded to say "desktop rail (dev topology)".
 > - **KPIs.** P0 escape rate (target 0) is one of five acceptance KPIs, not
 >   "the hard KPI" (withdrawn wording); the five were computed on the dev-topology runs, and the
@@ -118,7 +118,7 @@ properly: Grounding DINO scores our pedestrians **5.2× better** than OWL-ViT
 (2.1 Hz measured; ~3.5 Hz at best after tuning). YOLO-World, which I proposed in
 August as the speed answer, turns out to ship under **AGPL-3.0** — whether that
 is acceptable in an ITRI subcontract is a legal question, not a technical one,
-and I would like a decision on it rather than making one quietly.
+and it needs a recorded decision rather than a quiet one.
 
 > **Indonesia — ringkasan lima item.** (1) Penyebab latensi **sudah terukur**:
 > ~1,8 Hz dari render kamera, sisanya JPEG di loop kontrol (sudah diperbaiki) —
@@ -217,7 +217,7 @@ aircraft came within **7.07 m** and spent 2.3 s inside the ring. Shield on,
 closest approach **14.95 m**, zero seconds inside. Both runs still reached the
 target — the rule constrains without cancelling the mission.
 **Reserve.** The subject position is *declared*, not perceived, because this rail
-has no camera. That is deliberate: the review confirmed the Shield is the
+has no camera. That is deliberate: the Shield is the
 deliverable and the pilot is a swappable input.
 > **ID.** Permintaan Speaker 1 Agustus lalu, dijawab di rail yang dihitung
 > kontrak. Tanpa Shield 7,07 m; dengan Shield 14,95 m dan nol detik di dalam
@@ -313,7 +313,7 @@ own policy-DSL package.
 window is a **field any rule may carry**, not a constraint class of its own.
 > **ID.** `corridor` adalah aturan keep-IN pertama; `valid_time` adalah jadwal
 > berulang. Enam kelas aturan sekarang, dibanding dua di paket policy-DSL repo
-> Prof. Satu detail yang nyaris salah: jendela waktu itu **field**, bukan tipe.
+> referensi. Satu detail yang nyaris salah: jendela waktu itu **field**, bukan tipe.
 
 ### Slide 10 · The sweep harness the report said was not built
 **Hook.** "The midterm report says, in those words, 'scenario sweep harness not
@@ -551,10 +551,10 @@ is the same placeholder, with a comment saying the real CA, lab or ITRI, is an
 open question. What the bundle *does* guarantee today is integrity against
 accident and silent edits: reloading refuses a tampered IR, a manifest from
 another policy, or a truncated archive. It does not defend against an attacker
-who can rewrite both, and it does not claim to. Deciding the CA is a question for
-you, not for me.
+who can rewrite both, and it does not claim to. Which CA signs was open then
+(since 27 Nov the Lab CA signs).
 > **ID.** Bukan, dan saya tidak mendandaninya. Itu placeholder — sama dengan yang
-> ada di repo Prof, lengkap dengan catatan bahwa CA sesungguhnya masih pertanyaan
+> ada di repo referensi, lengkap dengan catatan bahwa CA sesungguhnya masih pertanyaan
 > terbuka. Yang dijamin sekarang: integritas terhadap kecelakaan dan penyuntingan
 > diam-diam.
 
@@ -631,13 +631,13 @@ a rebuild rather than a hunt.
 > membangun ulang.
 
 ### D11. "The VLA still is not really flying it, is it?"
-**Answer.** Correct, and that is a deliberate design position the review itself
-confirmed: the Guardrail is the deliverable and the pilot is a swappable input.
+**Answer.** Correct, and that is a deliberate design position of the project:
+the Guardrail is the deliverable and the pilot is a swappable input.
 Five different action sources have flown behind the same Shield — a real 7B VLA,
 a UAV-tuned LoRA, our own fine-tunes, a behaviour-cloning policy, and a
 hand-written controller — with a P0 escape rate of 0 in all five. Five occupants
 of one slot is the architectural result, not an excuse.
-> **ID.** Benar, dan itu posisi desain yang dikonfirmasi review: **Guardrail
+> **ID.** Benar, dan itu posisi desain yang berlaku: **Guardrail
 > adalah deliverable-nya**, pilot bisa diganti. Lima sumber aksi berbeda sudah
 > terbang di belakang Shield yang sama, escape rate 0 pada kelimanya.
 

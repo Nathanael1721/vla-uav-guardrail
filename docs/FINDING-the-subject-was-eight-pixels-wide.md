@@ -172,7 +172,7 @@ it did not have it.
 
 ## The options, for 18 September
 
-None of these is free, and the choice is the PI's:
+None of these is free; the options are:
 
 1. **Narrow the FOV.** 90° → 45° at the same 400 × 225 puts a person at
    **25.5 px at 10 m**. Costs nothing in render or inference time. Costs half

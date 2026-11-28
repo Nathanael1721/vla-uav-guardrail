@@ -1259,7 +1259,7 @@ same `deploy/compose/docker-compose.orin.yml` run with
    switch stay in place: the grant names the autopilot's GeoFence as the
    ultimate backstop that the Shield pre-empts, not replaces.
 6. **The mission.** The Shield node's mission today is the SITL test mission.
-   A mission for a real site is separate work, reviewed with the PI. Only then,
+   A mission for a real site is separate work. Only then,
    with the bench checks above done, set `VLAGUARD_ALLOW_FLIGHT_MISSION=yes` in
    your flight file; without it the entrypoint refuses to start the arming
    mission in the flight topology.
@@ -1274,7 +1274,7 @@ same `deploy/compose/docker-compose.orin.yml` run with
 | `connected: false` in `/mavros/state` | No MAVLink reaching the Orin: wrong `MAVROS_HOST`, cable or address (step 5), or the router container not running. |
 | `manifest.json` says `dev` on the Orin | Read `topology_refused` in `metrics.json`. Usually the device tree is not readable in the container (step 10, `facts`), a SITL process runs on the Orin itself (`local_processes` in `metrics.json` names it; stop it), or `FCU_URL` lost the desktop's address. |
 | `manifest.json` has `-dirty` in `code_revision` | `git status --porcelain` printed something: a tracked file was modified (` M`), or an untracked file that git does not ignore appeared (`??`) - an untracked file counts, because an untracked `.py` under `guardrail/` changes the code that runs. The same command names it. Restore a tracked file with `git checkout -- <file>`; move an untracked one out of the checkout, or ignore it locally in `.git/info/exclude` if it is a tool's private folder. Keep outputs in `deploy/evidence/incoming/` and `demo/out/`. |
-| The companion build stops with "below the grant floor 3.11" | The base image is not ROS 2 Jazzy on Ubuntu 24.04 (for example a Humble base on 22.04). Use the default `ros:jazzy-ros-base-noble`; a Humble build needs the PI's written acceptance of a Python 3.10 Shield first (DESIGN-topologies.md, decision 2). |
+| The companion build stops with "below the grant floor 3.11" | The base image is not ROS 2 Jazzy on Ubuntu 24.04 (for example a Humble base on 22.04). Use the default `ros:jazzy-ros-base-noble`; a Humble build would put the Shield on Python 3.10, a deviation from the grant's 3.11+ (DESIGN-topologies.md, decision 2). |
 | The VLA build stops with "carries no sm_87 code" or "cuobjdump not found" | The bitsandbytes source build did not target the Orin, or the base has no CUDA toolkit. Use the base named in `hil.env`; do not install bitsandbytes from PyPI on the Orin. |
 | The VLA build stops in the bitsandbytes CMake step | CMake's message says why; usually no `nvcc` at `/usr/local/cuda/bin/nvcc` (a base without the CUDA toolkit). Use the base named in `hil.env`. |
 | The VLA build stops with "no libbitsandbytes_cuda*.so" | pip packaged a bitsandbytes source tree that holds no CUDA library: the CMake configure and compile steps did not run before it (pip does not compile one for bitsandbytes; its `pyproject.toml` sets `wheel.cmake = false`). |

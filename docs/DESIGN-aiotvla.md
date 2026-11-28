@@ -422,7 +422,7 @@ pose, as before.
 The black car drives at 4.83 m/s (p50; p90 5.61), above the aircraft's 5 m/s
 policy cap, so even the teacher falls 30-70 m behind; the white car drives at
 3.73 m/s and the red car at 3.20. One black recording was made; slowing Car_07
-is a level change for the user to decide.
+is a level change, not made here.
 
 **Which phrases to contrast.** On those recordings, against each target's
 truth (a hit: the box at the phrase's best patch within 3 deg of it; the

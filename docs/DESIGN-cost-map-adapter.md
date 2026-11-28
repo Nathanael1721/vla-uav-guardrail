@@ -1,8 +1,7 @@
 # Design: the cost-map adapter
 
 **Date:** 2026-10-08. **Cards:** WP2-07 (the cost-map half; the action-set half
-was built on 2026-10-06), deviation table item 4 in
-`docs/PI-DECISIONS-2026-10-06.md`. **Code:** `guardrail/compiler.py`
+was built on 2026-10-06). **Code:** `guardrail/compiler.py`
 (`rasterise_cost_map`, `CostMap`, `load_cost_map`, `cost_map_agreement`,
 `cost_map_report`; CLI `python -m guardrail.compiler costmap` and
 `costmap-report`). **Tests:** `tests/test_csp.py` (the cost-map block at the
@@ -13,9 +12,8 @@ end).
 The Prefix Compiler page lists a "Cost-map adapter (path planners only)"
 among its per-consumer adapters and its Outputs table, and gives the CSP a
 `cost_map_ref` field for it. The page's own open question says it is only
-useful once a path planner joins the system, and on 6 Oct the recommendation
-to the PI was to accept it as out of scope (deviation 4). The PI's answer was
-to follow the grant wherever that is technically possible. Producing the
+useful once a path planner joins the system. Since 6 Oct the project follows
+the grant wherever that is technically possible. Producing the
 artefact needs no planner, so it is built; nothing in this repository reads
 it yet, and that is stated wherever it is mentioned.
 
@@ -141,7 +139,7 @@ point in this run is forbidden by a hard rule:
 So the headline is: **0 missed under the grant's `corridor_outside` = 50;
 602 points outside a hard corridor are priced 50, not `inf`.** Scored with
 hard corridors requiring `inf`, the same 602 points would read as missed
-(the reviewer's rerun: 602 of 4 181, 14 %).
+(a rerun in review: 602 of 4 181, 14 %).
 
 At 2 m cells (`--resolution 2`) the same run reads 0 missed of 7 327
 forbidden, 479 hard-forbidden points priced finite (7 %, all in

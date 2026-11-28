@@ -5,8 +5,8 @@
 halves listed under "Review fixes"). `demo/real_vla_demo.py --csp on` (another
 unit, WP2-01) now injects the typed CSP's text into OpenVLA's prompt; no flight
 with it was run in this unit.
-**Updated 2026-10-08** (unit compiler-conform, after the PI's 6 Oct ruling to
-conform to the grant): the compiler reads its multi-scale geometry from the IR
+**Updated 2026-10-08** (unit compiler-conform, conformed to the grant since
+6 Oct): the compiler reads its multi-scale geometry from the IR
 (§9), the three hot-apply types and circle_fence have their own templates
 (§8), P0 entries name the switches and swaps acting on them (§1), and the
 cost-map adapter is built (§11, `docs/DESIGN-cost-map-adapter.md`). Nothing
@@ -408,8 +408,8 @@ anything under 45 rad/s, the unit confusion in
 
 PDF p6 asks whether v1 should ship all three adapters, and notes that a cost
 map is "only useful if a path-planner backend joins the system". When this
-note was first written the adapter was left out of scope, pending the PI. The
-PI's answer of 6 Oct was to follow the grant wherever that is technically
+note was first written the adapter was left out of scope. Since 6 Oct the
+project follows the grant wherever that is technically
 possible, and producing the artefact needs no planner, so it is built. The
 full design is `docs/DESIGN-cost-map-adapter.md`.
 
@@ -702,7 +702,7 @@ caught by the test named in that version.
   (tools/run_csp_flights.ps1: repair rate, repair magnitude and P0 escapes
   with the CSP on and off, the grant's own effectiveness measures, p5) could
   later serve such an objective; none has been flown, and the weights are not
-  tuned now (the orchestrator's ruling of 2026-11-07). They also only reorder
+  tuned now (since 2026-11-07). They also only reorder
   sentences and choose which P1/P2 rules a budget drops, and no shipped
   policy reaches the 256-token budget.
 - **`now` is assumed to be in the policy's local time**, as `Shield(now=...)`

@@ -696,7 +696,7 @@ control arm's escapes stay judged on the commanded forecast.
   the margin 0.8-1.0 m deep on 26-33 ticks of the approaches.
 * **BRAKE is an envelope of two entries, neither clean** (section 3: one is
   at the building's face, speed rising inside BRAKE). It errs towards
-  GUIDED, the long side. **Open item for the lead / PI:** a clean SITL BRAKE
+  GUIDED, the long side. **Open item:** a clean SITL BRAKE
   step test (GUIDED at 1, 2, 3 and 4 m/s in open air, then BRAKE; log the
   velocity) to replace it with a fit.
 * A rule the stop path breaks is judged from the stop point (and from the
@@ -725,7 +725,7 @@ control arm's escapes stay judged on the commanded forecast.
   conflicting rules needs its own replay and closed-loop evidence.
 * **The braking-bias rule is a median at 1.5 s** (section 3), not a bound:
   p25 -0.33 m there, median -0.16 m at 2.0 s.
-* **For the PI:** whether `stop_illegal` should ever mean "where a stop
+* **Open:** whether `stop_illegal` should ever mean "where a stop
   would end" for the FSM (X6/X7 and the "stop withheld" rule read it); it
   does not here, by design. And whether the earlier interventions' extra
   Brake/Loiter spells (section 6) are acceptable or call for N-in-T to be

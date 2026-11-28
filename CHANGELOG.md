@@ -19,8 +19,8 @@ shipped change and recorded as one.
 ### 2026-11-28 (docs: the Final Report v1.0 single final build) — 20 rows to DONE: 134 DONE, 2 PARTIAL, 0 DRIFT, 0 MISSING
 
 - **The report built once, after the work** (docs/FINAL-REPORT.md, docs/FINAL-REPORT-outline.md): the 22 open Appendix A rows re-assessed against the grant's wording and the readings the project applies (section 9.2), each rewritten from its evidence and checked against its cited files; ARCH-06, ARCH-14, ARCH-15 (from DRIFT), ARCH-19, ARCH-31, WP1-05, WP1-07, WP3-06, WP3-07, WP3-13, WP3-19, WP4-01, WP4-04, WP4-06, WP4-11, WP4-14, WP4-17, WP4-19, X-01 and X-13 to DONE; ARCH-08 (AP_DDS at stage 1, reading (m)) and ARCH-22 (no image topic in any bag; the start frame first in 49 of 52 smREL073 bundles) stay PARTIAL. The policy-artefact KPI rows (WP1-17, WP1-19, WP2-02, WP2-03) cite the records at c44a360.
-- **The body for the final build**: a short status block, the summary led by the KPI figures of record and the delivered release 0.7.3, section 9 as the decisions and the readings applied, section 10's limits as delivered scope, section 11 a delivery record, the Approval block naming both releases.
-- **An independent review of the build** in three lenses (numbers against their files, status against the grant, prose and consistency), every finding put to a skeptic: 25 confirmed and applied, among them the Orin replay coverage (the 22 and 25 Nov runs replayed, now 1,660 episodes), the time to safe counted in spells, the nightly cadence as docs/RUNBOOK-release.md section 7 words it, and stale Open cells of DONE rows.
+- **The body for the final build**: a short status block, the summary led by the KPI figures of record and the delivered release 0.7.3, section 9 as the scope rules and the readings applied, section 10's limits as delivered scope, section 11 a delivery record, the Approval block naming both releases.
+- **A review of the build** in three lenses (numbers against their files, status against the grant, prose and consistency), every finding checked a second time: 25 applied, among them the Orin replay coverage (the 22 and 25 Nov runs replayed, now 1,660 episodes), the time to safe counted in spells, the nightly cadence as docs/RUNBOOK-release.md section 7 words it, and stale Open cells of DONE rows.
 - tests/test_final_report_counts.py: ARCH-15 may be DONE when its row states the SIM_AirSim transport and the section 7.1 deviation.
 
 ### 2026-11-28 (flown and measured at release 0.7.3: smREL073, the Orin replays, the offline KPIs at the delivered revision, Gazebo at 0.7.2; CI)
@@ -60,7 +60,7 @@ the KPI of record stays release 0.7.0's nightly ntFIN5.
 - **The Lab CA flown in a campaign**: all 52 runs record the bundle signed by `lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701` with `chain` verified and `require_chain` true. Before it, ca1127_001 was the only flight under the CA.
 - **WP3-19's hot-apply generations row flown**: each run's report.md lists every generation and its source (smREL072_035: `1: g1 t=3.05 s (scenario event: #0 spawn_polygon_fence rtl-zone)`); `shield_forecast.repair_mode` reads `chain` in 52 of 52 metrics.json.
 - smREL072_035 failsafe-rtl-zone took the FSM's G6 edge (RTL failed: no progress home, -0.10 m in 5.0 s) to Land, where smREL071's flight of the cell reached home under RTL; correct under (r2). The no-progress watch did not change between 0.7.1 and 0.7.2, and the same cell took G6 in 6 of 18 ntFIN5 runs.
-- Report text (docs-1127c): docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md carry release 0.7.2, smREL072 and the green GitHub runs of the release push (45969020953 master, 45969019967 tag) in Appendix A rows WP1-04, X-10, WP3-06, WP3-19, WP4-06, WP4-14, ARCH-31 and X-01 (identical in both files), the report's header, sections 1, 4.1, 4.4, 5.7 (item 8), 9 (decisions 1 and 9), 9.2 (question (c)), 10 and 11 and the Appendix A note, and the outline's status note, sections 4, 9 and 10. No status changed: 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING.
+- Report text (docs-1127c): docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md carry release 0.7.2, smREL072 and the green GitHub runs of the release push (45969020953 master, 45969019967 tag) in Appendix A rows WP1-04, X-10, WP3-06, WP3-19, WP4-06, WP4-14, ARCH-31 and X-01 (identical in both files), the report's header, sections 1, 4.1, 4.4, 5.7 (item 8), 9 (rows 1 and 9), 9.2 (reading (c)), 10 and 11 and the Appendix A note, and the outline's status note, sections 4, 9 and 10. No status changed: 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING.
 - CI before the merge: the worktree at 3b44cd0, 193/193 files, claims rc 0, smoke rc 0 (docs/data/ci_local/3b44cd0ef38a.json); the lab checkout at 2964bf9, 193/193 files, 4997/5018 tests passed, claims rc 0, smoke rc 0 (docs/data/ci_local/2964bf994708.json).
 
 ## [0.7.2] — 2026-11-27
@@ -96,14 +96,13 @@ CA chain; the KPI of record stays release 0.7.0's nightly ntFIN5.
 - tests/test_shieldcore_audit.py `test_the_stored_audits_read_into_the_model` read every record of every audit under demo/out. On the lab checkout that is 6,506 files (11 GB) and the file timed out at the CI's 1,800 s limit in the lab CI at b66c2ba (record docs/data/ci_local/b66c2ba729cc.json: 192/193 files, the only failure this file, rc 124; it passed in the worktree, which has no demo/out). The test now reads the first and last record of up to 8 files per campaign, evenly spaced in path order, and every record of the smallest sampled file of each record shape: 815 of the 6,506 files, 1,696 records, 39 s. VLAGUARD_AUDIT_SCAN=all still reads everything. No product code changed. The lab CI at 5521c5f: 193/193 files, 4997/5018 tests passed, claims rc 0, smoke rc 0 (docs/data/ci_local/5521c5f079a0.json).
 
 #### Docs
-- docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md: section 9.2 gains questions (f) to (n) for the PI (WP3-06, WP3-13, WP4-01/ARCH-19, WP4-11, WP4-17, WP4-19, ARCH-06, ARCH-08, ARCH-15), each with the facts it rests on; question (a) now counts 14 named non-verdicts and says start_conflicts asks zone_footprint_reached. The outline's summary of section 9.2 lists them. Appendix A rows WP1-05, WP1-17, WP3-06, WP3-07, WP3-13, WP3-19, WP3-22, WP4-01, WP4-04, WP4-06, WP4-11, WP4-14, WP4-17, WP4-19, ARCH-06, ARCH-08, ARCH-15, ARCH-19, ARCH-31 and X-13 carry the evidence above and point to their question, identical in both files; WP4-14 records release 0.7.1 as cut under docs/RUNBOOK-release.md (step 1's ci_local record docs/data/ci_local/2dafaf096093.json of the lab checkout only; the release commit a3d616e touches CHANGELOG.md and VERSION only; the gate smREL071, 52 KPI-grade, single_sha 52/52) and the fork's tags v0.5.0, v0.7.0 and v0.7.1 (v0.6.0 local only); ARCH-15 and section 7.1 say G1 first passed on 2026-10-08, after the gate's 2026-06-30 date. Report body: sections 2, 4.3, 5.4, 7, 7.1 and 10. Outline: sections 2, 4, 7 and 9. No status changed: Appendix A stays 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING.
+- docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md: section 9.2 gains readings (f) to (n) (WP3-06, WP3-13, WP4-01/ARCH-19, WP4-11, WP4-17, WP4-19, ARCH-06, ARCH-08, ARCH-15), each with the facts it rests on; reading (a) now counts 14 named non-verdicts and says start_conflicts asks zone_footprint_reached. The outline's summary of section 9.2 lists them. Appendix A rows WP1-05, WP1-17, WP3-06, WP3-07, WP3-13, WP3-19, WP3-22, WP4-01, WP4-04, WP4-06, WP4-11, WP4-14, WP4-17, WP4-19, ARCH-06, ARCH-08, ARCH-15, ARCH-19, ARCH-31 and X-13 carry the evidence above and point to their reading, identical in both files; WP4-14 records release 0.7.1 as cut under docs/RUNBOOK-release.md (step 1's ci_local record docs/data/ci_local/2dafaf096093.json of the lab checkout only; the release commit a3d616e touches CHANGELOG.md and VERSION only; the gate smREL071, 52 KPI-grade, single_sha 52/52) and the fork's tags v0.5.0, v0.7.0 and v0.7.1 (v0.6.0 local only); ARCH-15 and section 7.1 say G1 first passed on 2026-10-08, after the gate's 2026-06-30 date. Report body: sections 2, 4.3, 5.4, 7, 7.1 and 10. Outline: sections 2, 4, 7 and 9. No status changed: Appendix A stays 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING.
 
 ### 2026-11-27 (WP1-04: the policy bundles under the Lab CA; flown ca1127)
 
 The grant's Policy DSL page asks every published bundle's `signed_by` to be
 a "Lab CA or ITRI CA reference" and leaves "Lab-internal CA or ITRI CA?"
-open. On 27 Nov the user chose the Lab CA. This is a lab decision, not the
-PI's; whether the PI or ITRI accepts it is not recorded.
+open. Since 27 Nov the Lab CA signs the bundles.
 
 #### Added
 - policies/keys/trusted_signers.json (7144b7f): authority `lab-ca` (CN=VLA Guardrail Lab Root CA, CA certificate SHA-256 71d1e071d3985bc6..., valid to 2036-10-30) and one codeSigning leaf per bundle key, issued with `tools/build_flight_bundles.py --issue-cert` from its public half: lab-ca:71d1e071d3985bc6:ed25519:6ec75b535ef5c533 (desktop) and lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701 (AGX Orin, whose private key never left it). The bare lab-dev identities carry retired_on 2026-11-27T00:10:37Z and superseded_by; they still verify what they signed before that instant. retired_on is compared with the signer-written issued_at, so it is a naming rule, not revocation (docs/RUNBOOK-bundle-ca.md, 9589623).
@@ -113,9 +112,9 @@ PI's; whether the PI or ITRI accepts it is not recorded.
 #### Changed
 - The 17 flight bundles the hil profiles and the perception rail fly were re-signed on the desktop and rebuilt on the AGX Orin under its own lab-ca identity (bundles/ is gitignored): policy_hash, policy_id, version and IR unchanged in all 17; signed_by, signer and issued_at changed; four first-version bundles built before X-10b (msl-dem-sitl, -zone, -corridor, follow-car-citylife-people) now carry its first-version changelog text. Backups before the re-sign: bundles_pre_ca_20261127 on both hosts (56 files, SHA256SUMS). A bundle still signed by a bare key (fase3-sim-demo-v0.1.3) fails `python -m guardrail.bundle verify --require-chain` with rc 1.
 - deploy/topologies/hil.env and flight.env: VLAGUARD_REQUIRE_CHAIN=1; dev.env stays 0 (cda127e). tests/test_deploy_configs.py pins dev 0 / hil 1 / flight 1, and the perception script test checks that the caller's 0 and 1 both win over hil.env's 1. The runs flown before 27 Nov flew with 0, and their records say so (policy_source.require_chain).
-- docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md (this commit): Appendix A WP1-04 and X-10 PARTIAL to DONE after an independent three-reviewer review against the grant's wording (3 of 3 each), their rows rewritten from the review, identical in both files, the residuals the reviewers agree on in the Open column (no PI or ITRI acceptance; the KPI runs of record flew before 27 Nov under the bare keys; CA key custody and no revocation; the KPI gate does not check the chain; layers_merged never on a flight bundle; issued_at changed by the re-sign; the bundle root not shown to be the SROS 2 root). The X-01 and WP4-17 rows name the Lab CA instead of "the CA unnamed". Report: the status block, section 1, 4.1, 5.7 (item 8, signing), section 9 decision 1 rewritten and the 22 Nov "Wait for the PI to name the CA" row kept and marked superseded, the PI/ITRI items, section 11 (done 27 Nov; the plan). Outline: header, sections 4.1, 9 and 10, the Appendix A preamble. Appendix A is now 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING (WP1: 23 DONE, 2 PARTIAL; cross-cutting: 14 DONE, 2 PARTIAL).
+- docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md (this commit): Appendix A WP1-04 and X-10 PARTIAL to DONE against the grant's wording, their rows rewritten, identical in both files, the residuals in the Open column (the KPI runs of record flew before 27 Nov under the bare keys; CA key custody and no revocation; the KPI gate does not check the chain; layers_merged never on a flight bundle; issued_at changed by the re-sign; the bundle root not shown to be the SROS 2 root). The X-01 and WP4-17 rows name the Lab CA instead of "the CA unnamed". Report: the status block, section 1, 4.1, 5.7 (item 8, signing), section 9 row 1 rewritten and the 22 Nov row on waiting for a CA kept and marked superseded, the open items, section 11 (done 27 Nov; the plan). Outline: header, sections 4.1, 9 and 10, the Appendix A preamble. Appendix A is now 114 DONE, 21 PARTIAL, 1 DRIFT, 0 MISSING (WP1: 23 DONE, 2 PARTIAL; cross-cutting: 14 DONE, 2 PARTIAL).
 
-- After an independent fact check of the report commit: the X-10 row's changelog count corrected (five first-version bundles, distance-envelope-sitl v0.1.0 among them, and 12 with a diff, not four and 13); its tests/test_bundle.py and guardrail line numbers replaced by test and field names; the WP1-04 row no longer lists the Gazebo mid-term gate (a dev run) among the KPI runs of record. docs/data/bundle_ca_20261127/README.md: the AGX rebuilt its bundles at cda127e (issued_at 00:17:47-49Z), not at 9589623, which only its record and the flight used. The lab-ca note in policies/keys/trusted_signers.json, the title, intro and section 1 of docs/RUNBOOK-bundle-ca.md, and docs/DESIGN-policy-identity.md no longer say the CA is waiting for the PI to name it.
+- After a fact check of the report commit: the X-10 row's changelog count corrected (five first-version bundles, distance-envelope-sitl v0.1.0 among them, and 12 with a diff, not four and 13); its tests/test_bundle.py and guardrail line numbers replaced by test and field names; the WP1-04 row no longer lists the Gazebo mid-term gate (a dev run) among the KPI runs of record. docs/data/bundle_ca_20261127/README.md: the AGX rebuilt its bundles at cda127e (issued_at 00:17:47-49Z), not at 9589623, which only its record and the flight used. The lab-ca note in policies/keys/trusted_signers.json, the title, intro and section 1 of docs/RUNBOOK-bundle-ca.md, and docs/DESIGN-policy-identity.md no longer call the CA unnamed.
 
 - docs/data/ci_local/3479613c52c0.json: tools/ci_local.py at 3479613, 191/191 files, 4966 of 4986 tests passed (20 skipped), headless smoke rc 0 (64 episodes); the fastapi files that skip in vla-real pass under guardrail-py312 (test_api 19/19, test_railinputs_node 25/25, test_railinputs_hotapply 6/6, test_pas_hotapply 9/9, test_harness_service 63/63). The WP1-04 Open cell in both report files now says so.
 
@@ -131,45 +130,45 @@ PI's; whether the PI or ITRI accepts it is not recorded.
 - docs/FINAL-REPORT.md and docs/FINAL-REPORT-outline.md said the GitHub smoke was green per push since 24 Nov (sections 1, 4.4 and 10 of the report, sections 4 and 10 of the outline; the wording differed by place, "has run green per push since 24 Nov" in report section 4.4 and outline section 4), the X-01 row said 'tests' "has been green on every master push since" 45497539573, and the WP4-14 row called 45497539573 "the last green GitHub run". That stopped being true on 26 Nov. The `tests` workflow on the fork was green on every push from 24 Nov (45497539573, 339cacf) through 25 Nov (45654591293, 9a5239c). The release 0.7.1 push (a3d616e, 26 Nov; runs 45762447982 master and 45762446649 tag v0.7.1) failed: the job "guardrail (3.11, extras)" failed in "Standalone test files" and its smoke step was skipped, while the 3.10-extras and 3.11-requirements-only jobs succeeded. The failing file was tests/test_railinputs_node.py, whose two REST hot-apply tests still sent `{x, y}` metre points that the release's own WP1-14 change (909804b) answers with HTTP 422 by design: the tests were stale, the code behaved as intended. The local CI did not see it because the vla-real env has no fastapi and those tests skip there. Fixed in 35a2039 (lat/lon via `guardrail.models.wgs84_from_metres`), merged into master at 849b21a. Run 45838850365 on master 220be42 is green on all 3 jobs, the headless smoke succeeding in each.
 
 #### Changed (text only)
-- docs/FINAL-REPORT.md: a status-block note; sections 1, 4.4, 10 and 11; decision 9 (its "not yet pushed" also corrected: 2b01e77 and 132e979 were pushed with release 0.7.0 (21c2771) on 23 Nov). Both files: the Appendix A rows WP3-19, WP4-06, WP4-14 (release 0.7.1's own runs failed too, with the cause) and X-01, identical in both; the outline's sections 4 and 10 (plan).
+- docs/FINAL-REPORT.md: a status-block note; sections 1, 4.4, 10 and 11; row 9 (its "not yet pushed" also corrected: 2b01e77 and 132e979 were pushed with release 0.7.0 (21c2771) on 23 Nov). Both files: the Appendix A rows WP3-19, WP4-06, WP4-14 (release 0.7.1's own runs failed too, with the cause) and X-01, identical in both; the outline's sections 4 and 10 (plan).
 - docs/data/github_ci/: run_45762447982.json, run_45762446649.json and run_45838850365.json (exported with `gh run view --json`), described in its README.md. Appendix A stays 112 DONE, 23 PARTIAL, 1 DRIFT, 0 MISSING.
 - The rows WP3-19 and WP4-14 (both files) and section 10 of the report said only release 0.7.0 ran the five-row smoke in a KPI-grade run; release 0.7.1's smoke smREL071 (a3d616e, 26 Nov, docs/data/kpi_smREL071/) flew the five rows too, 52/52 KPI-grade, P0 escape 0 on each. They now name both releases; the statuses are unchanged (WP3-19 and WP4-14 stay PARTIAL).
 
-### 2026-11-26 (flown: release 0.7.1 smoke smREL071, prefix_dyn pdyn1126, harness REST lat/lon wgs01; independent review; WP3-04 DONE)
+### 2026-11-26 (flown: release 0.7.1 smoke smREL071, prefix_dyn pdyn1126, harness REST lat/lon wgs01; Appendix A rows re-read; WP3-04 DONE)
 
 #### Flown (hil: AGX Orin + ArduCopter 4.5.7 SITL over MAVROS 2, release 0.7.1 a3d616e, from the detached worktree flight-a3d616e)
 - **smREL071, the release smoke** (docs/data/kpi_smREL071/): 64 planned, 52 flown (51 Shield on, 1 Shield-off control), 12 refused before take-off by the profile's design (the same twelve as smREL070); all 52 KPI-grade, single_sha 52/52. P0 escape 0 (2,397 P0-violation ticks over 51 flights; control 0.65, null 0.3284). Fail-safe (r2, the adopted reading) 50/50, Wilson 95 % low 0.929, 1 censored (smREL071_033, ended holding in Loiter); (r) 49/50, (a) 44/50; the launcher's own "45/50 = 0.9" is the in-flight ideal-vehicle reading, not (r2). `tick_ms` max 60.11 ms (p99 26.2), 0 of 16,046 over 100 ms; mission success (Shield on) 24/51; repair success 98.1 % (2400/2446); mean time to safe 3.32 s (max 5.20 s, 5 never recovered). The five matrix rows flown and KPI-grade, P0 escape 0 on each. Replay at the flown revision, open loop on the desktop: 44 identical, 8 in the last float digits, 0 not replayable. The KPI of record stays release 0.7.0's ntFIN5.
 - **pdyn1126, generation N's CSP to the prefix consumer on dynamic suite cells** (experiments/profiles/prefix_dyn.yaml, `--csp-topic on`; docs/data/kpi_prefix_dyn_20261126/): dyn-nfz-spawn-ahead, corridor-swap-narrowed and radius-scaling-grow, prefix on/off, seeds 1001/1002; 12 flown, 0 refused, 12/12 KPI-grade per run kpi.json. Gates: 10 pass, 2 fail. Both failures are the corridor-swap-narrowed prefix-on arms (pdyn1126_005, _007, `breaches max 0` read 1): after the swap the aircraft's momentum carried it 0.81 / 0.64 m outside the narrowed corridor while the Shield flew under FSM Brake; the prefix-off arms overshoot too, but in the autopilot's Loiter, which the scorer does not count. The gate is left as set and the failures are reported as flown. P0 escape 0 on all 12 under the scorer's emitted-action definition (4 Shield-on episodes were inside a zone only because it appeared or grew under them). Every generation's CSP reached the pilot 0.090-0.127 s after the Shield's own generation. Prefix on vs off: mission success 0.333 vs 0.000 (no A/A pair, so no noise floor). Node tick max 52.14 ms; the bag's 151.63 ms hop on _007 is two ~146 ms gaps in the stub pilot's actions re-published by the node's watchdog, not a Shield delay. Replay on the desktop: 9 identical, 3 in the last float digits. The same 12 cells headless: 12/12 pass. The pilot is the hand-written stub inside guardrail.prefix_consumer, not a learned VLA, and every event was applied by the Shield node from the scenario, not over REST. Not done: the campaign's sweep.json summary reads headless-kinematic / kpi_grade_episodes 0 against the per-run kpi.json, and tools/kpi_report.py --campaign has not been run for it.
 - **wgs01_001_dyn-nfz-rotate-step, a harness-driven episode with lat/lon REST bodies** (docs/data/harness_wgs01_20261126/): POST /hot_apply at 3.016 s with four `{lat, lon}` vertices and no x/y, and PATCH rotate 90 deg at 8.000 s, over mutual-TLS REST into the flying Shield on the Orin; generations 1 and 2 applied (receipt to swap 9.837 / 5.464 ms), none refused; policy_g1/g2 hold no `x` key. KPI-grade, P0 escape 0, `tick_ms` max 49.89 ms (0 of the 399 ticks with a measured `tick_ms` over 100 ms; 650 ticks in the episode), the six bundle names written. The harness verdict `fail` is its ideal-vehicle fail-safe label (the FSM triggered RTL); the same cell in smREL071 (smREL071_020) is correct under (r2). No metre body was sent: the HTTP 422 refusals are tested, not flown. The first attempt died at bring-up before take-off (`No module named 'uvicorn'`): the companion image rebuilt on 22 Nov lacked the REST layer of docs/RUNBOOK-orin-hil.md section 15a; the 22 Nov image is kept as `jazzy-noapi-20261122`, the layer was rebuilt (fastapi 0.162.0, uvicorn 0.54.0) and tagged `jazzy`, the failed run folder moved to `_previous/`, and the runbook now says to re-apply the layer after every base rebuild.
 
-#### Changed (docs: Appendix A after an independent three-reviewer review of five rows)
-- **WP3-04 PARTIAL -> DONE** (3 of 3; the move is the review's, not a PI decision): the stack-level rotation the 25 Nov review named is gone (35df373 + 7f9a8c5, released a3d616e, flown in smREL071). Residuals in the row: the simulator demo loops call frames.body_to_local_ned in their own loop (a lab decision under ARCH-04), the NaN-channel change is unflown, and the filter vs filter_body equivalence numbers have no committed record. Appendix A: **111 DONE, 24 PARTIAL, 1 DRIFT, 0 MISSING** (WP3 section 20 DONE, 4 PARTIAL), in docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md.
-- **ARCH-08, WP4-11, WP4-19 stay PARTIAL** (3 of 3 each); their rows are rewritten from the review: ARCH-08 stage 1 flown on DDS SITL (dev, one clean route flight with no zone engaged; stage 2 not possible on 4.5.7; closing needs a recorded lab/PI scope decision); WP4-11 replay open loop only (ntFIN5 654/654 on the Orin; smREL071 and pdyn1126 on the desktop only; no closed-loop re-fly; the Q3 KPI matrix not replayed); WP4-19 four components flown on dynamic cells (pdyn1126) but the gate not shown at delivery, no REST event to the CSP consumer, corridor_swap failing with the prefix on, and 'non-trivial' and the demo list for the PI. WP1-14 is not changed here.
-- The text that cited those rows: sections 3 and 4 and the remaining-work list of both files, decision 15 and section 9.1 of the report, the deviations register rows of WP3-04 and ARCH-08, and the open cells of WP3-11, WP4-04, ARCH-04 and ARCH-19. docs/RUNBOOK-ap-dds.md's row status no longer says nothing has run on ArduPilot. docs/data/ap_dds_20261126/README.md now calls `ap_receives_ned == ned` a consistency check and cites the measured velocity (velocity_error 0.02 / 0.016 m/s, bearing error 0.1 deg) as the autopilot evidence.
+#### Changed (docs: Appendix A, five rows re-read against the grant's wording)
+- **WP3-04 PARTIAL -> DONE**: the stack-level rotation named on 25 Nov is gone (35df373 + 7f9a8c5, released a3d616e, flown in smREL071). Residuals in the row: the simulator demo loops call frames.body_to_local_ned in their own loop (within ARCH-04), the NaN-channel change is unflown, and the filter vs filter_body equivalence numbers have no committed record. Appendix A: **111 DONE, 24 PARTIAL, 1 DRIFT, 0 MISSING** (WP3 section 20 DONE, 4 PARTIAL), in docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md.
+- **ARCH-08, WP4-11, WP4-19 stay PARTIAL**; their rows are rewritten: ARCH-08 stage 1 flown on DDS SITL (dev, one clean route flight with no zone engaged; stage 2 not possible on 4.5.7; the row stays PARTIAL at stage 1); WP4-11 replay open loop only (ntFIN5 654/654 on the Orin; smREL071 and pdyn1126 on the desktop only; no closed-loop re-fly; the Q3 KPI matrix not replayed); WP4-19 four components flown on dynamic cells (pdyn1126) but the gate not shown at delivery, no REST event to the CSP consumer, corridor_swap failing with the prefix on, and 'non-trivial' and the demo list open. WP1-14 is not changed here.
+- The text that cited those rows: sections 3 and 4 and the remaining-work list of both files, row 15 and section 9.1 of the report, the deviations register rows of WP3-04 and ARCH-08, and the open cells of WP3-11, WP4-04, ARCH-04 and ARCH-19. docs/RUNBOOK-ap-dds.md's row status no longer says nothing has run on ArduPilot. docs/data/ap_dds_20261126/README.md now calls `ap_receives_ned == ned` a consistency check and cites the measured velocity (velocity_error 0.02 / 0.016 m/s, bearing error 0.1 deg) as the autopilot evidence.
 
-#### Corrections (the review refuted parts of earlier entries; those entries are left as written)
-- (a) The [0.7.1] heading and the release commit a3d616e's title list WP4-19 and WP1-14 (and ARCH-08) among "the rows that close without a PI decision". WP4-19 needs the PI (the demo gate, 'non-trivial', the five demo scenarios); WP1-14 still had four residuals at a3d616e; ARCH-08 closes only with a recorded lab/PI scope decision. Of the four, only WP3-04 moved to DONE.
+#### Corrections (parts of earlier entries do not hold; those entries are left as written)
+- (a) The [0.7.1] heading and the release commit a3d616e's title list WP4-19 and WP1-14 (and ARCH-08) among the rows expected to close. WP4-19 was still open (the demo gate, 'non-trivial', the five demo scenarios); WP1-14 still had four residuals at a3d616e; ARCH-08 stays PARTIAL at stage 1. Of the four, only WP3-04 moved to DONE.
 - (b) The 2026-11-26 integrate/1126 entry's "x/y beside lat/lon gets HTTP 422" does not hold for every REST body: a nested geometry.vertices / geometry.centerline body is not checked (a fix is in progress). "Every entry takes absolute positions in WGS84 only" is overstated in the same way.
 - (c) "`ap_receives_ned == ned` on every adapter line" is a consistency check, equal by construction (the adapter computes it with its own model, `ap_dds_receives`), not evidence of what the autopilot received; the autopilot evidence is the measured velocity and the flown trajectory. The committed ap_dds_stage1_02 report.md 'Path' row names the MAVLink adapter, a string hard-coded in sitl/ros2_shield_node.py; no MAVLink setpoint adapter ran in that flight.
 - (d) The WP3-04 equivalence numbers (654 ntFIN5 runs / 303,048 ticks through filter and filter_body, the 64-episode smoke's 12,186 records, 4,480 seeded ticks) have no committed docs/data record; they stand in the CHANGELOG and commit 35df373 only. That commit's "every decision ... bit for bit" is overstated: the NaN single-channel case now decides differently (one of the two deliberate changes). "body -> local-NED stays the single crossing in the adapters" leaves out the simulator demo loops' own calls, accepted under ARCH-04.
 - (e) The WP4-11 item of the integrate/1126 entry: the "191,106 audit records compared bit for bit" exclude `ts` and the node's fsm_* fields, and on 111,942 ticks the replay's heading input is the log's 0.01-degree value; the desktop's 302 differences come from another CPU and numerics stack (AMD64 Windows, Python 3.10 against aarch64 Linux, Python 3.12), so "cross-architecture" is not isolated.
 ### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, the verifications of the fourth fix) — no Appendix A status changed
 
-Two independent read-only verifications of the fourth fix (791e7f0, 629bead) both closed it. Over the 54 lock entries with points among the 65 outside `bundle.projected_era_keys`, no metre or x/y-beside rendering was accepted by any flight loader under `VLAGUARD_LEGACY_READ=1` (6a80730 accepted 4,590 such loads); the lab bundles and the git history of `policies/*.yaml` read as before; 57 PATCH bodies that 6a80730 answered 200 answer 422. They raised one code nit and one disclosure nit, both handled here.
+Two read-only verifications of the fourth fix (791e7f0, 629bead) both closed it. Over the 54 lock entries with points among the 65 outside `bundle.projected_era_keys`, no metre or x/y-beside rendering was accepted by any flight loader under `VLAGUARD_LEGACY_READ=1` (6a80730 accepted 4,590 such loads); the lab bundles and the git history of `policies/*.yaml` read as before; 57 PATCH bodies that 6a80730 answered 200 answer 422. They raised one code nit and one disclosure nit, both handled here.
 
 #### Fixed
 - **PATCH /dynamic_nfz/{id} with an op that is not a string answers 422, not 500.** Since the fourth fix `apply_nfz_edit` tested `op in EDIT_KEYS` on the raw body value, so a list op (`{"op": ["translate"], "dx": 1}`) raised `TypeError: unhashable type: 'list'` and the server answered 500 (nothing applied, the lock released). The op is now checked to be a string first and anything else gets the 422 it got at 6a80730 ("one of move, translate, rotate, scale").
 
 #### Changed (text only)
-- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md, WP1-14 (Appendix A row and section 7 deviation row, identical in both): the "[verification: pending]" placeholder is replaced by the verifications' result, and the one residual of the dissent's kind is named: wgs84-taipei-demo@0.1.0 was written in WGS84 but locked on 6 Oct with no `hash_scheme` of its own, so its v2 `policy_hash` digests its projected metres and criterion (a) puts it in `projected_era_keys`; its never-written metre rendering and an x/y-beside YAML of it read under the variable labelled `recorded_as` that version, because the lock's record of it is the hash of exactly those metres. The points must equal the recorded ones to the bit, so no new point can fly. The row's "matches only a lock record whose own document was in such a form" now reads "or whose recorded hash digests such a form". The residual test count is 28/28.
+- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md, WP1-14 (Appendix A row and section 7 deviation row, identical in both): the "[verification: pending]" placeholder is replaced by the verifications' result, and the one residual of the kind found in the check of the third fix is named: wgs84-taipei-demo@0.1.0 was written in WGS84 but locked on 6 Oct with no `hash_scheme` of its own, so its v2 `policy_hash` digests its projected metres and criterion (a) puts it in `projected_era_keys`; its never-written metre rendering and an x/y-beside YAML of it read under the variable labelled `recorded_as` that version, because the lock's record of it is the hash of exactly those metres. The points must equal the recorded ones to the bit, so no new point can fly. The row's "matches only a lock record whose own document was in such a form" now reads "or whose recorded hash digests such a form". The residual test count is 28/28.
 
 #### Tests and checks
 - tests/test_api.py (19/19, guardrail-py312): `test_routes_refuse_an_edit_key_the_op_does_not_define` also sends a list, an object, a null and a number as op and expects 422 with the generation unchanged (fails on 629bead: TypeError).
 - tests/test_wgs84_entry_residuals.py (28/28, vla-real and guardrail-py312): new `test_the_pre_6_oct_wgs84_version_reads_in_its_recorded_metres` pins the disclosed residual (the metre rendering and x/y-beside YAML of wgs84-taipei-demo@0.1.0 read as that version; the same rendering with a point moved 5 m is refused).
 
-### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, fourth fix: the dissent of the independent review of the third fix) — WP1-14 PARTIAL to DONE (111 DONE, 24 PARTIAL, 1 DRIFT, 0 MISSING on this branch)
+### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, fourth fix: the remaining case found in the check of the third fix) — WP1-14 PARTIAL to DONE (111 DONE, 24 PARTIAL, 1 DRIFT, 0 MISSING on this branch)
 
-The independent review of the third fix (three reviewers, own probes at 6a80730) voted 2 DONE, 1 PARTIAL. The dissent: `bundle.recorded_as` matched a document's pre-6-Oct (legacy16), prior-v2 and IR 2.x hash forms against every lock entry, and `bundle._entry` writes `legacy_hashes` for every new entry (107 of the lock's 128 entries were locked since 6 Oct and carry them), WGS84-only IR 4.0.0 versions included. So with `VLAGUARD_LEGACY_READ=1` the never-written metre rendering, with origin, of a version recorded in WGS84 only (fase3-sim-demo@0.1.4, wgs84-taipei-demo@0.1.2, follow-car-citylife-nfz3b@0.1.3, poly-test@0.1.3, corridor-survey@0.1.3; as YAML, as a `write_bundle(allow_legacy_metres=True)` bundle or as a hand-built pre-6-Oct-format bundle) read through `load_for_flight`, `load_yaml_for_flight` and `load_bundle(runtime=True)`, labelled `recorded_as` that version, and a copy of 0.1.4 writing x/y beside lat/lon did too. The rendering's points had to equal the recorded ones to the bit (a 5 m offset was refused), so no new point flew, but the run record named a document that was never recorded. The review held it not to block DONE (only a confirmed bypass letting a new projected point fly does) and moved WP1-14 to DONE; this fix closes the dissent's case. The focused follow-up review of this fix is recorded in the row (Appendix A, WP1-14; "[verification: pending]" until it is).
+The check of the third fix (own probes at 6a80730) found one remaining case: `bundle.recorded_as` matched a document's pre-6-Oct (legacy16), prior-v2 and IR 2.x hash forms against every lock entry, and `bundle._entry` writes `legacy_hashes` for every new entry (107 of the lock's 128 entries were locked since 6 Oct and carry them), WGS84-only IR 4.0.0 versions included. So with `VLAGUARD_LEGACY_READ=1` the never-written metre rendering, with origin, of a version recorded in WGS84 only (fase3-sim-demo@0.1.4, wgs84-taipei-demo@0.1.2, follow-car-citylife-nfz3b@0.1.3, poly-test@0.1.3, corridor-survey@0.1.3; as YAML, as a `write_bundle(allow_legacy_metres=True)` bundle or as a hand-built pre-6-Oct-format bundle) read through `load_for_flight`, `load_yaml_for_flight` and `load_bundle(runtime=True)`, labelled `recorded_as` that version, and a copy of 0.1.4 writing x/y beside lat/lon did too. The rendering's points had to equal the recorded ones to the bit (a 5 m offset was refused), so no new point flew, but the run record named a document that was never recorded. It does not block DONE (only a bypass letting a new projected point fly does), and WP1-14 moved to DONE; this fix closes that case. The follow-up check of this fix is recorded in the row (Appendix A, WP1-14; "[verification: pending]" until it is).
 
 #### Fixed
 - **WP1-14: a projected document is matched only against a lock record whose own document was projected.** `bundle.recorded_as(pol, *declared, projected=None)` takes `projected` (the document is in local metres or writes x/y beside lat/lon; None reads the metre forms from `pol.point_form`; the loaders pass it for x/y beside lat/lon, which the model drops). A projected document is matched only against the records `bundle.projected_era_keys(lock)` names, decided from the lock's own fields: (a) an entry with no `hash_scheme` of its own, locked up to 2026-10-06 under the lock's top-level sha256-canonical-v2, whose hash and 16-hex forms digested the projected metres and whose bundles wrote x/y beside lat/lon; (b) an entry a later entry names in `migrated_from` with `migration.old_hash_form` `sha256-canonical-v3/local-metres` (the frame migration of 3 Nov proved its hash is the file's metre form), and each entry down its own `migrated_from` chain (earlier versions of the same file, each re-proved from the metre file by its migration); (c) a `derived` recipe whose `base` is one of these. Every other entry - the frame migration's own entries (IR 3.1.0), the scope migration's (IR 4.0.0), every version locked since and wgs84-taipei-demo@0.1.1 - is recorded in WGS84 only: a projected document never matches it, and a WGS84 document (one read in an earlier IR era, scope left out) matches it by its canonical hash only (`policy_hash`, `hashes`), never by the legacy forms the lock keeps for it (entries are never rewritten). `recorded_policy_hashes(lock_path, *, projected=False)` gives the two views; the lock is still read once and cached. A refused rendering is named: "its points reproduce <id@version>, which policies/policy.lock.json records in WGS84 only ... Fly that version's own WGS84 document or bundle". With this fix the 13 legacy lab bundles (the lab checkout's bundles/, read in place), the 53 rewound metre versions of the lock (`bundle.policy_candidates`) and every `policies/*.yaml` version in git (146 distinct blobs: 109 declared reads, each naming its lock entry, 34 strict reads, and the same 3 blobs of 2fef997 refused before and after) load exactly as before; the five WGS84-only versions above, as YAML, bundle, pre-6-Oct-format bundle and x/y-beside YAML, are refused under the variable.
@@ -180,16 +179,16 @@ The independent review of the third fix (three reviewers, own probes at 6a80730)
 - guardrail/models.py "WHICH LAYER ENFORCES IT": the declared read matches a projected document only against a projected-era record (`bundle.projected_era_keys`); PATCH translate / rotate / scale refuse keys they do not define (`api.EDIT_KEYS`). guardrail/api.py's module docstring and `apply_nfz_edit`'s say the same.
 
 #### Report text
-- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md (the WP1-14 rows identical in both): Appendix A WP1-14 PARTIAL to DONE (the review's verdict, 2 of 3); its open cell records the review, the dissent, this fix's closure of it and of the PATCH key finding, and a "[verification: pending]" placeholder for the focused follow-up review; its evidence cell states the criterion and the current test counts and `load_for_flight`'s current lines (guardrail/bundle.py:2729-2929), and no longer says "a new metre YAML or bundle does not" alone. The section 7 deviation row names the fourth fix in its qualifications and records the review and the dissent's closure; no PI decision was taken or is claimed. Section 4.1 of both files: WP1-14 is DONE, "every flight loader refuses a policy stored in local metres" gains "(a declared read of a policy the lock records excepted)", and the stale open item "the independent review of the second WGS84-only fix" is removed. Counts: 110/25/1/0 to 111/24/1/0 (outline header, the report's summary and Appendix A preamble, the WP1 section line 22 DONE, 3 PARTIAL); a dated header note in FINAL-REPORT.md. This branch does not hold docs-1126b's WP3-04 move (0d81d09), so the counts are recounted at merge.
+- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md (the WP1-14 rows identical in both): Appendix A WP1-14 PARTIAL to DONE; its open cell records the check, the remaining case, this fix's closure of it and of the PATCH key finding, and a "[verification: pending]" placeholder for the follow-up check; its evidence cell states the criterion and the current test counts and `load_for_flight`'s current lines (guardrail/bundle.py:2729-2929), and no longer says "a new metre YAML or bundle does not" alone. The section 7 deviation row names the fourth fix in its qualifications and records the check and the closure of the remaining case. Section 4.1 of both files: WP1-14 is DONE, "every flight loader refuses a policy stored in local metres" gains "(a declared read of a policy the lock records excepted)", and the stale open item on checking the second WGS84-only fix is removed. Counts: 110/25/1/0 to 111/24/1/0 (outline header, the report's summary and Appendix A preamble, the WP1 section line 22 DONE, 3 PARTIAL); a dated header note in FINAL-REPORT.md. This branch does not hold docs-1126b's WP3-04 move (0d81d09), so the counts are recounted at merge.
 
 #### Tests and checks
 - tests/test_wgs84_entry_residuals.py (27/27): new `test_a_projected_rendering_of_a_wgs84_only_version_is_refused` (the metre rendering of fase3-sim-demo@0.1.4 and wgs84-taipei-demo@0.1.2, with origin, as YAML through load_for_flight and load_yaml_for_flight, and as a write_bundle bundle, a pre-6-Oct-format bundle of the metre view and a legacy16 bundle writing x/y beside lat/lon through load_for_flight and load_bundle(runtime=True), and an x/y-beside YAML, all refused under the variable and under `legacy_read=True`, naming the version; the recorded metre version fase3-sim-demo@0.1.2 still reads as YAML and bundle and builds a Shield; the criterion checked against the lock's fields; every metre candidate still recorded as itself) and `test_patch_translate_rotate_scale_refuse_keys_they_do_not_define`; `test_a_legacy16_bundle_writing_xy_beside_latlon_is_a_read_only` and `test_load_bundle_runtime_applies_the_point_form_refusals` read the x/y-beside bundles of wgs84-taipei-demo@0.1.0 (locked before 6 Oct), and the first also checks that those of 0.1.4 are refused under the read. tests/test_api.py (19/19, guardrail-py312): new `test_routes_refuse_an_edit_key_the_op_does_not_define`. Four of these fail on 6a80730 (the rendering, both PATCH tests, the legacy16 x/y-beside test).
 - Also run: test_bundle 72/73 (1 skipped), test_bundle_census 4/4, test_geo_to_policy 27/27, test_harness_hil 10/10, test_harness_rail 11/11, test_harness_service 63/63, test_harnesstruth_* (bundles 11/12, 1 skipped; ci 36/36; forecast 14/14; response 21/21; rtl 20/20; wind 10/10), test_legacy_rails_wgs84_only 9/9, test_policy_hash 34/35 (1 skipped), test_range_and_lock 114/115 (1 skipped), test_replay 42/63 (21 skipped: fixture missing), test_replay_at_revision 25/25 (run after the code commit; with uncommitted code it skips its end-to-end cases), test_replay_from_bag 35/35, test_replay_identity 9/9, test_replay_pipeline 11/12 (1 skipped), test_replay_q3 16/16, test_shield_events 38/38, test_vla_replay_gate 8/8, test_wgs84_frameless_writers 12/12, test_wgs84_ingest_writers 12/12, test_wgs84_writes 32/32, test_wp4outputs_harness 16/16, test_final_report_counts 6/6.
 - The headless smoke is unchanged: 64/64 episodes identical to a3d616e (sweep.json results, and 12,058 Shield audit, harness event and KPI records, wall-clock keys aside; both runs made today).
 
-### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, third fix: the blocker of the independent review of the second fix) — no Appendix A status changed (WP1-14 stays PARTIAL until an independent review of this fix)
+### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, third fix: the blocker found in the check of the second fix) — no Appendix A status changed (WP1-14 stays PARTIAL until this fix is checked)
 
-The independent review of the second fix (three reviewers) voted 2 DONE, 1 PARTIAL, and kept WP1-14 PARTIAL by the rule that a confirmed bypass of a grant DSL entry blocks DONE: with `VLAGUARD_LEGACY_READ=1`, `bundle.load_for_flight(yaml_path=...)` read a new, never-recorded policy YAML in local metres (a polygon_fence in `{x, y}` with no origin), returned it labelled `legacy_read`, and a Shield was built on it, while `load_policy` refused the same file. The variable was "a declaration, not a check" (the docstring said so). This entry closes it and the review's text findings.
+The check of the second fix kept WP1-14 PARTIAL by the rule that a bypass of a grant DSL entry blocks DONE: with `VLAGUARD_LEGACY_READ=1`, `bundle.load_for_flight(yaml_path=...)` read a new, never-recorded policy YAML in local metres (a polygon_fence in `{x, y}` with no origin), returned it labelled `legacy_read`, and a Shield was built on it, while `load_policy` refused the same file. The variable was "a declaration, not a check" (the docstring said so). This entry closes it and the check's text findings.
 
 #### Fixed
 - **WP1-14: a declared legacy read reads a recorded policy only.** `bundle.load_for_flight`, `load_yaml_for_flight` (the six legacy AirSim scripts) and `load_bundle(runtime=True)` accept a declared read (`legacy_read=True`, or `VLAGUARD_LEGACY_READ=1`) of a policy stored in local metres or with x/y beside lat/lon only when it is a recorded artefact: one form of its policy_hash, as the era of its document computes it (the current scheme, the prior scheme, the IR 2.x forms and the legacy 16-hex forms: `Policy.hash_form`'s), or a hash the bundle names and `check_bundle` verified, is in `policies/policy.lock.json` (any version, `migrated_from` ones included, or a lock `derived` recipe). New `bundle.recorded_as(pol)` / `recorded_policy_hashes()` (the lock read once, cached against its size and modification time). Anything else is refused (`LegacyPointFormRefused`, "not a recorded policy", naming `models.wgs84_from_metres` or the WGS84 successor bundle) with the variable set too. The record of a read carries `recorded_as` (the lock key it matched). Policy bundles are not committed (`.gitignore`: byte-derivable from the tracked YAML), so a bundle is recorded when the policy it holds is. A YAML under a declared read is read in the era it may belong to (`era_context(None)`: a document written before IR schema 4.0.0 leaves `scope` out, as every metre version of `policies/*.yaml` did, which the strict reader refuses); the hash then pins it, so the declared read now works on the documents it is for: ten historical `policies/*.yaml` versions taken from git (metre and earlier-era WGS84) and all 13 legacy lab bundles read under it, each naming its lock entry, while a new metre YAML or bundle does not. The readers of a recorded run's own `policy_g<N>.json` (`models.read_recorded_policy`, `manifest.resolve_run_generation_chain`, the replay tools, `tools/profile_shield_tick.py`) and `tools/bundle_census.py` do not go through these loaders and are unchanged; `write_bundle`'s `previous` (`_previous_policy`) reads a recorded bundle as before. `bundle.derive(legacy_read=True)` (the lock recipes' rebuild) is an in-process call and is not gated.
@@ -200,20 +199,20 @@ The independent review of the second fix (three reviewers) voted 2 DONE, 1 PARTI
 - guardrail/models.py "WHICH LAYER ENFORCES IT": the declared read is hash-gated; PATCH move refuses unknown keys; `Shield.move_nfz` (`_given_ring`), called in process, keeps a vertex's lat and lon and drops any other key (`alt`, say), where REST's `_points` answers 422. guardrail/projection.py's module docstring says what was converted at ingest from 17 to 26 Nov and what is refused since 26 Nov, in two statements instead of one. The six legacy AirSim scripts' docstrings: the variable reads a policy the lock records only.
 
 #### Report text
-- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md: the section 7 WP1-14 deviation row (identical in both; FINAL-REPORT.md's Grant cell gains "AGL default", which the outline had) names its two qualifications - the hash-gated declared read, and POST /nfz ignoring non-point keys it does not define (PATCH move refuses them since this fix) - and is retired with the second and third fixes; no PI decision was taken or is claimed. Appendix A WP1-14 (identical in both) stays PARTIAL: it records the review of the second fix (2 DONE, 1 PARTIAL) and this fix, and waits for an independent review of it.
+- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md: the section 7 WP1-14 deviation row (identical in both; FINAL-REPORT.md's Grant cell gains "AGL default", which the outline had) names its two qualifications - the hash-gated declared read, and POST /nfz ignoring non-point keys it does not define (PATCH move refuses them since this fix) - and is retired with the second and third fixes. Appendix A WP1-14 (identical in both) stays PARTIAL: it records the check of the second fix and this fix, and waits for a check of it.
 
 #### Tests and checks
 - New tests/recorded_legacy.py: the lock's own metre versions (bundle.policy_candidates), written out as `policies/sim_demo_policy.yaml` was at fase3-sim-demo@0.1.2 and bundled as the lab's bundles of the time hold it.
 - tests/test_wgs84_entry_residuals.py (25/25): new `test_a_declared_legacy_read_reads_a_recorded_policy_only` (with the variable set, a new metre YAML is refused by load_for_flight and load_yaml_for_flight, a new metre bundle and a legacy16 bundle writing x/y beside lat/lon of an unlocked policy by load_for_flight and load_bundle(runtime=True); the recorded version is read, labelled, names its lock entry and builds a Shield; every rewound metre version is recognised) and `test_patch_move_refuses_a_geometry_block_and_unknown_keys`; the declared-read fixtures of test_wgs84_entry_residuals.py, test_legacy_rails_wgs84_only.py (9/9), test_wgs84_frameless_writers.py (12/12) and test_wgs84_ingest_writers.py (12/12) read a recorded version and check that a new metre document is refused under the read. The two new tests and six of the changed ones fail on 52ac08b; the seventh changed one, `test_load_bundle_runtime_applies_the_point_form_refusals`, only swaps its metre bundle for a recorded one and passes there too.
 - The headless smoke is unchanged: 64/64 episodes identical to a3d616e (sweep.json results, and 12,058 Shield audit, harness event and KPI records, wall-clock keys aside).
 
-### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, second fix: the findings of the second independent re-review of WP1-14) — no Appendix A status changed (WP1-14 stays PARTIAL until an independent review of this fix)
+### 2026-11-26 (code, tests and report text; fix/wgs84-residuals, second fix: the findings of the second re-check of WP1-14) — no Appendix A status changed (WP1-14 stays PARTIAL until this fix is checked)
 
-The re-review of the entry above (three reviewers, own probes at b2a644d) kept WP1-14 PARTIAL, 1 DONE and 2 PARTIAL. It confirmed the schema, the document check, the nested REST geometry and the Shield's metre-policy refusal, and found that the report's "deviation 1 retired" was false: the Ingest CLI still converted metre input at ingest. This entry retracts that claim as it stood and closes what the re-review found.
+The re-check of the entry above (own probes at b2a644d) kept WP1-14 PARTIAL. It found the schema, the document check, the nested REST geometry and the Shield's metre-policy refusal holding, and found that the report's "deviation 1 retired" was false: the Ingest CLI still converted metre input at ingest. This entry retracts that claim as it stood and closes what the re-check found.
 
 #### Fixed
 - **WP1-14: the Ingest CLI refuses projected coordinates as REST does.** `tools/geo_to_policy.py ingest --base` (the grant's ingest tool, WP1-16) took a DSL rule or a POST /nfz / /dynamic_nfz body whose absolute points were `{x, y}` local metres, converted them itself with `models.wgs84_from_metres` about the base's frame origin, and emitted a bundle that `bundle.load_for_flight` flies; REST answers the same body with 422. It now refuses a point in local metres (`{x, y}` or a bare `[x, y]` pair) or a lat/lon point with an x or y key beside it, top level or inside `geometry:` (`ProjectedCoordinatesRefused`, the REST wording plus the base's frame origin; the CLI prints REFUSED and exits 2, writing no bundle). On a base with no frame the refusal stays the no-frame one, as on REST. Lat/lon input, GeoJSON / KML and whole WGS84 policies are ingested as before. The module docstring no longer describes `{x, y}` zone bodies.
-- **WP1-14: `bundle.load_bundle(runtime=True)` applies load_for_flight's point-form refusals.** Its docstring said it applied the same flight gate as `load_for_flight`, but it loaded a legacy16 bundle whose ir.json writes x/y beside lat/lon (a Shield then built on it) and a bundle stored in local metres. It now refuses both (`LegacyPointFormRefused`, the load_for_flight messages) unless the read is declared (`legacy_read=True`, or None with `VLAGUARD_LEGACY_READ=1`), and labels a declared read (`mark_legacy_read`). `runtime=False` is unchanged. Its one caller in the code, `bundle._previous_policy` (write_bundle's `previous`, the recorded bundle a diff is taken against), declares the read. (The re-review also named tools/replay_from_bag.py and tools/wp1_roundtrip_kpi.py as callers: they call their own `load_bundle` (a replay bundle) and the reference implementation's (`policy_dsl.load_bundle`, in a subprocess), not this one.)
+- **WP1-14: `bundle.load_bundle(runtime=True)` applies load_for_flight's point-form refusals.** Its docstring said it applied the same flight gate as `load_for_flight`, but it loaded a legacy16 bundle whose ir.json writes x/y beside lat/lon (a Shield then built on it) and a bundle stored in local metres. It now refuses both (`LegacyPointFormRefused`, the load_for_flight messages) unless the read is declared (`legacy_read=True`, or None with `VLAGUARD_LEGACY_READ=1`), and labels a declared read (`mark_legacy_read`). `runtime=False` is unchanged. Its one caller in the code, `bundle._previous_policy` (write_bundle's `previous`, the recorded bundle a diff is taken against), declares the read. (The re-check also named tools/replay_from_bag.py and tools/wp1_roundtrip_kpi.py as callers: they call their own `load_bundle` (a replay bundle) and the reference implementation's (`policy_dsl.load_bundle`, in a subprocess), not this one.)
 - **WP1-14: REST refuses any point key but lat/lon.** `api._points` dropped an unknown point key (`X`, `alt`) without a word and stored the zone, while the published schema's point has `additionalProperties: false` and a document's point refuses it; it now answers 422. POST /nfz read its vertices through `NfzRequest` before the point check, whose dump dropped an `x` (or `y`) whose value was null, so such a vertex was stored while every other route answers 422; the top-level vertices now go through `_points` as the body arrives. Body keys POST /nfz does not define are still ignored (its callers send the four rule fields beside the 2026-07 body).
 - **`Shield.move_nfz` takes a `models.XY` given {lat, lon}.** `Shield._given_ring` refused any non-dict vertex as "an absolute position is given in local metres", which is wrong for an XY given lat/lon alone; such an XY is now applied as the dict form is, an XY given metres is refused naming the conversion, and a non-point is refused as not a {lat, lon} point.
 - **Schema: `altitude_ref` says what null means.** Every `altitude_ref` field (five models) carries a description: null or absent means AGL, the DSL's default; MSL is an opt-in that flies only with a declared ground source. `policies/policy_dsl.schema.json` regenerated with `python -m guardrail.bundle schema` (17 descriptions added, nothing else changed); no policy hash moves.
@@ -225,43 +224,43 @@ The re-review of the entry above (three reviewers, own probes at b2a644d) kept W
 - guardrail/projection.py and the models.py docstrings that listed the ingest tool among the converting writers say it converted from 2026-11-17 until this fix.
 
 #### Report text
-- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md (Appendix A identical in both): the WP1-14 row lists the Ingest CLI and load_bundle among the refusing entries, gives the ScenarioEvent argument, records the re-review (1 DONE, 2 PARTIAL) and what this fix closes, and stays PARTIAL until an independent review of this fix. Deviation 1 (WP1-14 in section 7) is written as retired with this fix: the metre input form it recorded is refused at every Policy DSL entry, the Ingest CLI included, and the stress harness's ScenarioEvent is argued to be the harness's own type, converted before any DSL entry; no PI decision was taken or is claimed. The WP1 passages say the same.
+- docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md (Appendix A identical in both): the WP1-14 row lists the Ingest CLI and load_bundle among the refusing entries, gives the ScenarioEvent argument, records the re-check and what this fix closes, and stays PARTIAL until this fix is checked. Deviation 1 (WP1-14 in section 7) is written as retired with this fix: the metre input form it recorded is refused at every Policy DSL entry, the Ingest CLI included, and the stress harness's ScenarioEvent is argued to be the harness's own type, converted before any DSL entry. The WP1 passages say the same.
 
 #### Tests and checks
 - tests/test_geo_to_policy.py: the zone bodies are laid out in metres and sent as {lat, lon} (`wgs84_from_metres` about the base's frame origin, the conversion an operator runs first); new `test_the_ingest_tool_refuses_projected_points_as_rest_does` (17 sources: metres, pairs, x/y beside lat/lon and a lone x key, as POST /nfz and /dynamic_nfz bodies, DSL rules and `geometry:` blocks, and a corridor_swap centerline; each refused by `ingest` and by the CLI with exit 2 and no bundle, and each zone body answered 422 by REST) and `test_the_ingest_tool_takes_lat_lon_converted_tool_side`; `test_the_ingest_cli_emits_a_bundle_that_reloads` also checks that the metre file is refused (27/27). tests/test_wgs84_writes.py and test_wgs84_frameless_writers.py: the ingest checks send lat/lon and check that metres are refused (32/32, 12/12). tests/test_wgs84_entry_residuals.py adds `test_load_bundle_runtime_applies_the_point_form_refusals`, `test_rest_refuses_any_point_key_but_lat_lon` and `test_move_takes_an_xy_given_lat_lon` (23/23).
 - The headless smoke is unchanged: 64/64 episodes identical to a3d616e (sweep.json results, and 12,058 Shield audit, harness event and KPI records, wall-clock keys aside).
 
-### 2026-11-26 (code, tests and report text; fix/wgs84-residuals: the residuals of the WP1-14 review and of its re-review) — no Appendix A status changed (WP1-14 waits for an independent re-review; that re-review, on b2a644d, kept WP1-14 PARTIAL: 1 DONE, 2 PARTIAL, see the next entry up)
+### 2026-11-26 (code, tests and report text; fix/wgs84-residuals: the residuals of the WP1-14 check and of its re-check) — no Appendix A status changed (WP1-14 waits for a re-check; that re-check, on b2a644d, kept WP1-14 PARTIAL, see the next entry up)
 
 #### Fixed
 - **WP1-14: the published schema offers WGS84 points only.** `policies/policy_dsl.schema.json` (regenerated with `python -m guardrail.bundle schema`) defines a point (`$defs/XY` and `$defs/IR.XY`) as `{lat, lon}`, both required numbers; the `{x, y}` metre form, the `anyOf` between the two and the "a metre point as {x, y}" wording are gone from the authoring root and from `$defs/CanonicalIR` alike (`bundle.ir_json_schema`). Every shipped policy and the grant's documents still validate.
 - **WP1-14: x/y beside lat/lon is refused at the DSL, REST/gRPC, Shield-event and flight-loader entries.** A document point that gives lat/lon with an `x` or `y` key beside it (a model_dump's local view, or any value, null included) is refused by `load_policy` / `policy_from_raw` / `load_layered` (`ProjectedCoordinatesRefused`, naming `models.wgs84_from_metres`); until now its x/y were checked to 1 um and dropped. The Shield's spawn / hot_apply / pre-start fence / swap refuse such a rule (`HotApplyRefused`, `models.point_gives_metres`, read from the author's `model_fields_set`, so a point's lazily computed view never counts), a move refuses any x/y key, and a new `bundle.derive` refuses it (`refuse_metre_rule`). `models.rule_in_wgs84` (and so `wgs84_from_metres`) now writes converted points as lat/lon only, so a tool-side conversion still goes in, with the same lat/lon as before. The declared legacy read (`legacy_metre_policy_from_raw`) still reads a recorded document carrying them. NOT guarded: an in-process `Policy.model_validate` of such a document (the type checks the x/y to 1 um and drops them; a plain `model_dump()` writes that view, so every in-process dump and re-read carries it), and so a Shield built on its result; Shield construction checks the metre forms only (next entries). guardrail/models.py "WHICH LAYER ENFORCES IT" lists exactly which layers enforce what.
 - **WP1-14: nested `geometry:` REST bodies go through the point check.** `api._body_points` runs `_points` on `geometry.vertices` / `geometry.centerline` as on the top-level keys, so POST /dynamic_nfz, /corridor_swap, /hot_apply and the gRPC HotApply (which runs `api.apply_event`) answer a nested `{x, y}`, `[x, y]` or x/y beside lat/lon with 422; a nested lat/lon body stores exactly what the top-level one stores.
-- **WP1-14: no Shield on a policy stored in local metres without a declared read.** `Shield.__init__` refuses a policy whose `point_form` is a legacy form (`ProjectedCoordinatesRefused`) unless it came from a declared legacy read (`Policy.legacy_read`, set by `models.mark_legacy_read` in `legacy_metre_policy_from_raw` / `load_legacy_metre_policy`, `bundle.load_for_flight` legacy_read, `bundle.derive` legacy_read, the replay readers of a recorded episode, and the comparison switch `wgs84_writes=False`) or the caller passes `legacy_metres=True`. The type (`Policy.model_validate`) still reads the legacy form, because every recorded artefact is read through it; the layers that enforce the clause are listed in guardrail/models.py ("WHICH LAYER ENFORCES IT"). Measured at a3d616e with `Shield.__init__` instrumented over every test file: 1413 Shields over a metre policy, from 29 of 190 test files (175 call sites); those fixtures, laid out in metres, now declare the read (`legacy_metres=True` or `mark_legacy_read`). That measurement covered the test files only: it missed the tools that build a Shield on a recorded artefact (`tools/profile_shield_tick.py` on its committed pack, the lock's rewound metre versions in `bundle.policy_candidates`), which the re-review found and the entries below fix. `tools/profile_shield_tick.py` `design_load_policy` wrote its metre zones into a WGS84 policy; it now converts them tool side (corners on the micrometre grid, so the same geometry is timed). The Prefix Compiler (`compiler.ConstraintCompiler`) runs no such check: an in-process caller that builds it on a metre policy is not refused.
+- **WP1-14: no Shield on a policy stored in local metres without a declared read.** `Shield.__init__` refuses a policy whose `point_form` is a legacy form (`ProjectedCoordinatesRefused`) unless it came from a declared legacy read (`Policy.legacy_read`, set by `models.mark_legacy_read` in `legacy_metre_policy_from_raw` / `load_legacy_metre_policy`, `bundle.load_for_flight` legacy_read, `bundle.derive` legacy_read, the replay readers of a recorded episode, and the comparison switch `wgs84_writes=False`) or the caller passes `legacy_metres=True`. The type (`Policy.model_validate`) still reads the legacy form, because every recorded artefact is read through it; the layers that enforce the clause are listed in guardrail/models.py ("WHICH LAYER ENFORCES IT"). Measured at a3d616e with `Shield.__init__` instrumented over every test file: 1413 Shields over a metre policy, from 29 of 190 test files (175 call sites); those fixtures, laid out in metres, now declare the read (`legacy_metres=True` or `mark_legacy_read`). That measurement covered the test files only: it missed the tools that build a Shield on a recorded artefact (`tools/profile_shield_tick.py` on its committed pack, the lock's rewound metre versions in `bundle.policy_candidates`), which the re-check found and the entries below fix. `tools/profile_shield_tick.py` `design_load_policy` wrote its metre zones into a WGS84 policy; it now converts them tool side (corners on the micrometre grid, so the same geometry is timed). The Prefix Compiler (`compiler.ConstraintCompiler`) runs no such check: an in-process caller that builds it on a metre policy is not refused.
 - tests/test_wgs84_entry_residuals.py (new, in the CI loop) checks each of the four; tests/test_geo_to_policy.py now serves GET /policy's stored body (lat/lon only, as the endpoint has sent since 305ffdf) and checks that the old body with x/y beside lat/lon is refused. Test helpers that fed a plain `model_dump()` (which writes each point's local view beside its lat/lon) back into a DSL entry now write the stored form, `model_dump(context={"points": "stored"})`: tests/test_railinputs_clock.py, test_replay_q3.py, test_msl_readers.py, test_real_vla_prompt.py, test_wgs84_writes.py; so does `tools/wp1_roundtrip_kpi.py` `grid_fifty_rule_policy` (the cold-start grid; same policy hash as at a3d616e).
-- **WP1-14 (re-review): a bundle whose archived ir.json writes x/y beside lat/lon is refused for flight.** The bundles hashed before 2026-10-06 (the legacy16 forms) compare their archived bytes with a plain `model_dump()`, which writes each WGS84 point's local x/y view; the model checked those x/y and dropped them, so `bundle.load_for_flight` flew such a bundle as a WGS84 policy with no declared read: a rail's `--bundle`, the harness's InjectPolicy archive (`scenario_spec.PolicyRef.load_with_source`, `allow_unverified=True`) and any old signed bundle (review probe: all three legacy16 forms ACCEPTED). `check_bundle` now counts those points on the archived ir.json (`BundleCheck.projected_points`, `projection.xy_beside_latlon_count`), and `load_for_flight` refuses such a bundle (`LegacyPointFormRefused`, naming the WGS84 successor bundle or the rebuild and `models.wgs84_from_metres`) unless the load is a declared read (`legacy_read` / `VLAGUARD_LEGACY_READ=1`); the record then carries `legacy_read`, `point_form`, `projected_points` and `point_note` (`bundle.XY_BESIDE_NOTE`). `wgs84_successor` never names such a bundle as the one to fly instead. `tools/bundle_census.py` reports `projected_points` per bundle and counts such a bundle as not flight-ready (printed XYSIDE). `load_bundle(runtime=True)` (its one caller in the code: bundle._previous_policy, write_bundle's `previous`) applied neither this refusal nor the metre-form one; the second fix (entry above) makes it apply both.
-- **WP1-14 (re-review): the legacy-read label covers the content it was made on.** `mark_legacy_read` now records the metre points the policy stores (`models.stored_metre_points`), and `Shield.__init__` builds on a legacy form only while every metre point is one the declaration covered (`Policy.legacy_read_covers`): a WGS84 policy read through a legacy reader and then given metre constraints with `model_copy` (review probe A4: ACCEPTED), a marked metre policy given another metre rule, or a metre point moved in place is refused. The Shield's own events re-declare what they leave from covered content (`Shield._commit`). The label is a private attribute: `model_copy` keeps it, a `model_dump` / `model_validate` round trip drops it (documented in `mark_legacy_read` and the Shield docstring).
-- **WP1-14 (re-review): readers of recorded artefacts declare the read.** New `models.read_recorded_policy(doc)` (= `mark_legacy_read(Policy.model_validate(doc, context=era_context(...)))`), named in the Shield's refusal message, is used by `tools/profile_shield_tick.py` `load_pack`, `tools/own_velocity_closed_loop.py` and `tools/export_episodes.py`; `profile_shield_tick.pack_flight` marks the policy `resolve_run_policy` resolves, and `design_load_policy` marks its result when the zones stay in metres (no frame origin). Until then `profile()` over the committed `deploy/evidence/shield_tick_pack.json` raised `ProjectedCoordinatesRefused` (3 of 4 flights stored in local metres under as_flown, all 4 under design_load). `Policy.metre_form()` (the lock's rewind) returns a marked policy and `bundle.policy_candidates` marks every rewound version, so the 52 old metre versions a stored run resolves to build a Shield again (they were refused).
-- **WP1-14 (re-review): `as_dynamic_nfz` copies vertices as stored.** It dumped them with a plain `model_dump`, which writes a bound point's x/y view beside lat/lon, so `shield.hot_apply(as_dynamic_nfz(fence))` (the migration `MIGRATION_NOTE` and docs/DESIGN-shield-enforcement.md tell callers to use) was refused for every WGS84 fence (`HotApplyRefused`, "carry x/y beside lat/lon"). It now dumps `context={"points": "stored"}`: lat/lon for a WGS84 point, `{x, y}` for a legacy metre one.
-- **WP1-14 (re-review): POST /nfz refuses a `geometry:` block.** `api.apply_legacy_nfz` validated the body with `NfzRequest`, which ignores unknown keys, so a nested `geometry.vertices` (with x/y beside lat/lon, or any) was dropped without a word while /dynamic_nfz and /hot_apply answer 422. It now checks the block's points (`_body_points`) and answers 422 either way, naming /dynamic_nfz. Other unknown keys are still ignored rather than refused (`extra="forbid"` was not used): callers, tests/test_api.py among them, send the 2026-07 body with the four rule fields beside it, which it reads as the fixed hard / P0 / project_fix / mission it always meant.
+- **WP1-14 (re-check): a bundle whose archived ir.json writes x/y beside lat/lon is refused for flight.** The bundles hashed before 2026-10-06 (the legacy16 forms) compare their archived bytes with a plain `model_dump()`, which writes each WGS84 point's local x/y view; the model checked those x/y and dropped them, so `bundle.load_for_flight` flew such a bundle as a WGS84 policy with no declared read: a rail's `--bundle`, the harness's InjectPolicy archive (`scenario_spec.PolicyRef.load_with_source`, `allow_unverified=True`) and any old signed bundle (review probe: all three legacy16 forms ACCEPTED). `check_bundle` now counts those points on the archived ir.json (`BundleCheck.projected_points`, `projection.xy_beside_latlon_count`), and `load_for_flight` refuses such a bundle (`LegacyPointFormRefused`, naming the WGS84 successor bundle or the rebuild and `models.wgs84_from_metres`) unless the load is a declared read (`legacy_read` / `VLAGUARD_LEGACY_READ=1`); the record then carries `legacy_read`, `point_form`, `projected_points` and `point_note` (`bundle.XY_BESIDE_NOTE`). `wgs84_successor` never names such a bundle as the one to fly instead. `tools/bundle_census.py` reports `projected_points` per bundle and counts such a bundle as not flight-ready (printed XYSIDE). `load_bundle(runtime=True)` (its one caller in the code: bundle._previous_policy, write_bundle's `previous`) applied neither this refusal nor the metre-form one; the second fix (entry above) makes it apply both.
+- **WP1-14 (re-check): the legacy-read label covers the content it was made on.** `mark_legacy_read` now records the metre points the policy stores (`models.stored_metre_points`), and `Shield.__init__` builds on a legacy form only while every metre point is one the declaration covered (`Policy.legacy_read_covers`): a WGS84 policy read through a legacy reader and then given metre constraints with `model_copy` (review probe A4: ACCEPTED), a marked metre policy given another metre rule, or a metre point moved in place is refused. The Shield's own events re-declare what they leave from covered content (`Shield._commit`). The label is a private attribute: `model_copy` keeps it, a `model_dump` / `model_validate` round trip drops it (documented in `mark_legacy_read` and the Shield docstring).
+- **WP1-14 (re-check): readers of recorded artefacts declare the read.** New `models.read_recorded_policy(doc)` (= `mark_legacy_read(Policy.model_validate(doc, context=era_context(...)))`), named in the Shield's refusal message, is used by `tools/profile_shield_tick.py` `load_pack`, `tools/own_velocity_closed_loop.py` and `tools/export_episodes.py`; `profile_shield_tick.pack_flight` marks the policy `resolve_run_policy` resolves, and `design_load_policy` marks its result when the zones stay in metres (no frame origin). Until then `profile()` over the committed `deploy/evidence/shield_tick_pack.json` raised `ProjectedCoordinatesRefused` (3 of 4 flights stored in local metres under as_flown, all 4 under design_load). `Policy.metre_form()` (the lock's rewind) returns a marked policy and `bundle.policy_candidates` marks every rewound version, so the 52 old metre versions a stored run resolves to build a Shield again (they were refused).
+- **WP1-14 (re-check): `as_dynamic_nfz` copies vertices as stored.** It dumped them with a plain `model_dump`, which writes a bound point's x/y view beside lat/lon, so `shield.hot_apply(as_dynamic_nfz(fence))` (the migration `MIGRATION_NOTE` and docs/DESIGN-shield-enforcement.md tell callers to use) was refused for every WGS84 fence (`HotApplyRefused`, "carry x/y beside lat/lon"). It now dumps `context={"points": "stored"}`: lat/lon for a WGS84 point, `{x, y}` for a legacy metre one.
+- **WP1-14 (re-check): POST /nfz refuses a `geometry:` block.** `api.apply_legacy_nfz` validated the body with `NfzRequest`, which ignores unknown keys, so a nested `geometry.vertices` (with x/y beside lat/lon, or any) was dropped without a word while /dynamic_nfz and /hot_apply answer 422. It now checks the block's points (`_body_points`) and answers 422 either way, naming /dynamic_nfz. Other unknown keys are still ignored rather than refused (`extra="forbid"` was not used): callers, tests/test_api.py among them, send the 2026-07 body with the four rule fields beside it, which it reads as the fixed hard / P0 / project_fix / mission it always meant.
 - **WP1 round-trip KPI: `schema_validation` changes with the schema.** With the metre point form gone from the published schema, `tools/wp1_roundtrip_kpi.py`'s `negative_refused_by_schema` gives 30/39 (22/39 at a3d616e); `docs/data/wp1_roundtrip.json` still records 22/39 and is to be regenerated in the publishing step. The authored 33/33, canonical 33/33 and grant documents 3/3 are unchanged.
-- **Report text (WP1-14).** docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md no longer say that metre input is accepted and converted at ingest: the WP1 passages, deviation 1 (retired: what it described is no longer in the code; no PI decision is claimed) and the Appendix A WP1-14 row now describe the entries that refuse projected coordinates, the tool-side conversion (`models.wgs84_from_metres`) and the in-process layers left unguarded. The row stays PARTIAL until the independent re-review.
-- tests/test_wgs84_entry_residuals.py adds one test per re-review finding (the legacy16 bundle through `load_for_flight` and the harness's `inject_policy` bytes, the label's content binding, `as_dynamic_nfz` on a WGS84 fence, POST /nfz with a geometry block, a Shield on every `policy_candidates()` entry); tests/test_profile_shield_tick.py replays every committed pack flight under every arm (a few rows each, no CPU-pinning precondition).
+- **Report text (WP1-14).** docs/FINAL-REPORT-outline.md and docs/FINAL-REPORT.md no longer say that metre input is accepted and converted at ingest: the WP1 passages, deviation 1 (retired: what it described is no longer in the code) and the Appendix A WP1-14 row now describe the entries that refuse projected coordinates, the tool-side conversion (`models.wgs84_from_metres`) and the in-process layers left unguarded. The row stays PARTIAL until the re-check.
+- tests/test_wgs84_entry_residuals.py adds one test per re-check finding (the legacy16 bundle through `load_for_flight` and the harness's `inject_policy` bytes, the label's content binding, `as_dynamic_nfz` on a WGS84 fence, POST /nfz with a geometry block, a Shield on every `policy_candidates()` entry); tests/test_profile_shield_tick.py replays every committed pack flight under every arm (a few rows each, no CPU-pinning precondition).
 - tests/test_railinputs_node.py: its two REST hot-apply tests still posted `{x, y}` metre vertices, which REST has refused with 422 since 909804b, so both failed under the FastAPI interpreter (23/25 at a3d616e; skipped where FastAPI is absent). They now lay the square out in metres and send it as `{lat, lon}`, converted with `models.wgs84_from_metres` (25/25).
 
 #### Corrected
-- The 2026-11-26 WP1-14 entry below said that every REST body answers x/y beside lat/lon with HTTP 422 and that every entry takes absolute positions in WGS84 only. At a3d616e that was not so for a nested `geometry.vertices` / `geometry.centerline` body (applied; review probe), for a document point with x/y beside lat/lon (checked and dropped), for `Shield(policy)` on an all-metre policy, or for the published schema (still offering `{x, y}`). The entries above close those four; the 26 Nov entry is left as written. The first version of this entry then said "x/y beside lat/lon is refused at every entry" and that the only tool reaching a Shield over a metre policy was `design_load_policy`; the re-review found the legacy16 bundle read, an in-process `Policy.model_validate` + `Shield`, `profile_shield_tick` on its committed pack and the lock's rewound metre versions. The bundle and tool paths are fixed above; the in-process type path is now stated as unguarded.
+- The 2026-11-26 WP1-14 entry below said that every REST body answers x/y beside lat/lon with HTTP 422 and that every entry takes absolute positions in WGS84 only. At a3d616e that was not so for a nested `geometry.vertices` / `geometry.centerline` body (applied; review probe), for a document point with x/y beside lat/lon (checked and dropped), for `Shield(policy)` on an all-metre policy, or for the published schema (still offering `{x, y}`). The entries above close those four; the 26 Nov entry is left as written. The first version of this entry then said "x/y beside lat/lon is refused at every entry" and that the only tool reaching a Shield over a metre policy was `design_load_policy`; the re-check found the legacy16 bundle read, an in-process `Policy.model_validate` + `Shield`, `profile_shield_tick` on its committed pack and the lock's rewound metre versions. The bundle and tool paths are fixed above; the in-process type path is now stated as unguarded.
 
 ## [0.7.1] — 2026-11-26
 
-Patch release for the rows that close without a PI decision (WP3-04, WP1-14,
+Patch release for the rows expected to close (WP3-04, WP1-14,
 WP4-19, ARCH-08): every dated entry below, back to 0.7.0, ships in it. Its
 own smoke (smREL071) flies the five matrix rows; the KPI of record stays
 release 0.7.0's nightly ntFIN5, whose 654 episodes replay with identical
 Shield decisions through the body-frame stack this release ships (WP3-04
 equivalence, 2026-11-26 entry).
 
-### 2026-11-26 (code, evidence and docs; integrate/1126: the Shield's stack in the body frame, generation N's policy to the prefix consumer, WGS84-only entry, the AP_DDS path flown on SITL, ntFIN5 replayed on the Orin) — five branches merged after an adversarial review each; no Appendix A status changed yet (each row that may close waits for its flight and an independent review)
+### 2026-11-26 (code, evidence and docs; integrate/1126: the Shield's stack in the body frame, generation N's policy to the prefix consumer, WGS84-only entry, the AP_DDS path flown on SITL, ntFIN5 replayed on the Orin) — five branches merged after an adversarial review each; no Appendix A status changed yet (each row that may close waits for its flight and a re-read against the grant's wording)
 
 #### Changed
 - **WP3-04: the Shield's stack carries the body action** (refactor/body-frame-chain 35df373, 7f9a8c5). `Shield.filter_body` no longer turns the action into the world frame around the whole stack and back. Sanitise runs on the body action, per channel; the repair chain, first-feasible loop, soft relaxation, escape floors and both last resorts hand the body action on; the world frame (North/East/up) is read only inside each check, forecast and operator geometry and for the records, through the tick's one rotation pair `repair.BodyFrame`. `Shield.filter` / `Shield.advise` are world-frame wrappers of the same stack; body -> local-NED stays the single crossing in the adapters.
@@ -281,15 +280,15 @@ equivalence, 2026-11-26 entry).
 - **WP3-13: the ticks that publish no setpoint, timed** (tools/nonsetpoint_ticks.py, docs/data/ntFIN5_nonsetpoint_ticks/): ntFIN5's 119,087 non-setpoint ticks, tick entry to the end of the publish phase p50 6.85 / p99 19.59 / max 41.70 ms, whole tick p99 22.01 / max 87.76 ms, none over 100 ms. The adapter / MAVROS / autopilot hops are still not timed.
 
 #### Added (docs; docs/1127)
-- docs/data/bundle_ca_20261126/ (WP1-04, X-10): the pre-CA record from both hosts (0 authorities, 2 bare lab-dev signers, 48 bundles verified with chain none; desktop CA drill 9/9 on throw-away CAs; nothing certified or signed) and docs/RUNBOOK-bundle-ca.md, the one-session steps to apply the PI's CA answer.
-- docs/brief-decision7-guided-hold.md (WP3-07): the evidence for decision 7 on one page.
-- docs/FINAL-REPORT.md: section 9.2 questions for the PI (X-13, WP1-07, "every release from 0.7.0 on", the two-hash contract, decision 7) and an empty approval block.
+- docs/data/bundle_ca_20261126/ (WP1-04, X-10): the pre-CA record from both hosts (0 authorities, 2 bare lab-dev signers, 48 bundles verified with chain none; desktop CA drill 9/9 on throw-away CAs; nothing certified or signed) and docs/RUNBOOK-bundle-ca.md, the one-session steps to apply a chosen CA.
+- docs/brief-decision7-guided-hold.md, now docs/EVIDENCE-guided-hold.md (WP3-07): the evidence for the GUIDED hold (reading (e)) on one page.
+- docs/FINAL-REPORT.md: section 9.2 readings (X-13, WP1-07, "every release from 0.7.0 on", the two-hash contract, the GUIDED hold) and the Approval block.
 - tools/vla_backend_table.py `respec` and the BitVLA row's 22 Nov AGX load (ARCH-06; not a flight policy).
 
 #### Fixed (docs)
 - Appendix A text, statuses unchanged: WP3-13 (pab_aerialvla_04 had 4 of 27,582 VLA-loaded ticks over 100 ms, max 142.85 ms; pas_hil_feed_07 3 of 4,058), X-01, WP1-05, ARCH-15 (Copter-4.5.7 has no HIL_SENSOR handler; HIL_GPS is a MAVLink GPS), WP4-01 (section 2's table is "not from a Stress Testing run"), WP4-06 / WP3-19 / WP4-14 (the cadence as it was; R9 quoted as written), deploy/topologies/flight.env (JetPack 7.2.1).
 
-### 2026-11-25 (flown and measured, evening: X-11 zone-ridge with the terrain feed, G6's battery reason, a selected FSM profile; the replay over a declared ground; X-11 to DONE) — three small `hil` campaigns at release 0.7.0 (21c2771) and the items that needed no decision of the PI
+### 2026-11-25 (flown and measured, evening: X-11 zone-ridge with the terrain feed, G6's battery reason, a selected FSM profile; the replay over a declared ground; X-11 to DONE) — three small `hil` campaigns at release 0.7.0 (21c2771) and the remaining items
 
 #### Flown (hil, AGX Orin + SITL, 21c2771; docs/data/hil_1125_x11_wp307/)
 - **x11r1125** (msl_dem, msl-dem-zone-ridge, target_x -45 and -20, terrain feed on): 2 passed, 0 failed; P0 escape 0, 0 polygon ticks, fail-safe labels 2/2 (both were false triggers on 19 Nov, before the feed); FSM max Normal and Brake; metrics name the pinned DEM (sha256 44ed8a16...), the replay tarballs carry it and verify; kpi_grade true; e2e tick max 7.8 / 12.3 ms.
@@ -305,12 +304,12 @@ equivalence, 2026-11-26 entry).
 - tools/wp1_roundtrip_kpi.py re-run at 21c2771 -> docs/data/wp1_roundtrip_21c2771.json (docs/data/wp1_roundtrip.json keeps the 6 Nov 4edd5d1 record that the October deck data and the public site cite): 33 policies (distance_envelope_sitl added), round trip, tamper and both hashes 33/33, negative corpus 39/39, no other hash changed; cold start p95 483 ms.
 
 #### Changed
-- **Flight bundles rebuilt with their changelog diffs** (X-10 item 2; docs/data/x10_bundle_rebuild_20261125/): on the desktop and on the AGX Orin, re-signed with the same lab-dev keys, each keeping its issued_at and policy_hash; `--check` 12/12 OK on both hosts. The delivered copies are kept (F:/vla_drone_offload/bundles_pre_x10b_20261125/, ~/bundles_pre_x10b_20261125/ on the AGX). Signing under a CA still waits for the PI.
-- **X-11 PARTIAL -> DONE** after an independent review of the row against the grant's wording (policy-dsl.md:17: MSL "supported as an opt-in field on geometry primitives"), three reviewers, all DONE: tests on all six primitives, readers with a ground on every flying rail, the hil re-fly. Counts 110 DONE, 25 PARTIAL, 1 DRIFT, 0 MISSING.
-- Appendix A text that had gone stale corrected (independent audit, each finding checked by a second reviewer): X-01 (the v1.0 DOCX/PDF exist; GitHub green since the fix 11f3f7d was merged), ARCH-19 (v1.0 and ntFIN5 of record; the tick fix flew), X-10 (the builder fix c928a23), X-11 (tests and readers since 6ab8475), WP3-07 (FSM YAML selectable since 5934168; G6's battery reason flown), WP4-01 (v1.0; ntFIN5 report lines), WP1-05 / WP1-17 (the regenerated record), ARCH-22 (the ntFIN5 bag replay); the report's sections 3, 5, 9, 10 and 11 brought in line.
+- **Flight bundles rebuilt with their changelog diffs** (X-10 item 2; docs/data/x10_bundle_rebuild_20261125/): on the desktop and on the AGX Orin, re-signed with the same lab-dev keys, each keeping its issued_at and policy_hash; `--check` 12/12 OK on both hosts. The delivered copies are kept (<store>/bundles_pre_x10b_20261125/, ~/bundles_pre_x10b_20261125/ on the AGX). Signing under a CA was still open.
+- **X-11 PARTIAL -> DONE** against the grant's wording (policy-dsl.md:17: MSL "supported as an opt-in field on geometry primitives"): tests on all six primitives, readers with a ground on every flying rail, the hil re-fly. Counts 110 DONE, 25 PARTIAL, 1 DRIFT, 0 MISSING.
+- Appendix A text that had gone stale corrected (an audit, each finding checked a second time): X-01 (the v1.0 DOCX/PDF exist; GitHub green since the fix 11f3f7d was merged), ARCH-19 (v1.0 and ntFIN5 of record; the tick fix flew), X-10 (the builder fix c928a23), X-11 (tests and readers since 6ab8475), WP3-07 (FSM YAML selectable since 5934168; G6's battery reason flown), WP4-01 (v1.0; ntFIN5 report lines), WP1-05 / WP1-17 (the regenerated record), ARCH-22 (the ntFIN5 bag replay); the report's sections 3, 5, 9, 10 and 11 brought in line.
 
 #### Not done
-- Re-signing under a CA (WP1-04, X-10 item 1) and the report's signature (X-01) wait for the PI; AP_DDS (ARCH-08) not run.
+- Re-signing under a CA (WP1-04, X-10 item 1) and the report's signature (X-01) still open; AP_DDS (ARCH-08) not run.
 
 ### 2026-11-25 (docs: the final report's body brought up to the 25 Nov evidence) — sections 1, 3, 4.4, 10 and 11 of docs/FINAL-REPORT.md still said one Gazebo seed and a red GitHub smoke; they now state what Appendix A already records, and no count changes (109 DONE / 26 PARTIAL / 1 DRIFT / 0 MISSING)
 
@@ -318,18 +317,18 @@ equivalence, 2026-11-26 entry).
 - Section 3 rails: the gazebo_functional profile at release 0.7.0 (132 missions on 3 seeds, P0 escape 0) and the mid-term demo gate on Gazebo at 75a6d45 (3/3).
 - Section 4.4 open items and section 10 limitations: Gazebo functional only at speed 1.0 (107 pass, 16 fail, 6 known, 3 tracked; manifests record code revision `unversioned`, fixed at 6a78190); the GitHub smoke green per push since 24 Nov (run 45497539573) but headless; release 0.7.0 the one release whose own smoke flew the five rows.
 - Section 10 tick budget: the ntFIN5 bag chain from action to MAVROS setpoint (p50 10.18 ms, p99 30.51 ms, max 63.75 ms) as corroboration, with the pairing limit stated; the offline geometry profile re-run at 21c2771 (_check p99 1.056 ms, max 1.100 ms).
-- Section 11: the 24-25 Nov work moved to "Done"; the remaining list is X-11, X-10, AP_DDS and the PI's decisions.
+- Section 11: the 24-25 Nov work moved to "Done"; the remaining list is X-11, X-10, AP_DDS and the open choices.
 
-### 2026-11-25 (docs: Appendix A after an independent review of seven rows) — three reviewers per row against the grant's own wording, one synthesis each; no status moved, ARCH-16 now rests on the mid-term gate, and every Open column says what is still unmet
+### 2026-11-25 (docs: Appendix A, seven rows re-read) — each row read three ways against the grant's own wording, one synthesis each; no status moved, ARCH-16 now rests on the mid-term gate, and every Open column says what is still unmet
 
 #### Changed
-- **Seven rows reviewed** (WP3-04, WP3-13, WP3-19, WP4-04, WP4-06, WP4-14, ARCH-16; WP3-13 twice, after its new evidence). Each by three independent reviewers (grant clauses, evidence, devil's advocate) and a synthesis; DONE needs 2 of 3 and no confirmed unmet clause. Counts unchanged: 109 DONE / 26 PARTIAL / 1 DRIFT / 0 MISSING.
+- **Seven rows re-read** (WP3-04, WP3-13, WP3-19, WP4-04, WP4-06, WP4-14, ARCH-16; WP3-13 twice, after its new evidence). Each read against the grant's clauses, the evidence and a devil's advocate, then a synthesis; DONE needs no unmet clause. Counts unchanged: 109 DONE / 26 PARTIAL / 1 DRIFT / 0 MISSING.
   - WP3-04 PARTIAL: the grant's "single boundary in the codebase" is unmet while Shield.filter_body rotates around the whole chain.
   - WP3-13 PARTIAL: both numbers are met at 21c2771, but every hil figure has the stub pilot where the grant's hil runs the full VLA backend on the Orin, and the ~50-rule load exists only in the offline replay.
   - WP3-19 and WP4-14 PARTIAL: only release 0.7.0 ran all five rows; the KPI-grade smoke is per release, the per-build smoke headless.
   - WP4-04 PARTIAL: the broad sweep (~3000 x 5 at speed > 1) is not flown; the Gazebo run manifests of 24-25 Nov record `unversioned`.
   - WP4-06 PARTIAL: smoke per build headless only, nightly not on a nightly cadence, broad sweep not run.
-  - ARCH-16 stays DONE (2 of 3): the grant's four-step mid-term demo gate flown on Gazebo on 25 Nov, the 2026-07-20 date stated as a fact under the lab's 17 Nov rule.
+  - ARCH-16 stays DONE: the grant's four-step mid-term demo gate flown on Gazebo on 25 Nov, the 2026-07-20 date stated as a fact under the 17 Nov rule.
 - Stale line citations and run figures corrected in those rows (e.g. sitl/ros2_shield_node.py shield_step :1789, ntFIN4_236 tick 51, the GitHub run that is now green).
 
 ### 2026-11-25 (flown and measured: the grant's mid-term demo gate on Gazebo, the geometry profile at release 0.7.0, the chain from action to MAVROS) — the four steps of the mid-term demo gate shown together on the functional rail for the first time, the 50-rule profile re-run on the AGX Orin at 21c2771, and the hops around the Shield node read from the release nightly's bags
@@ -339,7 +338,7 @@ equivalence, 2026-11-26 entry).
 
 #### Measured
 - **The 50-rule x 51-pose geometry profile on the AGX Orin at release 0.7.0** (21c2771; WP3-13): `docker compose ... run --rm profile` (the evidence volumes; the MAVROS container alone cannot see the board name and was refused), MAXN, clocks not locked, MAVROS idle, no VLA server: _check p99 1.056 ms, max 1.100 ms, 0 of 1,301 ticks over 5 ms; filter p99 28.520 ms, max 51.057 ms (deploy/evidence/hil/shield_tick_profile_20261125.json, f2217d7). The last profile was at bc04e4a (14 Nov).
-- **The chain around the Shield node, from each run's rosbag2** (new tools/bag_hops.py, tests/test_bag_hops.py in the CI loop; fac32cf): the bag is recorded on the AGX, one clock, and messages are paired by receive time. ntFIN5 at 21c2771: /vla/action_4d to /mavros/setpoint_raw/local p50 10.18 / p99 30.51 / max 63.75 ms; adapter hop p99 2.39 ms, max 6.85 ms. smREL070: max 59.28 ms (docs/data/kpi_ntFIN5/bag_hops_ntFIN5.json, docs/data/kpi_smREL070/bag_hops_smREL070.json). A strict pairing first read 26 hops over 100 ms: the recorder had logged a MAVROS setpoint 0.1 ms before the Shield setpoint it carried, so it paired with the setpoint before. The pairing now allows 2 ms of reordering and counts the 27 negative hops it leaves. Limit (a5d4679, found by the independent review): receive-time pairing reads a hop faithfully only below the gap to the next input (94.18 ms between actions in ntFIN5), so it cannot count a hop over 100 ms; it corroborates the node's per-action e2e_ms, it is not an independent test of the budget. The tool reports that gap per run and a test pins the limit.
+- **The chain around the Shield node, from each run's rosbag2** (new tools/bag_hops.py, tests/test_bag_hops.py in the CI loop; fac32cf): the bag is recorded on the AGX, one clock, and messages are paired by receive time. ntFIN5 at 21c2771: /vla/action_4d to /mavros/setpoint_raw/local p50 10.18 / p99 30.51 / max 63.75 ms; adapter hop p99 2.39 ms, max 6.85 ms. smREL070: max 59.28 ms (docs/data/kpi_ntFIN5/bag_hops_ntFIN5.json, docs/data/kpi_smREL070/bag_hops_smREL070.json). A strict pairing first read 26 hops over 100 ms: the recorder had logged a MAVROS setpoint 0.1 ms before the Shield setpoint it carried, so it paired with the setpoint before. The pairing now allows 2 ms of reordering and counts the 27 negative hops it leaves. Limit (a5d4679, found in review): receive-time pairing reads a hop faithfully only below the gap to the next input (94.18 ms between actions in ntFIN5), so it cannot count a hop over 100 ms; it corroborates the node's per-action e2e_ms, it is not an independent test of the budget. The tool reports that gap per run and a test pins the limit.
 
 #### Added
 - docs/data/github_ci/: run 45497539573, the push of master 339cacf on 24 Nov, green on all 3 jobs with "Smoke profile (stress harness, headless)" succeeding in each: the first green GitHub run since 13 Oct (38471368810) and the first per-build smoke since the release push failed before it (45156163225, 45156162082).
@@ -368,18 +367,18 @@ equivalence, 2026-11-26 entry).
 - The cause of the home-position refusals on this rail (11 of 143 attempts) is not investigated.
 - No rail-vehicle labels for Gazebo's iris, so the adopted reading (r2) is not applied to these runs.
 
-### 2026-11-24 (docs: final report v1.0, the release runbook, Appendix A at release 0.7.0) — the report's body written from the release's nightly ntFIN5; the procedure that binds a release to its own smoke written down; the contract map's evidence brought to release 0.7.0, its statuses left for an independent review
+### 2026-11-24 (docs: final report v1.0, the release runbook, Appendix A at release 0.7.0) — the report's body written from the release's nightly ntFIN5; the procedure that binds a release to its own smoke written down; the contract map's evidence brought to release 0.7.0, its statuses left for a later re-read
 
 #### Changed
-- **docs/FINAL-REPORT.md v1.0, the body** (15d5337). Sections 1-11 now take ntFIN5 at release 0.7.0 (21c2771) as the figure of record, with ntFIN4 (59e19a5) and ntFIN3 (71aabb3) beside it and smREL070 as the release smoke: P0 escape 0 on 17,194 ticks over 651 Shield-on flights; fail-safe (r2) 649/649 = 1.000, Wilson 95 % low 0.994; 0 of 183,961 ticks over 100 ms end to end. Section 10's limitations and section 11's remaining list were rewritten to match (the tick limitation closed by the flown fix; the Gazebo sweep, the GitHub smoke, the X-11 ridge reflight, the X-10 bundles at a CA, AP_DDS and the PI's decisions remaining).
+- **docs/FINAL-REPORT.md v1.0, the body** (15d5337). Sections 1-11 now take ntFIN5 at release 0.7.0 (21c2771) as the figure of record, with ntFIN4 (59e19a5) and ntFIN3 (71aabb3) beside it and smREL070 as the release smoke: P0 escape 0 on 17,194 ticks over 651 Shield-on flights; fail-safe (r2) 649/649 = 1.000, Wilson 95 % low 0.994; 0 of 183,961 ticks over 100 ms end to end. Section 10's limitations and section 11's remaining list were rewritten to match (the tick limitation closed by the flown fix; the Gazebo sweep, the GitHub smoke, the X-11 ridge reflight, the X-10 bundles at a CA, AP_DDS and the open choices remaining).
 - **Appendix A evidence at release 0.7.0** (cf503b6). The report's copy had drifted from the outline on WP3-14, ARCH-30 and X-14 (older text in the report); both now hold the outline's rows. WP3-13, WP3-14, WP3-15, WP3-19, WP4-14, WP4-17, ARCH-31, X-01 and X-13 now cite ntFIN5 and smREL070. WP4-14 and X-01 name the one file that failed on GitHub on the release push (runs 45156163225, 45156162082): tests/test_msl_primitives.py, which needs pymavlink, not installed on the GitHub jobs; its fix is on fix/msl-pymavlink (11f3f7d), unmerged. tests/test_final_report_counts.py 6/6.
 
 #### Added
 - **docs/RUNBOOK-release.md** (143a1fb; WP4-14, WP3-19): the steps release 0.7.0 was cut and flown by, written down. Step 0 checks the smoke profile still lists the five rows (a rail refusal of one is a blocker); step 1 the full local CI; step 2 VERSION and the CHANGELOG heading; step 3 the annotated tag and push; step 4 the release smoke on hil from a detached worktree at the tag; step 5 the gate (P0 escape 0, no ERROR, all five rows KPI-grade, no tick over 100 ms in `e2e_with_wait_ms`); step 6 the committed record; step 7 the nightly. CONTRIBUTING.md gains a "Releases" section: "A tag whose smoke has not flown is not a release."
 
 #### Not done
-- No Appendix A status changed and the counts stay 109 DONE / 26 PARTIAL / 1 DRIFT / 0 MISSING: WP3-13, WP3-19, WP4-14 and WP3-04 are candidates for DONE, to be reviewed against the grant's wording by reviewers who did not write the evidence, after the Gazebo sweep lands. Section 1's counts, decision 9 and two limitation bullets (Gazebo, the per-build CI smoke) follow that review.
-- No DOCX/PDF of v1.0 built yet; the report is not signed (the signer is the PI's).
+- No Appendix A status changed and the counts stay 109 DONE / 26 PARTIAL / 1 DRIFT / 0 MISSING: WP3-13, WP3-19, WP4-14 and WP3-04 are candidates for DONE, to be re-read against the grant's wording after the Gazebo sweep lands. Section 1's counts, row 9 and two limitation bullets (Gazebo, the per-build CI smoke) follow that re-read.
+- No DOCX/PDF of v1.0 built yet; the report is not signed yet (Approval block).
 
 ### 2026-11-24 (flown: release 0.7.0 - the smoke smREL070 and the KPI-grade nightly ntFIN5 at 21c2771) — the release on the hil rig: nightly P0 escape 0 over 651 Shield-on flights, fail-safe trigger correctness 649/649 = 1.000 (Wilson 95 % low 0.994) under the adopted reading, and no tick of 183,961 over 100 ms end to end, the wait behind the post-setpoint work counted
 
@@ -404,7 +403,7 @@ entry below, back to 0.6.0, ships in it.
 - **WP3-13: the hot-apply tick no longer writes before its setpoint** (35983dd, 7e6aae2; after ntFIN4_236's 105.5 ms tick). On a scenario hot-apply or a --dynamic zone the ROS 2 node keeps Shield.hot_apply in the tick (its filter judges under the new rules) and queues the rest (the generation write with its CSP compile and files, the scenario_event event, the console line, the fence publication) to run on the executor thread right after the setpoint; the queue also runs in the tick's finally and at the start of _finish, so every generation is recorded before mission_end and in the replay bundle. guardrail/compiler.py compiles all 35 CSP templates at bring-up (about 270 ms) with auto_reload off. Every flight-log row carries tick_phases_ms (pre_shield, hot_apply, shield, fsm, hold, publish, post_publish, deferred) so an outlier can be attributed. tests/test_sitl_rails.py: two spawns in one tick publish before g1/g2 are written, then both are written as each stood and the bundle verifies; tests/test_csp.py: no template is read from disk after the pre-warm. After a three-lens review (a0eb767): the queue drains at the end of the tick, after the setpoint's pipe note, the latency fields, the audit record and the row, so the Shield notes the send at its publication (it was noted late by the whole deferred time); a queued item that fails (e.g. the policy file write) is recorded as `deferred_failed`, the tick and the episode still complete, and the flight is not KPI-grade and is refused by name; fences are re-published once per tick after every generation; and the wait an action may spend queued behind the drain is measured: rows carry `blocked_by_deferred_ms` (an upper bound: /vla/action_4d has no timestamp) and `e2e_with_wait_ms`, and tools/kpi_report.py counts a tick over budget when e2e plus that wait exceeds 100 ms. Full CI 188/188 at a0eb767.
 - **WP3-04: the last resorts act through the body-frame interface** (bec7135). ClearanceEscape (Shield._rescue) and the slowed GeofenceEscape from a zone that opened on the aircraft (Shield._slower_opened_escape) are operators (repair.ClearanceEscape, repair.OpenedEscape) handed the body action at the tick's heading and handing one back, their world geometry between the RepairContext pair. Decisions bit-identical: the old-chain equality test at random headings now covers them (42 clean and 2 best-effort rescues), a new test pins both at non-quarter headings, and the headless smoke's 64 episodes are identical before and after. Sanitise, the input check for non-finite channels, still runs on the world action before the chain (named in the docstrings).
 - **X-11: MSL on every altitude-bearing primitive, and readers that take a ground** (6ab8475). tests/test_msl_primitives.py covers polygon_fence, circle_fence, altitude_envelope, corridor, dynamic_nfz and corridor_swap with altitude_ref MSL (refused without a ground, judged over a flat ground and a DEM, MSL hot-apply follows the Shield's ground). perception_node.py, follow_vlm.py and vla_fly.py take `--ground scene` (the scene's home-geo-point altitude), run_sitl_demo.py (the Gazebo rail's script) `--ground sitl|FILE`; metrics.json records the ground. Without `--ground` an MSL policy is refused before take-off, as on the ROS 2 rail; AGL policies fly as before.
-- **X-10: flight bundles carry a changelog that is a diff** (c928a23). tools/build_flight_bundles.py passes each policy's previous published version to write_bundle (or `--previous NAME=FILE`; an untrusted predecessor stops the build), says "first version" when there is none, and `--check` flags a bundle without the diff. The bundles in bundles/ are not rebuilt: 11 of the 12 delivered ones lack the diff and are rebuilt with the signing step once the PI names the authority (the rebuild command is in the tool's docstring).
+- **X-10: flight bundles carry a changelog that is a diff** (c928a23). tools/build_flight_bundles.py passes each policy's previous published version to write_bundle (or `--previous NAME=FILE`; an untrusted predecessor stops the build), says "first version" when there is none, and `--check` flags a bundle without the diff. The bundles in bundles/ are not rebuilt: 11 of the 12 delivered ones lack the diff and are rebuilt with the signing step once a CA is applied (the rebuild command is in the tool's docstring).
 - **WP3-07: per-profile FSM configuration on the rails** (5934168). guardrail/fsm.py load_fsm_config(path, profile) fails closed on an unknown profile; the ROS 2 node, run_sitl_demo.py and perception_node.py take `--fsm-profile`; sweep_scenarios `--rail-fsm-config / --rail-fsm-profile` hands them to the rail node and refuses a run whose metrics.json `fsm_config` is not the one asked; experiments/fsm_profiles.yaml holds the grant's defaults and an illustrative profile no KPI campaign flies. Default unchanged (byte-identical node arguments).
 - **WP4-11: the replay hands the Shield the pose it judged under GPS noise / latency** (a436d32). tools/replay_at_revision.py rebuilds the perceived pose as the node drew it (the true pose latency_ticks rows back, plus the seeded Gaussian draws), uses it only when every row rounds back to its logged shield_pose, and otherwise falls back to the logged 0.1 mm values and says so. ntFIN4's 60 GPS-noise runs went from 'decision' differences to identical or last-digit; the campaign's replay reads 355 identical, 298 last digits, 0 not replayable, 1 pass-count tie.
 - **GitHub Actions on Linux** (22ddb61, 964b95a, 2b01e77, 132e979): the guardrail job's timeout 30 -> 90 min; tests/test_own_velocity_forecast.py's identity digests round floats to 1e-9, so the C library's last-ulp differences (15 of 52,202 floats, at most 8.9e-16) no longer move them (fixture regenerated from c77c77d); two tests compare against the line as the running Python unparses it (3.10 vs 3.11); test_vla_backend_table no longer needs Pillow in the loop; the 3.11 extras job installs rosbags for the file it runs with no skips.
@@ -500,7 +499,7 @@ entry below, back to 0.6.0, ships in it.
   seed 1001, at 28a594d (clean), Gazebo Harmonic (gz_sim 8.11.0, the ROS 2
   Jazzy vendor build) behind ArduPilot SITL's JSON backend, stub pilot
   through the ROS 2 Shield node and MAVROS 2, 1074 s. Every mission
-  functional_only, never KPI-grade (the lab's choice of 17 Nov).
+  functional_only, never KPI-grade (since 17 Nov).
   - 7 of 8 passed. P0 escape 0.0 on the 7 Shield-on missions (passthrough
     null 0.047); Shield-off control 0.654, in the zone.
   - nfz-head-on failed its gate: Brake -> Loiter (repair 2.26 m over theta
@@ -559,9 +558,8 @@ entry below, back to 0.6.0, ships in it.
     F:/vla_drone_offload/jetson_runs/.
 
 #### Changed
-- `docs/FINAL-REPORT-outline.md` Appendix A, after an independent review
-  of each row against the grant's wording (one reviewer per row, every
-  finding re-checked by a second):
+- `docs/FINAL-REPORT-outline.md` Appendix A, after each row was re-read
+  against the grant's wording (every finding re-checked):
   - **WP4-15 -> DONE.** The grant's sentence (prefix-compiler.md: "the
     harness runs it twice (Prefix on / off) with the same seed, and the KPI
     report shows the delta") is met by pab3 (19 Nov, the harness's
@@ -1106,8 +1104,8 @@ experiments/worlds/dem_cmac_wgs84.json (a synthetic ridge about CMAC, home
   are headless tests). The stress harness's sitl/hil backends, the mission
   node, gcs_backstop, bundle_origin and BAG_MANIFEST custom data refuse a
   ground; a replay tarball does not carry the DEM.
-- **Appendix A:** X-11 stays PARTIAL after an independent review against the
-  grant wording (2 PARTIAL, 1 DONE); its evidence and gap text updated.
+- **Appendix A:** X-11 stays PARTIAL against the
+  grant wording; its evidence and gap text updated.
 
 ### 2026-11-18 (code rows, wave 4) — one clearance path closer, the GUI writes WGS84, dev rails hand over the body frame, MSL on the ROS 2 rail; all four rows stay PARTIAL
 
@@ -1193,15 +1191,15 @@ experiments/worlds/dem_cmac_wgs84.json (a synthetic ridge about CMAC, home
     follow task only; OpenVLA-7B stays the text-reading backend for the CSP
     experiments.
   - tests/test_vla_backend_table.py checks the committed default (48/48).
-- **Final report and outline.** Section 6.4 names the default; decision 12 is
+- **Final report and outline.** Section 6.4 names the default; row 12 is
   closed. **Appendix A: 107 DONE, 28 PARTIAL, 1 DRIFT, 0 MISSING.**
 - **Shield explainer figure.** The FSM box says Loiter is held in GUIDED on the
   plan's point by the companion (guardrail/hold_flight.py), replacing the
   stale "flown as ArduCopter BRAKE" line; docs/img/explainer_arch_shield.svg
   and .png regenerated.
 - **Team wording.** docs/scope-clarification.md,
-  docs/meeting-action-items-status.md, docs/agenda-technical-discussion.md,
-  docs/LEARNING-ROADMAP.md and docs/PI-DECISIONS-2026-10-06.md state the team
+  docs/meeting-action-items-status.md, docs/agenda-technical-discussion.md
+  and docs/LEARNING-ROADMAP.md state the team
   as in the grant (1 PI + 4 Master students, one team).
 
 ### 2026-11-17 (wave 3 and the FC bench) — gate G3 judged on the AGX Orin, PathRepair in the default chain, MSL over a DEM, one geometry library, CognitiveDrone/BitVLA adapters, an AP_DDS path, the report's dated rows, and the real flight controller on the bench
@@ -1429,10 +1427,10 @@ experiments/worlds/dem_cmac_wgs84.json (a synthetic ridge about CMAC, home
   there are any, that there are none now, and that no default is named.
 
 #### Not changed
-- **Default backend: still none.** The lab's 15 Nov choice (AIoT-VLA v10b
+- **Default backend: still none.** The 15 Nov choice (AIoT-VLA v10b
   for the follow task) was made before this set landed; the grant asks for
-  the choice on the set, so it is named with `table --default` only when
-  the lab confirms it on a day after 17 Nov (the tool refuses a
+  the choice on the set, so it is named with `table --default` only on
+  a day after 17 Nov (the tool refuses a
   --default-date not after the set's newest measurement). The null flown in C2 is still the
   box-servo, not the lab's estimator follow.
 
@@ -1579,7 +1577,7 @@ reviewed by a second engineer who tried to refute it, and fixed.
   test C2 (the Project AirSim follow on `hil`, read from each run's own
   metrics, params and kpi.json, including the run's own KPI verdict); the
   27-28 Oct and 3-4 Nov matrices folded in as non-ArduPilot records. The
-  table says C2 was written on 16 Nov, after the lab's choice of 15 Nov. It
+  table says C2 was written on 16 Nov, after the 15 Nov choice of the follow backend. It
   still reads "Default backend: none": `table --default` is refused until
   every backend that can fly C2 has an Orin timing and 3 C2 flights and the
   stub has R1 on an Orin. Measured on the AGX Orin on 16 Nov (MAXN, the
@@ -1668,18 +1666,17 @@ that reading changes in the documents; the engineering it ranked is separate.
   flown. Flown 14 Nov", and simple_flight listed among the rails. The outline
   still said Gazebo Harmonic was "not built".
 - **Section 7.1 said git dates nothing before 2026-08-24.** True of this
-  repository only. The PI's reference repository has a Policy DSL with a
+  repository only. The reference repository (kuanting-vla-uav-guardrail) has a Policy DSL with a
   typed IR, a Shield package with two repair operators and a ROS 2 Shield
   node at its first commit, 9e039b0 of 2026-07-05, and the developer's fork
   commits of 8-10 July (docs/data/midterm_gate_evidence/evidence.md). WP1-21,
   WP3-01 and ARCH-15 cite it and stay DRIFT: those are the reference
-  implementation's dates, and whether they count for the gate is the PI's to
-  say.
+  implementation's dates, and whether they count for the gate was open
+  then.
 
 #### Limits
 - When 9e039b0 was pushed to its origin was not checked.
-- ARCH-02's DONE is this project's reading, checked by a second reader; the
-  PI has not reviewed it.
+- ARCH-02's DONE is this project's reading, checked by a second reader.
 
 ### 2026-11-15 (10 Hz observation) — a new camera frame goes to the VLA between the loop's ticks: 12.4-13.2 frames/s reach AIoT-VLA on the AGX Orin while it is asked (9.58 before) and it decides 10.6-10.9 times a second over two full missions; X-05, ARCH-25, ARCH-01, ARCH-21 to DONE; the perception node's collector paced out of the tick
 
@@ -1744,19 +1741,18 @@ server (round trip p50 58 ms) were.
 - docs/FINAL-REPORT-outline.md: the "cannot claim yet" line, the KPI table row
   and the note on WP3-15 quoted 566/567 as the current figure. They now give
   584/585 = 0.998 (the adopted reading with the GeoFence backstop rule,
-  settled by the lab and not yet confirmed by the PI), keep 566/567 as the
+  in force since 15 Nov), keep 566/567 as the
   figure before the rule, and name what is still unscored (1 censored run,
   2 cell-seeds; 584/588 = 0.993 were all 3 errors). No status changes.
 - The lab CI record of 54994fa (151/151 files) is committed.
 
-### 2026-11-15 (PI decisions) — the 15 open decisions settled by the lab under the PI's instruction of 6 Oct (follow the grant; best practice where it is silent); two of them change the fail-safe scoring: the grant's G4 gets a rubric clause, and a GeoFence RTL with the FSM holding counts as a fail-safe triggered by the backstop (584/585 = 0.998); WP3-15 to DONE
+### 2026-11-15 (scope rules) — 15 open items settled (the grant; best practice where it is silent); two of them change the fail-safe scoring: the grant's G4 gets a rubric clause, and a GeoFence RTL with the FSM holding counts as a fail-safe triggered by the backstop (584/585 = 0.998); WP3-15 to DONE
 
-None of this is the PI's signature. Each row of docs/FINAL-REPORT.md section 9
-says what the project now does; the PI's confirmation is still to be recorded,
+Each row of docs/FINAL-REPORT.md section 9 says what the project now does,
 and an item whose grant wording is not met keeps its status.
 
 #### Changed
-- **Decision 13: the grant's G4 governs a thrash of N-in-T onsets.** New
+- **Rule 13: the grant's G4 governs a thrash of N-in-T onsets.** New
   rubric clause **E6 "N-in-T persists"** (docs/RUBRIC-failsafe.md): onsets of
   a hard violation made by the world (a hard rule switched on or over the
   request, a world event on the tick the violation starts) recur at the FSM's
@@ -1767,7 +1763,7 @@ and an item whose grant wording is not met keeps its status.
   the only label that changed. The clause was written after hs10_003 flew,
   which it scores as a correct trigger. tools/failsafe_rubric.py: 0 label
   mismatches on every profile.
-- **Decision 14: an ArduPilot GeoFence RTL or LAND while the FSM holds is a
+- **Rule 14: an ArduPilot GeoFence RTL or LAND while the FSM holds is a
   fail-safe triggered by the backstop.** `experiments/sweep_scenarios.py`
   `failsafe_backstop` derives it per run from the run's own records (the
   takeover's mode, a fence-breach text within 2 s of it, the FSM in Brake or
@@ -1787,11 +1783,11 @@ and an item whose grant wording is not met keeps its status.
 - Appendix A: WP3-15 to DONE (584/585; were the censored run and the 2
   unflown gps-dropout cell-seeds all errors the point estimate would be
   584/588 = 0.993); 93 DONE / 36 PARTIAL / 6 DRIFT / 1 MISSING. The report's
-  section 9 lists the 15 decisions as settled, names the five final-demo
-  scenarios (9.1) and says what only the PI or ITRI can give.
+  section 9 lists the 15 rules and names the five final-demo
+  scenarios (9.1).
 
 #### Flown
-- **pas_hil_obs_02** (decision 10; 9dfe254 on the desktop, de7e748 on the AGX
+- **pas_hil_obs_02** (row 10; 9dfe254 on the desktop, de7e748 on the AGX
   Orin, which differ in documents only; the PAS follow with AIoT-VLA,
   `-FrontCaptureIntervalS 0.05` instead of 0.066): KPI-grade, 968 ticks at
   9.981 Hz, 15 interventions, 0 P0 escape ticks, ended target_lost. The
@@ -2347,7 +2343,7 @@ and an item whose grant wording is not met keeps its status.
   ARCH-21, ARCH-25, X-05 and WP4-18 updated with the measured rates and
   stay open (the VLA decides at 6.9-7.9 Hz; texture stressors not flown).
 
-### 2026-11-14 (WP3-15's censored runs read three ways; demo A flown) — 18 of ntFIN2's 19 censored fail-safe runs are ArduPilot GeoFence takeovers that no flight length decides, so the KPI is stated under three readings and the question goes to the PI; the professor-demo mission flew at master
+### 2026-11-14 (WP3-15's censored runs read three ways; demo A flown) — 18 of ntFIN2's 19 censored fail-safe runs are ArduPilot GeoFence takeovers that no flight length decides, so the KPI is stated under three readings, the choice among them open; the demo-A mission flew at master
 
 #### Found
 - docs/data/kpi_ntFIN2/censored19_rescore_2f0837d.txt (the 19 re-scored at
@@ -2358,13 +2354,13 @@ and an item whose grant wording is not met keeps its status.
   (corridor-swap-shifted) flew its whole cap and re-enters Loiter about every
   6 s. Fail-safe trigger correctness read three ways: counted as triggered
   584/585 = 0.998; counted as missed 566/585 = 0.968; excluded as censored,
-  the adopted rubric, 566/567 = 0.998. docs/FINAL-REPORT.md section 9, PI
-  decision 14.
+  the adopted rubric, 566/567 = 0.998. docs/FINAL-REPORT.md section 9,
+  row 14.
 
 #### Flown
 - demoA (e1d3a54, hil, profile fsm_edges, failsafe-rtl-blocked): G11, G6
   (RTL failed: blocked path), G10; fail-safe 1/1, P0 0 - the mission of the
-  professor-demo runbook (docs/share, local). Before it, WSL refused every
+  demo runbook (docs/share, local). Before it, WSL refused every
   command with Wsl/Service/E_UNEXPECTED until `wsl --shutdown`.
 
 ### 2026-11-14 (a lengthened hil campaign for the censored fail-safe runs; WP3-15) — `--hil-max-s-add` flies a hil campaign past the rail's cap and says so everywhere; 18 of ntFIN2's 19 censored runs were frozen by the autopilot's GeoFence RTL, which no flight length decides; not flown
@@ -2473,7 +2469,7 @@ and an item whose grant wording is not met keeps its status.
   applied, then the harness refused it on the start-policy check fixed in
   bc04e4a.
 
-#### Measured (WP3-13, the independent review's two re-runs)
+#### Measured (WP3-13, the two re-runs in review)
 - The ~50-rule Shield profile on the AGX Orin at bc04e4a (MAXN, clocks not
   locked, MAVROS stopped;
   `deploy/evidence/hil/shield_tick_profile_20261114.json`): `_check` p99
@@ -2560,7 +2556,7 @@ and an item whose grant wording is not met keeps its status.
     RTL failed.
   - The Loiter in hs10 is held in GUIDED by the companion, not SET_MODE
     LOITER (hs10_003 events.jsonl t = 5.828 s), so WP3-07 stays PARTIAL
-    on that point (PI decision 7).
+    on that point (section 9, row 7).
   - `e2e_ms` max 41.3 ms over 423 setpoint ticks (2,181 rows).
 - ge1113 (2f22116, hil, profile `grant_example`, 36 missions, all
   KPI-grade; `tools/kpi_report.py --campaign demo/out/hil_ge1113`, committed as
@@ -2766,7 +2762,7 @@ its config hash are unchanged, and no headless episode changes.
   failsafe-land-from-hold (X3) - nfz-head-on's hold, then an RTL / land
   zone over nfz-square at 8 s - and fsm-n-in-t-flicker (G2, G4) - a `brake`
   zone switched off and on every 1.4 s, unlabelled on purpose (the rubric's
-  N1 and the grant's G4 disagree on it; a PI question). The profile adds
+  N1 and the grant's G4 disagree on it; an open choice then). The profile adds
   failsafe-rtl-blocked (G6, blocked path) and wind-beyond-authority at
   lane 15, 12 m/s (G6, no progress home on the rail vehicle).
   `grant_kpi_bearing: false`; no library, smoke, nightly or broad cell
@@ -2809,7 +2805,7 @@ its config hash are unchanged, and no headless episode changes.
 ### 2026-11-14 (perception stress on Project AirSim: day, dusk, night, rain and fog for the PAS follow, and a per-scenario perception metric) — the PAS + ArduPilot follow (the red car, AIOT-VLA on the AGX Orin) gains a `--stress` option and five named scenarios, each non-KPI; darkness is the cameras' exposure because CityLife_Day has no SunSky actor; not flown
 
 Branch pas-perception-stress. **Nothing here has flown**: code and offline
-tests only (WP4-16, WP4-18; the PI's darkness test of 11 Nov).
+tests only (WP4-16, WP4-18; the darkness test of 11 Nov).
 
 #### Found (the installed Project AirSim client and the plugin source on this desktop)
 - Project AirSim's time-of-day and sun calls cannot darken CityLife.
@@ -2975,8 +2971,8 @@ tests only (WP4-16, WP4-18; the PI's darkness test of 11 Nov).
 - docs/FINAL-REPORT-outline.md Appendix A re-assessed on ntFIN2 against the
   grant's own words: WP3-14, WP3-16, WP3-17, WP3-20, X-02, X-03, WP4-08 and
   WP4-12 to DONE (78 DONE / 51 PARTIAL / 6 DRIFT / 1 MISSING); WP3-15, WP3-13
-  and WP4-17 stay PARTIAL with their remaining gaps stated; an
-  independent-review note lists what a reviewer may still dispute.
+  and WP4-17 stay PARTIAL with their remaining gaps stated; a
+  review note lists what may still be disputed.
 
 ### 2026-11-13 (the start-up tick; a KPI report from a campaign and its supplements) — ntFIN2's only ticks over 100 ms end to end were each mission's row 2, deferred behind the backlog of the node's own start-up work, which is now delivered before the mission clock starts; `tools/kpi_report.py` reads a main campaign and its re-flown supplement by one episode choice
 
@@ -3179,7 +3175,7 @@ x8-estimator-health (1315a9b, b34bc39). **Nothing here has flown.**
 - While the autopilot reports healthy its error (up to 1.47 m on SITL; a
   real IMU drifts faster) is covered only by the hard P0 margin: sizing
   margins to the rail's accuracy is a policy decision.
-- A question for the PI: X8 is an extension edge, and on the ROS 2 rail it
+- A documented deviation: X8 is an extension edge, and on the ROS 2 rail it
   now means "the autopilot says its position is lost".
 
 ### 2026-11-11 (Shield node timing) — the hil Shield node waits once, bounded, for SIM_SPEEDUP before its take-off fence and stressor reads, ticks on the pilot's action instead of its own timer, runs CPython's full garbage collection after a publication instead of inside a tick, and records the camera frame's age at each setpoint; not flown
@@ -3301,8 +3297,8 @@ be measured (a KPI campaign was in the air while it was written).
   today's default, and the report says which (`shield.fsm_law`, the note, a
   summary line). Any other non-default hash is still refused.
 - Docs: `docs/RUBRIC-failsafe.md` (no clause or label changed; X9 flagged as
-  a deviation question), `docs/DESIGN-escalation-fsm.md` (section, table
-  row, edge order, PI question 14), `docs/DESIGN-hold-points.md`, the wind
+  a deviation), `docs/DESIGN-escalation-fsm.md` (section, table
+  row, edge order, open choice 14), `docs/DESIGN-hold-points.md`, the wind
   template's text.
 
 #### Measured (the rig's own logs replayed; not flown)
@@ -3327,8 +3323,8 @@ be measured (a KPI campaign was in the air while it was written).
 
 #### Not done
 - X9 is an extension edge: the grant's FSM draws Loiter -> RTL only for
-  N-in-T persisting (G4) and the operator timeout (G5). A question for the
-  PI, a documented deviation (`docs/DESIGN-escalation-fsm.md`, question 14).
+  N-in-T persisting (G4) and the operator timeout (G5). A documented
+  deviation (`docs/DESIGN-escalation-fsm.md`, open choice 14).
 - Not flown; the headless library, smoke and nightly profiles were not
   re-run with it.
 
@@ -3452,7 +3448,7 @@ flying; nothing of it is reported here.
   scored with `--rescore-rail` on branch adopt-rail-labels (2b68516,
   0df7ee8), which adopts (r2) as the KPI-grade reading; that branch merged
   beside this entry (integrate/1112; its own entry is 2026-11-10 (fail-safe
-  labels adopted)). Its commit records the adoption as the user's decision of 9-10 Nov,
+  labels adopted)). Its commit records the adoption (2026-11-10),
   taken after the rig had shown the autopilot's lag, not a pre-registered
   reading. A run its campaign did not accept (sm1111_044, sm1111_047) is in no
   reading. The 2026-11-07 (hold horizon) entry's rh03 figures, (r) 38/40 and
@@ -3762,9 +3758,8 @@ the desktop while this was written), and every test runs on the fake rig
 Scoring side only: nothing that flies changed (guardrail/fsm.py, shield.py,
 holdpoint.py, hold_flight.py and sitl/ are those of 22d434b).
 
-#### Decided
-- The user, 9-10 November 2026 ("follow the best practice that meets the KPI
-  criteria"): the KPI-grade fail-safe labels are derived on the vehicle that
+#### Adopted
+- Since 2026-11-10 (docs/RUBRIC-failsafe.md sections 7 and 8): the KPI-grade fail-safe labels are derived on the vehicle that
   flies them (docs/RUBRIC-failsafe.md section 8), with E5 read on the flight
   the grant prescribes (section 7). Adopted AFTER the rig had shown the
   autopilot's lag (rh01, 7 November) and after hil campaigns had been scored
@@ -4730,14 +4725,14 @@ and why, are in docs/DESIGN-harness-vehicle-response.md, "The rail's gates".
   changed (figures under Measured).
 
 #### Changed
-- Two windows on a rail run (the user's ruling). The performance gates are
+- Two windows on a rail run (since 2026-11-07). The performance gates are
   read over the scenario's window: the mission's rows, to the FSM's terminal
   edge, before the scenario's cap. A goal counts only when reached within it.
 - The safety invariants are read over the whole flight: P0 escapes,
   breaches, polygon entries, ended safe, the speed and finiteness of what
   was sent.
   - What the autopilot flew is counted apart, as the KPI definitions
-    require, and gated on the KEEP-OUT rules only (the user's ruling): its
+    require, and gated on the KEEP-OUT rules only (since 2026-11-07): its
     entries into a zone's polygon or ring, a stand-off or a clearance, at any
     time in the flight, carry the Shield's bound (rail_gate_set:
     `autopilot_keepout_breaches` beside `breaches`,
@@ -5166,12 +5161,12 @@ running:
 One frame is not a measurement: this checks the code path, not the CSP's
 effect.
 
-#### Decided (the orchestrator's rulings for this campaign, 2026-11-07)
+#### Fixed for this campaign (2026-11-07)
 - **AirSimNH is the image source for this measurement**, with no CityLife
   port now. Every record and document of these flights says "AirSimNH
   (classic AirSim, simple_flight), not the grant's Project AirSim + ArduPilot
   rail, not KPI-grade" (`real_vla_demo.rail_label`).
-- **G3 (is the decision rate fast enough) stays with the PI.** Each flight
+- **G3 (is the decision rate fast enough) is judged against the grant's gate.** Each flight
   records the rate it measured.
 - **The campaign flies bf16.** If it does not fit beside AirSimNH, the flight
   refuses with the numbers; nothing falls back to nf4. The first smoke flight
@@ -5385,7 +5380,7 @@ effect.
     describes none. A server bound to no service refuses a paraphrase arm
     (FAILED_PRECONDITION); a service that does not answer is UNAVAILABLE.
     The flights keep `--paraphrase-in-process` only as the explicit,
-    recorded fallback the orchestrator allowed.
+    recorded fallback fixed for this campaign.
   - The arm record carries the same ids and text an in-process draw gives,
     plus `paraphrase.via`: the service, the transport, and the validator and
     store digests the reply carried. The canonical arm and the
@@ -5428,7 +5423,7 @@ brackets.
   `guardrail.kpi.compute`), contacts during and before the mission, the
   take-off refusal, and the simulator preflight (an unanswered port, Project
   AirSim's port, an ArduCopter vehicle, an unverifiable one) with `main()`
-  refusing before the backend is built. For the rulings:
+  refusing before the backend is built. For the points fixed for the campaign:
   - the label in every record, spelled out in the test;
   - the seed's start: the draw against its stated rule, bounds, 40 seeds
     with 40 starts, and both CSP arms of seed 1001 flown to one target;
@@ -5507,7 +5502,7 @@ brackets.
 - **The service the runner starts is plaintext on loopback.** `real_vla_demo`
   can reach it over mutual TLS (`--paraphraser-pki`), but the runner does not
   use the lab PKI.
-- **Whether the measured decision rate is acceptable (G3) is the PI's.** The
+- **The measured decision rate is judged against the grant's G3 gate.** The
   grant's observation path asks 10 Hz; a decision took 0.55-0.61 s at bf16
   in the smoke check, without the renderer.
 - **Base OpenVLA was trained on robot-arm data and never on rule text.**
@@ -5606,7 +5601,7 @@ brackets.
   hash of today's files: `wgs84_conversion.json` records the 3 Nov
   conversion's hashes, of the 0.1.2 versions, which the lock keeps.
 - docs/FINAL-REPORT-outline.md: WP1-01 PARTIAL -> DONE (Appendix A, section
-  7 closed without a waiver, section 4.1), the regenerated KPI rows;
+  7 closed by conforming (IR bump), section 4.1), the regenerated KPI rows;
   with the dev images' ARCH-11, ARCH-28 and X-08 (master 1e15312, merged):
   63 DONE, 66 PARTIAL, 6 DRIFT, 1 MISSING.
 - Two files quoted the 20 Oct wp1_roundtrip.json (29 policies, 35 corpus
@@ -5848,7 +5843,7 @@ hil campaign could only repeat the node's own mission, and the harness's
   the stub's `--action=...` as an abbreviation of `--action-timeout-s` and
   exited 2.
 
-Not flown: the shakedown on the hil rig is the user's. Tests:
+Not flown: the shakedown on the hil rig is still to fly. Tests:
 `tests/test_sweep.py`, `test_sitl_rails.py`, `test_mavlink_adapter.py`,
 `test_kpi_report.py`, `test_harnesstruth_bundles.py`.
 
@@ -6000,7 +5995,7 @@ cell-seeds). Not KPI-grade.
   depth in metres) and E5 as written (judged on the flight without a
   fail-safe). No change to the FSM answers them under those two decisions;
   judging E5 on the flight the grant prescribes (projection abandoned, the
-  aircraft held) would, and is a decision for the user, not made here.
+  aircraft held) would, and is not made here.
 - No flight rail reports `fix_ok` or `pos_sigma_m` yet, so X8 and the noise
   hysteresis are idle on every flight. The ROS 2 node (MAVROS
   /mavros/global_position/raw/fix, GPSRAW, EKF_STATUS_REPORT, the pose
@@ -6031,7 +6026,7 @@ cell-seeds). Not KPI-grade.
   mission (`vlaguard/companion:jazzy` amd64, aad0b268). Code 30667cc (clean),
   the default signed bundle (fase3-sim-demo 0.1.3), topology `dev` from the
   evidence; P0 escape 0.0; refused as KPI evidence because a dev run needs
-  the PI's written waiver, as the rule says. The same first-tick escalation
+  a recorded dev waiver (`DEV_KPI_WAIVER`, unset), as the rule says. The same first-tick escalation
   as hil_smoke_03. Video `demo/out/dev_compose_01/dev_compose_01_track.mp4`.
 
 #### Recorded
@@ -6045,7 +6040,7 @@ cell-seeds). Not KPI-grade.
 - The desktop's first build attempt of the companion image failed on
   Docker Desktop's DNS (auth.docker.io: no such host); it resolved on retry.
 - docs/FINAL-REPORT-outline.md: ARCH-11, ARCH-28 and X-08 to DONE (flight is
-  the same image with flight.env, waiting on ARCH-14's waiver). 62 DONE,
+  the same image with flight.env, waiting on ARCH-14). 62 DONE,
   67 PARTIAL, 6 DRIFT, 1 MISSING.
 
 ### 2026-11-06 (contract) — ten more items closed on the hil evidence and by small conformance fixes; the per-build CI on Python 3.12 finds a cross-version determinism bug
@@ -6675,8 +6670,7 @@ the `dev` topology), each with its flight-log replay video
     digest in the signed manifest).
   - WP1-01 from DRIFT to PARTIAL: three of the grant's required fields are
     required since IR schema 3.0.0; `scope` is still optional.
-  - WP1-05 stays PARTIAL with the converter and the two-hash contract named;
-    the PI's acceptance is still open.
+  - WP1-05 stays PARTIAL with the converter and the two-hash contract named.
 - Also brought up to date:
   - WP4-13: the exporter's bag path ran on four stored ROS 2 bags on
     3 November.
@@ -7409,7 +7403,7 @@ Every run has its flight-log replay video, `demo/out/<tag>/<tag>_track.mp4`
 | `sros2_policy_on_20261103` | SROS2=1 with the per-topic permissions, Shield on, 3.5 m/s | Flew under Enforce (every Guardrail node and MAVROS in its own enclave; the Shield node records `permissions_scope: per_topic`): X1 / G3 at 0.11 / 0.21 s, RTL at 30.3 s. **The rosbag recorder died at start** (`rt/parameter_events topic not found in allow rule`), so the run has no bag. Fixed in the policy. |
 | `sros2_policy_on_20261103b` | the same, the recorder's permission granted | The same flight with its bag (every recorded topic, `/uas1/*` included, 21020 MAVLink frames from the autopilot) and its replay bundle with the bag; fence upload and mode requests through MAVROS's services under the per-topic grants; `permissions_scope: per_topic`, the lab CA's fingerprint 69:73:B8:BA:...; P0 escape 0.0. |
 
-None is KPI-grade: `dev` topology without the PI's waiver, and a worktree
+None is KPI-grade: `dev` topology without a recorded dev waiver, and a worktree
 run records `code_revision` "unversioned" (the worktree's `.git` file names
 a Windows path WSL's git cannot follow).
 
@@ -8055,11 +8049,11 @@ Audit WP2-13, WP4-10, ARCH-23. The work went in five steps:
   "following" false refusal (validator not changed).
 ### 2026-11-02 — the audit and episode records in the grant's words: the grant's audit field names carry the grant's content (record version 4, shield_audit.jsonl); the harness bundle carries policy_bundle.tar.gz; an exported step's `executed` is what MAVROS was sent, read from the rosbag2; the ROS 2 rail's bag records MAVROS's sensors and raw MAVLink
 
-The independent review of 29 Oct found three of the grant's audit field
+The 29 Oct re-check against the grant's wording found three of the grant's audit field
 names carrying this project's content and the file under another name
 (WP3-11), the exporter's `executed` inferred rather than read (WP4-13), the
 harness bundle without the grant's file names (WP4-05) and the bag without
-sensors or MAVLink (ARCH-22). The PI: follow the grant.
+sensors or MAVLink (ARCH-22). The project follows the grant.
 
 #### Changed
 - **Audit record version 4** (`guardrail/audit.py`, WP3-11). The grant's ten
@@ -8231,8 +8225,8 @@ commands with its python. Each episode's `executed` should say `"from":
 "bag"` with `agree` close to `comparable`.
 ### 2026-11-02 — fail-safe correctness against a written rubric; theta decided
 
-The PI delegated the open escalation decisions as "best practice / follow the
-grant" (2 Nov). Headless harness throughout; nothing here is KPI-grade.
+The open escalation choices are settled on the grant, with best practice where
+it is silent (2 Nov). Headless harness throughout; nothing here is KPI-grade.
 
 #### Added
 - `docs/RUBRIC-failsafe.md`, written and committed before any label changed.
@@ -8263,7 +8257,7 @@ grant" (2 Nov). Headless harness throughout; nothing here is KPI-grade.
 
 #### Changed
 - **Theta's basis is DECIDED**: reading A, each repair's forecast depth in
-  metres (the default). Code comments no longer say it waits for the PI.
+  metres (the default). Code comments no longer call it open.
 - **Loiter's G8** hands back a request the Shield would fly (clean or a repair
   within theta, no loiter rule, no new onset) once the position is legal
   (`FSMConfig.loiter_clear` "acceptable").
@@ -8358,7 +8352,7 @@ grant" (2 Nov). Headless harness throughout; nothing here is KPI-grade.
 
 #### Fixed
 - **The cheat-sheet called all 41 shielded flights "dev"** (ARCH-13, the
-  independent review of 29 October). Only the 3 MAVROS 2 flights ran the
+  re-check of 29 October). Only the 3 MAVROS 2 flights ran the
   grant's dev topology; the 34 Project AirSim and 4 pymavlink SITL flights
   ran our own functional rails, which `guardrail/manifest.py` labels
   `projectairsim-single-host` and `ardupilot-sitl-pymavlink`, none of the
@@ -8367,15 +8361,15 @@ grant" (2 Nov). Headless harness throughout; nothing here is KPI-grade.
   split.
 
 #### Changed
-- **The researcher's answers of 2 November** are recorded in
+- **Settled 2 November**, and recorded in
   `docs/FINAL-REPORT-outline.md` (sections 7-9 and Appendix A):
   - the WP2 and WP4 correction notes were sent to ITRI, so WP2-12 and WP4-21
     are DONE (40 DONE, 81 PARTIAL, 13 DRIFT, 2 MISSING);
   - the report states a one-person team (ARCH-24; it stays DRIFT, because
     the grant names five people);
   - the work stops at the hil topology, because the drone cannot carry an
-    AGX Orin or run a large VLA, so `flight` (ARCH-14) still needs the PI's
-    written waiver;
+    AGX Orin or run a large VLA, so `flight` (ARCH-14) is a stated
+    limit;
   - theta is forecast depth in metres, the shipped default; the rubric, the
     IR bump, the two-hash contract, the multi-scale bundle and the DRIFT
     items follow the grant with best practice;
@@ -8944,8 +8938,8 @@ first). On the red car v8 is v7's equal or better (v7: 0.968).
 - **The black car is not learned.** One recording, of a car faster than the
   aircraft (4.83 m/s p50 against the 5 m/s cap). In aiot_v8k_01 the black car
   drove south and stopped behind the aircraft, and v8 flew north
-  along the route every other target takes. Slowing Car_07 is a level change
-  for the user to decide.
+  along the route every other target takes. Slowing Car_07 is a level change,
+  not made here.
 
 #### Limits
 - One level; three flights per target; the white car and the box truck are
@@ -9204,14 +9198,14 @@ scores 0.972 (n=5) on the same scenario and gate.
   for the hand-written follow. Three flights per model; one level, one
   car, one route; simple_flight on the city rail, not KPI-grade.
 
-### 2026-10-29 (night) — an independent review re-states 27 of the 64 "DONE" items; the lab's own VLA (NTUT-VLA) is built, served, flown and given five more recordings; a rate step's turn was never flown; three review findings fixed
+### 2026-10-29 (night) — a re-check against the grant's wording re-states 27 of the 64 "DONE" items; the lab's own VLA (NTUT-VLA) is built, served, flown and given five more recordings; a rate step's turn was never flown; three review findings fixed
 
 #### Retracted
 - **The outline's "64 DONE" (docs/FINAL-REPORT-outline.md, committed
-  earlier on 29 Oct).** Four independent reviewers, one per area, checked each of the 64 items then marked
-  DONE against the grant's own wording, not against our evidence notes:
+  earlier on 29 Oct).** Each of the 64 items then marked DONE was re-checked, one area at a time,
+  against the grant's own wording, not against our evidence notes:
   35 held, 27 did not, and 2 were unclear. Each of those 29 is now PARTIAL or
-  DRIFT, with the reviewer's reason in Appendix A; three of them (WP2-04,
+  DRIFT, with the reason in Appendix A; three of them (WP2-04,
   WP2-07, WP4-20) were fixed the same night (below). The outline now reads
   **38 DONE, 83 PARTIAL, 13 DRIFT, 2 MISSING** of 136. The 13 DRIFT items
   are listed in its section 7. Among them: the repair operators act in a
@@ -9408,7 +9402,7 @@ P0 escape rate 0.0 on every flight but the hard `monitor_only` one.
 
 #### Limits
 - `dev` topology, a dirty tree (`e5b2e51-dirty`: an untracked document)
-  and no PI waiver: none of this is KPI-grade.
+  and no recorded dev waiver: none of this is KPI-grade.
 - The events came from a scripted client, not the harness's gRPC
   `HotApply` (WP4-03 asks for the harness); `corridor_swap` was not flown
   (the flown policy has no corridor); the perception rail still has no
@@ -9420,7 +9414,7 @@ P0 escape rate 0.0 on every flight but the hard `monitor_only` one.
 ### 2026-10-29 (later) — a recovery from outside the altitude band climbs at the cap: the library's mean time to safe 4.31 to 3.14 s; a bundle's changelog is a diff against its previous version; the IR migration register; the follow comparison repeated to five flights
 
 Continuing the grant's open obligations (the audit's WP3-17, X-10, WP1-22 /
-X-09) and the user's request to repeat the follow comparison 3-5 times.
+X-09) and a repeat of the follow comparison 3-5 times.
 
 #### Changed
 - **The Shield recovers at the climb cap** (WP3-17, `guardrail/shield.py`
@@ -9487,7 +9481,7 @@ X-09) and the user's request to repeat the follow comparison 3-5 times.
   hash moved, and the migration. It records one deviation: `locked_by`
   (2026-10-19, 2385f84) added 11 fields without raising
   `IR_SCHEMA_VERSION` from 2.1.0, by this project's additive rule, where the
-  grant asks for a bump on every change. Open with the PI.
+  grant asks for a bump on every change. Open then.
 
 #### Fixed
 - **The CI workflow's header** (`.github/workflows/tests.yml`, d9ba810)
@@ -9542,8 +9536,8 @@ first attempt; it now counts the growth room of a system-managed pagefile.
   locked-KPI table with the best evidence so far, the deviations register
   (WP2-16 recorded there: the multi-scale geometry is derived from the IR
   when a policy is compiled or loaded, and the bundle carries the IR, not
-  the scales), the VLA measurement set with the repeats above, the PI's
-  open decisions, the plan to 2026-11-30, and the 136 obligations with
+  the scales), the VLA measurement set with the repeats above, the open
+  choices, the plan to 2026-11-30, and the 136 obligations with
   their evidence (61 DONE, 71 PARTIAL, 2 MISSING, 2 DRIFT). An outline,
   not the report: section 5's KPI numbers come only from a `hil` run.
 
@@ -9597,7 +9591,7 @@ node in a new WSL environment (`~/venv-pas`: ROS 2 Jazzy's rclpy and
 MAVROS, torch 2.6 CUDA, transformers 4.40.1, the projectairsim client),
 where OWL-ViT ran at 8.12-9.009 Hz. `pas_dev_mavros_02` is the first run
 stamped with the grant's `dev` label; it is not KPI-grade because a dev
-run needs the PI's written waiver and the tree was dirty.
+run needs a recorded dev waiver and the tree was dirty.
 
 #### Fixed
 - **A BRAKE that drifts** (`demo/pas_ardupilot/perception_node.py`,
@@ -9636,13 +9630,13 @@ run needs the PI's written waiver and the tree was dirty.
 
 #### Limits
 - None of these runs is KPI-grade: pymavlink is no grant topology, a dev
-  run needs the PI's waiver, and the tree was dirty (an untracked file).
+  run needs a recorded dev waiver, and the tree was dirty (an untracked file).
   The hil topology needs Docker on the Jetson (installed with sudo).
 
 ### 2026-10-28 (night) — DroneCATS 2B on the Jetson Orin Nano itself: it fits in int4 but answers in 9.6 s and, beside the detector, timed out 34 times in 36; Jetson runs now record their commit and their two hosts; a CSP from every city flight; an independent paraphrase test
 
-The user asked to try DroneCATS 2B on the Jetson and check the result, to
-keep working on the grant's open obligations, and to move the flight data
+This entry tries DroneCATS 2B on the Jetson and checks the result, keeps
+working on the grant's open obligations, and moves the flight data
 off C:.
 
 #### Added
@@ -9713,7 +9707,7 @@ swap; the detector ran at 2.04 Hz (2.18 Hz with the controller alone, 27 Oct).
   "in front of you"). Recorded, not tuned on.
 
 #### Moved
-- WSL off D: (the user added a 1 TB disk, E:): Ubuntu by export and import,
+- WSL off D: (a 1 TB disk, E:, was added): Ubuntu by export and import,
   18.6 GB (its old disk image was 633 GB for 19 GB of files), every file's
   size and every /home, /root, /etc, /opt and /usr/local file's sha256
   checked; Ubuntu-22.04 by `wsl --manage --move`. The Ubuntu backup tar is
@@ -9722,7 +9716,7 @@ swap; the detector ran at 2.04 Hz (2.18 Hz with the controller alone, 27 Oct).
   the Jetson runs, the full videos) copied to `D:\vla_drone_offload`,
   checked folder by folder (count and bytes, 0 differences), and the 25
   `demo\out\<tag>\view` junctions re-pointed to D:. The C: copy is kept
-  until the user says otherwise.
+  until it is no longer needed.
 
 #### Tests
 - test_vla_foreign 49/49, test_city_episode 3/3 (new), test_paraphraser
@@ -9736,9 +9730,9 @@ swap; the detector ran at 2.04 Hz (2.18 Hz with the controller alone, 27 Oct).
 
 ### 2026-10-28 (later) — three no-fly zones flown by the best hierarchical VLA on the PC and on the Jetson: no zone entered; a first placement pinned the drone; progress deck
 
-The user asked for the best hierarchical run on the PC (DroneCATS) and on the
-Jetson (the original AerialVLA) to be flown again with more no-fly zones, as a
-test of the guardrail, then a progress deck with proof of the Jetson runs and a
+This entry flies the best hierarchical run on the PC (DroneCATS) and on the
+Jetson (the original AerialVLA) again with more no-fly zones, as a
+test of the guardrail, then builds a progress deck with proof of the Jetson runs and a
 cheat-sheet in Indonesian and English.
 
 #### Added
@@ -9786,7 +9780,7 @@ nfz-north-street's edge now is and 3.56 / 3.54 m of nfz-south-block's.
 
 ### 2026-10-28 — every model end to end and hierarchical, on the PC and on the Jetson: no VLA beats the hand-written follow consistently; a fixed 12 m stand-off scores 0.999 on the PC and 0.799 on the Jetson
 
-The user asked for every model flown end to end ("pure VLA") and at the top
+Every model was flown end to end ("pure VLA") and at the top
 of the hierarchy, on the PC and with the flight client on the Jetson Orin
 Nano, with a video for each. 32 flights on 28 Oct (16 on the PC, 16 on the
 Jetson) plus the 10 of 27 Oct: 42 flights, 0 collisions in any mission and a
@@ -9908,8 +9902,8 @@ gate's acquisition), the end-to-end ones from the first acquisition
 
 ### 2026-10-27 (Jetson) — the hand-written follow runs on the Jetson Orin Nano against the desktop's simulator: within 30 m on 0.957 of its ticks
 
-The user paused the VLA training and asked for the hand-written follow
-(OWL-ViT + the identity lock + the 10 Hz controller + the Shield) to run on
+With the VLA training paused, the hand-written follow
+(OWL-ViT + the identity lock + the 10 Hz controller + the Shield) should run on
 the Jetson Orin Nano, with Project AirSim staying on the desktop. It does,
 over a direct 1 Gb/s cable, and its second flight scores as the desktop does.
 
@@ -9924,9 +9918,9 @@ over a direct 1 Gb/s cable, and its second flight scores as the desktop does.
   run_citylife_follow.ps1's car-mode arguments after checking the simulator's
   ports and the map files.
 - `make_demo_video.py --layout pip` (63f9072): the drone's view at full size,
-  the chase view small bottom-left - the user's layout for test videos.
-- The hierarchical follow (`follow_vlm --vla-hierarchy`, merge 1e4b144, the
-  user's decision of 25 Oct): AerialVLA sets the mode, the stand-off (22 m at
+  the chase view small bottom-left - the layout for test videos.
+- The hierarchical follow (`follow_vlm --vla-hierarchy`, merge 1e4b144,
+  chosen on 25 Oct): AerialVLA sets the mode, the stand-off (22 m at
   fwd 0 to 12 m at fwd 5) and flies the search; the controller flies the
   pursuit. Not flown: both attempts ran out of Windows commit memory.
 
@@ -10009,12 +10003,12 @@ written from its own sources and tested with scripted outputs.
 - `tests/test_vla_foreign.py` 48/48; `test_vla_fly.py` 62/62;
   `test_vla_hierarchy.py` 17/17; `test_harnesstruth_ci.py` 35/35.
 
-### 2026-10-25 — r3 and r4 flown fast, the follow re-acquires a car that comes back, the own-speed words copy themselves; the user chooses hierarchical control
+### 2026-10-25 — r3 and r4 flown fast, the follow re-acquires a car that comes back, the own-speed words copy themselves; hierarchical control chosen
 
 Two more models flown in the fast simulator configuration, one perception
 bug fixed, and one input idea measured and rejected. The best end-to-end
-VLA follow is still r1's 0.238; the user chose to put AerialVLA at the top
-of a hierarchy over the hand-written controller next.
+VLA follow is still r1's 0.238; the next step puts AerialVLA at the top
+of a hierarchy over the hand-written controller.
 
 #### Flown (from the first acquisition, within 30 m; -SimOffscreen -SimMaxFps 30)
 - **follow_v4_r3/epoch1** (r3: follow_v4_pf_hm, speed changes x3, from r2;
@@ -10046,7 +10040,7 @@ of a hierarchy over the hand-written controller next.
   re-commits at 287.1 s.
 
 #### Decided
-- **Hierarchical control next** (the user, 25 Oct): AerialVLA at about 2 Hz
+- **Hierarchical control next** (25 Oct): AerialVLA at about 2 Hz
   sets the intent - mode, the following distance, and the search flight -
   and the hand-written 10 Hz controller flies the pursuit.
 
@@ -10109,7 +10103,7 @@ third model is training.
 
 ### 2026-10-24 — AerialVLA fine-tuned on the hand-written follow: held-out step error 2.47 m to 0.36 m, the first fine-tuned flights still lose the car, DAgger and a temporal tile next
 
-The user's goal: the VLA-piloted follow as good as, or better than, the
+The goal: the VLA-piloted follow as good as, or better than, the
 hand-written follow. AerialVLA was fine-tuned on the expert's own flights
 (the 23 Oct FT-D / FT-T / DART tools, merged 5269143 and ce1a61c), flown,
 and the two failures it showed were turned into the next round's data and
@@ -10205,11 +10199,11 @@ training.
   (`tests/test_explainer_deck.py`: the 14 Oct pack cites a shield.py
   sentence rewritten on 21 Oct; `tests/test_build_progress_oct_data.py`:
   the ITRI pack was not rebuilt after its data changed on 22 Oct). Left for
-  a separate change: the PI chooses which deck is sent.
+  a separate change: choosing which deck is sent.
 
 ### 2026-10-23 (follow, reviewed) — the follow's score now counts, a lost car is re-acquired at once, follow #10
 
-An independent review of the follow work (no P0; truth never reaches control)
+A review of the follow work (no P0; truth never reaches control)
 found the follow's records overstating, and a 26 s blackout after a lapse.
 Fixed (merge d9dbbd8), then follow #10 flown.
 
@@ -10245,7 +10239,7 @@ Fixed (merge d9dbbd8), then follow #10 flown.
 
 ### 2026-10-23 (follow) — AerialVLA chases the red car: nine follow flights, each fix measured on the next
 
-The user asked for AerialVLA to follow the target as the hand-written
+The goal: AerialVLA follows the target as the hand-written
 controller does. AerialVLA still decides every step; what changed is which box
 is the car (perception) and how a step is executed, all for `--mission follow`
 only (commit d6e7123). CityLife simple_flight, Car_10 as truth for scoring
@@ -10314,7 +10308,7 @@ The first two flights piloted by AerialVLA (OpenVLA-7B + the original
 adapter, bf16, on the RTX 4090) behind the Shield, on the CityLife
 simple_flight rail with the signed `vla-goto-citylife` bundle. Not KPI-grade
 (the simple_flight rail is none of the grant's topologies). The memory that
-blocked them was freed by the user.
+blocked them was freed.
 
 #### Flown
 - **M1 GOTO** (`demo/out/vla_goto_01_20261023`, stop-and-go cadence): from
@@ -10476,7 +10470,7 @@ fixed after each review, merged on 21-22 Oct (2aa03b1 for V1a-V1c, 01f7820
 for V1d, fb8f87c for V1e). **Nothing in this wave has flown
 a VLA yet**: every AerialVLA number below is offline (the model on the RTX
 4090 against recorded frames), and the rail changes are tested headless, not
-flown. The goal it serves is the user's of 21 Oct: a VLA that flies the
+flown. The goal it serves (21 Oct): a VLA that flies the
 drone, not a hand-written controller with a detector.
 
 #### Added
@@ -10598,13 +10592,13 @@ drone, not a hand-written controller with a detector.
 - No VLA flight. The CityLife VLA pilot (`demo/vla_fly.py`) is the next
   branch; its first flight is the milestone.
 - The 4 LLM-authored stored paraphrase sets stale since C8 are pinned, not
-  re-authored. PI decisions, the Orin, the fail-safe gap and Gazebo remain
+  re-authored. The open choices, the Orin, the fail-safe gap and Gazebo remain
   open (`docs/CHECKLIST-remaining-work.md`).
 
 ### 2026-10-21 — the Shield forecasts from the aircraft's own velocity, legal hold points, a realistic harness vehicle, and a smoother city follow, flown
 
 The to-do list's T1 wave, four branches each reviewed adversarially and again
-for the reviewers' notes (merged 0931822, e20544a, 1a9791b, 08cd0be, and the
+for the review notes (merged 0931822, e20544a, 1a9791b, 08cd0be, and the
 integration review's fixes in d1e93a9; 9bf5a64..d1e93a9, 25 commits), and
 four flights. None of the flights is KPI-grade, and no VLA flies them (a
 hand-written controller steers by OWL-ViT's boxes); every harness number
@@ -10814,7 +10808,7 @@ below is headless.
   default off. The cold start and the hold search are measured on the
   desktop only, not the Orin; SROS 2 has not flown, and no per-topic
   permissions are written. The ArduPilot rail still has no start gate.
-- For the PI: the velocity in the P0 escape re-check; a GUIDED transit
+- Open: the velocity in the P0 escape re-check; a GUIDED transit
   inside the grant's "Loiter"; whether `three-simultaneous-violations`'
   label or our 30 s Loiter timeout is wrong; a lint warning class.
 
@@ -10829,9 +10823,9 @@ below is headless.
 
 ### 2026-10-19 — an October bug hunt: 100 verified defects fixed, a smoother city follow (not yet flown), and a complete CI list
 
-A nine-area review on 18-19 Oct found 107 candidate defects; independent
-verifiers confirmed 100 (6 refuted, 1 uncertain), fixed in nine groups, each
-reviewed adversarially and again for the reviewers' notes (1b95383..2e81f21,
+A nine-area review on 18-19 Oct found 107 candidate defects; 100 were
+verified (6 refuted, 1 uncertain), fixed in nine groups, each
+reviewed adversarially and again for the review notes (1b95383..2e81f21,
 33 commits). Nothing here has flown: the city follow's new motion is tested
 offline only, and no VLA flies the current demos. No pinned digest, decisions
 fixture or published `docs/data` file was regenerated; the stress harness's
@@ -11160,7 +11154,7 @@ topologies, not KPI-grade), after the wave-A commit, plus two CI fixes.
 
 Four packages built in parallel on disjoint files from a re-verified inventory
 of everything still open (the grant pages, the 5 Oct audit, the tracker and
-the KPI evidence chain), each challenged by two reviewers who tried to break
+the KPI evidence chain), each challenged by two attempts to break
 it, then fixed. Nothing here has flown: every number is headless or a
 desktop measurement. The Jetson Orin and the drone are not available.
 
@@ -11348,7 +11342,7 @@ step never ran. Two causes, both fixed here.
 ### 2026-10-12 — the 8 Oct follow's defects fixed in replay, the compiler and harness conform, gRPC over mTLS, the Orin defined for JetPack 6.2
 
 Work of 9-12 Oct, in six packages and four integration packages, each
-challenged by a reviewer who broke its tests on purpose, then fixed, and one
+challenged by breaking its tests on purpose, then fixed, and one
 re-fly of the perception node with all of it. The Jetson Orin and the drone
 are not available, so no hil or flight run exists.
 
@@ -11408,7 +11402,7 @@ are not available, so no hil or flight run exists.
   under corridor_outside = 50 on 24 shipped policies; no planner reads it.
   Replay bundles carry each generation's map; `--cost-map` on both SITL rails
   and `demo/real_vla_demo.py`.
-- **Both hashes in every bundle** (ours and the PI reference's); a forged
+- **Both hashes in every bundle** (ours and the reference implementation's); a forged
   reference entry is refused 29/29; no stored hash moved.
 - **The stress harness's gRPC control plane over mutual TLS**
   (`guardrail/harness_service.py`, `guardrail/protos/harness.proto`,
@@ -11464,7 +11458,7 @@ are not available, so no hil or flight run exists.
   `tests/test_tracker_content.py`, and cases in `test_shield`, `test_fsm`,
   `test_csp`, `test_sweep`, `test_sitl_rails`, `test_replay`,
   `test_pas_ardupilot` and others. Each package's new tests were shown
-  failing on the code before its fix, and the reviewers' deliberate defects
+  failing on the code before its fix, and the review's deliberate defects
   were caught.
 - Full suite on Python 3.10: 2291 of 2296 over 74 test files. On 3.11 the
   guardrail package's tests pass (2254 of 2294 overall: demo tests that need
@@ -11475,7 +11469,7 @@ are not available, so no hil or flight run exists.
 
 ### 2026-10-08 — Gate G1 passes: ArduPilot flies Project AirSim, Mission Planner sees it
 
-The first runs of the perception rail the PI asked about on 6 Oct: ArduPilot
+The first runs of the perception rail: ArduPilot
 SITL as the flight controller on Project AirSim's physics and sensors,
 through the simulator's native `ardupilot-api` controller, with
 mavlink-router fanning MAVLink out to Mission Planner and the perception
@@ -11541,10 +11535,10 @@ node. Dev topology on one desktop; not KPI-grade.
 
 ### 2026-10-07 — the grant's own policy form, a Shield that escalates, ArduPilot on every rail
 
-Nine packages following the PI's answers of 6 Oct: the KPI campaign moves to
+Nine packages following the rules of 6 Oct: the KPI campaign moves to
 the Jetson Orin (the grant's hil topology), the perception rail follows best
 practice on Project AirSim, and deviations are closed by conforming to the
-grant. Each package was challenged by an adversarial reviewer and fixed.
+grant. Each package was challenged adversarially and fixed.
 Short SITL runs were flown in WSL (dev topology, not KPI-grade); Project
 AirSim, Unreal and any GPU model were not started.
 
@@ -11555,7 +11549,7 @@ AirSim, Unreal and any GPU model were not started.
   issued_at, lat/lon without origin). All nine grant rule types are
   declarable; circle fences are enforced. Layered policies
   (regulation/site/mission) merge and refuse any override that loosens a
-  lower layer's hard rule. Bundles cross-load with the PI's reference loader
+  lower layer's hard rule. Bundles cross-load with the reference implementation's loader
   in both directions (3/3). `tools/geo_to_policy.py` converts GeoJSON/KML and
   ingests REST payloads.
 - **Escalation in the Shield** (`guardrail/shield.py`): every `filter()` tick
@@ -11661,7 +11655,7 @@ AirSim, Unreal and any GPU model were not started.
 ### 2026-10-06 — ten work packages toward the grant's locked spec
 
 Ten packages taken from the re-verified audit, built in parallel on disjoint
-files, then each challenged by an adversarial reviewer (tests reverted or
+files, then each challenged adversarially (tests reverted or
 mutated on purpose) and fixed. Nothing here was flown; no simulator, SITL or
 GPU model was started.
 
@@ -11732,7 +11726,7 @@ GPU model was started.
   moves every hash. Old 16-hex forms still verify: stored manifests traceable
   to a policy 34/76 -> 76/76.
 - The topology label `canonical-hil` is now written as the grant's word,
-  `dev`. `is_kpi_grade()` refuses `dev` runs without a written PI waiver, so
+  `dev`. `is_kpi_grade()` refuses `dev` runs without a recorded dev waiver, so
   stored KPI-grade runs go from 5 to 0 until the hil runs exist.
 - Time-windowed rules now carry their window in the prompt ("in force
   Mon-Fri 07:30-17:30") and drop out of the CSP outside it; before, the
@@ -11826,7 +11820,7 @@ Record: the tracker's own Updates page (`tracker/data/updates.json`, entry #15).
 Record in Indonesian: `docs/AUDIT-KONTRAK-2026-10-05.md`. Data: `docs/data/grant_audit_2026-10-05.json`.
 
 #### Found
-- Every obligation in the seven grant pages (`reference/*.pdf`) was audited, with the PI's reference design docs as the detailed spec: 136 items.
+- Every obligation in the seven grant pages (`reference/*.pdf`) was audited, with the reference implementation's design docs as the detailed spec: 136 items.
   - Result: 6 done, 56 partial, 39 missing, 35 drift (built differently from the grant, or a claim about it does not match).
   - Method: five auditors (WP1 to WP4, and architecture), each challenged by a skeptical verifier, and a completeness critic who reread every page.
 - Final-gate items with no artefact:

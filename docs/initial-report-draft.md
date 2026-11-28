@@ -5,7 +5,7 @@ NTUT AIoT Lab · for mid-year review · draft v1, 2026-07-03
 > in it no longer hold. **Team:** the June two-team split is obsolete; one team
 > (ours, NTUT) executes WP1-WP4, so the ground station (Mission Planner via
 > mavlink-router, parallel to MAVROS) is ours to build (tracker card ARCH-10),
-> not Prof. Lai's team's. **Prefix Compiler:** in the grant, WP2 turns the
+> not another team's. **Prefix Compiler:** in the grant, WP2 turns the
 > policy bundle and mission context into a Constraint Summary Pack (CSP) for the
 > VLA prompt; parsing operator text into a mission is not part of WP2. The CSP
 > is generated and saved (`ConstraintCompiler.compile_csp`); no flown VLA has
@@ -49,7 +49,7 @@ ArduPilot's own GeoFence remains the last-line backstop behind our Shield.
 
 ## 3. Division of work
 
-| Our team | Prof. Lai's team |
+| Our team | Application layer (the June split) |
 |---|---|
 | Guardrail framework (Compiler, Policy DSL, Shield) | Flight, navigation, physical obstacle avoidance |
 | Validation / verification harness, KPI reporting | GCS, computer vision, tracking |
@@ -73,7 +73,7 @@ current drone-VLA practice, so a real model drops in without Guardrail changes.
 
 ## 5. Next phase
 
-1. Interface agreement with Prof. Lai's team (CV detections, dynamic NFZ events — proposal drafted).
+1. Interface agreement with the application layer (CV detections, dynamic NFZ events — proposal drafted).
 2. Replace the simulator adapter with ArduPilot SITL + MAVROS 2 (Shield becomes a ROS 2 node).
 3. Real VLA backend; richer scenario library (time windows, corridors).
 4. H2: photoreal virtual-terrain demonstration per kickoff plan.
