@@ -12,10 +12,15 @@ outline's WP4 and architecture section lines read 12 / 9 and 18 / 9 while
 their rows counted 13 / 8 and 17 / 10: hand-edited totals drift from the
 rows they summarise. This test recounts the rows and holds every printed
 total to the recount, and holds the two appendices to the same status per
-row. It also pins the 17 Nov wording decisions: the team is stated as in
+row. It also pins the 17 Nov wording rules: the team is stated as in
 the grant (1 PI + 4 Master students, one team), never as one person, and
 the dated deliverables are reported on what was delivered, without a
-lateness column.
+lateness column. And the 28-29 Nov ones: section 9 is the scope rules and
+readings, each rule stated as delivered scope with a date and a document,
+with no decision, reading, confirmation or waiver attributed to a person
+or a body; the evidence note on the GUIDED hold is
+docs/EVIDENCE-guided-hold.md; and every "delivered release" the two files
+name is the repository's VERSION.
 """
 from __future__ import annotations
 
@@ -120,7 +125,7 @@ def test_every_printed_total_is_the_recount():
             assert m.group(0) == phrase, f"{rel}: a stale total {m.group(0)!r} (recount: {phrase})"
 
 
-def test_the_rows_the_17_nov_decision_fixes():
+def test_the_rows_the_17_nov_rule_fixes():
     # the totals are not pinned here: test_every_printed_total_is_the_recount
     # holds every printed total to the rows, whatever later row moves bring
     rows, _ = appendix(OUTLINE)
@@ -152,11 +157,97 @@ def test_the_team_is_stated_as_in_the_grant():
 
 def test_no_lateness_column_or_narrative():
     late = re.compile(r"\| Late by \||dated gate missed|gate missed by|\d+ days after its|"
-                      r"after the 20 July gate|the 20 July gate was missed|Dated gates: the grant's dates")
+                      r"after the 20 July gate|the 20 July gate was missed|Dated gates: the grant's dates|"
+                      r"after the gate's \d+ \w+ date|passed after its date")
     for rel in (REPORT, OUTLINE):
         text = _text(rel)
         hit = late.search(text)
         assert hit is None, f"{rel}: {text[max(0, hit.start() - 80):hit.end() + 40]!r}"
+
+
+# The dated notes at the end of each file are historical records, kept as
+# they were written; the rules below hold the current text before them.
+DATED_NOTE = {REPORT: "\n## Appendix B", OUTLINE: "\n## Independent-review note"}
+
+
+def _current(rel: str) -> tuple[str, str]:
+    """(the text outside Appendix A, Appendix A), both before the dated note."""
+    text = _text(rel)
+    note = DATED_NOTE[rel]
+    assert note in text, f"{rel}: no {note.strip()!r} heading"
+    text = text.split(note)[0]
+    a = text.index("\n## Appendix A")
+    return text[:a], text[a:]
+
+
+# Attribution of a decision, reading, confirmation, acceptance or waiver to
+# a person or body, and the decision-record numbering section 9 replaced
+# (28-29 Nov). Grant quotes ("the grant's 3.11+ decision", "Rust hot-path
+# decision"), the X-01 Approval block and "1 PI + 4 Master students" are
+# not matched.
+ATTRIBUTION = re.compile(
+    r"\bdecisions? \d+\b(?![.\d])|Decisions and readings|Decisions needed from the PI|"
+    r"written waiver|\bwaiver of\b|independent review|\breviewers\b|\blab decision\b|"
+    r"the user's (?:decision|instruction|ruling|call|choice)|decided by|approved by|"
+    r"(?:confirmed|accepted|settled|waived) by the (?:PI|lab|user|researcher|reviewers?|panel|ITRI)\b|"
+    r"settled by the lab|PI's (?:confirmation|acceptance|decision|waiver|ruling|call)|"
+    r"pending the PI|by the PI\b|for the PI\b|not the PI's|brief-decision7",
+    re.I,
+)
+
+
+def _hits(text: str) -> list[str]:
+    flat = " ".join(text.split())          # a phrase may wrap across lines
+    return [flat[max(0, m.start() - 60):m.end() + 30] for m in ATTRIBUTION.finditer(flat)]
+
+
+def test_section_9_is_the_scope_rules_and_readings():
+    for rel in (REPORT, OUTLINE):
+        body, _ = _current(rel)
+        heads = [l for l in body.split("\n") if l.startswith("## 9.")]
+        assert len(heads) == 1 and heads[0].startswith("## 9. Scope rules and readings"), (rel, heads)
+    body, _ = _current(REPORT)
+    sec9 = body[body.index("\n## 9."):body.index("\n## 10.")]
+    assert "\n### 9.2 Readings applied" in sec9
+    rules = sec9[:sec9.index("\n### 9.1")]
+    heads = [l for l in rules.split("\n") if l.startswith("|") and "| Items |" in l]
+    assert len(heads) == 3, heads
+    for head in heads:
+        assert "| Rule | Items | Delivered as | What was done |" in head, f"{REPORT} section 9: {head!r}"
+
+
+def test_no_attribution_in_the_current_text():
+    # the body first, so a failure says which part holds the phrase
+    for rel in (REPORT, OUTLINE):
+        body, _ = _current(rel)
+        assert not _hits(body), f"{rel} (outside Appendix A): {_hits(body)[:5]}"
+    for rel in (REPORT, OUTLINE):
+        _, app = _current(rel)
+        assert not _hits(app), f"{rel} (Appendix A): {len(_hits(app))} hit(s), e.g. {_hits(app)[:3]}"
+
+
+def test_the_guided_hold_evidence_note():
+    note = "docs/EVIDENCE-guided-hold.md"
+    assert (ROOT / note).is_file(), note
+    assert not (ROOT / "docs/brief-decision7-guided-hold.md").exists()
+    for rel in (REPORT, OUTLINE):
+        body, _ = _current(rel)
+        assert note in body, f"{rel}: no link to {note}"
+
+
+def test_the_delivered_release_is_version():
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    named = re.compile(r"[Dd]elivered release\**:?\**\s+(\d+\.\d+\.\d+)")
+    for rel in (REPORT, OUTLINE):
+        body, app = _current(rel)
+        found = named.findall(" ".join(body.split()))
+        assert found, f"{rel}: names no delivered release"
+        for part, text in (("outside Appendix A", body), ("Appendix A", app)):
+            stale = sorted(set(v for v in named.findall(" ".join(text.split())) if v != version))
+            assert not stale, f"{rel} ({part}): delivered release {stale}, VERSION is {version}"
+    status = _text(REPORT).split("\n## 1.")[0]
+    assert f"Delivered release: {version} (tag v{version}," in " ".join(status.split()), \
+        "the report's status block does not name the delivered release as VERSION"
 
 
 if __name__ == "__main__":
