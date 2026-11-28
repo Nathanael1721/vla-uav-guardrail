@@ -213,7 +213,8 @@ runs passed that rule. In the grant's terms the rail is the *dev* topology, and
 the grant takes reported KPIs from *hil* runs only. Since 6 Oct the manifest
 labels the rail `dev`, reads stored `canonical-hil` runs as `dev`, and
 `is_kpi_grade()` refuses a dev run. Since 6 Oct KPI runs come from the *hil*
-topology on the AGX Orin: the KPI-grade nightly of record is ntFIN5
+topology on a Jetson Orin (the AGX Orin since 3 Nov): the KPI-grade nightly of
+record is ntFIN5
 ([docs/data/kpi_ntFIN5/](docs/data/kpi_ntFIN5/)), and release 0.7.3's smoke is
 smREL073 ([docs/data/kpi_smREL073/](docs/data/kpi_smREL073/)). On the
 desktop rail no run is KPI-grade
