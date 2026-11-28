@@ -5380,7 +5380,7 @@ effect.
     describes none. A server bound to no service refuses a paraphrase arm
     (FAILED_PRECONDITION); a service that does not answer is UNAVAILABLE.
     The flights keep `--paraphrase-in-process` only as the explicit,
-    recorded fallback the orchestrator allowed.
+    recorded fallback fixed for this campaign.
   - The arm record carries the same ids and text an in-process draw gives,
     plus `paraphrase.via`: the service, the transport, and the validator and
     store digests the reply carried. The canonical arm and the
