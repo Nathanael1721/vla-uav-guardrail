@@ -117,10 +117,12 @@ def test_the_nightly_job_runs_the_profile_the_repository_defines():
 def test_the_per_build_header_says_what_is_true():
     """A DOC CHECK, not a regression guard: it reads the workflow headers, so
     it can say only that they no longer claim what is false. tests.yml must
-    not say it never ran (it ran red from 8 Oct, green at 4418ae0), and
-    neither file may say the nightly job runs on GitHub: scheduled workflows
-    fire only from the default branch, `main` on GitHub, while these files
-    are on `master` (review of 2026-10-12, checked with gh)."""
+    not say it never ran (it ran red from 8 Oct, green at 4418ae0), and each
+    file must name the default branch, from which alone scheduled workflows
+    fire: `main` on GitHub until 2026-11-28, `master` since then (gh:
+    defaultBranchRef; nightly.yml's first run, 46143747489, was dispatched
+    that day). None may claim "runs every night on GitHub": what a schedule
+    has flown is read from GitHub's run list, not from a header."""
     text = (WF / "tests.yml").read_text(encoding="utf-8")
     head = text.split("\nname:", 1)[0]
     assert "NOT YET RUN ON GITHUB" not in head and "nothing has been pushed" not in head, \
@@ -133,7 +135,7 @@ def test_the_per_build_header_says_what_is_true():
                       ("profiles/nightly.yaml", prof)):
         flat = " ".join(doc.replace("#", " ").split())
         assert "runs every night on GitHub" not in flat, f"{name} claims a nightly run"
-        assert "default branch" in flat, f"{name} does not say why it has not run"
+        assert "default branch" in flat, f"{name} does not name the default branch"
 
 
 def test_every_harnesstruth_test_file_runs_in_ci_and_exists():

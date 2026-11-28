@@ -90,7 +90,7 @@
 <rect x="1190" y="286" width="370" height="150" rx="12" fill="#EAF6F8" stroke="#249DB2" stroke-width="2.2"/>
 <text x="1375" y="325.52" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="25" font-weight="600" fill="#1A1A1A" text-anchor="middle">KPI-grade gate</text>
 <text x="1375" y="357.52" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">sim_speedup 1.0, topology</text>
-<text x="1375" y="383.52" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">hil (dev only by waiver);</text>
+<text x="1375" y="383.52" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">hil only (dev is not KPI-grade);</text>
 <text x="1375" y="409.52" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">bundle binds the log</text>
 <rect x="1482" y="270" width="64" height="32" rx="16" fill="#1A7484" stroke="#FFFFFF" stroke-width="2"/>
 <text x="1514" y="293.5" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">WP4</text>
@@ -111,6 +111,6 @@
 <rect x="40" y="648" width="1520" height="100" rx="12" fill="#F2F4F6" stroke="#9AA3AD" stroke-width="2.2"/>
 <text x="800" y="674.15" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="24" font-weight="600" fill="#1A1A1A" text-anchor="middle">CI on GitHub</text>
 <text x="800" y="707.15" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">tests.yml, every push: the standalone test files and the smoke profile;</text>
-<text x="800" y="734.15" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">nightly.yml: the nightly profile, headless; it cannot run until it is on main</text>
+<text x="800" y="734.15" font-family="Poppins, &apos;Segoe UI&apos;, Arial, sans-serif" font-size="21" font-weight="400" fill="#3F4A54" text-anchor="middle">nightly.yml: the nightly profile, headless, on the default branch (master)</text>
 <path d="M220,648 L220,520" fill="none" stroke="#56626C" stroke-width="2.6" stroke-dasharray="9,7" marker-end="url(#ah)"/>
 </svg>

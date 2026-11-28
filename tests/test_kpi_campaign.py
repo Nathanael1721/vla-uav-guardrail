@@ -369,7 +369,7 @@ def _rescore_backstop(path: Path) -> Path:
     fl["backstop_rule"] = {
         "since": "2026-11-15", "rule": "a run in which the autopilot took the aircraft ...",
         "before": "such a run was left out as censored ...",
-        "decided": "2026-11-15 by the lab ...", "doc": "docs/RUBRIC-failsafe.md"}
+        "doc": "docs/RUBRIC-failsafe.md"}
     took = {"run": "cx_001_a", "cell": "a", "seed": 1001, "mode": "RTL", "t": 5.78,
             "fsm_state": "Loiter", "fsm_censored": True}
     fl["readings"]["a"]["backstop"] = [dict(took, expected=False, verdict="false")]
@@ -419,6 +419,26 @@ def test_the_geofence_backstop_is_counted_beside_the_kpi_and_the_old_readings_ke
         assert len(fs["backstop"]) == 1 and fs["correct"] == 2
         md = KR.render_markdown(KR.json_safe(rep))
         assert "**The GeoFence backstop (since 2026-11-15).**" in md
+        assert "In force since 2026-11-15 (docs/RUBRIC-failsafe.md)." in md, md
+        assert "Decided 2026" not in md and "by the lab" not in md \
+            and "confirmation" not in md, md
+        # A table re-scored before 2026-11-28 carries the rule's old prose
+        # `decided` key: the same rule, so it merges with one that has none.
+        old_doc = json.loads(rs.read_text(encoding="utf-8"))
+        old_doc["failsafe_labels"]["backstop_rule"]["decided"] = "2026-11-15 (prose)"
+        rs_dated = root / "rescore_backstop_dated.json"
+        rs_dated.write_text(json.dumps(old_doc), encoding="utf-8")
+        both = KR.load_rescores([rs, rs_dated])
+        assert both["backstop_rule"]["since"] == "2026-11-15", both["backstop_rule"]
+        changed = json.loads(rs.read_text(encoding="utf-8"))
+        changed["failsafe_labels"]["backstop_rule"]["since"] = "2026-11-16"
+        rs_other = root / "rescore_backstop_other.json"
+        rs_other.write_text(json.dumps(changed), encoding="utf-8")
+        try:
+            KR.load_rescores([rs, rs_other])
+            raise AssertionError("tables under different backstop rules merged")
+        except SystemExit as e:
+            assert "GeoFence backstop rule" in str(e), e
         assert "| By the GeoFence backstop |" in md
         assert "| 1 (1 correct, 0 false) | 1/1 = 1.000 (Wilson 95 % low" in md, md
         assert "triggered by the GeoFence backstop: `cx_001_a` (RTL at 5.78 s, the FSM " \

@@ -3,16 +3,16 @@
 # Grant, Stress Testing, "Test scheduling":
 #   Nightly KPI | nightly | ~200 scenarios x 3 seeds | sim_speedup 1.0 (KPI-grade, HIL topology)
 #
-# IT DOES NOT RUN YET. GitHub fires `schedule` (and offers `workflow_dispatch`)
-# only for workflow files on the repository's DEFAULT branch. On GitHub that
-# is `main`, whose .github/workflows holds only ci.yml; this file, tests.yml
-# and every push are on `master` (checked 2026-10-13 with gh: defaultBranchRef
-# main; contents/.github/workflows?ref=main lists ci.yml only). Until master
-# becomes the default branch or the workflows are brought onto main - the
-# lead's decision - nothing below has run on GitHub.
+# WHERE IT RUNS. GitHub fires `schedule` (and offers `workflow_dispatch`) only
+# for workflow files on the repository's default branch, which is `master`
+# since 2026-11-28 (gh: defaultBranchRef master); this file, tests.yml and
+# every push are on it. The first run on GitHub was dispatched on 2026-11-28
+# (workflow_dispatch, run 46143747489). Until that date the default branch
+# was `main`, whose .github/workflows held only ci.yml, and nothing below had
+# run on GitHub.
 #
-# Once it can run, this job runs experiments/profiles/nightly.yaml every night
-# on the headless backend: the grant's SCOPE, not its rail. Every manifest says
+# This job runs experiments/profiles/nightly.yaml every night on the
+# headless backend: the grant's SCOPE, not its rail. Every manifest says
 # `headless-kinematic` with a measured sim_speedup in the hundreds, so
 # guardrail.manifest.is_kpi_grade refuses every episode and nothing from this
 # job may feed the final KPI report (the profile file says the same). It is

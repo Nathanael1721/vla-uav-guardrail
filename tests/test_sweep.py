@@ -827,8 +827,8 @@ LEGACY_FSM = {
 # it corrected; a 5 s forecast runs 20 m ahead at 4 m/s, so the curfew fence
 # and the wedged stand-off are first met more than 2.0 m deep and the FSM
 # abandons projection on the first tick (X1), then hands the hold to LOITER
-# (G3). Neither reaches a fail-safe. Which reading of theta is meant is the
-# PI's open question (docs/DESIGN-escalation-fsm.md).
+# (G3). Neither reaches a fail-safe. Which reading of theta is meant is an
+# open choice (docs/DESIGN-escalation-fsm.md).
 LEGACY_FSM_GRANT = dict(LEGACY_FSM, **{"corridor-curfew-in-hours": "X1>G3",
                                        "standoff-wedge": "X1>G3"})
 
@@ -4374,7 +4374,7 @@ def test_the_rail_counts_its_decision_trace_only_where_its_rows_carry_it():
 
 def test_a_rail_run_gates_performance_in_its_window_and_safety_over_the_flight():
     """rail_max_s (c309f0c) flies a rail mission past the scenario's cap so a
-    Loiter can show its fail-safe outcome. The user's ruling (2026-11-07):
+    Loiter can show its fail-safe outcome. Since 2026-11-07:
     the PERFORMANCE measures are read over the scenario's window (the rows
     before the cap: rail_window; a goal reached after it is not reached;
     score() is given the same rows), the SAFETY INVARIANTS over the whole
@@ -4487,8 +4487,8 @@ def test_a_rail_verdict_gates_the_autopilots_keepout_breaches_with_the_shields()
     basis's) with each safety invariant's autopilot counterpart beside it -
     a cell bounding the Shield's breaches or polygon entries bounds the
     autopilot's KEEP-OUT breaches and polygon entries with the same bound
-    (the KPI definitions count them apart; the user's ruling of 2026-11-07
-    gates the keep-outs). The all-kinds `autopilot_breaches` and the
+    (the KPI definitions count them apart; since 2026-11-07 the keep-outs
+    are gated). The all-kinds `autopilot_breaches` and the
     corridor / altitude-band departures get no gate: reported only. A
     counterpart the cell gates itself keeps its own bound; the cell's spec
     is left as it is."""
@@ -4525,7 +4525,7 @@ def _scoped_rows(seq, prev=None):
 
 
 def test_the_autopilots_keepout_entries_are_gated_and_its_bound_departures_reported():
-    """The user's ruling (2026-11-07; docs/DESIGN-harness-vehicle-response.md,
+    """Since 2026-11-07 (docs/DESIGN-harness-vehicle-response.md,
     "The rail's gates"): what the autopilot flew is gated on the KEEP-OUT
     rules only - an entry into a zone's polygon or ring, a stand-off, a
     clearance, at any time, and also while the position is already unsafe for
@@ -4820,9 +4820,8 @@ def _held_then_taken(run, *, mode="RTL", state="Loiter", texts=None, pending=Tru
 
 
 def test_a_geofence_takeover_while_the_fsm_holds_is_a_fail_safe_by_the_backstop():
-    """Decided 2026-11-15 (docs/RUBRIC-failsafe.md sections 1 and 9; the
-    lab's decision under the PI's instruction of 6 Oct, his confirmation
-    still to be recorded): the autopilot's GeoFence is the grant's backstop,
+    """In force since 2026-11-15 (docs/RUBRIC-failsafe.md sections 1 and 9):
+    the autopilot's GeoFence is the grant's backstop,
     so a run in which it took the aircraft to RTL or LAND on a fence breach
     while the FSM held in Brake or Loiter is a fail-safe that triggered -
     `failsafe_by` "autopilot_geofence", not "fsm" - scored against the label
@@ -5259,8 +5258,9 @@ def test_a_gazebo_mission_is_marked_functional_and_never_kpi_grade():
     speedup asked for, a "gazebo-stress/" family (tools/kpi_report.py files
     it so); on SITL's own physics the record is the one it always was. The
     node's metrics carry the record, and is_kpi_grade refuses it whatever
-    the manifest reads - even under a dev waiver at speedup 1.0 - saying it
-    is the lab's choice, not the grant's wording. Any speedup but 1.0 is
+    the manifest reads - even under a dev waiver at speedup 1.0 - saying
+    KPI-grade runs come from hil only (since 2026-11-17), with no one named
+    for it. Any speedup but 1.0 is
     refused, on Gazebo too: the Shield node runs on wall time."""
     sys.path.insert(0, str(ROOT / "tools"))
     import kpi_report
@@ -5279,10 +5279,11 @@ def test_a_gazebo_mission_is_marked_functional_and_never_kpi_grade():
     assert gz["sim_speedup_requested"] == 1.0 and gz["physics"] == "gazebo-harmonic"
     assert gz["family"] == plain["family"].replace("sitl-stress/", "gazebo-stress/", 1)
     assert "--rail-physics gazebo --rail-sim-speedup 1" in gz["harness"]
-    # The reason says whose choice it is and does not lean on the broad
-    # sweep's sentence (which covers speed > 1 only).
+    # The reason states the rule and its date, names no one, and does not
+    # lean on the broad sweep's sentence (which covers speed > 1 only).
     for text in (gz["functional_only_why"], S.GAZEBO_FUNCTIONAL_WHY):
-        assert "the lab's choice" in text and "not the grant's wording" in text, text
+        assert "never KPI-grade" in text and "KPI-grade runs come from hil only" in text, text
+        assert "since 2026-11-17, WP4-04" in text and "lab's" not in text, text
         assert "dual-rail.md" in text and "Test scheduling" not in text, text
     assert kpi_report.scenario_family(gz, "on") == kpi_report.scenario_family(
         plain, "on").replace("sitl-stress/", "gazebo-stress/", 1)
@@ -5294,7 +5295,8 @@ def test_a_gazebo_mission_is_marked_functional_and_never_kpi_grade():
     assert ok, why
     ok, why = is_kpi_grade(man, {"scenario": gz}, dev_waiver="test waiver")
     assert not ok and len(why) == 1 and "functional rail" in why[0], why
-    assert "the lab's choice" in why[0] and "not the grant's wording" in why[0], why
+    assert "never KPI-grade" in why[0] and "KPI-grade runs come from hil only" in why[0], why
+    assert "since 2026-11-17, WP4-04" in why[0] and "lab's" not in why[0], why
     assert "Test scheduling" not in why[0], why
     for bad in (("hil", "gazebo", 1.0), ("sitl", "sitl", 2.0), ("sitl", "gazebo", 0.0),
                 ("sitl", "gazebo", 2.0), ("sitl", "gazebo", 1.5), ("sitl", "gazebo", 0.5),

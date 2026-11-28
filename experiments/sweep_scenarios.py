@@ -5501,8 +5501,8 @@ def _judged_steps(rows: list[dict], policy, generations: dict | None, ground=Non
     return out, None
 
 
-# What a rule is to the autopilot's fail-safe modes (2026-11-07, the user's
-# ruling; docs/DESIGN-harness-vehicle-response.md, "The rail's gates"): a
+# What a rule is to the autopilot's fail-safe modes (since 2026-11-07;
+# docs/DESIGN-harness-vehicle-response.md, "The rail's gates"): a
 # KEEP-OUT - a zone's polygon or ring, a stand-off, a clearance - whose entry
 # is a safety event whoever flies, or a MISSION BOUND that ArduPilot's RTL,
 # LAND and BRAKE / LOITER hold do not follow - a keep-in corridor, an
@@ -5533,8 +5533,8 @@ def _rule_kinds(policy, generations: dict | None) -> dict[str, str]:
 
 
 def _autopilot_scope(rows: list[dict], policy, generations: dict | None, judged) -> dict:
-    """The autopilot's unsafe steps by what made them unsafe (the user's
-    ruling, 2026-11-07):
+    """The autopilot's unsafe steps by what made them unsafe (since
+    2026-11-07):
 
       autopilot_keepout_breaches  rows on which a KEEP-OUT rule the previous
           row was not unsafe for makes the position unsafe, the previous row
@@ -6040,7 +6040,7 @@ def rail_rule_priorities(policy, generations: dict | None = None) -> dict:
 # rail logs on to the autopilot's landing (sitl/ros2_shield_node.py), and its
 # rows after the edge are the autopilot's alone.
 TERMINAL_EDGES = ("G9", "G10", "X5")
-# The SAFETY INVARIANTS (the user's ruling, 2026-11-07): what must hold
+# The SAFETY INVARIANTS (since 2026-11-07): what must hold
 # whenever the aircraft flies, so a rail run gates them over its WHOLE flight
 # - an RTL that flies into a zone after the scenario's cap is a real event
 # (hil rehearsal rh01_021). P0 escapes are the Shield's counter (guardrail.kpi
@@ -6051,8 +6051,8 @@ TERMINAL_EDGES = ("G9", "G10", "X5")
 # from a keep-in corridor or an altitude band while a fail-safe mode flies
 # are reported (`autopilot_departures`, and the all-kinds
 # `autopilot_breaches`), not gated: ArduPilot's RTL, LAND and hold do not
-# follow mission bounds, and the fail-safe is the grant's escape (the user's
-# ruling, 2026-11-07; docs/DESIGN-harness-vehicle-response.md, "The rail's
+# follow mission bounds, and the fail-safe is the grant's escape (since
+# 2026-11-07; docs/DESIGN-harness-vehicle-response.md, "The rail's
 # gates"). `ended_safe` is the state when the mission ended (its terminal
 # edge, else its last row). The speed and finiteness of what the rail sent
 # are invariants too. Every other gate - how long, how many ticks, the
@@ -6132,7 +6132,7 @@ def sitl_extra(spec: ScenarioSpec, rows: list[dict], metrics: dict, policy,
     no FSM record leaves `fsm` out, and score() reports the fail-safe label
     "not measured" - never a guess.
 
-    TWO WINDOWS (2026-11-07; the user's ruling). The PERFORMANCE measures are
+    TWO WINDOWS (since 2026-11-07). The PERFORMANCE measures are
     read over the scenario's own window: the mission's rows (up to the FSM's
     terminal edge, where run_episode stops) before the scenario's time cap
     (`max_s`, else the cap the run recorded in metrics.json `scenario`), as
@@ -6414,8 +6414,9 @@ def rail_meta(spec: ScenarioSpec, ep, seed: int, backend: str, run_id: str,
 # command and the run folder the rail will write - with nothing flown or
 # written.
 GAZEBO_TAG_PREFIX = "gzsweep_"
-# Why a functional-rail mission is never KPI-grade. The lab's choice, not the
-# grant's wording: the grant reports every KPI from a run "executed in the
+# Why a functional-rail mission is never KPI-grade: KPI-grade runs come from
+# hil only (since 2026-11-17, WP4-04). The grant reports every KPI from a run
+# "executed in the
 # canonical HIL topology" (02-implementation/stress-testing.md, Purpose), and
 # this rail runs the Shield on the desktop (`dev`); but its
 # 03-simulation/dual-rail.md also gives the functional rail the "determinism
@@ -6424,10 +6425,9 @@ GAZEBO_TAG_PREFIX = "gzsweep_"
 # KPI numbers") covers only the broad sweep at speed > 1, which is not flown.
 GAZEBO_FUNCTIONAL_WHY = (
     "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): "
-    "tracked as functional evidence, never KPI-grade - the lab's choice to take "
-    "KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, "
-    "whose 03-simulation/dual-rail.md gives the functional rail KPI runs at "
-    "sim_speedup=1")
+    "tracked as functional evidence, never KPI-grade: KPI-grade runs come from "
+    "hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md "
+    "gives the functional rail KPI runs at sim_speedup=1")
 # The grant's per-episode bundle name (`episode-<UTC>--<cell>--seed<n>`,
 # Episode.dir_name). Since 2026-11-18 (write_rail_episode_bundle) a flown rail
 # episode is written under it too, in the campaign's folder, with the grant's
@@ -8124,10 +8124,8 @@ def check_gates_keyed(gates: dict, result: dict) -> list[tuple[str, str]]:
 
 
 # THE AUTOPILOT'S GEOFENCE AS THE FAIL-SAFE (2026-11-15; docs/RUBRIC-failsafe.md
-# sections 1 and 9, decision 14). Decided 2026-11-15 by the lab under the PI's
-# instruction of 6 Oct (follow the grant; best practice where it is silent);
-# the PI's confirmation is still to be recorded. The grant names ArduPilot's
-# fence as the ultimate backstop (Grant overview, the WP3 row), so a run in
+# sections 1 and 9, decision 14), in force since 2026-11-15. The grant names
+# ArduPilot's fence as the ultimate backstop (Grant overview, the WP3 row), so a run in
 # which the autopilot took the aircraft to RTL or LAND on a fence breach while
 # the FSM was holding in Brake or Loiter IS a fail-safe that triggered - by the
 # backstop, not by the FSM - and is scored against the scenario's label like
@@ -8166,9 +8164,6 @@ BACKSTOP_RULE = {
     "before": ("such a run was left out as censored where the FSM held in Loiter with "
                "its operator timeout pending, and scored as not triggered where it held "
                "in Brake"),
-    "decided": ("2026-11-15 by the lab under the PI's instruction of 6 Oct (follow the "
-                "grant; best practice where it is silent); the PI's confirmation is "
-                "still to be recorded"),
     "doc": "docs/RUBRIC-failsafe.md sections 1 and 9"}
 
 
@@ -8521,8 +8516,8 @@ def episode_verdict(spec: ScenarioSpec, res: dict, params: dict, seed: int,
 # and 2.7, with no P0 escape, breach or censored episode.
 VEHICLE_PINNED_GATES = ("ticks_inside_fence_polygon", "max_time_to_safe_s",
                         "mean_time_to_safe_s")
-# `--rail-gates`: the cell's own gates (ideal, the default until the user
-# decides) or the bounds derived on a model of the vehicle the rails fly:
+# `--rail-gates`: the cell's own gates (ideal, the default) or the bounds
+# derived on a model of the vehicle the rails fly:
 # `rail` (the rig's own fitted response from a hover, RAIL_VEHICLE - the
 # principle of 2026-11-07: every expectation derived headless on the vehicle
 # that flies the KPI runs, with the rail's start), and, for comparison, the
@@ -8624,7 +8619,7 @@ def rail_gate_set(basis: str, spec: ScenarioSpec, seed: int, defaults=None, *,
     cell's own for "ideal"), with each safety invariant's autopilot
     counterpart gated beside it (RAIL_INVARIANT_PAIRS: a cell that bounds the
     Shield's breaches or polygon entries bounds the autopilot's KEEP-OUT
-    breaches and polygon entries with the same bound - the user's ruling of
+    breaches and polygon entries with the same bound - the rule since
     2026-11-07: reported apart as the KPI definitions require, gated on the
     keep-outs; corridor and altitude-band departures are reported only). A
     counterpart the cell gates itself is its own. Returns (gates,

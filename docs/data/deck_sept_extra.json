@@ -42,7 +42,7 @@
     ],
     "valid_time_is_a_field_on_every_rule": true,
     "reference_impl_n_types": 2,
-    "_note": "reference_impl_n_types counts the constraint classes present in Prof. Lai's policy_dsl/models.py, for comparison."
+    "_note": "reference_impl_n_types counts the constraint classes present in the reference implementation's policy_dsl/models.py, for comparison."
   },
   "bundles": {
     "wgs84_taipei": {

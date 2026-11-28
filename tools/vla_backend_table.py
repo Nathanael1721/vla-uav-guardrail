@@ -76,8 +76,8 @@ THE PROTOCOL (vla-backend-protocol/2; `protocol` prints it in full)
       R1 DOES NOT COVER A SERVED BACKEND: `measure` loads the model in its own
       process, and the four backends served over protocol v2 are timed only
       by their servers' benches, which this table labels "not R1".
-      C2 WAS ADDED AFTER THE CHOICE IT BEARS ON: the lab named AIoT-VLA v10b
-      for the follow task on 15 November 2026, the test is dated 16 November.
+      C2 WAS ADDED AFTER THE CHOICE IT BEARS ON: AIoT-VLA v10b became the
+      follow default on 15 November 2026, the test is dated 16 November.
       It was added because that choice rests on a follow and C1 is a GOTO to
       a coordinate, which a follow-only model cannot fly. It therefore
       describes the chosen backend and compares it only with backends that
@@ -114,8 +114,8 @@ THE DEFAULT LINE
   C2 flights, and the stub - R1's floor - an R1 on an Orin. Dates are the
   lab's local dates (UTC+8): a measurement's UTC time is brought to that
   zone before it is compared. The line then carries the backend's own
-  numbers, good or not, and says who named it: the lab, with this tool. It
-  never records anyone's confirmation.
+  numbers, good or not, the date it became the default and the command that
+  recorded it.
 
 WHAT `measure` WILL AND WILL NOT DO
 
@@ -355,13 +355,13 @@ PROTOCOL = {
     },
     "C2_follow_closed_loop": {
         "added": PROTOCOL_DATE,
-        # Recorded in the protocol itself (the id is unchanged; whether to
-        # bump it is the lab's call): the table JSON built on 16 November
+        # Recorded in the protocol itself (the id is unchanged; bumping it is
+        # a separate step): the table JSON built on 16 November
         # carries the protocol without this amendment.
         "amended": C2_ESTIMATOR_NULL_AMENDED,
         "added_after_the_choice": (
-            "C2 was added on 16 November 2026, after the lab named AIoT-VLA v10b for the "
-            "follow task on 15 November 2026. It was added because that choice rests on a "
+            "C2 was added on 16 November 2026, after AIoT-VLA v10b became the follow "
+            "default on 15 November 2026. It was added because that choice rests on a "
             "follow, and C1 is a GOTO to a coordinate that a follow-only model cannot fly. "
             "A test written after the choice it bears on is not a prediction: C2 describes "
             "the chosen backend, and compares it only with backends that flew the same test"),
@@ -3184,13 +3184,11 @@ def name_default(t: dict, backend: str, scope: str | None, date: str | None,
         raise DefaultRefused(f"--default {backend}: the set does not yet compare it with the "
                          f"other backends on the same tests - " + "; ".join(gaps))
     return {"backend": backend, "label": row["label"], "scope": scope.strip(), "date": day,
-            "named_by": "the lab",
             "recorded_with": "python tools/vla_backend_table.py table --default",
             "set_newest_measurement": newest, "protocol_date": PROTOCOL_DATE,
             "rate_orin": cells["rate_orin"],
             "closed_loop_hil_c1": cells["closed_loop_hil_c1"],
-            "closed_loop_hil_c2": cells["closed_loop_hil_c2"],
-            "confirmation": "this tool records no confirmation of the choice by anyone"}
+            "closed_loop_hil_c2": cells["closed_loop_hil_c2"]}
 
 
 def build_table(demo_out: Path = ROOT / "demo" / "out",
@@ -3821,13 +3819,12 @@ def render_markdown(t: dict) -> str:
     d = t.get("default_backend")
     if d:
         default_line = (
-            f"**Default backend:** {d['label']} for {d['scope']}, named by {d['named_by']} on "
+            f"**Default backend:** {d['label']} for {d['scope']}, the default since "
             f"{d['date']} (`{d['recorded_with']}`), after this measurement set (its newest "
             f"measurement: "
             f"{d['set_newest_measurement']}; `{t['protocol']['id']}` of {d['protocol_date']}). "
             f"Its own numbers in this set. Orin rate: {d['rate_orin']}. C1: "
-            f"{d['closed_loop_hil_c1']}. C2: {d['closed_loop_hil_c2']}. "
-            f"{d['confirmation'][0].upper() + d['confirmation'][1:]}. {t['decision']}")
+            f"{d['closed_loop_hil_c1']}. C2: {d['closed_loop_hil_c2']}. {t['decision']}")
     else:
         default_line = f"**Default backend:** none. {t['decision']}"
         gaps = t.get("comparison_gaps")
@@ -3963,7 +3960,7 @@ def main(argv=None) -> int:
     p_t.add_argument("--default-scope", default=None,
                      help="what it is the default for, e.g. \"the follow task\"")
     p_t.add_argument("--default-date", default=None, metavar="YYYY-MM-DD",
-                     help="the day the lab named it, as the lab's local date (UTC+8)")
+                     help="the default's date, as a local date (UTC+8)")
     p_r = sub.add_parser("respec", help="refresh the committed table's row text from BACKENDS "
                                         "and re-render it from its own JSON, without "
                                         "re-reading the run folders (the measurements stay "

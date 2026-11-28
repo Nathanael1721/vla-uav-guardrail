@@ -827,7 +827,7 @@ def load_run(run: Path, by_hash: dict, by_id: dict, trust_store=None) -> dict:
     # (rescore_kpis.policy_caps). None without a resolved policy.
     k = K.compute(rows, prios, m_c, caps=R.policy_caps(pol))
     if cap is not None and len(rows_all) != len(rows):
-        # A safety invariant is the whole flight's (the harness's ruling).
+        # A safety invariant is the whole flight's (the harness's rule).
         kw = K.compute(rows_all, prios, m_c, caps=R.policy_caps(pol))
         k.update({f: v for f, v in kw.items() if f.startswith("p0_")})
     if sc_doc is not None:
@@ -1838,6 +1838,16 @@ def load_rescore(path: str | Path) -> dict:
 _TABLE_FIGURE = ("runs", "scored", "correct", "failsafe_trigger_correctness", "wilson_low_95")
 
 
+def _backstop_terms(rule):
+    """A table's GeoFence backstop rule as a merge compares it: every key but
+    `decided`, a prose date line that tables re-scored before 2026-11-28 carry
+    and experiments/sweep_scenarios.py BACKSTOP_RULE no longer writes (its
+    `since` says the same). The same rule with and without it merges."""
+    if not isinstance(rule, dict):
+        return rule
+    return {k: v for k, v in rule.items() if k != "decided"}
+
+
 def load_rescores(paths: list) -> dict | None:
     """--rescore-rail, once or more (experiments/sweep_scenarios.py
     --rescore-rail writes one table per campaign): one table (load_rescore)
@@ -1866,7 +1876,10 @@ def load_rescores(paths: list) -> dict | None:
                                           "2026-11-15 has none)"),
                         ("max_s_add", "flight length (seconds past the rail's cap, "
                                       "--hil-max-s-add)")):
-            if t[f] != first[f]:
+            mine, theirs = t[f], first[f]
+            if f == "backstop_rule":
+                mine, theirs = _backstop_terms(mine), _backstop_terms(theirs)
+            if mine != theirs:
                 raise SystemExit(
                     f"--rescore-rail {t['path']} and {first['path']} disagree on the {what} "
                     f"({t[f]!r} vs {first[f]!r}): re-score every campaign with one checkout "
@@ -3915,7 +3928,7 @@ def _render_failsafe_readings(fr: dict | None) -> list[str]:
         said = str(rule.get("rule") or "?")
         L += [f"**The GeoFence backstop (since {rule.get('since')}).** {said[0].upper()}"
               f"{said[1:]}: correct where the label expects a fail-safe, a "
-              f"false trigger where it does not. Decided {rule.get('decided')} "
+              f"false trigger where it does not. In force since {rule.get('since')} "
               f"({rule.get('doc')}). Before that, {rule.get('before')}. Each reading below "
               f"counts such runs (\"By the GeoFence backstop\") and gives the figure with "
               f"them read as before the rule and with them counted as not triggered; they "
@@ -4315,7 +4328,7 @@ def _top_failure_table(rows: list[dict]) -> list[str]:
 
 def _render_rail_autopilot(episodes: list[dict]) -> list[str]:
     """Rail runs of the stress library whose AUTOPILOT made a move into an
-    unsafe position (2026-11-07, the user's ruling): its keep-out breaches
+    unsafe position (since 2026-11-07): its keep-out breaches
     and polygon entries, gated by the harness like the Shield's, and its
     departures from a keep-in corridor or an altitude band while a fail-safe
     mode flew, reported and not gated (ArduPilot's RTL, LAND and hold do not

@@ -65,7 +65,7 @@ UNRESOLVED = "unresolved"
 # grant's `dev`: one PC, no Orin. Five runs carry the old label; they are read
 # as `dev` (LEGACY_TOPOLOGY_LABELS), never rewritten.
 #
-# Since the PI's 2026-10-06 decision a Jetson Orin is the `hil` machine, and
+# Since 2026-10-06 a Jetson Orin is the `hil` machine, and
 # the same Shield node is meant to move onto the real drone (`flight`) with no
 # code change. So `hil` and `flight` are no longer refused outright: they are
 # accepted on EVIDENCE the node gathers from the machine it runs on and the
@@ -103,12 +103,12 @@ def projectairsim_topology(sim_address: str | None) -> str:
 # blurred in either direction.
 TOPOLOGY_ARDUPILOT_SITL = "ardupilot-sitl-pymavlink"
 
-# The PI's written decision that `dev` runs may carry contractual KPI figures
-# (question PQ1 in the 2026-10-06 plan), or None while there is none. When the
-# answer arrives, set this to a citation ("PI email 2026-10-xx: ...") and
-# is_kpi_grade() will accept evidence-backed dev runs, naming the waiver in the
-# reasons. Until then a dev run is never KPI-grade: the grant reserves KPI
-# figures for hil, and a constant that says otherwise is the drift this replaced.
+# A recorded dev waiver: the citation of a written record that lets `dev` runs
+# carry contractual KPI figures, or None while none is recorded (none is). Set
+# to such a citation, is_kpi_grade() accepts evidence-backed dev runs and names
+# the waiver in the reasons. Without one a dev run is never KPI-grade: the grant
+# reserves KPI figures for hil, and a constant that says otherwise is the drift
+# this replaced.
 DEV_KPI_WAIVER: str | None = None
 
 
@@ -1167,7 +1167,8 @@ def _sitl_elsewhere_missing(ev: dict) -> list[str]:
     """hil: is the ArduPilot SITL autopilot shown to run off the Shield's host?
 
     Layout-independent since 2026-10-07. The rule before it asked for a
-    non-loopback fcu_url remote, which only the PI reference's layout gives:
+    non-loopback fcu_url remote, which only the reference implementation's
+    (kuanting-vla-uav-guardrail) layout gives:
     the grant's layout (MAVROS on the desktop; its fcu_url is loopback
     there) and this repository's runbook (MAVROS on the Orin with
     `udp://:14555@`, the URL that works behind mavlink-router) were both
@@ -1375,7 +1376,7 @@ def build_manifest(policy_hash: str, model_id: str, seed: int,
                     f"the scene's robot through MAVROS: " + "; ".join(why))
     if topology == TOPOLOGY_DEV:
         # The guard opens on EVIDENCE, never on the caller's word. `dev` is the
-        # one label that becomes KPI-eligible if the PI grants the waiver
+        # one label that becomes KPI-eligible under a recorded dev waiver
         # (DEV_KPI_WAIVER), so the caller must show it was actually talking to
         # a flight controller through MAVROS 2 - a fact only a live connection
         # can produce.
@@ -1714,7 +1715,7 @@ def is_kpi_grade(manifest: dict, metrics: dict,
     from a run "executed in the canonical HIL topology", and its Architecture
     constraints make that `hil` (Jetson Orin). `dev` - our desktop SITL +
     MAVROS 2 rail, including runs stored as "canonical-hil" - qualifies only
-    under a written PI waiver, passed here or recorded in DEV_KPI_WAIVER.
+    under a recorded dev waiver, passed here or recorded in DEV_KPI_WAIVER.
     """
     reasons: list[str] = []
     waiver = dev_waiver if dev_waiver is not None else DEV_KPI_WAIVER
@@ -1743,8 +1744,7 @@ def is_kpi_grade(manifest: dict, metrics: dict,
             reasons.append(
                 f"topology is {shown}: the grant's desktop configuration, which "
                 f"it does not use for reported KPI numbers - those come from "
-                f"{TOPOLOGY_HIL!r} (Jetson Orin). A dev run counts only under a "
-                f"written PI waiver, and none is recorded (PQ1)")
+                f"{TOPOLOGY_HIL!r} (Jetson Orin).")
     else:
         reasons.append(
             f"topology is {shown}, not the grant's {TOPOLOGY_HIL!r} (nor a "
@@ -1789,18 +1789,17 @@ def is_kpi_grade(manifest: dict, metrics: dict,
     # A mission of a functional sweep (2026-11-17, WP4-04): the stress
     # harness's scenario record (metrics.json `scenario`) says it was flown on
     # the Gazebo functional rail. Refused whatever its manifest reads, a dev
-    # waiver included: the lab's choice to take KPI-grade runs from hil only,
-    # not the grant's wording - the grant's 03-simulation/dual-rail.md gives
-    # the functional rail KPI runs at sim_speedup=1, and its "tracked but not
-    # part of the final KPI numbers" covers the broad sweep at speed > 1 only.
+    # waiver included: KPI-grade runs come from hil only. The grant's
+    # 03-simulation/dual-rail.md gives the functional rail KPI runs at
+    # sim_speedup=1, and its "tracked but not part of the final KPI numbers"
+    # covers the broad sweep at speed > 1 only.
     # No record before that date carries the key, so no earlier verdict moves.
     scen = metrics.get("scenario")
     if isinstance(scen, dict) and scen.get("functional_only"):
         reasons.append(
             f"flown on the functional rail ({scen.get('physics') or 'functional'}): "
-            f"tracked as functional evidence, never KPI-grade - the lab's choice to "
-            f"take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's "
-            f"wording")
+            f"tracked as functional evidence, never KPI-grade: KPI-grade runs come "
+            f"from hil only (since 2026-11-17, WP4-04)")
 
     # Setpoints the Shield published that the MAVLink adapter did not hand to
     # MAVROS (2026-11-17; guardrail/delivery.py): the run's KPIs are computed

@@ -702,10 +702,11 @@ def test_the_committed_serving_summary_is_in_the_committed_table():
 
 
 def _committed_default_ok(t):
-    """The committed default: AIoT-VLA v10b for the follow task, named by the lab on 18 Nov."""
+    """The committed default: AIoT-VLA v10b for the follow task, the default since 18 Nov.
+    The record names no one: no `named_by`, no `confirmation`."""
     d = t["default_backend"]
     return (d is not None and d["backend"] == "aiotvla_v10b" and d["scope"] == "the follow task"
-            and d["date"] == "2026-11-18" and d["named_by"] == "the lab"
+            and d["date"] == "2026-11-18" and "named_by" not in d and "confirmation" not in d
             and d["date"] > d["set_newest_measurement"])
 
 # --------------------------------------------------------------------------- #
@@ -886,10 +887,11 @@ def test_protocol_2_keeps_r1_and_c1_and_says_c2_came_after_the_choice():
     c2 = p["C2_follow_closed_loop"]
     said = c2["added_after_the_choice"]
     assert c2["added"] == V.PROTOCOL_DATE == "2026-11-16"
-    assert "after the lab named AIoT-VLA v10b" in said and "15 November 2026" in said
+    assert "after AIoT-VLA v10b became the follow default" in said and "15 November 2026" in said
     assert "follow-only model cannot fly" in said and "not a prediction" in said
-    # never the PI's: the choice is the lab's, in this tool's words
+    # no one is named for the choice, in this tool's words
     assert "PI" not in said and "accepted" not in said and "approved" not in said
+    assert "the lab" not in said and "named" not in said, said
     outs = " ".join(c2["outputs"])
     for needed in ("within", "30 m", "decision_hz_mission", "interventions_per_100_ticks",
                    "p0_escapes"):
@@ -2006,15 +2008,16 @@ def test_the_default_line_is_none_until_a_default_is_named_after_the_set():
     d = t["default_backend"]
     assert (d["backend"], d["scope"], d["date"]) == ("aiotvla_v10b", "the follow task",
                                                      "2026-11-17")
-    assert d["set_newest_measurement"] == "2026-11-15" and d["named_by"] == "the lab"
+    assert d["set_newest_measurement"] == "2026-11-15"
+    assert "named_by" not in d and "confirmation" not in d, d
     assert d["closed_loop_hil_c2"].startswith("C2, 3 flights")
     assert d["rate_orin"].startswith("not R1 - own inputs")
     md = V.render_markdown(t)
     line = next(ln for ln in md.splitlines() if ln.startswith("**Default backend:**"))
     assert "AIoT-VLA v10b" in line and "for the follow task" in line and "2026-11-17" in line
-    assert "named by the lab on 2026-11-17" in line and "within 30 m 0.200-0.300" in line, line
-    assert "records no confirmation of the choice by anyone" in line
-    for word in ("the PI", " PI ", "approved", "accepted", "confirmed by"):
+    assert "the default since 2026-11-17" in line and "within 30 m 0.200-0.300" in line, line
+    for word in ("the PI", " PI ", "approved", "accepted", "confirmed by", "named by",
+                 "the lab on", "confirmation"):
         assert word not in line, (word, line)
     # the command line: a refusal writes nothing and exits 2
     oj, om = _tmp() / "t.json", _tmp() / "t.md"
@@ -2293,7 +2296,8 @@ def test_the_committed_table_is_protocol_2_with_real_cells_only():
     t = json.loads(COMMITTED_TABLE.read_text(encoding="utf-8"))
     assert t["protocol"]["id"] == "vla-backend-protocol/2" and _committed_default_ok(t)
     md = (ROOT / "deploy" / "evidence" / "vla_backend_table.md").read_text(encoding="utf-8")
-    assert "**Default backend:** AIoT-VLA v10b" in md and "named by the lab on 2026-11-18" in md
+    assert "**Default backend:** AIoT-VLA v10b" in md and "the default since 2026-11-18" in md
+    assert "named by the lab" not in md and "confirmation of the choice" not in md
     assert t["protocol"]["C2_follow_closed_loop"]["added_after_the_choice"] in md
     benches = {r["source"]["file"]: r for r in V.extract_orin_benches(V.EVIDENCE)}
     for r in t["rows"]:

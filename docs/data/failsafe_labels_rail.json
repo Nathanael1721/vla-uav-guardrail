@@ -8,7 +8,7 @@
   "r2": "rail vehicle, E5 on the prescribed flight (sections 7 and 8)"
  },
  "adopted_kpi_reading": "r2",
- "adopted": "2026-11-10, the user's decision of 9-10 November (\"follow the best practice that meets the KPI criteria\"), after the rig had shown the autopilot's lag (rh01, 2026-11-07): not a pre-registered reading; (a) and (r) are printed beside it",
+ "adopted": "2026-11-10 (docs/RUBRIC-failsafe.md sections 7 and 8), after the rig had shown the autopilot's lag (rh01, 2026-11-07): not a pre-registered reading; (a) and (r) are printed beside it",
  "length": "scenario: read at the scenario's own length. rail: undecided there (no clause holds and an E5 spell was still running at its end) and read on the cell flown 35 s longer, as a rail flies it (sweep_scenarios.rail_max_s; section 8)",
  "undecided": "expected null: undecided at the scenario's length and not resolved by the longer flight (or none was flown); not guessed",
  "built": {
