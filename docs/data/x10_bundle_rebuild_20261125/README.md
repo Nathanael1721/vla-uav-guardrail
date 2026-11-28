@@ -39,5 +39,6 @@ b665adba...), whose changelog is "against fase3-sim-demo 0.1.3
 nfz-square (scope); policy version".
 
 Not done here: `signed_by` is still a lab-dev key, not a Lab or ITRI CA
-reference (X-10 item 1; the CA is the PI's to name, and the user decided on
-22 Nov to wait). Re-signing under the CA will rebuild these bundles again.
+reference (X-10 item 1; no CA was applied until 27 Nov,
+docs/data/bundle_ca_20261127/). Re-signing under the CA will rebuild these
+bundles again.

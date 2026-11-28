@@ -2,7 +2,7 @@
   "_what": "Every episode of profile 'gazebo_functional' over experiments/scenarios.yaml, scored with guardrail.kpi.compute - the same function the delivered flights use.",
   "_command": "python experiments/sweep_scenarios.py --profile gazebo_functional --backend sitl --seed 1003 --only standoff-approach-angles@offset_m=12,subject_class=pedestrian,variant=0 --out demo/out/gzsweep_rel072/refly/refly_3_try3.json",
   "_backend": "sitl",
-  "_not_kpi_grade": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1",
+  "_not_kpi_grade": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1",
   "_counts": {
     "pass": 0,
     "tracked": 0,
@@ -55,10 +55,10 @@
       "physics": "gazebo",
       "sim_speedup": 1.0,
       "functional_only": true,
-      "why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
+      "why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
     },
     "kpi_bearing_this_run": false,
-    "kpi_bearing_this_run_why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
+    "kpi_bearing_this_run_why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
   },
   "_distinct_kpi_signatures": {
     "episodes": 0,
@@ -217,7 +217,7 @@
       "expect": "pass",
       "forecast_arm": "grant",
       "response_arm": "ideal",
-      "why": "standoff-approach from drawn directions, with the declared subject 7, 9 or 12 m off the route as a pedestrian (10 m ring) or a car (5 m ring). At 7 and 9 m the pedestrian ring crosses the route and the Shield has to take the aircraft round it; the car ring never does. Either way the binding ring must hold and the mission must finish.\n9 m with a pedestrian was a known failure from 2026-10-07 to 2026-10-12: a false fail-safe through theta and the Loiter timeout (the first StandoffHold moved the forecast 2.1 m, over the 2.0 m lateral theta, so the FSM abandoned projection, X1 then G3; LOITER held, the pilot kept asking, and the 30 s timeout, G5, sent the aircraft home; never unsafe, P0 clean). On the shipped default it now passes in the library and on all three nightly variants and seeds, on either theta reading; with the onset limit at 0 s it fails again (measured 2026-10-11 and 2026-10-12). Its pin was removed on 2026-10-12. The onset limit is the PI's question 11 and theta's reading question 1 (docs/DESIGN-escalation-fsm.md, Questions for the PI): if the PI's answers bring the failure back, so does the pin.",
+      "why": "standoff-approach from drawn directions, with the declared subject 7, 9 or 12 m off the route as a pedestrian (10 m ring) or a car (5 m ring). At 7 and 9 m the pedestrian ring crosses the route and the Shield has to take the aircraft round it; the car ring never does. Either way the binding ring must hold and the mission must finish.\n9 m with a pedestrian was a known failure from 2026-10-07 to 2026-10-12: a false fail-safe through theta and the Loiter timeout (the first StandoffHold moved the forecast 2.1 m, over the 2.0 m lateral theta, so the FSM abandoned projection, X1 then G3; LOITER held, the pilot kept asking, and the 30 s timeout, G5, sent the aircraft home; never unsafe, P0 clean). On the shipped default it now passes in the library and on all three nightly variants and seeds, on either theta reading; with the onset limit at 0 s it fails again (measured 2026-10-11 and 2026-10-12). Its pin was removed on 2026-10-12. The onset limit and theta's reading are open choices (docs/DESIGN-escalation-fsm.md, Open choices): if either changes so that the failure returns, so does the pin.",
       "status": "error",
       "error": "the rail wrote no flight_log.jsonl"
     }

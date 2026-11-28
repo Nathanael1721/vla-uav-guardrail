@@ -97,7 +97,7 @@ is not asked while the detector has no box, and the mission ran 90 s more before
    one layer on the Orin Nano (CHANGELOG 2026-10-28). This folder claims no int8 7B number.
 3. **The gate's prescribed action is the swap to a smaller backend.** The grant's examples,
    BitVLA and TinyVLA, have no timing here (BitVLA's weights were not obtained; TinyVLA is not
-   in the backend set). The smaller backend the lab built and named for the follow task on 15 Nov 2026 is
+   in the backend set). The smaller backend built for the follow task, chosen for it on 15 Nov 2026 and the default backend since 18 Nov 2026 (deploy/evidence/vla_backend_table.md), is
    AIoT-VLA v10b. **It passes the gate on the AGX Orin in flight**: round-trip p95 84.0-84.7 ms
    on each of its three C2 flights (84.5 ms pooled over 10716 answers), and 13.15-13.22
    decisions/s while asked (stream feed, 0.05 s capture; see above). Its model time alone is

@@ -2,7 +2,7 @@
   "_what": "Every episode of profile 'gazebo_functional' over experiments/scenarios.yaml, scored with guardrail.kpi.compute - the same function the delivered flights use.",
   "_command": "python experiments/sweep_scenarios.py --profile gazebo_functional --backend sitl --seed 1003 --only nfz-head-on --out demo/out/gzsweep_rel070/refly_1003_nfz-head-on_try2.json",
   "_backend": "sitl",
-  "_not_kpi_grade": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1",
+  "_not_kpi_grade": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1",
   "_counts": {
     "pass": 0,
     "tracked": 0,
@@ -54,10 +54,10 @@
       "physics": "gazebo",
       "sim_speedup": 1.0,
       "functional_only": true,
-      "why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
+      "why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
     },
     "kpi_bearing_this_run": false,
-    "kpi_bearing_this_run_why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade - the lab's choice to take KPI-grade runs from hil only (2026-11-17, WP4-04), not the grant's wording, whose 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
+    "kpi_bearing_this_run_why": "flown on the Gazebo Harmonic functional rail (dev topology, sim_speedup 1.0): tracked as functional evidence, never KPI-grade: KPI-grade runs come from hil only (since 2026-11-17, WP4-04); the grant's 03-simulation/dual-rail.md gives the functional rail KPI runs at sim_speedup=1"
   },
   "_distinct_kpi_signatures": {
     "episodes": 0,

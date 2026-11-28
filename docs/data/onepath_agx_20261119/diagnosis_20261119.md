@@ -1,8 +1,8 @@
 # Diagnosis of the 19 Nov 2026 AGX CityLife follow runs (code bfb4973)
 
-Produced by an independent read-only investigation (three investigators, each claim re-checked by two adversarial verifiers, one synthesis) over the run logs; no file was changed and nothing was flown for it.
+Produced by a read-only investigation (three lines of inquiry, each claim re-checked twice, one synthesis) over the run logs; no file was changed and nothing was flown for it.
 
-**Sources and how to read this.** Every number below comes from claims that two adversarial verifiers re-checked. Where a verifier refuted or corrected a claim, the corrected version is used. Each statement is marked measured (re-computed from the run files) or inferred (an interpretation, or something the logs cannot show directly).
+**Sources and how to read this.** Every number below comes from claims that were re-checked twice. Where a re-check refuted or corrected a claim, the corrected version is used. Each statement is marked measured (re-computed from the run files) or inferred (an interpretation, or something the logs cannot show directly).
 
 Run folders are in `demo/out/<tag>/` of the lab checkout (gitignored). Frames, PIP videos and the full runs are in `F:/vla_drone_offload/jetson_runs/<tag>/`. The 3 Nov and 4 Nov baselines are in `D:/` and `E:/vla_drone_offload/jetson_runs/`. The investigation's scratch scripts were not kept in the repository.
 
@@ -75,7 +75,7 @@ All files below are in `agx_onepath_shield_03/` unless another path is given.
 - Second streak of 10, seq996-1005 (captured about 229.1-234.1 s): refused as "short pass" at 4-7, then "not moving" at 8-10 (shift 0.24/0.56/2.30 m against bars of 3.04/3.13/2.95 m).
 - Truth shows the car standing at (58.3,-37.5) from about 227.6 s to about 231.6-232.2 s. At seq1006 (45.5 m) "too far" reset the streak.
 - Commit at seq1487 with streak 8 (capture about 406.8-407.1 s).
-- With seq886 as the anchor time, the replay also matches every logged far value. With seq885, one verifier found 37 far-count mismatches.
+- With seq886 as the anchor time, the replay also matches every logged far value. With seq885, one re-check found 37 far-count mismatches.
 
 **Search behaviour (measured; inferred where marked)**
 - The planner target stayed at the junction (205,-41) from 194 s to about 406 s, in hold mode from about 204 s.

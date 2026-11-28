@@ -23,7 +23,7 @@ flew 8 missions on one seed.
   ArduCopter V4.5.7 (2a3dc4b7); topology `dev`, sim_speedup 1.0; pilot
   `guardrail.vla_stub.GotoPilot` (or the cell's constant action).
 - **Not KPI-grade, by design:** every mission's record is `functional_only`
-  (the lab's choice of 17 Nov: KPI-grade runs come from hil only), so
+  (since 17 Nov KPI-grade runs come from hil only), so
   `guardrail.manifest.is_kpi_grade` refuses it. The figures below are
   functional evidence and are never pooled with the hil KPI figures
   (ntFIN5, `../kpi_ntFIN5/`).

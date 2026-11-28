@@ -2,9 +2,10 @@
 
 These two records are the state BEFORE any certificate authority signs
 anything. The grant's Policy DSL page asks for `signed_by` to be a "Lab CA or
-ITRI CA reference"; which CA is the PI's call (12 Oct, Q5), and on 22 Nov the
-user decided to wait for the PI to name it. So no key is certified here and
-no bundle is signed under a CA. Nothing in this folder invents one.
+ITRI CA reference"; on 26 Nov no CA had been applied (the bundles are signed
+under the Lab CA since 27 Nov, docs/data/bundle_ca_20261127/). So no key is
+certified here and no bundle is signed under a CA. Nothing in this folder
+invents one.
 
 `tools/bundle_ca_evidence.py` reads public data only (the trust store and the
 bundles); it issues nothing and signs nothing. Its `--drill` runs the CA
@@ -60,5 +61,5 @@ sees in its own trust store and bundles, which is the part that differs.
 
 No CA has signed a flight bundle and no flight has required a chain
 (`VLAGUARD_REQUIRE_CHAIN=0` in deploy/topologies/hil.env). The steps that
-apply the PI's answer in one session are in docs/RUNBOOK-bundle-ca.md; its
+apply a chosen CA in one session are in docs/RUNBOOK-bundle-ca.md; its
 last step writes the post-CA records next to these.

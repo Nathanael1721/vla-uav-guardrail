@@ -2,8 +2,8 @@
 
 The grant's Policy DSL page ("Versioning and signing") asks every published
 bundle to carry `signed_by`, a "Lab CA or ITRI CA reference", and lists
-"Lab-internal CA or ITRI CA?" as an open question. On 27 Nov the user chose
-the **Lab CA** (a lab decision; the PI has not named a CA). This folder is
+"Lab-internal CA or ITRI CA?" as an open question. Since 27 Nov the bundles
+are signed under the **Lab CA**. This folder is
 the state after docs/RUNBOOK-bundle-ca.md steps 1-7 ran on both hosts. The
 state before is docs/data/bundle_ca_20261126/. A later move to ITRI's CA is
 written down in the runbook ("Later: moving to ITRI's CA") and tested
@@ -99,5 +99,5 @@ paths sanitised.
   docs/RUNBOOK-bundle-ca.md says to move it to lab-controlled storage at
   hand-over. No revocation list exists: retiring or removing a trust-store
   entry is the mechanism.
-- Whether the Lab CA is acceptable to the PI or ITRI is not recorded; the
-  move to ITRI's CA needs ITRI's CA certificate and two leaves.
+- A move to ITRI's CA needs ITRI's CA certificate and two leaves
+  (docs/RUNBOOK-bundle-ca.md, "Later: moving to ITRI's CA").

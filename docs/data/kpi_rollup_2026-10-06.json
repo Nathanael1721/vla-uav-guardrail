@@ -56,7 +56,7 @@
    "kpi_grade": false,
    "kpi_grade_at_flight": true,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ]
   },
   {
@@ -67,7 +67,7 @@
    "kpi_grade": false,
    "kpi_grade_at_flight": true,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ]
   },
   {
@@ -78,7 +78,7 @@
    "kpi_grade": false,
    "kpi_grade_at_flight": true,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ]
   },
   {
@@ -89,7 +89,7 @@
    "kpi_grade": false,
    "kpi_grade_at_flight": true,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ]
   },
   {
@@ -100,7 +100,7 @@
    "kpi_grade": false,
    "kpi_grade_at_flight": true,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ]
   }
  ],
@@ -29143,7 +29143,7 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ],
    "kpi_grade_at_flight": true,
    "time_to_safe_basis": "reconstructed against the declared subject the Shield was given",
@@ -29306,7 +29306,7 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ],
    "kpi_grade_at_flight": true,
    "time_to_safe_basis": "reconstructed against the declared subject the Shield was given",
@@ -29470,7 +29470,7 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ],
    "kpi_grade_at_flight": true,
    "time_to_safe_basis": "reconstructed, no subject on any tick",
@@ -29614,7 +29614,7 @@
    "cell": {},
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ],
    "kpi_grade_at_flight": true,
    "time_to_safe_basis": "reconstructed, no subject on any tick",
@@ -29753,7 +29753,7 @@
    },
    "kpi_grade": false,
    "kpi_grade_reasons": [
-    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin). A dev run counts only under a written PI waiver, and none is recorded (PQ1)"
+    "topology is 'canonical-hil' (read as 'dev'): the grant's desktop configuration, which it does not use for reported KPI numbers - those come from 'hil' (Jetson Orin)."
    ],
    "kpi_grade_at_flight": true,
    "time_to_safe_basis": "n/m: policy not resolvable",

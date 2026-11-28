@@ -1,9 +1,9 @@
 # Mid-term gate (2026-07-20): what the reference repository's git dates
 
-Read on 16 Nov 2026 from the PI's reference repository as cloned beside this
+Read on 16 Nov 2026 from the reference repository as cloned beside this
 one (`kuanting-vla-uav-guardrail/`, a separate git history, not part of this
 repository). Dates are git author dates. Nothing here says the mid-term gate
-was met: it records what existed, where and by whom, so the PI can rule.
+was met: it records what existed, where and by whom.
 
 Commands (run inside that clone):
 
@@ -16,7 +16,7 @@ Commands (run inside that clone):
 
 | Commit | Date | Author | On | What it holds |
 |---|---|---|---|---|
-| 9e039b0 "1st commit" | 2026-07-05 | the PI | origin/main and every branch | packages/policy-dsl (policy_dsl.schema.json, models.py, ingest.py, ir.py of 158 lines, projection.py, tests); packages/safety-shield (repair.py with `AltitudeClamp` and `LateralProjection`, checker.py, audit.py); ros2_ws/src/safety_shield_node/safety_shield_node/node.py (class `ShieldNode`: subscribes to /vla/action_4d and two MAVROS position topics, publishes /shield/setpoint and /shield/intercept); ros2_ws/src/mavlink_adapter; demo/mid_term_demo.py; sim/README.md, which says the perception rail "(Project AirSim + HIL bridge) is deferred per the 2026-06-30 fallback gate" |
+| 9e039b0 "1st commit" | 2026-07-05 | the reference author | origin/main and every branch | packages/policy-dsl (policy_dsl.schema.json, models.py, ingest.py, ir.py of 158 lines, projection.py, tests); packages/safety-shield (repair.py with `AltitudeClamp` and `LateralProjection`, checker.py, audit.py); ros2_ws/src/safety_shield_node/safety_shield_node/node.py (class `ShieldNode`: subscribes to /vla/action_4d and two MAVROS position topics, publishes /shield/setpoint and /shield/intercept); ros2_ws/src/mavlink_adapter; demo/mid_term_demo.py; sim/README.md, which says the perception rail "(Project AirSim + HIL bridge) is deferred per the 2026-06-30 fallback gate" |
 | 2ad3250 | 2026-07-08 | the developer | fork branches | fix(shield): trend-aware recovery for vehicles already inside an NFZ |
 | ecf5f31 | 2026-07-08 | the developer | fork branches | demo: kinematic harness for the functional rail (no ROS needed) |
 | 29a96d2 | 2026-07-08 | the developer | fork branches | sim: SITL+ROS bring-up (sim/run_sitl_ros_demo.sh, sim/README-sitl-demo.md) and a finding report |
@@ -26,7 +26,7 @@ Commands (run inside that clone):
 
 Limits of this record:
 
-- 9e039b0 is the PI's work (the reference implementation). The delivered
+- 9e039b0 is the reference implementation's own commit. The delivered
   code in this repository (guardrail/, sitl/) was written separately; its
   own first commit is 2026-08-24 and its typed IR is of 2026-10-06
   (docs/FINAL-REPORT.md section 7.1).
