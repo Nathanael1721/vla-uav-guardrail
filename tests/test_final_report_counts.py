@@ -116,9 +116,9 @@ def test_every_printed_total_is_the_recount():
     assert re.search(rf"re-assessed \d+ \w+: {re.escape(phrase)}\)", flat_report), \
         f"the report's Appendix A preamble does not print {phrase}"
     # no stale total of the four statuses survives in either file's current
-    # text (the dated independent-review notes at the end keep their own)
+    # text (the dated re-assessment notes at the end keep their own)
     any_total = re.compile(r"\b(\d+) DONE, (\d+) PARTIAL, (\d+) DRIFT, (\d+) MISSING\b")
-    for rel, flat, note in ((OUTLINE, flat_outline, "## Independent-review note"),
+    for rel, flat, note in ((OUTLINE, flat_outline, "## Re-assessment note"),
                             (REPORT, flat_report, "## Appendix B")):
         assert note in flat, f"{rel}: no {note!r} heading"
         for m in any_total.finditer(flat.split(note)[0]):
@@ -167,7 +167,7 @@ def test_no_lateness_column_or_narrative():
 
 # The dated notes at the end of each file are historical records, kept as
 # they were written; the rules below hold the current text before them.
-DATED_NOTE = {REPORT: "\n## Appendix B", OUTLINE: "\n## Independent-review note"}
+DATED_NOTE = {REPORT: "\n## Appendix B", OUTLINE: "\n## Re-assessment note"}
 
 
 def _current(rel: str) -> tuple[str, str]:

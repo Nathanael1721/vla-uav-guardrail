@@ -44,7 +44,8 @@ over MAVLink, where the grant puts it ("GCS-set AP GeoFence parameters ...
 remain configured as a last-line backstop"). The four cases were
 shakedown-flown twice each from the development worktree on 28 Nov (not
 evidence). The evidence flights, S2-00 to S2-03, were flown at release 0.7.4
-(fd67faf, 29 Nov; dev topology, not KPI-grade) into
+(fd67faf, 29 Nov; manifest topology ardupilot-sitl-pymavlink, dev refused
+with no MAVROS node, not KPI-grade) into
 `docs/data/ap_dds_20261129/`: S2-00's cross-check against MAVROS 2 as a
 passive observer ok (heading p95 0.041 deg, position p95 0.056 m, velocity
 p95 0.091 m/s, mode, armed and landed through the same transitions); S2-01

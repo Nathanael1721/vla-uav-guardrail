@@ -19,8 +19,10 @@ its purpose (a shakedown; a3ac1c2 is not a release).
 | P0 escapes | 0 | the campaign's sweep.json in `<store>/hil_campaigns/hil_sk1129b` |
 | Fail-safe, reading (r2) | 5/5 | `sk1129b_rescore.txt`, `sk1129b_rescore_r2.json` |
 
-The same five templates in smREL073 (docs/data/kpi_smREL073/rescore_r2_smREL073.txt) gave the same
-per-run verdicts. The camera-rail shakedown of the same night, pas_hil_bag_shake_01, is in
+The same five cells (four templates) in smREL073 (docs/data/kpi_smREL073/rescore_r2_smREL073.txt) gave the same
+fail-safe verdicts (r2 5/5 in both) and the same gate verdicts except failsafe-rtl-zone: sk1129b_003 ended in Land
+(outcome gate failed: labelled RTL_triggered, flew Land_triggered), where smREL073_035 ended under RTL (gate passed);
+smREL074_035 ended in Land as sk1129b_003 did. The camera-rail shakedown of the same night, pas_hil_bag_shake_01, is in
 docs/data/pas_hil_bag_20261129/README.md.
 
 Files: `run_checks_sk1129b.json` (`python docs/data/kpi_smREL074/run_checks.py

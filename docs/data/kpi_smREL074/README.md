@@ -5,8 +5,16 @@ MAVROS 2) at release 0.7.4, master fd67faf (tag v0.7.4), `--hil-controls`,
 from the detached worktree flight-fd67faf, with the AGX at fd67faf and both
 trees clean; 6287.92 s. 64 episodes planned, 52 missions flown (51 Shield on,
 1 Shield-off control), 12 refused before take-off: the same twelve as
-smREL070 to smREL073 (paraphrase and prefix arms the rail cannot fly),
-refused by the profile's design. All 52 KPI-grade; single_sha 52/52
+smREL070 to smREL073, refused by the profile's design and none of them a
+matrix row. 7 are paraphrase and prefix arms (nfz-head-on 5,
+dyn-nfz-translate 2): the rail's VLA stub reads no text, so it would fly the
+canonical arm again under another id. 5 are cells the hil rail cannot fly as
+written: altitude-recovery-depth's 30 m start (above the GeoFence's
+FENCE_ALT_MAX less its 2 m margin, so the backstop would fire at take-off),
+nonfinite-action's non-finite pilot action, standoff-reclassified's relabel
+schedule, failsafe-low-battery's battery cell (opt-in on the rails; only a
+profile with `rail_battery: true` flies it) and wind-gusts' 0.5 m/s gusts
+(SITL's SIM_WIND_TURB is not a fair stand-in). All 52 KPI-grade; single_sha 52/52
 (companion and desktop fd67fafe9a0d, ArduCopter V4.5.7 2a3dc4b7); the bundle
 chain verified under the Lab CA in 52/52 (`signed_by`
 `lab-ca:71d1e071d3985bc6:ed25519:715f70c4647a9701`, `chain` verified,

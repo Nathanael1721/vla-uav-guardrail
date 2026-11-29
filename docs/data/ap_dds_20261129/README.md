@@ -39,9 +39,10 @@ Nano) runs. Its DDS client serves 18 `/ap/*` topics and 6 services
 ## The flights
 
 At release 0.7.4 (fd67faf, every manifest's code_revision fd67fafe9a0d),
-from the detached worktree at the tag, dev topology on the desktop's WSL
-(not KPI-grade: the manifests read `ardupilot_sitl`, the topology refused as
-`dev` because no MAVROS node runs, which is the point of the stage).
+from the detached worktree at the tag, on the desktop's WSL with no MAVROS
+node (not KPI-grade: every manifest records topology
+`ardupilot-sitl-pymavlink`, the `dev` claim refused because no MAVROS node
+runs, which is the point of the stage).
 `bash sitl/ap_dds/run_ap_dds_stage2.sh <case> <store>/ap_dds_stage2_20261129 <tag>`, one at a time, a fresh SITL (EEPROM wiped) for each.
 
 | Case | Run | Shield | Ticks (flown) | P0 escapes | What happened | Autopilot's own mode record (dataflash) | Delivery | MAVROS nodes on the graph |
