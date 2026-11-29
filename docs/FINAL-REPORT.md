@@ -1828,7 +1828,7 @@ this block is completed.
 |---|---|
 | Report | Final Report v1.0, docs/FINAL-REPORT.md, with Appendix A (the contract map) and Appendix B |
 | Release | KPI figures of record: release 0.7.0, annotated tag v0.7.0, commit 21c2771 (ntFIN5, smREL070). Delivered release: 0.7.4, annotated tag v0.7.4, commit fd67faf (its smoke smREL074) |
-| Report body | names the master commit the signed copy is built from, with its full local CI record (docs/data/ci_local/), written here when the signed DOCX/PDF is built; this field and that CI record are committed after it, as a commit cannot name itself |
+| Report body | master 5a8396b, release 0.7.4 (fd67faf) with the 29 Nov records and this report (full local CI in the lab checkout: 196/196 files, claims rc 0, smoke rc 0; docs/data/ci_local/5a8396bb6123.json); this field and that CI record are committed after it, as a commit cannot name itself |
 | Name | |
 | Role | |
 | Date | |
