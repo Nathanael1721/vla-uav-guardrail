@@ -16,6 +16,13 @@ shipped change and recorded as one.
 
 ## [Unreleased]
 
+### 2026-11-29 (docs: the Final Report v1.0 rebuilt at release 0.7.4) — ARCH-08 and ARCH-22 to DONE: 136 DONE, 0 PARTIAL, 0 DRIFT, 0 MISSING
+
+- **The report and the outline at release 0.7.4** (docs/FINAL-REPORT.md, docs/FINAL-REPORT-outline.md): the delivered release is 0.7.4 (fd67faf) with its smoke smREL074; the KPI report of record is docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-29_offline_fd67faf.md (figures unchanged); the policy-artefact KPIs are the fd67faf records; 47 Appendix A rows updated, identical in both appendices. ARCH-08 is DONE on AP_DDS stage 2 flown on the Copter-4.7.1 SITL (docs/data/ap_dds_20261129/), MAVROS 2 the KPI bridge; ARCH-22 is DONE on the start frame before the arm request (episode.bag2 begins with it 52/52 in smREL074) and the camera rail's image and state topics recorded and verified (docs/data/pas_hil_bag_20261129/).
+- **Section 9 is "Scope rules and readings"**; reading (m) restated as the delivered stage 2; every rule, reading and limit stated as delivered scope with its date and document; docs/EVIDENCE-guided-hold.md replaces docs/brief-decision7-guided-hold.md.
+- **A review of the build** in three lenses (numbers against their files, status against the grant, wording and consistency), every finding checked a second time: 20 applied, among them the camera-rail flights stated as not KPI-grade (each stack_revisions.json reads single_sha pending: the desktop's revision is not recorded on that rail) and the AP_DDS stage-2 runs' manifest topology `ardupilot-sitl-pymavlink` (dev refused with no MAVROS node on the graph).
+- tests/test_final_report_counts.py: section 9's title, no attribution in the current text, the guided-hold evidence note, the delivered release equal to VERSION.
+
 ### 2026-11-29 (flown and measured at release 0.7.4: smREL074, the camera rail's rosbag2, AP_DDS stage 2, the offline KPIs at the delivered revision; CI)
 
 - **The release CI** (docs/RUNBOOK-release.md steps 1 and 3): tools/ci_local.py in the worktree int1129 at 79d34a5, 196/196 files, claims rc 0, smoke rc 0 (docs/data/ci_local/79d34a505bff.json), and in the lab checkout at fbafbee, 196/196 files, 5069/5091 tests passed, claims rc 0, smoke rc 0 (docs/data/ci_local/fbafbee938ef.json). The release commit fd67faf changes only VERSION and CHANGELOG.md. GitHub Actions `tests` on the release push: master run 46183532984 success (42 min 51 s), tag v0.7.4 run 46183532646 success (52 min 6 s).
