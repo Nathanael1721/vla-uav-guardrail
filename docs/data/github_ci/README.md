@@ -69,3 +69,17 @@ conclusion,createdAt,databaseId,event,headBranch,headSha,jobs,name,status,update
   sweep's (code_revision differs), because the download put an untracked
   folder in the checkout. Fixed on docs-1129 in 5c9f711 (the broad sweep's
   folders under runner.temp; tests/test_harnesstruth_ci.py).
+
+## The nightly after the broad-merge fix (29 Nov to 1 Dec)
+
+Exported the same way on 1 Dec, all on master fc9f17e (which holds the fix
+5c9f711, the broad sweep's folders under runner.temp). Each is `success` on
+all 14 jobs: `nightly`, the twelve `broad (N)` shards and `broad-merge`.
+
+- `run_46213284518.json`: dispatched, 29 Nov 01:54-02:30 UTC, the first run
+  with the fix.
+- `run_46327359979.json`: the scheduled run, 30 Nov 00:11-00:48 UTC.
+- `run_46607908472.json`: the scheduled run, 1 Dec 08:32-09:08 UTC.
+- `run_46202658052.json`: the scheduled run of 28 Nov 23:39 UTC on fd67faf,
+  before the fix: 13 of 14 jobs succeeded and `broad-merge` failed in "Merge
+  the broad sweep", as run 46143747489 had.
