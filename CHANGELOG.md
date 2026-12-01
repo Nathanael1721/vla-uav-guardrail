@@ -16,6 +16,12 @@ shipped change and recorded as one.
 
 ## [Unreleased]
 
+### 2026-12-01 (code: the camera rail's stack record names the desktop) — no Appendix A status changed
+
+- **The camera rail's runs read single_sha pending** (pas_hil_bag_01-03, 29 Nov: only the companion on the record, so the KPI readers' stack gate refused them on hil): nothing added the desktop outside the ROS 2 rail's harness. `scripts/run_pas_ardupilot.ps1 -Step sitl` now captures the checkout's revision before SITL starts (`tools/pas_desktop_revision.py capture`, under demo/out/_pas_desktop/), and `tools/pas_desktop_revision.py join` adds it to a fetched run's stack_revisions.json as its desktop, only from a capture made within an hour before the run's arm request.
+- **tools/pas_episode_bundle.py reads KPI grade as the KPI readers do**: kpi_grade false where `stack_grade_reasons` refuses the run (`kpi_grade_stack_reasons` says why), and the stack record is copied beside the six names; until now the bundle's kpi_grade came from `is_kpi_grade` alone.
+- Tests: tests/test_pas_desktop_revision.py (new, in the standalone loop), tests/test_pas_episode_bundle.py.
+
 ### 2026-11-29 (docs: the Final Report v1.0 rebuilt at release 0.7.4) — ARCH-08 and ARCH-22 to DONE: 136 DONE, 0 PARTIAL, 0 DRIFT, 0 MISSING
 
 - **The report and the outline at release 0.7.4** (docs/FINAL-REPORT.md, docs/FINAL-REPORT-outline.md): the delivered release is 0.7.4 (fd67faf) with its smoke smREL074; the KPI report of record is docs/data/kpi_ntFIN5/kpi_report_ntFIN5_2026-11-29_offline_fd67faf.md (figures unchanged); the policy-artefact KPIs are the fd67faf records; 47 Appendix A rows updated, identical in both appendices. ARCH-08 is DONE on AP_DDS stage 2 flown on the Copter-4.7.1 SITL (docs/data/ap_dds_20261129/), MAVROS 2 the KPI bridge; ARCH-22 is DONE on the start frame before the arm request (episode.bag2 begins with it 52/52 in smREL074) and the camera rail's image and state topics recorded and verified (docs/data/pas_hil_bag_20261129/).

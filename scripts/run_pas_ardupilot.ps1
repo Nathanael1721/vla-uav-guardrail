@@ -387,6 +387,10 @@ try {
             $extra = @()
             if ($Orin) { $extra += @("--orin", $Orin) }
             if ($Mavros -or $Link -eq "mavros") { $extra += @("--mavros") }
+            # This checkout's revision at flight time, for the run's stack record
+            # (ARCH-31; tools/pas_desktop_revision.py join, after the run is fetched).
+            & $Py (Join-Path $Root "tools\pas_desktop_revision.py") capture --out (Join-Path $Out "_pas_desktop") --step sitl
+            if ($LASTEXITCODE -ne 0) { Say "WARNING: the desktop revision was not captured; this flight's stack record stays pending" }
             wsl.exe -d $Distro -- bash $wslScript --sim-address $ip.Windows --gcs-address $ip.Windows --node-address $ip.Windows @extra
         }
         "node" {

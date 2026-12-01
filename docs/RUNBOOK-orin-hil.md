@@ -787,6 +787,21 @@ running after a crash of the script is stopped by hand:
 `python -m guardrail.replay pack demo/out/<TAG>`. `BAG=0` flies the node
 as before, with no bag.
 
+**KPI grade on this rail (ARCH-31).** The node's stack record names the Orin
+alone, so until the desktop is joined `single_sha` reads pending and the KPI
+readers refuse the run on hil. Both checkouts must be at one commit, clean.
+Start SITL before every flight: `scripts/run_pas_ardupilot.ps1 -Step sitl`
+captures the desktop's revision (`demo/out/_pas_desktop/`). After fetching
+the run folders, on the desktop:
+
+```bash
+python tools/pas_desktop_revision.py join <store>/jetson_runs/<TAG>... \
+    --records demo/out/_pas_desktop
+```
+
+It joins only a capture made within an hour before the run's arm request;
+`tools/pas_episode_bundle.py` and the KPI readers then read the record.
+
 ## 12. Profile the Shield on the Orin
 
 This is the measurement the grant asks for by name ("Orin profiling") against

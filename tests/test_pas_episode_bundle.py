@@ -205,6 +205,35 @@ def test_bundle_files_are_honest_and_nothing_is_overwritten_or_made_up():
         "episode-pas_hil_nopol" in buf.getvalue(), buf.getvalue()
 
 
+def test_a_pending_stack_record_is_not_kpi_grade_in_the_bundle():
+    """A hil run whose stack record never got the desktop reads kpi_grade
+    false, with stack_grade_reasons' line, as the KPI readers read it; with
+    one clean revision on both hosts the run's own grade stands. Fails on
+    fc9f17e: kpi_grade came from is_kpi_grade alone."""
+    if not _have_rosbags():
+        print("      SKIP: rosbags is not installed")
+        return SKIP
+    from guardrail.manifest import STACK_FILE, STACK_SCHEMA
+    root = _tmp("pasbundle_stack_")
+    run, bundles = _camera_run(root, "pas_hil_stack", bag=False)
+    man = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
+    man["topology"] = "hil"
+    (run / "manifest.json").write_text(json.dumps(man), encoding="utf-8")
+    base = {"schema": STACK_SCHEMA, "topology": "hil", "problems": [], "hosts": {}}
+    for state, doc in ((None, dict(base, single_sha=None, problems=["desktop has not reported"])),
+                       (True, dict(base, single_sha=True))):
+        (run / STACK_FILE).write_text(json.dumps(doc), encoding="utf-8")
+        res = P.write_bundle(run, root / f"out_{state}", bundles_dir=bundles)
+        ep = Path(res["bundle"])
+        k = json.loads((ep / "kpi.json").read_text(encoding="utf-8"))
+        assert (ep / STACK_FILE).read_bytes() == (run / STACK_FILE).read_bytes()
+        if state is None:
+            assert res["kpi_grade"] is False and k["kpi_grade"] is False, res
+            assert "single_sha pending" in k["kpi_grade_stack_reasons"][0], k
+        else:
+            assert res["kpi_grade_stack_reasons"] == [] and                 "kpi_grade_stack_reasons" not in k, k
+
+
 def test_the_kpi_rails_writer_shares_the_core_and_writes_what_it_did():
     """experiments/sweep_scenarios.write_rail_episode_bundle is the spec's
     part (its events, generations, policy file) over the same core: the six

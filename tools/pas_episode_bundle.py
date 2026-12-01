@@ -20,7 +20,9 @@ write_run_episode_bundle):
 
   manifest.json         the run's own, byte for byte; kpi_grade by
                         guardrail.manifest.is_kpi_grade on it and the
-                        run's metrics.json;
+                        run's metrics.json, and false where the run's
+                        stack record refuses it (stack_grade_reasons,
+                        since 2026-12-01: `kpi_grade_stack_reasons`);
   policy_bundle.tar.gz  the signed policy bundle the run flew (metrics.json
                         `policy_source.path`; a path of another host - the
                         AGX's - is found by its file name under
@@ -43,7 +45,8 @@ Beside them, for a replay from the bundle alone: metrics.json,
 trajectory.json and the run's signed <tag>.replay.tar.gz
 (bundle_replay_inputs), and the run's vla_captures.jsonl and
 vla_steps.jsonl, the requests its VLA was sent, which tools/replay_from_bag.py
-compares with the bag's /vla/observation/* (THE CAMERA RAIL). Nothing in the
+compares with the bag's /vla/observation/* (THE CAMERA RAIL), and
+stack_revisions.json, the run's stack record as it stands (ARCH-31). Nothing in the
 run folder is changed; a file the run lacks is said in bundle_files, never
 made up. An existing <out>/episode-<tag>/ is left as it is unless --force,
 which replaces it.
@@ -66,6 +69,7 @@ if str(ROOT) not in sys.path:
 from guardrail.harness_service import (EPISODE_BAG_DIR,                # noqa: E402
                                        read_held_generations,
                                        write_run_episode_bundle)
+from guardrail.manifest import stack_grade_reasons, stack_summary     # noqa: E402
 
 BUNDLE_PREFIX = "episode-"
 DEFAULT_BUNDLES_DIR = ROOT / "bundles"
@@ -77,6 +81,10 @@ EVENTS_NOTE = ("built from the camera-rail run's own events.jsonl: its episode s
 # The run's records of the requests its VLA was sent, copied beside the six
 # names (module docstring).
 OBSERVATION_INPUTS = ("vla_captures.jsonl", "vla_steps.jsonl")
+# The run's stack record beside them (ARCH-31): the desktop joins it after the
+# run (tools/pas_desktop_revision.py), so the signed replay bundle holds the
+# companion's record alone.
+STACK_INPUT = "stack_revisions.json"
 HOT_APPLY_KINDS = ("hot_apply_rest",)
 
 
@@ -218,11 +226,21 @@ def write_bundle(run_dir: str | Path, out_root: str | Path, *,
             copied[name] = f"not written: the run folder {run_dir.name} has no {name}"
     doc = _json(ep_dir / "kpi.json") or {}
     doc.setdefault("rail_bundle", {})["observation_inputs"] = copied
+    if (run_dir / STACK_INPUT).is_file():
+        shutil.copyfile(run_dir / STACK_INPUT, ep_dir / STACK_INPUT)
+    # KPI grade as the KPI readers read it: is_kpi_grade (already in kpi.json)
+    # and one clean revision across the stack (stack_grade_reasons).
+    reasons = stack_grade_reasons(stack_summary(run_dir), _json(run_dir / "manifest.json"),
+                                  metrics)
+    if reasons:
+        doc["kpi_grade"] = False
+        doc["kpi_grade_stack_reasons"] = reasons
     with open(ep_dir / "kpi.json", "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(doc, indent=2, allow_nan=False) + "\n")
     return {"run": run_dir.as_posix(), "bundle": ep_dir.as_posix(), "bundle_files": files,
             "episode_bag": (doc.get("rail_bundle") or {}).get("episode_bag"),
-            "observation_inputs": copied, "kpi_grade": doc.get("kpi_grade")}
+            "observation_inputs": copied, "kpi_grade": doc.get("kpi_grade"),
+            "kpi_grade_stack_reasons": reasons}
 
 
 def bag_line(res: dict) -> str:
@@ -259,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
             continue
         print(f"{res['bundle']}: kpi_grade {res['kpi_grade']}; {bag_line(res)}")
+        for why in res.get("kpi_grade_stack_reasons") or []:
+            print(f"  not KPI-grade: {why}")
         for name, what in res["bundle_files"].items():
             print(f"  {name}: {what}")
     return 2 if failed else 0
