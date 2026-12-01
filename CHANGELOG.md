@@ -16,6 +16,11 @@ shipped change and recorded as one.
 
 ## [Unreleased]
 
+### 2026-12-01 (flown: the camera rail KPI-grade under the stack gate) — no Appendix A status changed
+
+- **Three camera-rail missions at master 696dc46, KPI-grade under the stack gate** (pas_hil_bag_04, 06, 07, docs/data/pas_hil_bag_20261201/): stack_revisions.json names the desktop and the companion at one clean revision (single_sha true, `stack_grade_reasons` empty), 0 P0 escapes in 477 P0-violation ticks, the bag complete (1522, 4695 and 323 observations published and committed, 0 dropped), replay from the bag identical 3/3 and the signed bundles verified; 1 of 7256 ticks over 100 ms (pas_hil_bag_06, 105.92 ms). The flight code on the AGX is release 0.7.4's.
+- **pas_hil_bag_05 flew no mission** and is kept as recorded: with only SITL restarted, the drone started where pas_hil_bag_04 had landed and the start gate timed out. Each camera-rail flight now starts from a fresh simulator and scene.
+
 ### 2026-12-01 (code: the camera rail's stack record names the desktop) — no Appendix A status changed
 
 - **The camera rail's runs read single_sha pending** (pas_hil_bag_01-03, 29 Nov: only the companion on the record, so the KPI readers' stack gate refused them on hil): nothing added the desktop outside the ROS 2 rail's harness. `scripts/run_pas_ardupilot.ps1 -Step sitl` now captures the checkout's revision before SITL starts (`tools/pas_desktop_revision.py capture`, under demo/out/_pas_desktop/), and `tools/pas_desktop_revision.py join` adds it to a fetched run's stack_revisions.json as its desktop, only from a capture made within an hour before the run's arm request.

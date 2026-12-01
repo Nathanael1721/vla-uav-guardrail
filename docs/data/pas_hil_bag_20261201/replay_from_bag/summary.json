@@ -1,0 +1,66 @@
+{
+ "_what": "Each run's ticks, trajectory and KPI table rebuilt from its rosbag2 alone (tools/replay_from_bag.py) and compared with its flight log, trajectory.json and kpi.json. Not a re-flight and not a bit-for-bit replay: the Shield and the FSM are not run again.",
+ "_command": "python tools/replay_from_bag.py <store>/jetson_runs/pas_hil_bag_04 <store>/jetson_runs/pas_hil_bag_06 <store>/jetson_runs/pas_hil_bag_07 --out docs/data/pas_hil_bag_20261201/replay_from_bag",
+ "_seconds": 2.6,
+ "reader": "rosbags 0.10.11",
+ "scope": {
+  "campaigns": [],
+  "runs_named": 3,
+  "limit": null,
+  "runs": 3,
+  "what": "3 run(s), not every run of a campaign: a trial, not a campaign's count"
+ },
+ "runs": 3,
+ "verdicts": {
+  "identical": 3
+ },
+ "layers": {
+  "ticks": {},
+  "trajectory": {},
+  "kpi": {},
+  "manifest_in_the_bag": {},
+  "manifest_in_bag": {
+   "identical": 3
+  },
+  "observation": {
+   "identical": 3
+  }
+ },
+ "totals": {
+  "ticks": 0,
+  "ticks_evidenced_by_the_bag": 0,
+  "ticks_past_bag_end": 0,
+  "runs_whose_end_is_not_in_the_bag": 0,
+  "pose_points": 0,
+  "pose_exact": 0,
+  "pose_neighbour": 0,
+  "pose_differs": 0,
+  "rows_the_bag_marks_no_tick_for": 0
+ },
+ "kpi_fields": {},
+ "first_differences": [],
+ "not_replayable": [],
+ "per_run": [
+  {
+   "run": "pas_hil_bag_04",
+   "verdict": "identical",
+   "mode": "camera_rail",
+   "observation": "identical",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "pas_hil_bag_06",
+   "verdict": "identical",
+   "mode": "camera_rail",
+   "observation": "identical",
+   "manifest_in_bag": "identical"
+  },
+  {
+   "run": "pas_hil_bag_07",
+   "verdict": "identical",
+   "mode": "camera_rail",
+   "observation": "identical",
+   "manifest_in_bag": "identical"
+  }
+ ]
+}

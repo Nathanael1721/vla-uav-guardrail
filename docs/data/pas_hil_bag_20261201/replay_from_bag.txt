@@ -1,0 +1,9 @@
+[1/3] identical      pas_hil_bag_04
+[2/3] identical      pas_hil_bag_06
+[3/3] identical      pas_hil_bag_07
+
+3 run(s): 3 identical
+  scope: 3 run(s), not every run of a campaign: a trial, not a campaign's count
+  manifest_in_bag: 3 identical
+  observation: 3 identical
+  written to docs/data/pas_hil_bag_20261201/replay_from_bag

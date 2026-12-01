@@ -1,0 +1,9 @@
+  observation.image from the bag on 1292 of 2087 steps
+<store>/jetson_runs/pas_hil_bag_04: run, 2087 steps, outcome success
+  observation.image from the bag on 3523 of 4198 steps
+<store>/jetson_runs/pas_hil_bag_06: run, 4198 steps, outcome fail
+  observation.image from the bag on 385 of 971 steps
+<store>/jetson_runs/pas_hil_bag_07: run, 971 steps, outcome fail
+wrote <store>/pas_exports/pas_hil_bag_20261201/steps.jsonl (7256 rows) and docs\data\pas_hil_bag_20261201\export\episodes.jsonl (3 rows)
+wrote <store>/pas_exports/pas_hil_bag_20261201/steps.parquet (7256 rows) and docs\data\pas_hil_bag_20261201\export\episodes.parquet (3 rows)
+(steps.jsonl and steps.parquet were moved to <store>/pas_exports/pas_hil_bag_20261201/ after the export.)
